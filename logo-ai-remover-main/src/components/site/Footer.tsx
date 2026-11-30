@@ -4,14 +4,11 @@ import { Link } from "@tanstack/react-router";
 import {
   Sparkles,
   ShieldCheck,
-  Heart,
   ArrowRight,
   Mail,
   Zap,
-  CheckCircle2,
   Film,
   Scissors,
-  Image as ImageIcon,
 } from "lucide-react";
 import { BrandLogo } from "./BrandLogo";
 
@@ -30,45 +27,20 @@ export function Footer() {
         />
 
         <div className="relative z-20 flex flex-col items-center text-center px-4 max-w-4xl mx-auto">
-          {/* Top Pill Badge */}
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-md bg-[#ffe500] border-2 border-[#0b0f0d] text-xs sm:text-sm font-black text-[#0b0f0d] shadow-[3px_3px_0px_#0b0f0d] mb-6">
-            <Sparkles className="size-4 text-[#0b0f0d] stroke-[2.5]" />
-            <span className="tracking-wider uppercase font-mono">Next-Generation Neural AI Studio</span>
-          </div>
-
           {/* Main Headline */}
           <h2 className="text-4xl sm:text-6xl lg:text-7xl font-black text-center tracking-tight leading-[1.06] text-[#0b0f0d]">
-            Pristine Visuals.{" "}
-            <span className="inline-block bg-[#0b0f0d] text-[#d0f471] px-3 py-0.5 rounded-md border-2 border-[#0b0f0d] shadow-[4px_4px_0px_#ffffff]">
-              Zero Artifacts.
-            </span>
+            Choose an editing tool
           </h2>
 
           {/* Subheading Copy */}
           <p className="mt-5 max-w-2xl text-base sm:text-lg lg:text-xl text-[#0b0f0d] font-semibold leading-relaxed">
-            Eliminate watermarks and remove backgrounds with neural inpainting. True background reconstruction, zero plastic smudge, and 100% native resolution preserved.
+            Make a transparent cutout or clean a supported visible mark from media you own or have permission to edit.
           </p>
-
-          {/* Key Value Feature Tags */}
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 text-xs sm:text-sm font-bold text-[#0b0f0d]">
-            <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-md bg-white border-2 border-[#0b0f0d] shadow-[2px_2px_0px_#0b0f0d]">
-              <CheckCircle2 className="size-4 text-[#0b0f0d] stroke-[2.5]" />
-              <span>Sub-Pixel Texture Inpainting</span>
-            </span>
-            <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-md bg-white border-2 border-[#0b0f0d] shadow-[2px_2px_0px_#0b0f0d]">
-              <CheckCircle2 className="size-4 text-[#0b0f0d] stroke-[2.5]" />
-              <span>Zero Blur or Plastic Patches</span>
-            </span>
-            <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-md bg-white border-2 border-[#0b0f0d] shadow-[2px_2px_0px_#0b0f0d]">
-              <CheckCircle2 className="size-4 text-[#0b0f0d] stroke-[2.5]" />
-              <span>Original 4K / 8K Kept</span>
-            </span>
-          </div>
 
           {/* Action Buttons */}
           <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
             <Link
-              to="/gemini-video-watermark-remover"
+              to="/video"
               className="group inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-lg text-base font-black bg-[#ffe500] hover:bg-white text-[#0b0f0d] border-[2.5px] border-[#0b0f0d] shadow-[4px_4px_0px_#0b0f0d] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0px_#0b0f0d] active:translate-x-[4px] active:translate-y-[4px] active:shadow-none transition-all cursor-pointer"
             >
               <Film className="size-5 text-[#0b0f0d] stroke-[2.5]" />
@@ -77,11 +49,11 @@ export function Footer() {
             </Link>
 
             <Link
-              to="/gemini-image-watermark-remover"
+              to="/image"
               className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg text-base font-black text-[#0b0f0d] bg-white hover:bg-[#a8e6cf] border-[2.5px] border-[#0b0f0d] shadow-[4px_4px_0px_#0b0f0d] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0px_#0b0f0d] transition-all"
             >
               <Sparkles className="size-4 text-[#0b0f0d] stroke-[2.5]" />
-              <span>Gemini Image Cleaner</span>
+              <span>Image Cleaner</span>
             </Link>
 
             <Link
@@ -105,16 +77,8 @@ export function Footer() {
             </div>
 
             <p className="max-w-md text-sm text-zinc-200 leading-relaxed font-medium">
-              Bellix.us is the next-generation creative studio for digital creators, filmmakers, and brands.
-              Clean Gemini AI sparkle marks, reconstruct video backgrounds seamlessly, and remove backgrounds with sub-pixel neural accuracy.
+              Bellix makes browser-based editing tools for images, videos, and documents.
             </p>
-
-            <div className="pt-2 flex flex-wrap items-center gap-3">
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-[#d0f471] border-2 border-white text-xs text-[#0b0f0d] font-black">
-                <span className="size-2 rounded-full bg-[#0b0f0d] animate-ping" />
-                <span>All Systems Operational (99.9%)</span>
-              </div>
-            </div>
 
             <div className="pt-2 flex items-center gap-3">
               <span className="size-10 rounded-md bg-[#ffe500] border-2 border-white flex items-center justify-center text-[#0b0f0d] shrink-0">
@@ -138,25 +102,25 @@ export function Footer() {
           <div>
             <h4 className="text-sm uppercase font-black tracking-wider text-[#d0f471] mb-4 flex items-center gap-2 font-mono">
               <Zap className="size-4 text-[#d0f471]" />
-              <span>AI Studio Tools</span>
+              <span>Editing Tools</span>
             </h4>
             <ul className="space-y-3 text-sm text-zinc-100 font-semibold">
               <li>
                 <Link
-                  to="/gemini-video-watermark-remover"
+                  to="/video"
                   className="hover:text-[#d0f471] transition-colors flex items-center gap-2"
                 >
                   <Film className="size-3.5 text-[#d0f471]" />
-                  <span>Gemini Video Watermark Remover</span>
+                  <span>Video Watermark Cleaner</span>
                 </Link>
               </li>
               <li>
                 <Link
-                  to="/gemini-image-watermark-remover"
+                  to="/image"
                   className="hover:text-[#d0f471] transition-colors flex items-center gap-2"
                 >
                   <Sparkles className="size-3.5 text-[#d0f471]" />
-                  <span>Gemini Sparkle Image Cleaner</span>
+                  <span>Image Cleaner</span>
                 </Link>
               </li>
               <li>
@@ -165,16 +129,7 @@ export function Footer() {
                   className="hover:text-[#d0f471] transition-colors flex items-center gap-2"
                 >
                   <Scissors className="size-3.5 text-[#d0f471]" />
-                  <span>AI Background Cutout</span>
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/synthid-verification"
-                  className="hover:text-[#d0f471] transition-colors flex items-center gap-2"
-                >
-                  <ShieldCheck className="size-3.5 text-[#d0f471]" />
-                  <span>SynthID Verification Studio</span>
+                  <span>Background Cutout</span>
                 </Link>
               </li>
             </ul>
@@ -184,7 +139,7 @@ export function Footer() {
           <div>
             <h4 className="text-sm uppercase font-black tracking-wider text-[#ffe500] mb-4 flex items-center gap-2 font-mono">
               <Mail className="size-4 text-[#ffe500]" />
-              <span>24/7 Support</span>
+              <span>Support</span>
             </h4>
             <ul className="space-y-3 text-sm text-zinc-100 font-medium">
               <li>
@@ -206,18 +161,8 @@ export function Footer() {
                   <span className="font-bold text-white">bellixus062@gmail.com</span>
                 </a>
               </li>
-              <li>
-                <a
-                  href="mailto:aryanthealgohype@gmail.com"
-                  className="hover:text-[#d0f471] transition-colors flex items-center gap-2 text-xs"
-                >
-                  <span className="text-zinc-400">Direct:</span>
-                  <span className="font-bold text-white">aryanthealgohype@gmail.com</span>
-                </a>
-              </li>
               <li className="pt-2 text-xs text-zinc-300 leading-relaxed">
-                Need enterprise custom models, volume processing, or integration? We reply within 2 hours.
-              </li>
+                Questions about formats or an export? Contact Bellix support.</li>
             </ul>
           </div>
         </div>
@@ -226,14 +171,10 @@ export function Footer() {
         <div className="mt-12 pt-8 border-t-2 border-zinc-800 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-200">
           <div className="flex items-center gap-2">
             <ShieldCheck className="size-4 text-[#d0f471]" />
-            <span>Bank-Grade 256-Bit SSL Encrypted. Zero training on user media.</span>
+            <span><Link to="/privacy-policy" className="underline">Privacy policy</Link></span>
           </div>
 
-          <div className="flex items-center gap-1 text-zinc-300">
-            <span>Crafted with</span>
-            <Heart className="size-3 text-[#d0f471] fill-[#d0f471]" />
-            <span>for creative artists &amp; filmmakers &copy; {new Date().getFullYear()} Bellix.us</span>
-          </div>
+          <p className="text-zinc-300">&copy; {new Date().getFullYear()} Bellix.us</p>
         </div>
       </div>
     </footer>

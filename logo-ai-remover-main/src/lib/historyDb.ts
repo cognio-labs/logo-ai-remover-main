@@ -1,116 +1,20 @@
-/**
- * historyDb.ts — IndexedDB persistent storage for Bellix.us Project History
- *
- * Saves media blobs and generated lightweight WebP thumbnails in client-side IndexedDB.
- * Survives page reloads, tab closes, and avoids localStorage 5MB QuotaExceededError.
- */
+// Media in project history lives only in the current browser tab.
+const media = new Map<string, Blob>();
 
-const DB_NAME = "bellix_project_history_v1";
-const DB_VERSION = 1;
-const STORE_NAME = "media_blobs";
-
-function openHistoryDB(): Promise<IDBDatabase> {
-  return new Promise((resolve, reject) => {
-    if (typeof window === "undefined" || !("indexedDB" in window)) {
-      return reject(new Error("IndexedDB not supported in this environment"));
-    }
-
-    const request = indexedDB.open(DB_NAME, DB_VERSION);
-
-    request.onupgradeneeded = (event: IDBVersionChangeEvent) => {
-      const db = (event.target as IDBOpenDBRequest).result;
-      if (!db.objectStoreNames.contains(STORE_NAME)) {
-        db.createObjectStore(STORE_NAME, { keyPath: "id" });
-      }
-    };
-
-    request.onsuccess = () => resolve(request.result);
-    request.onerror = () => reject(request.error);
-  });
+export function saveMediaBlob(id: string, blob: Blob, _mimeType?: string): void {
+  media.set(id, blob);
 }
 
-/**
- * Save a media Blob (image or video) permanently in IndexedDB
- */
-export async function saveMediaBlob(id: string, blob: Blob, mimeType?: string): Promise<void> {
-  try {
-    const db = await openHistoryDB();
-    return new Promise((resolve, reject) => {
-      const tx = db.transaction(STORE_NAME, "readwrite");
-      const store = tx.objectStore(STORE_NAME);
-      const record = {
-        id,
-        blob,
-        mimeType: mimeType || blob.type,
-        updatedAt: Date.now(),
-      };
-      const req = store.put(record);
-      req.onsuccess = () => resolve();
-      req.onerror = () => reject(req.error);
-    });
-  } catch (err) {
-    console.warn("[historyDb] Failed to save media blob:", err);
-  }
-}
-
-/**
- * Retrieve a stored media Blob by Job ID
- */
 export async function getMediaBlob(id: string): Promise<Blob | null> {
-  try {
-    const db = await openHistoryDB();
-    return new Promise((resolve, reject) => {
-      const tx = db.transaction(STORE_NAME, "readonly");
-      const store = tx.objectStore(STORE_NAME);
-      const req = store.get(id);
-      req.onsuccess = () => {
-        if (req.result && req.result.blob instanceof Blob) {
-          resolve(req.result.blob);
-        } else {
-          resolve(null);
-        }
-      };
-      req.onerror = () => reject(req.error);
-    });
-  } catch {
-    return null;
-  }
+  return media.get(id) ?? null;
 }
 
-/**
- * Delete a media blob from IndexedDB
- */
-export async function deleteMediaBlob(id: string): Promise<void> {
-  try {
-    const db = await openHistoryDB();
-    return new Promise((resolve, reject) => {
-      const tx = db.transaction(STORE_NAME, "readwrite");
-      const store = tx.objectStore(STORE_NAME);
-      const req = store.delete(id);
-      req.onsuccess = () => resolve();
-      req.onerror = () => reject(req.error);
-    });
-  } catch (err) {
-    console.warn("[historyDb] Failed to delete media blob:", err);
-  }
+export function deleteMediaBlob(id: string): void {
+  media.delete(id);
 }
 
-/**
- * Clear all media blobs
- */
-export async function clearAllMediaBlobs(): Promise<void> {
-  try {
-    const db = await openHistoryDB();
-    return new Promise((resolve, reject) => {
-      const tx = db.transaction(STORE_NAME, "readwrite");
-      const store = tx.objectStore(STORE_NAME);
-      const req = store.clear();
-      req.onsuccess = () => resolve();
-      req.onerror = () => reject(req.error);
-    });
-  } catch (err) {
-    console.warn("[historyDb] Failed to clear all media blobs:", err);
-  }
+export function clearAllMediaBlobs(): void {
+  media.clear();
 }
 
 /**

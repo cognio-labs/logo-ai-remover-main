@@ -1,4 +1,5 @@
 "use client";
+import { emitToolEvent } from "@/lib/tool-events";
 
 import { useEffect, useRef, useState } from "react";
 import {
@@ -116,6 +117,7 @@ export function PdfDocumentStudio() {
         setStage(status.stage || "Processing your PDF…");
         if (status.status === "completed") {
           setState("SUCCESS");
+          emitToolEvent("processing_completed", "pdf-watermark-remover");
           setProgress(100);
           setStage("Clean PDF ready to review.");
           setPage(1);
@@ -215,6 +217,7 @@ export function PdfDocumentStudio() {
     setProgress(null);
     setStage("Detecting watermarks…");
     setState(nextScope === "first" ? "PROCESSING_FIRST_PAGE" : "PROCESSING_FULL_PDF");
+    emitToolEvent("tool_started", "pdf-watermark-remover");
     try {
       await processPdfDocument(job.id, { scope: nextScope });
     } catch (caught) {
@@ -521,6 +524,7 @@ export function PdfDocumentStudio() {
                       <a
                         href={pdfDownloadUrl(job.id)}
                         download
+                        onClick={() => emitToolEvent("download_requested", "pdf-watermark-remover")}
                         className="inline-flex items-center gap-2 rounded-xl bg-[#10241e] px-6 py-3.5 text-sm font-bold text-[#d0f471]"
                       >
                         <Download className="size-4" /> Download Clean PDF

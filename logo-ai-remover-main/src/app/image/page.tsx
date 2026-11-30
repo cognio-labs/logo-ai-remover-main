@@ -4,10 +4,9 @@ import { pageMetadata } from "@/lib/seo";
 import GeminiImageWatermarkRemoverPage from "@/routes/gemini-image-watermark-remover";
 
 export const metadata = pageMetadata(
-  "/gemini-image-watermark-remover",
+  "/image",
   "Gemini Image Watermark Remover",
-  "Clean supported visible Gemini sparkle marks from PNG, JPG, and WebP images up to 25 MB. Review the restored corner before exporting.",
-  true,
+  "Remove a supported visible Gemini sparkle from your own image. Preview the edited corner and export a PNG or JPEG.",
 );
 
 export default function Page() {

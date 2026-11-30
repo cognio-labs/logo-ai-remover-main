@@ -1,5 +1,9 @@
 "use client";
 
+import { SynthIDLink } from "@/components/site/SynthIDLink";
+import { emitToolEvent } from "@/lib/tool-events";
+import { saveMediaBlob } from "@/lib/historyDb";
+
 import { useUserStore } from "@/lib/userStore";
 import { reserveLocal, finishLocal } from '@/lib/account-processing';
 
@@ -50,9 +54,9 @@ export const Route = createFileRoute("/gemini-image-watermark-remover")({
       {
         name: "description",
         content:
-          "Take the sparkle logo off your Google Gemini AI images. 100% private in-browser canvas processing. Free, batch support, original 4K/8K resolution preserved.",
+          "Take the sparkle logo off your Google Gemini AI images. Browser-based in-browser canvas processing. Free, batch support, original 4K/8K resolution preserved.",
       },
-      { rel: "canonical", href: "https://www.bellix.us/gemini-image-watermark-remover" },
+      { rel: "canonical", href: "https://www.bellix.us/image" },
     ],
   }),
   component: GeminiImageWatermarkRemoverPage,
@@ -619,7 +623,7 @@ export default function GeminiImageWatermarkRemoverPage() {
       try {
         const cleanResult = await cleanGeminiWatermarkPrecision(afterCanvas, {
           minConfidence: 0.55,
-          preferBackend: true,
+          preferBackend: false,
         });
 
         if (cleanResult.applied) {
@@ -647,6 +651,14 @@ export default function GeminiImageWatermarkRemoverPage() {
       const blob = await new Promise<Blob | null>((resolve) => afterCanvas.toBlob(resolve, "image/png"));
       if (!blob) throw new Error("Could not encode image for processing.");
       const afterURL = URL.createObjectURL(blob);
+      if (watermarkCleaned) {
+        const job = useUserStore.getState().addJob({
+          file_name: item.name, file_type: "image", status: "completed",
+          quality: `${W} × ${H}`, credits_used: 0,
+        });
+        saveMediaBlob(job.id, blob);
+        emitToolEvent("processing_completed", "gemini-image-watermark-remover");
+      }
       const loupes = generateLoupes(item.canvas, afterCanvas, R);
 
       return {
@@ -747,6 +759,7 @@ export default function GeminiImageWatermarkRemoverPage() {
         await new Promise((res) => setTimeout(res, step.delay));
       }
 
+      emitToolEvent("tool_started", "gemini-image-watermark-remover");
       const processedItems = await processPromise;
 
       setItems((prev) =>
@@ -809,6 +822,7 @@ export default function GeminiImageWatermarkRemoverPage() {
           await new Promise((res) => setTimeout(res, step.delay));
         }
 
+        emitToolEvent("tool_started", "gemini-image-watermark-remover");
         const processedList = await processPromise;
 
         setItems((prev) =>
@@ -898,19 +912,7 @@ export default function GeminiImageWatermarkRemoverPage() {
     document.body.removeChild(a);
     toast.success(`Downloaded ${baseName}_clean.${format} at ${item.width} × ${item.height}.`);
     if (downloadUrl !== item.afterURL) URL.revokeObjectURL(downloadUrl);
-    try {
-      useUserStore.getState().addJob({
-        file_name: item.name,
-        file_type: "image",
-        status: "completed",
-        quality: `${item.width}x${item.height} Clean`,
-        credits_used: 1,
-        file_url: item.beforeURL,
-        result_url: item.afterURL,
-      });
-    } catch (e) {
-      console.error("Failed to save to history:", e);
-    }
+    emitToolEvent("download_requested", "gemini-image-watermark-remover");
   };
 
   // Download all images
@@ -942,12 +944,11 @@ export default function GeminiImageWatermarkRemoverPage() {
               </div>
 
               <h1 className="text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight text-[#0b0f0d] leading-[1.04]">
-                Take the sparkle off your Gemini images.
+                Remove the Gemini Image Watermark
               </h1>
 
               <p className="text-lg sm:text-xl text-[#26302b] font-semibold leading-relaxed max-w-xl">
-                Drop in a picture, aim the box at the corner mark, and get a clean copy at the exact same resolution.
-                Preview your image, then process it to remove the corner mark.
+                Import an original Gemini image you own or have permission to edit. Review the corner before exporting a cleaned copy.
               </p>
 
               {/* 3 Value Points */}
@@ -962,7 +963,7 @@ export default function GeminiImageWatermarkRemoverPage() {
                 </span>
                 <span className="inline-flex items-center gap-2 px-3.5 py-2 rounded-md bg-[#a8e6cf] border-2 border-[#0b0f0d] text-xs sm:text-sm font-black text-[#0b0f0d] shadow-[3px_3px_0px_#0b0f0d]">
                   <ShieldCheck className="size-4 text-[#0b0f0d] shrink-0 stroke-[2.5]" />
-                  <span>Full 4K / 8K original size kept</span>
+                  <span>Original dimensions</span>
                 </span>
               </div>
               <a
@@ -972,6 +973,7 @@ export default function GeminiImageWatermarkRemoverPage() {
                 <span>See how it works</span>
                 <ArrowRight className="size-4 stroke-[2.5]" />
               </a>
+              <SynthIDLink />
             </div>
 
             {/* Right: The SINGLE Upload, Preview, Process & Result Workspace */}
@@ -1718,8 +1720,8 @@ export default function GeminiImageWatermarkRemoverPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {[
               { icon: Lock, title: "Nothing is uploaded", desc: "Images are opened and edited in an HTML5 canvas inside this page. No external server receives your private files.", bg: "bg-[#d0f471]" },
-              { icon: FileImage, title: "Same pixels out", desc: "The result retains 100% of the original width and height. Only the small patch in the corner is reconstructed.", bg: "bg-[#ffe500]" },
-              { icon: CheckCircle2, title: "No account, no stamp", desc: "There is no sign-in, subscription, or watermark added to your picture. You get your clean image back instantly.", bg: "bg-[#a8e6cf]" },
+              { icon: FileImage, title: "Same pixels out", desc: "A successful export keeps the source dimensions. Only the small patch in the corner is reconstructed.", bg: "bg-[#ffe500]" },
+              { icon: CheckCircle2, title: "No account, no stamp", desc: "There is no sign-in, subscription, or watermark added to your picture. Review the result before exporting.", bg: "bg-[#a8e6cf]" },
               { icon: ShieldCheck, title: "Clear about limits", desc: "It removes the visible corner sparkle only. Invisible provenance data such as Google SynthID is not altered.", bg: "bg-[#bae6fd]" },
             ].map((card) => (
               <div key={card.title} className="rounded-xl bg-white p-6 border-[2.5px] border-[#0b0f0d] shadow-[5px_5px_0px_#0b0f0d] space-y-3">
@@ -1742,7 +1744,7 @@ export default function GeminiImageWatermarkRemoverPage() {
                 Use it on images you created or have the legal right to edit.
               </h4>
               <p className="text-sm text-[#0b0f0d] font-semibold leading-relaxed">
-                If a platform or client requires you to label AI-generated work, continue to follow their guidelines. Removing the visible corner mark does not change the provenance of the media.
+                If a platform or client requires you to label generated media, continue to follow their guidelines. Removing the visible corner mark does not change the provenance of the media.
               </p>
             </div>
           </div>
@@ -1843,7 +1845,7 @@ export default function GeminiImageWatermarkRemoverPage() {
           </div>
 
           <div className="mt-8 text-center text-xs font-mono font-bold text-[#26302b]">
-            <span>ClearCorner runs 100% in your browser. No files leave your device. • Not affiliated with Google or Gemini.</span>
+            <span>ClearCorner runs in your browser. No files leave your device. • Not affiliated with Google or Gemini.</span>
           </div>
         </div>
       </section>

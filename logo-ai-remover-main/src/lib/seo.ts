@@ -12,7 +12,7 @@ export function pageMetadata(
     title: { absolute: brandedTitle },
     description,
     alternates: { canonical: url },
-    robots: { index, follow: true },
+    robots: { index, follow: index },
     openGraph: {
       type: "website",
       siteName: "Bellix",

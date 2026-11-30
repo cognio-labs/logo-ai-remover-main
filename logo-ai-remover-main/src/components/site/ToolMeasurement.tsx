@@ -12,15 +12,9 @@ export function ToolMeasurement({ tool }: { tool: string }) {
       )
         emitToolEvent("upload_started", tool);
     };
-    const download = (event: MouseEvent) => {
-      if (event.target instanceof Element && event.target.closest("a[download]"))
-        emitToolEvent("download_requested", tool);
-    };
     document.addEventListener("change", upload);
-    document.addEventListener("click", download);
     return () => {
       document.removeEventListener("change", upload);
-      document.removeEventListener("click", download);
     };
   }, [tool]);
   return null;

@@ -13,7 +13,6 @@ import {
   Sparkles,
   Clock,
   PlusCircle,
-  ShieldCheck,
 } from "lucide-react";
 import { BrandLogo } from "./BrandLogo";
 
@@ -36,39 +35,32 @@ export const NAVBAR_NAV_ITEMS: NavItem[] = [
     desc: "Studio overview & workspace",
   },
   {
-    name: "Background remover",
-    shortName: "Background",
-    path: "/background-remover",
-    icon: Scissors,
-    desc: "One-click PNG cutout",
-  },
-  {
-    name: "Gemini Sparkle",
-    shortName: "Sparkle",
-    path: "/gemini-image-watermark-remover",
+    name: "Image cleaner",
+    shortName: "Image",
+    path: "/image",
     icon: Sparkles,
-    desc: "Remove corner sparkle from Gemini photos",
+    desc: "Clean a supported visible image mark",
   },
   {
     name: "Video cleaner",
     shortName: "Video",
-    path: "/gemini-video-watermark-remover",
+    path: "/video",
     icon: ScanLine,
-    desc: "Remove Gemini & Veo marks",
+    desc: "Clean a supported visible video mark",
   },
   {
-    name: "SynthID Verify",
-    shortName: "SynthID",
-    path: "/synthid-verification",
-    icon: ShieldCheck,
-    desc: "Verify Google AI watermark signals",
+    name: "Background remover",
+    shortName: "Background",
+    path: "/background-remover",
+    icon: Scissors,
+    desc: "Make a transparent PNG",
   },
   {
     name: "Contact",
     shortName: "Contact",
     path: "/contact",
     icon: Mail,
-    desc: "24/7 Support & inquiries",
+    desc: "Support and inquiries",
   },
 ];
 
@@ -155,7 +147,7 @@ export function Navbar() {
             className="inline-flex items-center gap-1.5 px-3 py-1.5 sm:px-3.5 sm:py-2 2xl:px-5 rounded-md bg-[#ffe500] hover:bg-[#d0f471] border-2 border-[#0b0f0d] text-[#0b0f0d] text-xs 2xl:text-sm font-black shadow-[3px_3px_0px_#0b0f0d] hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[2px_2px_0px_#0b0f0d] active:translate-x-[3px] active:translate-y-[3px] active:shadow-none transition-all cursor-pointer select-none shrink-0 whitespace-nowrap"
           >
             <PlusCircle size={16} className="shrink-0 text-[#0b0f0d] stroke-[2.5]" />
-            <span className="text-[#0b0f0d]">Create with AI</span>
+            <span className="text-[#0b0f0d]">Open editor</span>
           </Link>
 
           {/* Mobile hamburger menu toggle */}

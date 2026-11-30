@@ -200,10 +200,10 @@ export async function removeImageBackground(
   textMode: "auto" | "subject_only" | "keep_text" = "auto",
 ): Promise<CutoutResult> {
   const startTime = Date.now();
-  if (onProgress) onProgress("Preparing image for neural analysis...", 10);
+  if (onProgress) onProgress("Preparing image…", 10);
 
   // Try the configured Python neural worker first.
-  if (onProgress) onProgress("Removing background with AI neural model...", 25);
+  if (onProgress) onProgress("Removing the background…", 25);
   signal?.throwIfAborted();
   const backendResult = await tryBackendRemoval(imageUrl, imageType, textMode, signal);
   signal?.throwIfAborted();
@@ -236,7 +236,7 @@ export async function removeImageBackground(
       isRealAi: backendResult.operation === "neural-background-removal",
       warnings: [
         backendResult.operation === "preserved-existing-transparency"
-          ? "Existing graphics transparency preserved; no AI segmentation performed."
+          ? "Kept existing transparency."
           : "Inspect the cutout before use; visual quality is unverified.",
       ],
       status: "completed",
@@ -249,7 +249,7 @@ export async function removeImageBackground(
     );
   }
   // --- Fallback: in-browser neural segmentation ---
-  if (onProgress) onProgress("Loading AI model (in-browser)...", 30);
+  if (onProgress) onProgress("Loading the browser image processor…", 30);
 
   try {
     const { removeBackground } = await import("@imgly/background-removal");
@@ -339,9 +339,9 @@ export async function removeImageBackground(
   } catch (error) {
     signal?.throwIfAborted();
     console.warn("Neural in-browser removal failed:", error);
-    if (onProgress) onProgress("AI processing failed", 75);
+    if (onProgress) onProgress("Processing failed", 75);
     throw new Error(
-      "AI background removal failed. Please retry; no unprocessed image was returned.",
+      "Background removal failed. Try again with the original image.",
     );
   }
 }

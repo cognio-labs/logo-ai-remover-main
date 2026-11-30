@@ -28,7 +28,7 @@ export const Route = createFileRoute("/synthid-verification")({
   head: () => ({
     meta: [
       {
-        title: "SynthID Verification Studio — Verify Google AI Watermarks | Bellix.us",
+        title: "Media provenance and SynthID | Bellix",
       },
       {
         name: "description",
@@ -121,7 +121,7 @@ export default function SynthIDVerificationPage() {
 
       // Simulation stages for user clarity
       const t1 = setTimeout(() => {
-        setProgressStage("Scanning EXIF, XMP, and IPTC AI generator declarations...");
+        setProgressStage("Checking available metadata for provenance clues...");
       }, 700);
 
       const t2 = setTimeout(() => {
@@ -144,9 +144,9 @@ export default function SynthIDVerificationPage() {
       setResult(data);
 
       if (data.status === "detected") {
-        toast.success("Google AI watermark signal detected!");
+        toast.success("provenance clue detected!");
       } else if (data.status === "not_detected") {
-        toast.info("No detectable Google AI watermark found.");
+        toast.info("No detectable provenance clue found.");
       } else {
         toast.warning("Verification inconclusive due to image compression or stripped headers.");
       }
@@ -212,7 +212,7 @@ export default function SynthIDVerificationPage() {
 
           <p className="mt-5 max-w-2xl mx-auto text-base sm:text-lg text-[#26302b] font-semibold">
             Inspect images and videos for Google DeepMind SynthID, Imagen, and C2PA digital provenance signals.
-            Original files are preserved 100% unaltered.
+            This check leaves the original file unchanged.
           </p>
 
           {/* Feature Highlights */}
@@ -384,7 +384,7 @@ export default function SynthIDVerificationPage() {
                   {result.status === "not_detected" && (
                     <p className="mt-3 text-xs font-bold text-[#0b0f0d]">
                       Note: This check inspects C2PA declarations and standard watermark metadata.
-                      Absence of a watermark does not guarantee the content is non-AI.
+                      An inconclusive check leaves the source of the media unknown.
                     </p>
                   )}
 
@@ -497,10 +497,10 @@ export default function SynthIDVerificationPage() {
                 <div className="p-4 rounded-lg bg-[#f7f5ee] border-2 border-[#0b0f0d] space-y-2">
                   <div className="font-black text-[#0b0f0d] flex items-center gap-2">
                     <span className="size-6 rounded bg-[#ffe500] border border-[#0b0f0d] flex items-center justify-center text-[11px] font-mono">2</span>
-                    Google Photos &amp; Vertex AI
+                    Google Photos and Google Cloud
                   </div>
                   <p className="text-[#26302b] font-medium leading-relaxed">
-                    In Google Photos, swipe up on the image to view the "Created with Google AI" provenance badge. Enterprise developers can query the Google Cloud Vertex AI Vision API.
+                    When available, review the provenance information in Google Photos or Google’s official verification workflow.
                   </p>
                 </div>
               </div>

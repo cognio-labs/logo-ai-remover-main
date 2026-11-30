@@ -1,7 +1,7 @@
 "use client";
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
-import { supabase } from "@/lib/supabase";
+import { isSupabaseConfigured, supabase } from "@/lib/supabase";
 import { RecurringBilling } from "./RecurringBilling";
 
 export async function accountFetch(path: string, init: RequestInit = {}) {
@@ -66,6 +66,7 @@ export function AccountPanel({ section = "" }: { section?: string }) {
     }
   }, [section, page]);
   useEffect(() => {
+    if (!isSupabaseConfigured) return;
     void load();
     if (!supabase?.auth?.onAuthStateChange) return;
     try {
@@ -103,6 +104,15 @@ export function AccountPanel({ section = "" }: { section?: string }) {
     } finally {
       setBusy(false);
     }
+  }
+  if (!isSupabaseConfigured) {
+    return (
+      <section className="mx-auto max-w-6xl space-y-4 px-5 py-12">
+        <h1 className="text-3xl">Your Bellix account</h1>
+        <p>Account access is currently unavailable. You can still open the editing tools and use private History in this tab.</p>
+        <Link href="/tools" className="font-bold underline">Browse editing tools</Link>
+      </section>
+    );
   }
   return (
     <section className="mx-auto max-w-6xl px-5 py-12 space-y-6">

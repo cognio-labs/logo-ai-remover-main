@@ -2,6 +2,8 @@ import Link from "next/link";
 
 const details = {
   "background-remover": {
+    path: "/background-remover",
+    cost: "Use the workspace to try a cutout. See Plans and Tool Credits for published account options.",
     name: "Image background removal",
     limits:
       "The uploader enforces a 35 MB image limit. Use PNG, JPEG, or WebP for broad browser compatibility. Export PNG to retain transparency; JPEG needs a background.",
@@ -9,22 +11,28 @@ const details = {
     caution: "Hair, glass, shadows, and low-contrast edges may need manual review.",
   },
   "gemini-image-watermark-remover": {
+    path: "/image",
+    cost: "The current image cleanup workspace can be used without signing in.",
     name: "Gemini image watermark cleanup",
     limits:
-      "PNG, JPEG, and WebP files up to 25 MB are accepted. This tool processes supported visible sparkle marks in the browser.",
-    use: "Cleaning a supported visible corner mark from your original Gemini export",
+      "Use an original PNG, JPEG or WebP up to 25 MB. Review the result before exporting PNG or JPEG.",
+    use: "Cleaning a supported visible corner mark from your own original Gemini export or one you have permission to edit",
     caution:
       "Resizing, cropping, or recompressing the source can prevent a reliable match. This does not remove invisible SynthID.",
   },
   "gemini-video-watermark-remover": {
+    path: "/video",
+    cost: "Check the workspace for processing availability and the Plans and Tool Credits page for published plans.",
     name: "Gemini and Veo video cleanup",
     limits:
-      "The video worker accepts MP4, MOV, WebM and MKV files up to 500 MB. Output is re-encoded MP4.",
-    use: "Cleaning supported visible sparkle marks from original Gemini or Veo exports",
+      "Start with MP4, MOV, WebM or MKV up to 500 MB. Codec support depends on your browser or the video worker. The output is a re-encoded MP4.",
+    use: "Cleaning supported visible sparkle marks from original Gemini or Veo exports you own or have permission to edit",
     caution:
       "Review the entire clip, including motion and audio. Re-encoding can change pixels outside the mark. This does not remove invisible SynthID.",
   },
   "pdf-watermark-remover": {
+    path: "/pdf-watermark-remover",
+    cost: "Check workspace availability before editing and see Plans and Tool Credits for published options.",
     name: "PDF watermark cleanup",
     limits:
       "The document studio limits PDFs to 50 MB and 25 pages. PDF processing requires the document service to be available.",
@@ -36,7 +44,7 @@ const details = {
 
 export function ToolDetails({ tool }: { tool: keyof typeof details }) {
   const d = details[tool];
-  const url = `https://www.bellix.us/${tool}`;
+  const url = `https://www.bellix.us${d.path}`;
   const schema = {
     "@context": "https://schema.org",
     "@graph": [
@@ -114,14 +122,14 @@ export function ToolDetails({ tool }: { tool: keyof typeof details }) {
             <div className="p-4 rounded-lg border-2 border-[#0b0f0d] bg-white">
               <h3 className="text-sm font-black text-[#0b0f0d] mb-1.5">What does it cost?</h3>
               <p className="text-xs text-[#26302b] leading-relaxed font-medium">
-                Review any access or credit requirements shown in the tool before processing. A file-size limit is not a promise of unlimited free usage.
+                {d.cost} <Link href="/pricing" className="underline">Plans and credits</Link>.
               </p>
             </div>
             <div className="p-4 rounded-lg border-2 border-[#0b0f0d] bg-white">
               <h3 className="text-sm font-black text-[#0b0f0d] mb-1.5">How is my file handled?</h3>
               <p className="text-xs text-[#26302b] leading-relaxed font-medium">
                 {tool === "gemini-video-watermark-remover"
-                  ? "The video worker deletes the upload after processing and keeps the exported MP4 available for 15 minutes."
+                  ? "The video worker processes your clip. Download your result before leaving the tab."
                   : tool === "gemini-image-watermark-remover"
                     ? "The image cleanup engine runs in your browser."
                     : "Review the selected workflow before using confidential media."}
@@ -138,7 +146,7 @@ export function ToolDetails({ tool }: { tool: keyof typeof details }) {
               .map(([key, value]) => (
                 <li key={key}>
                   <Link
-                    href={`/${key}`}
+                    href={value.path}
                     className="inline-flex items-center px-4 py-2 rounded-md border-2 border-[#0b0f0d] bg-[#d0f471] hover:bg-[#ffe500] text-xs font-black text-[#0b0f0d] shadow-[3px_3px_0px_#0b0f0d] transition-all"
                   >
                     {value.name} →

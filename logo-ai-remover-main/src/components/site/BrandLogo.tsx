@@ -16,13 +16,7 @@ export function BrandLogo({
   href = "/",
   showIconOnly = false,
 }: BrandLogoProps) {
-  // Height sizing mapped to responsive classes (Aspect ratio is ~3.64:1 [946x260])
-  const sizeClasses = {
-    sm: "h-7 sm:h-8 w-auto",       // ~102px - 116px width
-    md: "h-10 sm:h-11 w-auto",     // ~146px - 160px width
-    lg: "h-12 sm:h-14 w-auto",     // ~175px - 204px width
-    xl: "h-14 sm:h-16 w-auto",     // ~204px - 233px width
-  };
+  const wordSizeClasses = { sm: "text-lg", md: "text-2xl", lg: "text-3xl", xl: "text-4xl" };
 
   const iconSizeClasses = {
     sm: "h-7 sm:h-8 w-auto",
@@ -31,25 +25,24 @@ export function BrandLogo({
     xl: "h-14 sm:h-16 w-auto",
   };
 
-  const logoSrc = showIconOnly
-    ? "/brand/bellix-ribbon-icon.png"
-    : variant === "dark"
-    ? "/brand/bellix-logo-dark.png"
-    : "/brand/bellix-logo-white.png";
-
   const content = (
     <div
-      className={`group inline-flex items-center select-none cursor-pointer shrink-0 transition-transform duration-200 hover:scale-[1.02] active:scale-[0.99] ${className}`}
+      className={`group inline-flex items-center gap-1.5 select-none cursor-pointer shrink-0 transition-transform duration-200 hover:scale-[1.02] active:scale-[0.99] ${className}`}
     >
       <img
-        src={logoSrc}
-        alt="Bellix.us — Luxury AI Studio"
-        width={showIconOnly ? 217 : 946}
+        src="/brand/bellix-ribbon-icon.png"
+        alt={showIconOnly && !href ? "Bellix" : ""}
+        width={217}
         height={260}
-        className={`${showIconOnly ? iconSizeClasses[size] : sizeClasses[size]} object-contain drop-shadow-[0_2px_12px_rgba(236,72,153,0.25)]`}
+        className={`${iconSizeClasses[size]} object-contain drop-shadow-[0_2px_12px_rgba(236,72,153,0.25)]`}
         loading="eager"
         decoding="async"
       />
+      {!showIconOnly && (
+        <span className={`font-black tracking-tight ${wordSizeClasses[size]} ${variant === "dark" ? "text-[#0b0f0d]" : "text-white"}`}>
+          Bellix<span className={variant === "dark" ? "text-[#5530ad]" : "text-[#d0f471]"}>.us</span>
+        </span>
+      )}
     </div>
   );
 

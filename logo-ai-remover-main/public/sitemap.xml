@@ -1,13 +1,32 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url><loc>https://www.bellix.us/</loc></url>
-  <url><loc>https://www.bellix.us/background-remover</loc></url>
+  <url>
+    <loc>https://www.bellix.us/background-remover</loc>
+    <image:image><image:loc>https://www.bellix.us/examples/background-removal/amber-bottle-product-original.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.bellix.us/examples/background-removal/amber-bottle-product-cutout.png</image:loc></image:image>
+    <image:image><image:loc>https://www.bellix.us/examples/background-removal/curly-hair-portrait-original.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.bellix.us/examples/background-removal/curly-hair-portrait-cutout.png</image:loc></image:image>
+    <image:image><image:loc>https://www.bellix.us/examples/background-removal/golden-retriever-pet-original.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.bellix.us/examples/background-removal/golden-retriever-pet-cutout.png</image:loc></image:image>
+  </url>
   <url><loc>https://www.bellix.us/background-remover/sample-images</loc></url>
-  <url><loc>https://www.bellix.us/remove/video</loc></url>
-  <url><loc>https://www.bellix.us/gemini-image-watermark-remover</loc></url>
-  <url><loc>https://www.bellix.us/gemini-video-watermark-remover</loc></url>
+  <url>
+    <loc>https://www.bellix.us/watch/product-photo-cutout</loc>
+    <video:video>
+      <video:thumbnail_loc>https://www.bellix.us/examples/background-removal/product-photo-cutout-demo-poster.jpg</video:thumbnail_loc>
+      <video:title>Product Photo Background Removal Demo</video:title>
+      <video:description>Watch Bellix remove the background from a product photo, preview the cutout, and request a transparent PNG export.</video:description>
+      <video:content_loc>https://www.bellix.us/examples/background-removal/product-photo-cutout-demo.mp4</video:content_loc>
+      <video:duration>14</video:duration>
+      <video:publication_date>2026-11-30</video:publication_date>
+    </video:video>
+  </url>
+  <url><loc>https://www.bellix.us/image</loc></url>
+  <url><loc>https://www.bellix.us/video</loc></url>
   <url><loc>https://www.bellix.us/pdf-watermark-remover</loc></url>
   <url><loc>https://www.bellix.us/tools</loc></url>
+  <url><loc>https://www.bellix.us/pricing</loc></url>
   <url><loc>https://www.bellix.us/features</loc></url>
   <url><loc>https://www.bellix.us/how-it-works</loc></url>
   <url><loc>https://www.bellix.us/faq</loc></url>

@@ -10,6 +10,7 @@ import { TextTab } from "./tabs/TextTab";
 import { X, RefreshCw, Sparkles, ExternalLink, Download, Plus, ChevronUp, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import confetti from "canvas-confetti";
+import { emitToolEvent } from "@/lib/tool-events";
 import { useUserStore } from "@/lib/userStore";
 import { createThumbnailDataUrl, saveMediaBlob } from "@/lib/historyDb";
 import { ProcessingDots } from "@/components/ui/ProcessingDots";
@@ -135,6 +136,7 @@ function InnerEditor({
           link.href = solidCanvas.toDataURL("image/jpeg", 0.95);
           link.download = `bellix-${resolution === "jpg-white" ? "white" : "dark"}-${Date.now()}.jpg`;
           link.click();
+          emitToolEvent("download_requested", "background-remover");
           toast.success(`Exported solid ${resolution === "jpg-white" ? "white" : "dark"} JPG!`);
         }
       } else if (resolution === "preview") {
@@ -150,6 +152,7 @@ function InnerEditor({
           link.href = previewCanvas.toDataURL("image/png");
           link.download = `bellix-preview-${Date.now()}.png`;
           link.click();
+          emitToolEvent("download_requested", "background-remover");
           toast.success(`Preview downloaded (${previewCanvas.width}×${previewCanvas.height})`);
         }
       } else {
@@ -160,6 +163,7 @@ function InnerEditor({
         link.href = state.canUndo ? dataUrl : cutoutImageUrl;
         link.download = fileName;
         link.click();
+        emitToolEvent("download_requested", "background-remover");
 
         confetti({
           particleCount: 50,
@@ -177,6 +181,7 @@ function InnerEditor({
       link.href = cutoutImageUrl;
       link.download = "cutout.png";
       link.click();
+      emitToolEvent("download_requested", "background-remover");
       toast.info("Downloaded cutout PNG.");
     } finally {
       canvas.dispatchEvent(new Event("bellix:render-preview"));

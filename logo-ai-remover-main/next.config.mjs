@@ -43,14 +43,35 @@ const nextConfig = {
         permanent: true,
       },
       {
-        source: "/upscale",
-        destination: "/",
-        permanent: false,
+        source: "/gemini-image-watermark-remover",
+        destination: "/image",
+        permanent: true,
       },
       {
-        source: "/video-enhancer",
-        destination: "/",
-        permanent: false,
+        source: "/remove/image",
+        destination: "/image",
+        permanent: true,
+      },
+      {
+        source: "/gemini-video-watermark-remover",
+        destination: "/video",
+        permanent: true,
+      },
+      {
+        source: "/remove/video",
+        destination: "/video",
+        permanent: true,
+      },
+    ];
+  },
+  async headers() {
+    return [
+      {
+        source: "/:section(history|account|checkout|payment)/:path*",
+        headers: [
+          { key: "X-Robots-Tag", value: "noindex, nofollow" },
+          { key: "Cache-Control", value: "private, no-store" },
+        ],
       },
     ];
   },

@@ -1,6 +1,5 @@
 "use client";
 import { useEffect, useState } from "react";
-import Link from "next/link";
 import { accountApi } from "./AccountPanel";
 type Plan = {
   id: string;
@@ -26,9 +25,7 @@ export function PricingPanel() {
     <section className="mx-auto max-w-6xl px-5 py-12 space-y-6">
       <h1 className="text-4xl">Bellix plans and credits</h1>
       <p>
-        One trial per verified account: 2 background removals, 3 Gemini image cleanups and 2 video
-        cleanups. Separate balances; duration is set when your account is verified.{" "}
-        <Link href="/account">Sign in or create an account</Link>.
+        Paid plans and tool allowances appear here when checkout is configured. See each tool for current availability and file limits.
       </p>
       <p>
         Manual renewal is available for published plans. Automatic weekly/monthly billing is offered
@@ -39,7 +36,7 @@ export function PricingPanel() {
       {loading && <p role="status">Loading published prices…</p>}
       {error && <p role="alert">{error}</p>}
       {!loading && !plans.length && !error && (
-        <p>No paid plans are published yet. Prices and allowances are awaiting configuration.</p>
+        <p>No paid plans are currently published.</p>
       )}
       <div className="grid md:grid-cols-2 gap-6">
         {plans.map((p) => (

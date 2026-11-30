@@ -1,6 +1,7 @@
 "use client";
 
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
+import Link from "next/link";
 import { useState } from "react";
 
 export const Route = createFileRoute("/tools")({
@@ -27,41 +28,37 @@ export const Route = createFileRoute("/tools")({
   component: Tools,
 });
 
-const DEFAULT_TOOLS = [
+const TOOLS = [
   {
-    id: "bg-remover",
-    title: "AI Background Remover",
-    desc: "Remove image backgrounds online in one click with clean edges and export a transparent PNG cutout.",
-    to: "/background-remover",
-    image: "/creative-suite/background_remover_studio.jpg",
-    enabled: true,
-    creditCost: 1,
+    "title": "Image Watermark Cleaner",
+    "desc": "Clean a supported corner mark from an image you own. Preview the corner and export PNG or JPEG.",
+    "to": "/image",
+    "image": "/tool-guides/image.webp"
   },
   {
-    id: "image-watermark",
-    title: "Image Watermark Remover",
-    desc: "Remove unwanted marks, logos, and timestamps from supported images with seamless neural inpainting.",
-    to: "/remove/image",
-    image: "/creative-suite/watermark_remover_city.jpg",
-    enabled: true,
-    creditCost: 1,
+    "title": "Video Watermark Cleaner",
+    "desc": "Clean a supported visible mark from a clip you own. Compare both versions and export MP4.",
+    "to": "/video",
+    "image": "/tool-guides/video.webp"
   },
   {
-    id: "gemini-video",
-    title: "Gemini Video Watermark Remover",
-    desc: "Remove Gemini & Veo AI video watermarks with temporal neural inpainting and clean edge consistency.",
-    to: "/gemini-video-watermark-remover",
-    image: "/creative-suite/hero_ai_cyber_city.jpg",
-    enabled: true,
-    creditCost: 3,
+    "title": "Image Background Remover",
+    "desc": "Remove the background from a product, portrait or pet photo and download a transparent PNG.",
+    "to": "/background-remover",
+    "image": "/tool-guides/background.webp"
   },
+  {
+    "title": "PDF Watermark Cleanup",
+    "desc": "Review supported document watermark cleanup for PDFs you own or have permission to edit.",
+    "to": "/pdf-watermark-remover",
+    "image": "/creative-suite/watermark_remover_city.jpg"
+  }
 ];
 
 export default function Tools() {
-  const [toolsList] = useState(DEFAULT_TOOLS);
   const [search, setSearch] = useState("");
 
-  const filtered = toolsList.filter(
+  const filtered = TOOLS.filter(
     (t) =>
       t.title.toLowerCase().includes(search.toLowerCase()) ||
       t.desc.toLowerCase().includes(search.toLowerCase())
@@ -70,11 +67,9 @@ export default function Tools() {
   return (
     <div className="tools-page">
       <header>
-        <p>AI TOOLS</p>
-        <h1>AI Tools Directory</h1>
+        <h1>Image, Video and PDF Editing Tools</h1>
         <span>
-          Find Bellix.us tools for Gemini watermark removal, image cleanup, background removal,
-          upscaling, AI image and video generation, and PDF workflows — all in one workspace.
+          Pick a tool for your file. Each tool lists supported formats and explains how to review the result.
         </span>
       </header>
       <input
@@ -87,25 +82,11 @@ export default function Tools() {
         <button className="active">All Tools ({filtered.length})</button>
       </nav>
       <div className="tool-grid">
-        {filtered.map((tool) => (
-          <Link
-            key={tool.title}
-            to={tool.to as any}
-            className={`relative group ${!tool.enabled ? "opacity-60 pointer-events-none" : ""}`}
-          >
-            <img src={tool.image} alt={tool.title} className="object-cover w-full h-full" />
-            <div className="flex items-center justify-between gap-2 mt-2">
-              <h2>{tool.title}</h2>
-              <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-rose-50 text-rose-600 border border-rose-200">
-                {tool.creditCost} {tool.creditCost === 1 ? "credit" : "credits"}
-              </span>
-            </div>
+        {filtered.map((tool, index) => (
+          <Link key={tool.to} href={tool.to} className="relative group">
+            <img src={tool.image} alt="" loading={index === 0 ? "eager" : "lazy"} fetchPriority={index === 0 ? "high" : "auto"} width={960} height={600} className="object-cover w-full h-full" />
+            <h2>{tool.title}</h2>
             <p>{tool.desc}</p>
-            {!tool.enabled && (
-              <div className="absolute top-3 right-3 bg-amber-500 text-white text-[11px] font-bold px-2 py-1 rounded-md shadow">
-                Maintenance
-              </div>
-            )}
           </Link>
         ))}
       </div>

@@ -68,8 +68,8 @@ function GuideArtwork({ visual }: { visual: GuideVisual }) {
     const items = isVideo ? VIDEO_PICKER_ITEMS : isGeminiImage ? GEMINI_IMAGE_PICKER_ITEMS : IMAGE_PICKER_ITEMS;
     const selectedIndex = isGeminiImage ? 0 : 3;
     const selectedItem = items[selectedIndex];
-    const windowTitle = isVideo ? "Videos > Camera Roll" : isGeminiImage ? "Pictures > Gemini AI Creations" : "Pictures > Camera Roll";
-    const activeFolder = isVideo ? "Videos" : isGeminiImage ? "Gemini AI" : "Pictures";
+    const windowTitle = isVideo ? "Videos > Camera Roll" : isGeminiImage ? "Pictures > Gemini Creations" : "Pictures > Camera Roll";
+    const activeFolder = isVideo ? "Videos" : isGeminiImage ? "Gemini" : "Pictures";
 
     return (
       <div className="guide-art guide-picker-art" role="img" aria-label="File picker illustration with real photos">
@@ -190,7 +190,7 @@ function GuideArtwork({ visual }: { visual: GuideVisual }) {
             ) : isSparkle ? (
               <img
                 src="/guide/gemini_sparkle_after.webp"
-                alt="Clean AI artwork without Gemini watermark"
+                alt="Clean artwork without Gemini watermark"
                 className="guide-scene-img"
                 loading="eager"
               />
@@ -220,7 +220,7 @@ function GuideArtwork({ visual }: { visual: GuideVisual }) {
             ) : isSparkle ? (
               <img
                 src="/guide/gemini_sparkle_before.webp"
-                alt="Original AI artwork with Gemini watermark"
+                alt="Original artwork with Gemini watermark"
                 className="guide-scene-img"
                 loading="eager"
               />
@@ -267,7 +267,7 @@ function GuideArtwork({ visual }: { visual: GuideVisual }) {
       <div className="guide-corner guide-corner-a" /><div className="guide-corner guide-corner-b" />
       <div className="guide-corner guide-corner-c" /><div className="guide-corner guide-corner-d" />
       <span className="guide-upload-icon">{isVideo ? <Video aria-hidden="true" /> : <Upload aria-hidden="true" />}</span>
-      <p>{isVideo ? "Drop a Gemini or Veo video" : isGeminiImage ? "Drop your Gemini AI image" : "Drop your image here"}</p>
+      <p>{isVideo ? "Drop a Gemini or Veo video" : isGeminiImage ? "Drop your Gemini image" : "Drop your image here"}</p>
       <small><kbd>Ctrl+V</kbd> / <kbd>Cmd+V</kbd></small>
       <div className="guide-upload-actions">
         <span className="guide-faux-button">{isVideo ? "Browse Video" : "Choose image"}</span>

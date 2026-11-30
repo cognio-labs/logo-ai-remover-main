@@ -1,4 +1,5 @@
 "use client";
+import { SynthIDLink } from "@/components/site/SynthIDLink";
 import { emitToolEvent } from "@/lib/tool-events";
 
 import { accountFetch } from "@/components/account/AccountPanel";
@@ -311,6 +312,7 @@ export function JobVideoCleaner() {
     setErrorDetails(null);
     setProgress(2);
     setStatusMsg("Connecting to the video worker");
+    emitToolEvent("tool_started", "gemini-video-watermark-remover");
     let workerOrigin: string | null = null;
     let checkingConnection = false;
 
@@ -413,14 +415,12 @@ export function JobVideoCleaner() {
         const newJob = useUserStore.getState().addJob({
           file_name: file.name,
           file_type: "video",
-          tool_name: "Gemini & Veo Video Cleaner",
+          tool_name: "Video Cleaner",
           status: "completed",
           quality: "Original resolution MP4",
           credits_used: 0,
-          file_url: origUrl,
-          result_url: cleanBlobUrl,
         });
-        saveMediaBlob(newJob.id, blob, "video/mp4");
+        saveMediaBlob(newJob.id, blob);
       } catch {
         // The processed MP4 remains available if local history storage fails.
       }
@@ -791,6 +791,7 @@ export function JobVideoCleaner() {
             {fmt(currentTime)} / {fmt(duration)}
           </span>
 
+          <SynthIDLink compact />
           <button
             type="button"
             onClick={toggleMute}
@@ -983,6 +984,7 @@ export function JobVideoCleaner() {
             </button>
             <a
               href={cleanUrl || "#"}
+              onClick={() => emitToolEvent("download_requested", "gemini-video-watermark-remover")}
               download={`cleaned-${file.name.replace(/\.[^/.]+$/, "")}.mp4`}
               className="inline-flex items-center gap-2 rounded-lg bg-[#d0f471] hover:bg-[#ffe500] text-[#0b0f0d] border-[2.5px] border-[#0b0f0d] shadow-[4px_4px_0px_#0b0f0d] px-8 py-3 text-sm sm:text-base font-black uppercase tracking-wide transition-all cursor-pointer"
             >

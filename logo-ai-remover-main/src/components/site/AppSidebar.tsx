@@ -112,12 +112,12 @@ export const SIDEBAR_NAV_ITEMS = [
   },
   {
     name: "Gemini Sparkle",
-    path: "/gemini-image-watermark-remover",
+    path: "/image",
     icon: Sparkles,
   },
   {
     name: "Video cleaner",
-    path: "/gemini-video-watermark-remover",
+    path: "/video",
     icon: ScanLine,
   },
   {

@@ -53,6 +53,7 @@ import {
 } from "@/lib/backgroundRemoverEngine";
 import { getDownloadUrl, type QualityMode, type ExportFormat } from "@/lib/backgroundApi";
 import { handleEditInCanva, CANVA_TERMS_URL } from "@/lib/canvaIntegration";
+import { emitToolEvent } from "@/lib/tool-events";
 import { useUserStore } from "@/lib/userStore";
 import { reserveLocal, finishLocal } from "@/lib/account-processing";
 import { createThumbnailDataUrl, saveMediaBlob } from "@/lib/historyDb";
@@ -1033,7 +1034,6 @@ export default function BackgroundRemoverPage() {
 
   // Code snippet tabs & FAQ accordion
   const [activeCodeTab, setActiveCodeTab] = useState<keyof typeof CODE_SNIPPETS>("curl");
-  const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   const fileInputRef = useRef<HTMLInputElement>(null);
   const requestVersion = useRef(0);
@@ -1073,7 +1073,7 @@ export default function BackgroundRemoverPage() {
         message: `Video file detected ("${rawFile.name || "video"}"). Background Remover is for photos & images.`,
         action: {
           label: "Open Video Remover",
-          to: "/gemini-video-watermark-remover",
+          to: "/video",
         },
       });
       return;
@@ -1183,7 +1183,7 @@ export default function BackgroundRemoverPage() {
 
     // Step 1: Upload Complete State (Show immediate preview with file specs)
     setStatus(editingMode === "background" ? "uploading" : "selecting");
-    setStage("Upload complete — initializing AI...");
+    setStage("Preparing image…");
     setProgress(10);
 
     // Step 2: Smooth transition to AI Processing (Scanning line)
@@ -1333,6 +1333,7 @@ export default function BackgroundRemoverPage() {
     const version = requestVersion.current;
 
     setStatus("processing");
+    emitToolEvent("tool_started", "background-remover");
     setProgress(15);
     setStage("Preparing image...");
 
@@ -1404,16 +1405,17 @@ export default function BackgroundRemoverPage() {
       }
 
       if (controller.signal.aborted || version !== requestVersion.current) return;
+      emitToolEvent("processing_completed", "background-remover");
       const newJob = addJob({
         file_name: file.name,
         file_type: "background-remover",
-        tool_name: "AI Background Remover",
+        tool_name: "Background Remover",
         status: "completed",
         quality: `Transparent (${res.width}×${res.height})`,
         credits_used: 1,
         processing_time: res.processingTimeMs
           ? `${(res.processingTimeMs / 1000).toFixed(1)}s`
-          : "0.8s",
+          : undefined,
         file_url: imageUrl,
         result_url: res.transparentBlobUrl,
         thumbnail_url: thumbUrl,
@@ -1565,7 +1567,8 @@ export default function BackgroundRemoverPage() {
     link.click();
     document.body.removeChild(link);
 
-    toast.success(`Downloaded ${downloadFilename}`);
+    emitToolEvent("download_requested", "background-remover");
+    toast.success(`Download requested for ${downloadFilename}`);
   };
 
   // Copy transparent PNG directly to system clipboard
@@ -1730,7 +1733,7 @@ export default function BackgroundRemoverPage() {
         : cutoutResult?.compositeBlobUrl;
 
   return (
-    <main className="min-h-screen bg-[#f7f5ee] text-[#0b0f0d] font-sans pb-24">
+    <div className="min-h-screen bg-[#f7f5ee] text-[#0b0f0d] font-sans pb-24">
       {/* 1. HERO SECTION */}
       <section
         id="upload-studio-section"
@@ -1790,7 +1793,7 @@ export default function BackgroundRemoverPage() {
 
                 <h1 className="text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight text-[#0b0f0d] leading-[1.04]">
                   {editingMode === "background"
-                    ? "A clean cutout. Your image, preserved."
+                    ? "Remove an Image Background Online"
                     : editingMode === "text"
                       ? "Remove exactly the text you select."
                       : editingMode === "object"
@@ -1812,16 +1815,16 @@ export default function BackgroundRemoverPage() {
                     <ShieldCheck className="size-4 text-[#0b0f0d] stroke-[2.5]" /> Original image retained for editing
                   </span>
                   <span className="inline-flex items-center gap-2 px-3.5 py-2 rounded-md bg-[#a8e6cf] border-2 border-[#0b0f0d] text-xs sm:text-sm font-black text-[#0b0f0d] shadow-[3px_3px_0px_#0b0f0d]">
-                    <Zap className="size-4 text-[#0b0f0d] stroke-[2.5]" /> Sub-pixel AI matting
+                    <Zap className="size-4 text-[#0b0f0d] stroke-[2.5]" /> Transparent PNG export
                   </span>
                 </div>
                 <div className="pt-2">
                   <Link
-                    href="/gemini-image-watermark-remover"
+                    href="/image"
                     className="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-[#f7f5ee] hover:bg-[#ffe500] text-[#0b0f0d] text-xs sm:text-sm font-black border-2 border-[#0b0f0d] shadow-[3px_3px_0px_#0b0f0d] transition-all cursor-pointer"
                   >
                     <Play className="size-3.5 text-[#0b0f0d] fill-[#0b0f0d]" />
-                    <span>remove gemini logo only 3 sec (60 FPS)</span>
+                    <span>Open the image cleaner</span>
                     <ArrowRight className="size-3.5 text-[#0b0f0d]" />
                   </Link>
                 </div>
@@ -1979,7 +1982,7 @@ export default function BackgroundRemoverPage() {
             <div className="text-center max-w-3xl mx-auto mb-6">
               <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-md bg-[#ffe500] border-2 border-[#0b0f0d] text-xs sm:text-sm font-black text-[#0b0f0d] shadow-[3px_3px_0px_#0b0f0d] font-mono uppercase">
                 <Sparkles className="size-3.5 text-[#0b0f0d]" />
-                <span>AI Background Remover Studio</span>
+                <span>Background Remover</span>
               </div>
             </div>
           )}
@@ -2141,307 +2144,6 @@ export default function BackgroundRemoverPage() {
       </section>
 
       <HowItWorksGuide guide={howItWorksGuides.en.background} />
-
-      {/* 2. REAL-TIME AI MATTING TRUST VIDEOS (3 REAL-TIME SHOWCASES) */}
-      <BackgroundRemoverTrustVideos
-        onUploadClick={() => {
-          const el = document.getElementById("upload-studio-section");
-          if (el) el.scrollIntoView({ behavior: "smooth" });
-          fileInputRef.current?.click();
-        }}
-      />
-
-      {/* 3. SEE THE DIFFERENCE SHOWCASE */}
-      <SeeTheDifferenceShowcase />
-
-      {/* 3. BEFORE / AFTER QUALITY SHOWCASE */}
-      <section className="py-20 sm:py-24 bg-[#f7f5ee] border-y-[3px] border-[#0b0f0d]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-14">
-            <span className="inline-block px-3 py-1 rounded-md bg-[#ffe500] border-2 border-[#0b0f0d] shadow-[2px_2px_0px_#0b0f0d] text-xs font-black text-[#0b0f0d] uppercase tracking-widest mb-3 font-mono">
-              SUB-PIXEL AI MATTING QUALITY
-            </span>
-            <h2 className="text-3xl sm:text-5xl lg:text-6xl font-black text-[#0b0f0d] tracking-tight">
-              Stunning Results on Hair, Fur &amp; Complex Edges
-            </h2>
-            <p className="mt-3 text-base text-[#26302b] font-medium">
-              Drag the interactive slider to inspect the actual transparent cutout over the
-              professional checkerboard pattern.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
-            {SHOWCASE_ITEMS.map((item) => (
-              <ShowcaseSlider
-                key={item.id}
-                originalImage={item.originalImage}
-                cutoutImage={item.cutoutImage}
-                title={item.title}
-                category={item.category}
-                description={item.description}
-              />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 4. WORKFLOW & PERSONA SECTION */}
-      <section className="py-20 sm:py-24 bg-white border-b-[3px] border-[#0b0f0d]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-14">
-            <span className="inline-block px-3 py-1 rounded-md bg-[#a8e6cf] border-2 border-[#0b0f0d] shadow-[2px_2px_0px_#0b0f0d] text-xs font-black text-[#0b0f0d] uppercase tracking-widest mb-3 font-mono">
-              BUILT FOR EVERY WORKFLOW
-            </span>
-            <h2 className="text-3xl sm:text-5xl lg:text-6xl font-black text-[#0b0f0d] tracking-tight">
-              One Tool. Endless Possibilities.
-            </h2>
-            <p className="mt-3 text-base text-[#26302b] font-medium">
-              Whether you need 100% white backgrounds for your e-commerce store or transparent
-              stickers for social media.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {PERSONAS.map((p, idx) => {
-              const Icon = p.icon;
-              const badgeBgs = ["bg-[#d0f471]", "bg-[#ffe500]", "bg-[#a8e6cf]", "bg-[#bae6fd]", "bg-[#fecdd3]", "bg-[#fde68a]"];
-              const badgeBg = badgeBgs[idx % badgeBgs.length];
-              return (
-                <div
-                  key={p.title}
-                  className="rounded-xl border-[2.5px] border-[#0b0f0d] bg-white p-7 sm:p-8 shadow-[5px_5px_0px_#0b0f0d] flex flex-col justify-between hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[7px_7px_0px_#0b0f0d] transition-all"
-                >
-                  <div>
-                    <span
-                      className={`size-12 rounded-lg ${badgeBg} border-2 border-[#0b0f0d] shadow-[3px_3px_0px_#0b0f0d] text-[#0b0f0d] flex items-center justify-center mb-5`}
-                    >
-                      <Icon className="size-6 stroke-[2.3]" />
-                    </span>
-                    <h3 className="text-2xl font-black text-[#0b0f0d]">{p.title}</h3>
-                    <p className="text-sm font-black text-[#0b0f0d] mt-1 font-mono">{p.subtitle}</p>
-                    <p className="text-sm sm:text-base text-[#26302b] mt-3 leading-relaxed font-medium">
-                      {p.desc}
-                    </p>
-                  </div>
-
-                  <ul className="mt-6 pt-5 border-t-2 border-[#0b0f0d] space-y-2 text-xs text-[#0b0f0d] font-bold">
-                    {p.bullets.map((b) => (
-                      <li key={b} className="flex items-center gap-2">
-                        <CheckCircle2 className="size-4 text-[#0b0f0d] shrink-0 stroke-[2.5]" />
-                        <span>{b}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* 5. HOW IT WORKS IN 3 STEPS */}
-      <section className="py-20 sm:py-24 bg-[#f7f5ee] border-b-[3px] border-[#0b0f0d]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-14">
-            <span className="inline-block px-3 py-1 rounded-md bg-[#ffe500] border-2 border-[#0b0f0d] shadow-[2px_2px_0px_#0b0f0d] text-xs font-black text-[#0b0f0d] uppercase tracking-widest mb-3 font-mono">
-              EFFORTLESS 3-STEP PIPELINE
-            </span>
-            <h2 className="text-3xl sm:text-5xl lg:text-6xl font-black text-[#0b0f0d] tracking-tight">
-              Remove Backgrounds in 3 Steps
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="rounded-xl bg-[#d0f471] p-8 border-[2.5px] border-[#0b0f0d] shadow-[5px_5px_0px_#0b0f0d] text-center">
-              <span className="size-16 mx-auto rounded-lg bg-white border-2 border-[#0b0f0d] shadow-[3px_3px_0px_#0b0f0d] text-[#0b0f0d] font-black text-2xl flex items-center justify-center mb-6 font-mono">
-                1
-              </span>
-              <h3 className="text-xl sm:text-2xl font-black text-[#0b0f0d]">
-                Upload or Paste Image
-              </h3>
-              <p className="text-sm sm:text-base text-[#0b0f0d] mt-3 leading-relaxed font-semibold">
-                Drag and drop your JPG, PNG, WebP or HEIC file, or press{" "}
-                <kbd className="bg-white px-1.5 py-0.5 rounded border-2 border-[#0b0f0d] text-[#0b0f0d] font-mono text-xs font-black">
-                  Ctrl+V
-                </kbd>{" "}
-                from anywhere.
-              </p>
-            </div>
-
-            <div className="rounded-xl bg-[#ffe500] p-8 border-[2.5px] border-[#0b0f0d] shadow-[5px_5px_0px_#0b0f0d] text-center">
-              <span className="size-16 mx-auto rounded-lg bg-white border-2 border-[#0b0f0d] shadow-[3px_3px_0px_#0b0f0d] text-[#0b0f0d] font-black text-2xl flex items-center justify-center mb-6 font-mono">
-                2
-              </span>
-              <h3 className="text-xl sm:text-2xl font-black text-[#0b0f0d]">AI Isolates Subject</h3>
-              <p className="text-sm sm:text-base text-[#0b0f0d] mt-3 leading-relaxed font-semibold">
-                Our sub-pixel neural matting separates fine hair, jewelry, and products from
-                distracting backdrops in under 5 seconds.
-              </p>
-            </div>
-
-            <div className="rounded-xl bg-[#a8e6cf] p-8 border-[2.5px] border-[#0b0f0d] shadow-[5px_5px_0px_#0b0f0d] text-center">
-              <span className="size-16 mx-auto rounded-lg bg-white border-2 border-[#0b0f0d] shadow-[3px_3px_0px_#0b0f0d] text-[#0b0f0d] font-black text-2xl flex items-center justify-center mb-6 font-mono">
-                3
-              </span>
-              <h3 className="text-xl sm:text-2xl font-black text-[#0b0f0d]">
-                Customize &amp; Download
-              </h3>
-              <p className="text-sm sm:text-base text-[#0b0f0d] mt-3 leading-relaxed font-semibold">
-                Export transparent 4K PNGs or instantly replace the background with Amazon-compliant
-                Pure White, studio colors, or scenic backdrops.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 6. DEVELOPER API CODE SECTION */}
-      <section className="py-20 sm:py-24 bg-[#0b0f0d] text-white border-b-[3px] border-[#0b0f0d]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            <div className="lg:col-span-5 space-y-4">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-[#ffe500] text-[#0b0f0d] text-xs font-black border-2 border-white font-mono">
-                <Code2 className="size-3.5" />
-                <span>REST API INTEGRATION</span>
-              </span>
-              <h2 className="text-3xl sm:text-5xl font-black tracking-tight leading-tight text-white">
-                Integrate Background Removal in 1 Line of Code
-              </h2>
-              <p className="text-sm text-zinc-200 leading-relaxed font-medium">
-                Power your web app, e-commerce backend, or mobile tool with our high-speed global
-                endpoints. Zero infrastructure headache.
-              </p>
-              <div className="pt-2 flex flex-wrap gap-4 text-xs text-white font-bold">
-                <span className="flex items-center gap-1.5">
-                  <Check className="size-4 text-[#d0f471]" /> &lt;800ms Latency
-                </span>
-                <span className="flex items-center gap-1.5">
-                  <Check className="size-4 text-[#d0f471]" /> 99.9% Uptime SLA
-                </span>
-                <span className="flex items-center gap-1.5">
-                  <Check className="size-4 text-[#d0f471]" /> 4K Cutout Support
-                </span>
-              </div>
-            </div>
-
-            <div className="lg:col-span-7">
-              <div className="rounded-xl border-[2.5px] border-[#d0f471] bg-[#161b18] shadow-[6px_6px_0px_#d0f471] overflow-hidden">
-                {/* Code Tabs Header */}
-                <div className="flex items-center justify-between px-5 py-3.5 border-b-2 border-[#d0f471]/30 bg-[#0b0f0d]">
-                  <div className="flex flex-wrap gap-2">
-                    {(["curl", "python", "javascript", "php"] as const).map((lang) => (
-                      <button
-                        key={lang}
-                        type="button"
-                        onClick={() => setActiveCodeTab(lang)}
-                        className={`px-3 py-1.5 rounded-md text-xs font-black uppercase border-2 transition-all cursor-pointer ${
-                          activeCodeTab === lang
-                            ? "bg-[#d0f471] text-[#0b0f0d] border-[#d0f471]"
-                            : "text-white border-zinc-700 hover:border-[#d0f471]"
-                        }`}
-                      >
-                        {lang}
-                      </button>
-                    ))}
-                  </div>
-
-                  <button
-                    type="button"
-                    onClick={() => copyCode(CODE_SNIPPETS[activeCodeTab])}
-                    className="flex items-center gap-1.5 px-3 py-1.5 rounded bg-zinc-800 hover:bg-[#ffe500] text-white hover:text-[#0b0f0d] text-xs font-bold transition-colors cursor-pointer"
-                  >
-                    <Copy className="size-3.5" />
-                    <span>Copy Code</span>
-                  </button>
-                </div>
-
-                {/* Code Body */}
-                <pre className="p-5 sm:p-6 text-xs sm:text-sm font-mono text-[#d0f471] overflow-x-auto leading-relaxed">
-                  <code>{CODE_SNIPPETS[activeCodeTab]}</code>
-                </pre>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 7. COMPREHENSIVE FAQ SECTION */}
-      <section className="py-20 sm:py-24 bg-white border-b-[3px] border-[#0b0f0d]">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <span className="inline-block px-3 py-1 rounded-md bg-[#d0f471] border-2 border-[#0b0f0d] shadow-[2px_2px_0px_#0b0f0d] text-xs font-black text-[#0b0f0d] uppercase tracking-widest mb-3 font-mono">
-              FREQUENTLY ASKED QUESTIONS
-            </span>
-            <h2 className="text-3xl sm:text-5xl lg:text-6xl font-black text-[#0b0f0d] tracking-tight">
-              Everything You Need to Know
-            </h2>
-          </div>
-
-          <div className="divide-y-2 divide-[#0b0f0d] rounded-xl border-[2.5px] border-[#0b0f0d] bg-[#f7f5ee] px-6 sm:px-8 shadow-[6px_6px_0px_#0b0f0d]">
-            {FAQS.map((item, idx) => {
-              const isOpen = openFaq === idx;
-              return (
-                <div key={item.q} className="py-5">
-                  <button
-                    type="button"
-                    onClick={() => setOpenFaq(isOpen ? null : idx)}
-                    className="w-full text-left flex items-center justify-between gap-4 cursor-pointer group"
-                  >
-                    <span className="text-base sm:text-xl font-black text-[#0b0f0d]">
-                      {item.q}
-                    </span>
-                    <span className={`size-8 rounded-md border-2 border-[#0b0f0d] flex items-center justify-center font-black text-base text-[#0b0f0d] shadow-[2px_2px_0px_#0b0f0d] transition-all shrink-0 ${isOpen ? "bg-[#d0f471]" : "bg-white group-hover:bg-[#ffe500]"}`}>
-                      {isOpen ? "−" : "+"}
-                    </span>
-                  </button>
-                  {isOpen && (
-                    <p className="mt-3 text-base text-[#26302b] leading-relaxed pr-6 animate-in fade-in duration-200 font-medium">
-                      {item.a}
-                    </p>
-                  )}
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* 8. HIGH-CONVERTING FINAL CTA */}
-      <section className="py-16 sm:py-24 bg-[#f7f5ee]">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="rounded-xl bg-[#ffe500] border-[3px] border-[#0b0f0d] p-8 sm:p-14 text-[#0b0f0d] text-center shadow-[7px_7px_0px_#0b0f0d] relative overflow-hidden">
-            <div className="relative z-10 max-w-2xl mx-auto space-y-4">
-              <span className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-white text-[#0b0f0d] text-xs font-black border-2 border-[#0b0f0d] shadow-[2px_2px_0px_#0b0f0d] font-mono">
-                <Sparkles className="size-3.5" />
-                <span>TRY IT TODAY 100% FREE</span>
-              </span>
-
-              <h2 className="text-3xl sm:text-5xl font-black tracking-tight leading-tight text-[#0b0f0d]">
-                Make Every Image Ready to Use in 5 Seconds.
-              </h2>
-
-              <p className="text-sm sm:text-base text-[#0b0f0d] max-w-lg mx-auto leading-relaxed font-semibold">
-                Join thousands of designers, e-commerce sellers, and photographers saving hours of
-                manual cutout work every day.
-              </p>
-
-              <div className="pt-4 flex flex-wrap justify-center gap-3">
-                <button
-                  type="button"
-                  onClick={() => {
-                    window.scrollTo({ top: 0, behavior: "smooth" });
-                    fileInputRef.current?.click();
-                  }}
-                  className="px-8 py-3.5 rounded-lg bg-[#d0f471] hover:bg-white text-[#0b0f0d] text-base sm:text-lg font-black border-[2.5px] border-[#0b0f0d] shadow-[5px_5px_0px_#0b0f0d] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[3px_3px_0px_#0b0f0d] transition-all cursor-pointer flex items-center gap-2"
-                >
-                  <Upload className="size-5 stroke-[2.5]" />
-                  <span>Upload Image Free</span>
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-    </main>
+    </div>
   );
 }

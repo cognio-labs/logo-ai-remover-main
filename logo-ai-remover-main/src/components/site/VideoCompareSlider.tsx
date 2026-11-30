@@ -1,3 +1,4 @@
+import { SynthIDLink } from "@/components/site/SynthIDLink";
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import "./VideoCompareSlider.css";
 import {
@@ -623,6 +624,7 @@ export function VideoCompareSlider({
             >
               Original
             </button>
+            <SynthIDLink compact />
 
             <button
               type="button"

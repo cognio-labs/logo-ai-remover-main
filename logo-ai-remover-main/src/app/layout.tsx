@@ -19,33 +19,33 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.bellix.us"),
   title: {
-    default: "Bellix.us — AI Creative Studio",
+    default: "Bellix Editing Tools",
     template: "%s | Bellix",
   },
   description:
-    "Explore Bellix tools for image background removal and supported image, video, and PDF watermark cleanup.",
+    "Explore Bellix tools for image background removal and visible mark cleanup for supported images, videos, and PDFs.",
   authors: [{ name: "Bellix.us" }],
   openGraph: {
     siteName: "Bellix.us",
     type: "website",
     url: "https://www.bellix.us/",
-    title: "Bellix.us — AI Creative Studio",
+    title: "Bellix Editing Tools",
     description:
-      "Explore Bellix tools for image background removal and supported image, video, and PDF watermark cleanup.",
+      "Explore Bellix tools for image background removal and visible mark cleanup for supported images, videos, and PDFs.",
     images: [
       {
         url: "/og-image.jpg",
         width: 1200,
         height: 630,
-        alt: "Bellix.us — Luxury AI Creative Studio",
+        alt: "Bellix editing tools",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Bellix.us — AI Creative Studio",
+    title: "Bellix Editing Tools",
     description:
-      "Explore Bellix tools for image background removal and supported image, video, and PDF watermark cleanup.",
+      "Explore Bellix tools for image background removal and visible mark cleanup for supported images, videos, and PDFs.",
     images: ["/og-image.jpg"],
   },
   icons: {
@@ -66,29 +66,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={inter.variable}>
       <head>
-        {/* Google Tag Manager */}
-        <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PRJFH83L" />
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              window.dataLayer = window.dataLayer || [];
-              function gtag(){dataLayer.push(arguments);}
-              gtag('js', new Date());
-            `,
-          }}
-        />
-        {/* End Google Tag Manager */}
+        <script dangerouslySetInnerHTML={{ __html: "window.dataLayer = window.dataLayer || []; window.dataLayer.push({ event: 'gtm.js', 'gtm.start': Date.now() });" }} />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
           href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=DM+Serif+Display:ital@0;1&display=swap"
           rel="stylesheet"
-        />
-        <script
-          type="text/javascript"
-          dangerouslySetInnerHTML={{
-            __html: `window.$crisp=[];window.CRISP_WEBSITE_ID="39649944-fdcc-4448-816d-815d7d342b41";(function(){d=document;s=d.createElement("script");s.src="https://client.crisp.chat/l.js";s.async=1;d.getElementsByTagName("head")[0].appendChild(s);})();`,
-          }}
         />
       </head>
       <body className="antialiased min-h-screen bg-[#f3f4ee] text-[#10241e]">
@@ -125,13 +108,16 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           }}
         />
         <AppShell>{children}</AppShell>
+        <Script src="https://www.googletagmanager.com/gtm.js?id=GTM-PRJFH83L" strategy="afterInteractive" />
+        <Script id="bellix-support" strategy="lazyOnload">
+          {`window.$crisp=[];window.CRISP_WEBSITE_ID="39649944-fdcc-4448-816d-815d7d342b41";var support=document.createElement("script");support.src="https://client.crisp.chat/l.js";support.async=true;document.head.appendChild(support);`}
+        </Script>
         <Script
           id="datafast-analytics"
           strategy="afterInteractive"
           defer
           data-website-id="dfid_V7j5JzvHOdmUgfGYd8ynv"
           data-domain="www.bellix.us"
-          data-allow-localhost="true"
           src="https://datafa.st/js/script.js"
         />
       </body>
