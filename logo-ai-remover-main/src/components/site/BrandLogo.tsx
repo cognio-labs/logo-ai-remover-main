@@ -30,10 +30,10 @@ export function BrandLogo({
       className={`group inline-flex items-center gap-1.5 select-none cursor-pointer shrink-0 transition-transform duration-200 hover:scale-[1.02] active:scale-[0.99] ${className}`}
     >
       <img
-        src="/brand/bellix-ribbon-icon.png"
+        src="/brand/bellix-ribbon-120.webp"
         alt={showIconOnly && !href ? "Bellix" : ""}
-        width={217}
-        height={260}
+        width={100}
+        height={120}
         className={`${iconSizeClasses[size]} object-contain drop-shadow-[0_2px_12px_rgba(236,72,153,0.25)]`}
         loading="eager"
         decoding="async"

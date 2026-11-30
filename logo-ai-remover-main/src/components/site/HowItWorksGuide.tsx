@@ -185,21 +185,24 @@ function GuideArtwork({ visual }: { visual: GuideVisual }) {
                 src="/guide/bg_after_portrait.webp"
                 alt="Clean cutout with transparent background"
                 className="guide-scene-img"
-                loading="eager"
+                loading="lazy"
+                decoding="async"
               />
             ) : isSparkle ? (
               <img
                 src="/guide/gemini_sparkle_after.webp"
                 alt="Clean artwork without Gemini watermark"
                 className="guide-scene-img"
-                loading="eager"
+                loading="lazy"
+                decoding="async"
               />
             ) : (
               <img
                 src="/hero-after-clean.png"
                 alt="Cleaned image without watermark"
                 className="guide-scene-img"
-                loading="eager"
+                loading="lazy"
+                decoding="async"
               />
             )}
           </div>
@@ -215,21 +218,24 @@ function GuideArtwork({ visual }: { visual: GuideVisual }) {
                 src="/guide/bg_before_portrait.webp"
                 alt="Original photo with background"
                 className="guide-scene-img"
-                loading="eager"
+                loading="lazy"
+                decoding="async"
               />
             ) : isSparkle ? (
               <img
                 src="/guide/gemini_sparkle_before.webp"
                 alt="Original artwork with Gemini watermark"
                 className="guide-scene-img"
-                loading="eager"
+                loading="lazy"
+                decoding="async"
               />
             ) : (
               <img
                 src="/hero-before-gemini.png"
                 alt="Original image with watermark"
                 className="guide-scene-img"
-                loading="eager"
+                loading="lazy"
+                decoding="async"
               />
             )}
             {isSparkle && (
@@ -278,6 +284,8 @@ function GuideArtwork({ visual }: { visual: GuideVisual }) {
         <img
           src={isVideo ? "/guide/thumb_video_1.webp" : isGeminiImage ? "/guide/gemini_thumb_upload.webp" : "/guide/thumb_portrait.webp"}
           alt="File preview being dropped"
+          loading="lazy"
+          decoding="async"
           className="guide-dropping-thumb"
         />
         <span className="guide-dropping-badge">{isVideo ? "MP4" : isGeminiImage ? "WEBP" : "PNG"}</span>

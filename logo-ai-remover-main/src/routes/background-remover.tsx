@@ -155,6 +155,7 @@ const SHOWCASE_ITEMS = [
     description:
       "Preserves aerodynamic curves, glossy tinted glass reflections, alloy spokes, and ground contact shadows.",
     originalImage: "/showcase/cars_original.jpg",
+    thumbnail: "/showcase/cars-sample-thumb.webp",
     cutoutImage: "/showcase/cars_transparent.png",
   },
   {
@@ -164,6 +165,7 @@ const SHOWCASE_ITEMS = [
     description:
       "Razor-sharp contours through rubber soles, shoelaces, and micro-textures ready for Amazon & Shopify.",
     originalImage: "/showcase/shoes_original.jpg",
+    thumbnail: "/showcase/shoes-sample-thumb.webp",
     cutoutImage: "/showcase/shoes_transparent.png",
   },
   {
@@ -173,6 +175,7 @@ const SHOWCASE_ITEMS = [
     description:
       "Micro-strand isolation capturing every flowing hair wisp and delicate edge without halos or jagged cuts.",
     originalImage: "/showcase/people_original.jpg",
+    thumbnail: "/showcase/people-sample-thumb.webp",
     cutoutImage: "/showcase/people_transparent.png",
   },
   {
@@ -182,6 +185,7 @@ const SHOWCASE_ITEMS = [
     description:
       "Zero plastic blur on fine animal fur, whisker tips, and ear fluff over clean transparent PNG export.",
     originalImage: "/showcase/animals_original.jpg",
+    thumbnail: "/showcase/animals-sample-thumb.webp",
     cutoutImage: "/showcase/animals_transparent.png",
   },
 ];
@@ -1964,8 +1968,12 @@ export default function BackgroundRemoverPage() {
                           title={`Try ${item.title}`}
                         >
                           <img
-                            src={item.originalImage}
+                            src={item.thumbnail}
                             alt={item.title}
+                            width={48}
+                            height={48}
+                            loading="lazy"
+                            decoding="async"
                             className="w-full h-full object-cover"
                           />
                         </button>

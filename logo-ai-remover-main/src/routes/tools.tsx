@@ -33,25 +33,25 @@ const TOOLS = [
     "title": "Image Watermark Cleaner",
     "desc": "Clean a supported corner mark from an image you own. Preview the corner and export PNG or JPEG.",
     "to": "/image",
-    "image": "/tool-guides/image.webp"
+    "image": "/tool-guides/image-card.webp"
   },
   {
     "title": "Video Watermark Cleaner",
     "desc": "Clean a supported visible mark from a clip you own. Compare both versions and export MP4.",
     "to": "/video",
-    "image": "/tool-guides/video.webp"
+    "image": "/tool-guides/video-card.webp"
   },
   {
     "title": "Image Background Remover",
     "desc": "Remove the background from a product, portrait or pet photo and download a transparent PNG.",
     "to": "/background-remover",
-    "image": "/tool-guides/background.webp"
+    "image": "/tool-guides/background-card.webp"
   },
   {
     "title": "PDF Watermark Cleanup",
     "desc": "Review supported document watermark cleanup for PDFs you own or have permission to edit.",
     "to": "/pdf-watermark-remover",
-    "image": "/creative-suite/watermark_remover_city.jpg"
+    "image": "/tool-guides/pdf-card.webp"
   }
 ];
 
@@ -84,7 +84,7 @@ export default function Tools() {
       <div className="tool-grid">
         {filtered.map((tool, index) => (
           <Link key={tool.to} href={tool.to} className="relative group">
-            <img src={tool.image} alt="" loading={index === 0 ? "eager" : "lazy"} fetchPriority={index === 0 ? "high" : "auto"} width={960} height={600} className="object-cover w-full h-full" />
+            <img src={tool.image} alt="" loading={index === 0 ? "eager" : "lazy"} fetchPriority={index === 0 ? "high" : "auto"} width={560} height={412} className="object-cover w-full h-full" />
             <h2>{tool.title}</h2>
             <p>{tool.desc}</p>
           </Link>
