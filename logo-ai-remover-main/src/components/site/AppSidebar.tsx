@@ -111,7 +111,7 @@ export const SIDEBAR_NAV_ITEMS = [
     icon: Scissors,
   },
   {
-    name: "Gemini Sparkle",
+    name: "Image cleaner",
     path: "/image",
     icon: Sparkles,
   },

@@ -66,6 +66,10 @@ const nextConfig = {
   },
   async headers() {
     return [
+      ...["/architecture.html", "/gwr-engine/video-preview.html", "/landing-pages/meng-to-sketchbook.html"].map((source) => ({
+        source,
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      })),
       {
         source: "/:section(history|account|checkout|payment)/:path*",
         headers: [

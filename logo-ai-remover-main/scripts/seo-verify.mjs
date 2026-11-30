@@ -29,7 +29,8 @@ for (const path of paths) {
   }
   const h1s = row.headings?.filter((heading) => heading.level === "h1") || [];
   if (row.status !== 200) errors.push(`${path}: HTTP ${row.status}`);
-  if (row.canonical !== siteOrigin + path) errors.push(`${path}: canonical mismatch`);
+  if (!row.canonical || new URL(row.canonical).href !== new URL(path, siteOrigin).href)
+    errors.push(`${path}: canonical mismatch`);
   if (/noindex/i.test((row.robots || "") + (row.robotsHeader || ""))) errors.push(`${path}: noindex`);
   if (h1s.length !== 1) errors.push(`${path}: expected one H1`);
   if (!row.title || titles.has(row.title) || (row.title.match(/Bellix/g) || []).length !== 1)

@@ -5,6 +5,7 @@ const details = {
     path: "/background-remover",
     cost: "Use the workspace to try a cutout. See Plans and Tool Credits for published account options.",
     name: "Image background removal",
+    navName: "Image background remover",
     limits:
       "The uploader enforces a 35 MB image limit. Use PNG, JPEG, or WebP for broad browser compatibility. Export PNG to retain transparency; JPEG needs a background.",
     use: "Product photos, portraits, and design cutouts",
@@ -14,6 +15,7 @@ const details = {
     path: "/image",
     cost: "The current image cleanup workspace can be used without signing in.",
     name: "Gemini image watermark cleanup",
+    navName: "Image watermark cleaner",
     limits:
       "Use an original PNG, JPEG or WebP up to 25 MB. Review the result before exporting PNG or JPEG.",
     use: "Cleaning a supported visible corner mark from your own original Gemini export or one you have permission to edit",
@@ -24,6 +26,7 @@ const details = {
     path: "/video",
     cost: "Check the workspace for processing availability and the Plans and Tool Credits page for published plans.",
     name: "Gemini and Veo video cleanup",
+    navName: "Video watermark cleaner",
     limits:
       "Start with MP4, MOV, WebM or MKV up to 500 MB. Codec support depends on your browser or the video worker. The output is a re-encoded MP4.",
     use: "Cleaning supported visible sparkle marks from original Gemini or Veo exports you own or have permission to edit",
@@ -34,6 +37,7 @@ const details = {
     path: "/pdf-watermark-remover",
     cost: "Check workspace availability before editing and see Plans and Tool Credits for published options.",
     name: "PDF watermark cleanup",
+    navName: "PDF watermark cleaner",
     limits:
       "The document studio limits PDFs to 50 MB and 25 pages. PDF processing requires the document service to be available.",
     use: "Removing supported watermark layers from documents you own or are permitted to edit",
@@ -149,7 +153,7 @@ export function ToolDetails({ tool }: { tool: keyof typeof details }) {
                     href={value.path}
                     className="inline-flex items-center px-4 py-2 rounded-md border-2 border-[#0b0f0d] bg-[#d0f471] hover:bg-[#ffe500] text-xs font-black text-[#0b0f0d] shadow-[3px_3px_0px_#0b0f0d] transition-all"
                   >
-                    {value.name} →
+                    {value.navName} →
                   </Link>
                 </li>
               ))}
