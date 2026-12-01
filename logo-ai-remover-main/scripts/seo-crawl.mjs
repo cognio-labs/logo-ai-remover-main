@@ -4,13 +4,21 @@ const output = process.argv[3] || "docs/seo/baseline.json";
 const routes = (await fs.readdir("src/app", { recursive: true }))
   .filter((p) => p.endsWith("page.tsx"))
   .map((p) => "/" + p.replaceAll("\\", "/").replace(/\/?page.tsx$/, ""))
-  .filter((p) => !p.includes("api/"));
+  .filter((p) => !p.includes("api/") && !p.includes("["));
 let sitemapRoutes = [];
 try {
   const xml = await (await fetch(new URL("/sitemap.xml", base))).text();
   sitemapRoutes = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => new URL(m[1]).pathname);
 } catch {}
-const queue = [...new Set(["/", ...routes, ...sitemapRoutes, "/seo-missing-page-check"])],
+const knownAliases = [
+  "/gemini-image-watermark-remover",
+  "/gemini-video-watermark-remover",
+  "/remove/image",
+  "/remove/video",
+  "/upscale",
+  "/video-enhancer",
+];
+const queue = [...new Set(["/", ...routes, ...sitemapRoutes, ...knownAliases, "/seo-missing-page-check"])],
   seen = new Set(),
   rows = [];
 const decode = (s) =>
@@ -78,6 +86,8 @@ while (queue.length && seen.size < 100) {
       title: html.match(/<title>(.*?)<\/title>/s)?.[1],
       description: meta("description"),
       robots: meta("robots"),
+      robotsHeader: res.headers.get("x-robots-tag"),
+      cacheControl: res.headers.get("cache-control"),
       canonical: html.match(/<link[^>]*rel="canonical"[^>]*href="([^"]*)"/)?.[1],
       headings: [...html.matchAll(/<(h[1-6])\b[^>]*>(.*?)<\/h[1-6]>/gs)].map((m) => ({
         level: m[1],

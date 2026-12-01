@@ -7,6 +7,12 @@ const __dirname = path.dirname(__filename);
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  logging: {
+    incomingRequests: {
+      // Canva sends the authorization code and state in the callback query.
+      ignore: [/^\/api\/canva\/oauth\/callback(?:\?|$)/],
+    },
+  },
   images: {
     unoptimized: true,
   },
@@ -43,14 +49,77 @@ const nextConfig = {
         permanent: true,
       },
       {
-        source: "/upscale",
-        destination: "/",
-        permanent: false,
+        source: "/gemini-image-watermark-remover",
+        destination: "/image",
+        permanent: true,
       },
       {
-        source: "/video-enhancer",
-        destination: "/",
-        permanent: false,
+        source: "/remove/image",
+        destination: "/image",
+        permanent: true,
+      },
+      {
+        source: "/gemini-video-watermark-remover",
+        destination: "/video",
+        permanent: true,
+      },
+      {
+        source: "/remove/video",
+        destination: "/video",
+        permanent: true,
+      },
+    ];
+  },
+  async headers() {
+    const csp = [
+      "default-src 'self'",
+      "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' 'unsafe-eval' blob: https://www.googletagmanager.com https://datafa.st https://client.crisp.chat https://checkout.razorpay.com",
+      "style-src 'self' 'unsafe-inline' https://client.crisp.chat",
+      "img-src 'self' data: blob: https:",
+      "media-src 'self' data: blob: https:",
+      "font-src 'self' data: https://client.crisp.chat",
+      "connect-src 'self' data: blob: http://127.0.0.1:5000 http://localhost:5000 https://staticimgly.com https://*.supabase.co wss://*.supabase.co https://www.googletagmanager.com https://www.google-analytics.com https://datafa.st https://client.crisp.chat wss://client.relay.crisp.chat https://api.razorpay.com https://lumberjack.razorpay.com",
+      "worker-src 'self' blob:",
+      "frame-src 'self' https://www.googletagmanager.com https://api.razorpay.com https://checkout.razorpay.com",
+      "frame-ancestors 'self'",
+      "object-src 'none'",
+      "base-uri 'self'",
+    ].join("; ");
+
+    return [
+      {
+        source: "/:path*",
+        headers: [
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" },
+          { key: "Content-Security-Policy", value: csp },
+        ],
+      },
+      {
+        source: "/:section(checkout|account)/:path*",
+        headers: [
+          { key: "Cross-Origin-Opener-Policy", value: "same-origin-allow-popups" },
+        ],
+      },
+      {
+        source: "/:asset(guide|gemini-samples|tool-guides)/:path*",
+        headers: [
+          { key: "Cache-Control", value: "public, max-age=31536000, immutable" },
+        ],
+      },
+      ...["/architecture.html", "/gwr-engine/video-preview.html", "/landing-pages/meng-to-sketchbook.html"].map((source) => ({
+        source,
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      })),
+      {
+        source: "/:section(history|account|checkout|payment)/:path*",
+        headers: [
+          { key: "X-Robots-Tag", value: "noindex, nofollow" },
+          { key: "Cache-Control", value: "private, no-store" },
+        ],
       },
     ];
   },

@@ -265,7 +265,7 @@ export default function SampleImagesPage() {
           {/* Trust badge */}
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-md bg-[#ffe500] border-2 border-[#0b0f0d] text-xs font-black uppercase tracking-wider text-[#0b0f0d] mb-4 shadow-[3px_3px_0px_#0b0f0d]">
             <Sparkles className="size-3.5 text-[#0b0f0d]" />
-            <span>AI BACKGROUND REMOVAL GALLERY</span>
+            <span>BACKGROUND REMOVAL GALLERY</span>
           </div>
 
           <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-[#0b0f0d] tracking-tight leading-[1.1] max-w-4xl mx-auto">

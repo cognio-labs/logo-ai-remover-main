@@ -77,3 +77,18 @@ Date → finding/decision → source/test evidence → consequence → task ID. 
 2026-11-26: Imported the Gemini image worker and Gemini/Veo browser video engine from v1.0.47. Automatic video cleanup tries WebCodecs and MediaBunny first. Manual selection, crop mode and browser export failures use the configured FastAPI worker. The npm build provisions the three ONNX model files from the pinned SDK release.
 
 2026-11-26 video timing: The portrait fixture showed its first cleaned frame in 4.2 seconds and its full MP4 in 11.6 seconds, down from 27.6 seconds. The browser export kept 720×1280 resolution, all 240 frames at 24 fps, and the original AAC payload. Cached cleanup geometry and bounded blur produced identical pixels in 24 direct comparisons. The upstream sampled watermark score fell from 0.9484 to 0.0369.
+
+2026-11-30: Short canonical image/video paths, tab-only private History, and product/portrait/pet cutout examples are documented in docs/seo/BELLIX-IMPLEMENTATION.md. Keep old cleanup redirects and the dedicated SynthID helper links. The policy allows OAI-SearchBot public crawling and disallows the separate GPTBot training agent.
+## 2026-11-30 — Canva OAuth development setup
+
+The Next.js development server uses port `5678`. Register `http://127.0.0.1:5678/api/canva/oauth/callback` in the draft app. Start authorization at `/api/canva/oauth/start` so the OAuth cookies are set on the callback host. The capabilities check requires `profile:read`.
+
+OAuth and the background-removal capability were verified. The existing Background Remover uses Canva only through the default-off, loopback-only development runner. Each launch permits one transformation POST after the operator confirms included allowance. See [Canva background removal in development](docs/canva-background-removal.md). A live result remains pending explicit approval and account billing verification.
+
+The background remover now screens for broad interior alpha loss and keeps soft edge pixels intact. Automated checks do not identify missing subjects, so the editor keeps the original available for visual comparison and labels the actual engine.
+
+Daily credits were removed from public processing and the private admin dashboard at the owner's request. The old credit migrations remain available as history. Public processing no longer needs the credit database.
+# E2B diagnostic decision (2026-12-01)
+
+Added an opt-in admin-only E2B image check route. It uses the already-declared `e2b` package and a fixed Python script to validate/copy a PNG, with Sharp conversion and output checks. The public background-removal route remains unchanged. The local E2B key is still a placeholder, so no live E2B authentication or sandbox run was verified.
+

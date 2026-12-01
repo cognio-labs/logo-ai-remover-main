@@ -11,6 +11,7 @@ from pathlib import Path
 import cv2
 import numpy as np
 
+from gemini_corner_inpainter import apply_normal_dipole_contour_polish_bgr, detect_and_align_gemini_sparkle
 from lama_residual import LamaResidual
 from logo_target import detect_target, measure_alpha_and_polarity, repair as repair_tracked
 from video_stream import (
@@ -393,8 +394,39 @@ def _find_calibrated_sparkle_multi(gray, short, origin, hints=False, *, allow_da
                         seen_buckets[bucket] = (weighted, float(score), polarity, x, y, matte, t_idx, size)
         return sorted(seen_buckets.values(), key=lambda item: -item[0])
 
-    # Fast primary pass: template[0] on light median (catches >90% of real Gemini/Veo clips in ~40ms)
-    fast_cands = _scan_polarity("light", detail_light_med, (0,))[:4]
+    # Fast primary pass: check Gemini catalog priors (96x96@64, 48x48@32) + primary matte on light median (~40ms)
+    fast_cands = list(_scan_polarity("light", detail_light_med, (0,))[:4])
+    full_w, full_h = left + roi_w, top + roi_h
+    gemini_priors = []
+    if full_w > 1024 and full_h > 1024:
+        gemini_priors.append((96, 64, 64, (1, 3)))
+    gemini_priors.append((48, 32, 32, (4, 1)))
+    for gsize, mx, my, tidxs in gemini_priors:
+        gx = full_w - mx - gsize - left
+        gy = full_h - my - gsize - top
+        pad_g = 16
+        rx0, ry0 = max(0, gx - pad_g), max(0, gy - pad_g)
+        rx1, ry1 = min(roi_w, gx + gsize + pad_g), min(roi_h, gy + gsize + pad_g)
+        if rx1 - rx0 < gsize + 8 or ry1 - ry0 < gsize + 8:
+            continue
+        sub_detail = detail_light_med[ry0:ry1, rx0:rx1]
+        for t_idx in tidxs:
+            if t_idx >= len(mattes):
+                continue
+            tmpl = mattes[t_idx]
+            matte = np.pad(cv2.resize(tmpl, (gsize, gsize), interpolation=cv2.INTER_AREA if gsize < tmpl.shape[0] else cv2.INTER_CUBIC), 4)
+            peak = float(np.maximum(matte, 0.0).max())
+            if peak <= 0.02:
+                continue
+            sig = -np.log1p(-0.30 * np.maximum(matte, 0.0) / peak)
+            sig -= cv2.GaussianBlur(sig, (0, 0), 2.5)
+            if float(np.std(sig)) < 1e-4:
+                continue
+            matches = cv2.matchTemplate(sub_detail, sig, cv2.TM_CCOEFF_NORMED)
+            _, score, _, (lx, ly) = cv2.minMaxLoc(matches)
+            if score >= ncc_floor:
+                fast_cands.append((float(score), float(score), "light", rx0 + lx, ry0 + ly, matte, t_idx, gsize))
+
     best = None
     best_rank = float("inf")
     for _, raw_score, polarity, x, y, matte, t_idx, size in fast_cands:
@@ -639,6 +671,12 @@ def _restore_patch_hq(
         inv_f = np.clip(patch_f / np.maximum(1.0 - eff_abs, 0.08), 0.0, 255.0)
     else:
         inv_f = np.clip((patch_f - 255.0 * eff_pos) / np.maximum(1.0 - eff_abs, 0.08), 0.0, 255.0)
+        # Preserve clipped saturated strokes (e.g., bright UI/subtitles under white star)
+        max_c = np.max(patch_f, axis=2)
+        min_c = np.min(patch_f, axis=2)
+        is_sat_or_white = ((max_c >= 249.5) & (min_c < 235.0)) | (min_c >= 246.0)
+        clip_m = (patch_f >= 249.5) & (eff_pos > 0.01) & is_sat_or_white[:, :, None]
+        inv_f = np.where(clip_m, np.maximum(inv_f, patch_f), inv_f)
 
     # 2. Clipped / over-saturated core rescue (if white highlight saturated to >=252 or opaque >0.72)
     core_mask = m_abs > max(0.06, peak * 0.25)
@@ -652,6 +690,22 @@ def _restore_patch_hq(
         rescue_fill = cv2.inpaint(np.clip(np.rint(inv_f), 0, 255).astype(np.uint8), rescue_mask, 2, cv2.INPAINT_TELEA).astype(np.float32)
         rw = cv2.GaussianBlur((rescue_mask > 0).astype(np.float32), (0, 0), 0.8)[:, :, None]
         inv_f = inv_f * (1.0 - rw) + rescue_fill * rw
+
+    if min(inv_f.shape[:2]) >= 16 and peak > 0.05:
+        a_norm_p = np.clip(m_abs / peak, 0.0, 1.0)
+        inv_f = apply_normal_dipole_contour_polish_bgr(
+            inv_f,
+            a_norm_p,
+            outer_dilate=2 if (peak * gain_scale >= 0.40) else 1,
+            orig_bgr=patch_bgr,
+        )
+        if peak * gain_scale >= 0.40:
+            rim_band = (a_norm_p > 0.006) & (a_norm_p < 0.72)
+            med_rim = cv2.medianBlur(np.clip(np.rint(inv_f), 0, 255).astype(np.uint8), 3).astype(np.float32)
+            spike = np.max(np.abs(inv_f - med_rim), axis=2) > 9.0
+            inv_f[rim_band & spike] = med_rim[rim_band & spike]
+            blend_rim = rim_band & (~spike)
+            inv_f[blend_rim] = inv_f[blend_rim] * 0.55 + med_rim[blend_rim] * 0.45
 
     inv_u8 = np.clip(np.rint(inv_f), 0, 255).astype(np.uint8)
     if gain_scale > 1.25:
@@ -714,6 +768,41 @@ def _restore_patch_hq(
             out_f = inv_f * (1.0 - cw * 0.90) + filled * (cw * 0.90)
         else:
             out_f = inv_f
+
+    # 3b. Collar-calibrated radial zero-bias residual neutralization (eliminates subtle +-3..16 compressed ghosts)
+    if min(out_f.shape[:2]) >= 16 and peak > 0.04:
+        a_norm_r = np.clip(m_abs / peak, 0.0, 1.0)
+        outer_w = state.get("collar_outer_w")
+        sig_col = max(2.2, min(out_f.shape[:2]) * 0.11)
+        if outer_w is None:
+            outer_w = (m_abs < 0.012).astype(np.float32)
+            den_col = np.maximum(cv2.GaussianBlur(outer_w, (0, 0), sig_col), 1e-4)
+            state["collar_outer_w"] = outer_w
+            state["collar_den"] = den_col
+        else:
+            den_col = state["collar_den"]
+        num_col = cv2.GaussianBlur(out_f * outer_w[:, :, None], (0, 0), sig_col)
+        bg_col = num_col / den_col[:, :, None]
+        res_f = out_f - bg_col
+        res_luma = np.mean(np.abs(res_f), axis=2)
+        struct_fade = np.clip(1.0 - (res_luma - 14.0) / 14.0, 0.0, 1.0)
+        res_knots = (0.0, 0.06, 0.18, 0.38, 0.65, 1.0)
+        bias_curve = np.zeros((len(res_knots), 3), dtype=np.float32)
+        for ki in range(1, len(res_knots)):
+            lo = 0.5 * (res_knots[ki - 1] + res_knots[ki])
+            hi = 1.01 if ki == len(res_knots) - 1 else 0.5 * (res_knots[ki] + res_knots[ki + 1])
+            ring_k = (a_norm_r >= lo) & (a_norm_r <= hi) & (res_luma <= 22.0)
+            if int(np.count_nonzero(ring_k)) >= 10:
+                bias_curve[ki] = np.clip(np.median(res_f[ring_k], axis=0), -18.0, 18.0)
+        if np.any(np.abs(bias_curve) > 0.5):
+            bias_map = np.zeros_like(out_f)
+            for ki in range(1, len(res_knots)):
+                lo_k, hi_k = res_knots[ki - 1], res_knots[ki]
+                seg = (a_norm_r > lo_k) & (a_norm_r <= hi_k)
+                if np.any(seg):
+                    t = ((a_norm_r[seg] - lo_k) / max(1e-4, hi_k - lo_k))[:, None]
+                    bias_map[seg] = bias_curve[ki - 1] * (1.0 - t) + bias_curve[ki] * t
+            out_f = np.clip(out_f - bias_map * struct_fade[:, :, None], 0.0, 255.0)
 
     # 4. Motion-gated temporal stabilization (zero flicker on static areas, crisp on motion)
     if state.get("prev_inv") is not None:
@@ -971,6 +1060,7 @@ def remove_watermark(
     else:
         # Primary: display bottom-right corner; Secondary: other corners if primary fails
         short = min(width, height)
+        opaque_fallback = None
         for corner_idx, (corner_name, cand_region) in enumerate(_corner_regions_for_rotation(width, height, degrees)):
             if min(cand_region[2] - cand_region[0], cand_region[3] - cand_region[1]) < 17:
                 continue
@@ -980,22 +1070,60 @@ def remove_watermark(
             res = _find_calibrated_sparkle_multi(cand_gray, short, (cand_region[0], cand_region[1]), hints=False, min_ncc=min_ncc)
             if res is not None:
                 box, matte, calibrated_polarity, raw_score, rel_err = res
-                if corner_idx == 0 or rel_err < 0.58:
+                # Verify if universal geometric aligner recovers higher true compressed opacity on ambiguous fits
+                use_res = True
+                if corner_idx == 0 and (rel_err > 0.42 or float(np.abs(matte).max()) < 0.19):
+                    u_chk = detect_and_align_gemini_sparkle(cand_bgr[len(cand_bgr) // 2], min_confidence=0.28)
+                    if u_chk is not None and u_chk["polarity"] != "color":
+                        opt_a_chk = u_chk["optimal_alpha"].astype(np.float32)
+                        if float(opt_a_chk.max()) > float(np.abs(matte).max()) * 1.25:
+                            rx0_u, ry0_u, rw_u, rh_u = u_chk["box"]
+                            region = cand_region
+                            samples_bgr = cand_bgr
+                            calibrated = ((cand_region[0] + rx0_u, cand_region[1] + ry0_u, rw_u, rh_u), opt_a_chk)
+                            calibrated_polarity = "dark" if u_chk["polarity"] == "dark" else "light"
+                            det_confidence = float(u_chk["confidence"])
+                            det_method = "universal-unified-inverse-alpha"
+                            use_res = False
+                            break
+                if use_res and (corner_idx == 0 or rel_err < 0.58):
                     region = cand_region
                     samples_bgr = cand_bgr
                     calibrated = (box, matte)
                     det_confidence = float(raw_score)
                     break
-            if corner_idx == 0:
+            if corner_idx == 0 and opaque_fallback is None:
                 op = _find_opaque_or_colored_sparkle(cand_bgr, short, (cand_region[0], cand_region[1]), hints=False)
                 if op is not None:
-                    box, matte, det_confidence = op
-                    region = cand_region
-                    samples_bgr = cand_bgr
-                    calibrated = (box, matte)
-                    is_opaque_stationary = True
-                    det_method = "calibrated-opaque-inpainting"
-                    break
+                    opaque_fallback = (op, cand_region, cand_bgr)
+
+    # Universal geometric fallback when standard corner sweep misses translucent or custom-ratio videos
+    # (runs BEFORE opaque inpainting fallback so high-opacity translucent stars aren't misclassified as opaque!)
+    if manual_box is None and calibrated is None:
+        mid_crops = _sample_crops_bgr(src, (0, 0, width, height), total, count=3)
+        if len(mid_crops) > 0:
+            u_dets = [detect_and_align_gemini_sparkle(mc, min_confidence=0.26) for mc in mid_crops]
+            valid_dets = [d for d in u_dets if d is not None and d["polarity"] != "color"]
+            u_res = u_dets[len(u_dets) // 2] if u_dets[len(u_dets) // 2] is not None else (valid_dets[0] if valid_dets else None)
+            if u_res is not None and len(valid_dets) >= min(2, len(mid_crops)):
+                rx0, ry0, rw_b, rh_b = u_res["box"]
+                rx1, ry1 = rx0 + rw_b, ry0 + rh_b
+                cxs = [d["box"][0] + d["box"][2] * 0.5 for d in valid_dets]
+                cys = [d["box"][1] + d["box"][3] * 0.5 for d in valid_dets]
+                if (max(cxs) - min(cxs)) <= 2.2 and (max(cys) - min(cys)) <= 2.2:
+                    opt_a = u_res["optimal_alpha"].astype(np.float32)
+                    region = (rx0, ry0, rx1, ry1)
+                    samples_bgr = _sample_crops_bgr(src, region, total, count=min(8, max(1, total)))
+                    calibrated = ((rx0, ry0, rw_b, rh_b), opt_a)
+                    calibrated_polarity = "dark" if u_res["polarity"] == "dark" else "light"
+                    det_confidence = float(u_res["confidence"])
+                    det_method = "universal-unified-inverse-alpha"
+
+    if manual_box is None and calibrated is None and opaque_fallback is not None:
+        (box, matte, det_confidence), region, samples_bgr = opaque_fallback
+        calibrated = (box, matte)
+        is_opaque_stationary = True
+        det_method = "calibrated-opaque-inpainting"
 
     # Optional local Big LaMa weights check
     use_lama = bool(lama_path) or (os.environ.get("USE_LAMA", "").lower() in ("1", "true", "yes"))

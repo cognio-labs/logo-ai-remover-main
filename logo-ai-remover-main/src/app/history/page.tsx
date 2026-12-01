@@ -3,8 +3,8 @@ import HistoryPage from "@/routes/history";
 
 export const metadata = pageMetadata(
   "/history",
-  "Project History",
-  "Review your Bellix editing history on this device.",
+  "Private Project History",
+  "Review your Bellix editing history in this browser tab.",
   false,
 );
 

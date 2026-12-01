@@ -5,6 +5,7 @@ import {
     resizeAlphaMapArea
 } from '../core/adaptiveDetector.js';
 import { resolveVideoWatermarkCandidates } from './videoWatermarkCatalog.js';
+import { detectUniversalGeminiWatermark } from '../core/precisionUnifiedCleaner.js';
 import {
     computeRectangularSpatialCorrelation,
     detectVeoTextWatermarkFromFramesAsync,
@@ -42,6 +43,9 @@ function inferSquareAlphaSize(alphaMap, fallbackSize) {
 }
 
 export function resolveVideoAlphaEdgeBoost(candidate = null) {
+    if (candidate?.sourceFamily === 'gemini-catalog') {
+        return 0;
+    }
     const size = Number(candidate?.size ?? candidate?.width ?? candidate?.height);
     const marginRight = Number(candidate?.marginRight);
     const marginBottom = Number(candidate?.marginBottom);
@@ -61,7 +65,7 @@ export function resolveVideoAlphaEdgeBoost(candidate = null) {
 }
 
 function getVideoAlphaMap(size, options = {}) {
-    const requestedProfile = options.profile ?? options.alphaProfile;
+    const requestedProfile = options.profile ?? options.alphaProfile ?? options.candidate?.alphaProfile;
     const profile = requestedProfile === undefined || requestedProfile === null || requestedProfile === ''
         ? (size <= VIDEO_V1_ALPHA_MAX_SIZE ? 48 : VIDEO_ALPHA_PROFILE)
         : normalizeVideoAlphaProfile(requestedProfile);
@@ -153,10 +157,13 @@ function createRestoredVideoRoi(imageData, position, alphaMap, alphaGain) {
 
 function buildAutoAlphaShapeOptions(candidate, alphaMapOptions = {}) {
     const defaultEdgeBoost = resolveVideoAlphaEdgeBoost(candidate);
-    return [
+    const baseProfile = normalizeVideoAlphaProfile(
+        alphaMapOptions.profile ?? alphaMapOptions.alphaProfile ?? candidate?.alphaProfile
+    );
+    const options = [
         {
             name: 'default',
-            profile: normalizeVideoAlphaProfile(alphaMapOptions.profile ?? alphaMapOptions.alphaProfile),
+            profile: baseProfile,
             edgeBoost: Number.isFinite(alphaMapOptions.edgeBoost)
                 ? alphaMapOptions.edgeBoost
                 : defaultEdgeBoost,
@@ -181,6 +188,41 @@ function buildAutoAlphaShapeOptions(candidate, alphaMapOptions = {}) {
             }
         }))
     ];
+
+    if (candidate?.sourceFamily === 'gemini-catalog') {
+        options.push({
+            name: `${String(baseProfile)}-exact0`,
+            profile: baseProfile,
+            edgeBoost: 0,
+            options: {
+                alphaProfile: baseProfile,
+                edgeBoost: 0
+            }
+        });
+        if (String(baseProfile) === '96-20260520') {
+            options.push({
+                name: '96-exact0',
+                profile: '96',
+                edgeBoost: 0,
+                options: {
+                    alphaProfile: '96',
+                    edgeBoost: 0
+                }
+            });
+        } else if (String(baseProfile) === '96') {
+            options.push({
+                name: '96-20260520-exact0',
+                profile: '96-20260520',
+                edgeBoost: 0,
+                options: {
+                    alphaProfile: '96-20260520',
+                    edgeBoost: 0
+                }
+            });
+        }
+    }
+
+    return options;
 }
 
 function summarizeAutoAlphaShapeScores(scores) {
@@ -230,6 +272,29 @@ function rankAutoAlphaShapeEvaluation(evaluation, index) {
     return evaluation.meanConfidence + deltaPenalty + coveragePenalty + index * 0.001;
 }
 
+function resolveSeedGainForCandidate({ frames, position, alphaMap, alphaSeed, candidate }) {
+    if (
+        candidate?.sourceFamily === 'gemini-catalog' &&
+        Math.abs(alphaSeed.seedGain - DEFAULT_ALPHA_SEED_GAIN) > 0.005 &&
+        Math.abs(alphaSeed.seedGain - DEFAULT_ALPHA_SEED_GAIN) <= 0.15
+    ) {
+        const sampleFrames = pickRepresentativeSampleFrames(frames, 3);
+        const roiBox = { x: 0, y: 0, width: position.width, height: position.height };
+        let gradUnitSum = 0;
+        let gradEstSum = 0;
+        for (const frame of sampleFrames) {
+            const rUnit = createRestoredVideoRoi(frame.imageData, position, alphaMap, DEFAULT_ALPHA_SEED_GAIN);
+            const rEst = createRestoredVideoRoi(frame.imageData, position, alphaMap, alphaSeed.seedGain);
+            gradUnitSum += Math.abs(scoreVideoWatermarkFrame(rUnit.imageData, roiBox, alphaMap).gradient);
+            gradEstSum += Math.abs(scoreVideoWatermarkFrame(rEst.imageData, roiBox, alphaMap).gradient);
+        }
+        if (gradUnitSum <= gradEstSum + 0.01) {
+            return { ...alphaSeed, seedGain: DEFAULT_ALPHA_SEED_GAIN };
+        }
+    }
+    return alphaSeed;
+}
+
 function evaluateAutoAlphaShapeOption({
     frames,
     position,
@@ -244,13 +309,19 @@ function evaluateAutoAlphaShapeOption({
         ...option.options,
         candidate
     });
-    const alphaSeed = estimateAlphaSeedFromFrames(
+    const alphaSeed = resolveSeedGainForCandidate({
         frames,
         position,
         alphaMap,
-        frameWinners,
-        candidate.id
-    );
+        candidate,
+        alphaSeed: estimateAlphaSeedFromFrames(
+            frames,
+            position,
+            alphaMap,
+            frameWinners,
+            candidate.id
+        )
+    });
     const winnerByTimestamp = new Map(frameWinners.map((winner) => [winner.timestamp, winner]));
     const scores = [];
 
@@ -303,13 +374,19 @@ function selectVideoAlphaShapeForDetection({
     alphaMapOptions = {}
 }) {
     const fallbackAlphaMap = getVideoAlphaMap(candidate.size, { ...alphaMapOptions, candidate });
-    const fallbackAlphaSeed = estimateAlphaSeedFromFrames(
+    const fallbackAlphaSeed = resolveSeedGainForCandidate({
         frames,
         position,
-        fallbackAlphaMap,
-        frameWinners,
-        candidate.id
-    );
+        alphaMap: fallbackAlphaMap,
+        candidate,
+        alphaSeed: estimateAlphaSeedFromFrames(
+            frames,
+            position,
+            fallbackAlphaMap,
+            frameWinners,
+            candidate.id
+        )
+    });
 
     if (!shouldAutoSelectAlphaShape({ candidate, best, voteRatio, alphaMapOptions })) {
         return {
@@ -987,6 +1064,48 @@ function median(values) {
         : sorted[mid];
 }
 
+function estimateResidualAlphaGain(frames, position, alphaMap) {
+    if (!Array.isArray(frames) || !frames.length || !position || !alphaMap) {
+        return null;
+    }
+
+    const evalFrames = pickRepresentativeSampleFrames(frames, 5);
+    const roiBox = { x: 0, y: 0, width: position.width, height: position.height };
+    const coarseGains = [0.35, 0.45, 0.55, 0.65, 0.75, 0.85, 0.95, 1.0, 1.075, 1.15, 1.25, 1.325];
+
+    const scoreGain = (gain) => {
+        let total = 0;
+        for (const frame of evalFrames) {
+            const restored = createRestoredVideoRoi(frame.imageData, position, alphaMap, gain);
+            const residual = scoreVideoWatermarkFrame(restored.imageData, roiBox, alphaMap);
+            total += Math.abs(residual.gradient) * 0.75 + Math.abs(residual.spatial) * 0.25;
+        }
+        return total / evalFrames.length;
+    };
+
+    let bestGain = DEFAULT_ALPHA_SEED_GAIN;
+    let bestScore = Number.POSITIVE_INFINITY;
+    for (const gain of coarseGains) {
+        const s = scoreGain(gain);
+        if (s < bestScore) {
+            bestScore = s;
+            bestGain = gain;
+        }
+    }
+
+    // Refine +/-0.05 in 0.025 increments around the coarse winner.
+    for (const delta of [-0.05, -0.025, 0.025, 0.05]) {
+        const g = Math.max(0.35, Math.min(1.35, Number((bestGain + delta).toFixed(4))));
+        const s = scoreGain(g);
+        if (s < bestScore) {
+            bestScore = s;
+            bestGain = g;
+        }
+    }
+
+    return { gain: bestGain, residualScore: bestScore };
+}
+
 function estimateAlphaSeedFromFrames(frames, position, alphaMap, frameWinners, candidateId) {
     const winnerByTimestamp = new Map(frameWinners.map((winner) => [winner.timestamp, winner]));
     const estimates = [];
@@ -1001,9 +1120,30 @@ function estimateAlphaSeedFromFrames(frames, position, alphaMap, frameWinners, c
         estimates.push(estimate.gain);
     }
 
-    const seedGain = median(estimates) ?? DEFAULT_ALPHA_SEED_GAIN;
+    const lumaSeedGain = median(estimates) ?? DEFAULT_ALPHA_SEED_GAIN;
+    const residualFit = estimateResidualAlphaGain(frames, position, alphaMap);
+    let seedGain = lumaSeedGain;
+    if (residualFit) {
+        const evalFrames = pickRepresentativeSampleFrames(frames, 5);
+        const roiBox = { x: 0, y: 0, width: position.width, height: position.height };
+        let lumaResidualScore = 0;
+        for (const frame of evalFrames) {
+            const restored = createRestoredVideoRoi(frame.imageData, position, alphaMap, lumaSeedGain);
+            const residual = scoreVideoWatermarkFrame(restored.imageData, roiBox, alphaMap);
+            lumaResidualScore += Math.abs(residual.gradient) * 0.75 + Math.abs(residual.spatial) * 0.25;
+        }
+        lumaResidualScore /= Math.max(1, evalFrames.length);
+        // Prefer residual correlation zero-crossing when it cleanly cancels the watermark OR
+        // significantly outperforms the naive luma-mean estimate.
+        if (residualFit.residualScore <= 0.22 || (lumaResidualScore - residualFit.residualScore) >= 0.12) {
+            seedGain = residualFit.gain;
+        }
+    }
+
     return {
         seedGain,
+        lumaSeedGain,
+        residualScore: residualFit?.residualScore ?? null,
         estimates,
         estimateCount: estimates.length
     };
@@ -1116,46 +1256,184 @@ export function selectVideoWatermarkDetectionForFrame(imageSource, detection) {
     return selected;
 }
 
-export function detectDiamondVideoWatermarkFromFrames({
+function pickRepresentativeSampleFrames(frames, limit = 3) {
+    if (!Array.isArray(frames) || frames.length <= limit) return frames;
+    const picked = [];
+    for (let i = 0; i < limit; i++) {
+        const index = Math.min(frames.length - 1, Math.round((i * (frames.length - 1)) / Math.max(1, limit - 1)));
+        picked.push(frames[index]);
+    }
+    return picked;
+}
+
+function refineVideoCandidateLocalAnchor({
     frames,
+    candidate,
     width,
     height,
-    candidates = resolveVideoWatermarkCandidates(width, height),
-    minConfidence = DEFAULT_MIN_CONFIDENCE,
     alphaMapOptions = {}
 }) {
-    if (!Array.isArray(frames) || frames.length === 0) {
-        throw new Error('没有可用于检测的视频帧');
-    }
-    if (!candidates.length) {
-        throw new Error(`暂不支持 ${width}x${height} 的视频水印候选`);
-    }
+    if (!candidate || !Array.isArray(frames) || !frames.length) return null;
+    const size = candidate.size;
+    if (!Number.isFinite(size) || size <= 0 || size > width || size > height) return null;
 
-    const perCandidate = new Map(candidates.map((candidate) => [candidate.id, {
-        candidate,
-        scores: []
-    }]));
-
-    const frameWinners = [];
-    for (const frame of frames) {
-        const scored = candidates
-            .map((candidate) => scoreCandidateOnFrame(frame.imageData, candidate, alphaMapOptions))
-            .sort((a, b) => b.confidence - a.confidence);
-
-        const winner = scored[0] || null;
-        if (winner) {
-            frameWinners.push({
-                timestamp: frame.timestamp,
-                candidateId: winner.candidate.id,
-                confidence: winner.confidence
-            });
+    const alphaMap = getVideoAlphaMap(size, { ...alphaMapOptions, candidate });
+    const sampleFrames = pickRepresentativeSampleFrames(frames, 3);
+    const maxX = width - size;
+    const maxY = height - size;
+    const scoreAt = (x, y, evalFrames) => {
+        if (x < 0 || y < 0 || x > maxX || y > maxY) return Number.NEGATIVE_INFINITY;
+        let total = 0;
+        for (const frame of evalFrames) {
+            const region = { x, y, size };
+            const spatial = computeRegionSpatialCorrelation({ imageData: frame.imageData, alphaMap, region });
+            const gradient = computeRegionGradientCorrelation({ imageData: frame.imageData, alphaMap, region });
+            total += Math.max(0, spatial) * 0.35 + Math.max(0, gradient) * 0.65;
         }
+        return total / evalFrames.length;
+    };
 
-        for (const score of scored) {
-            perCandidate.get(score.candidate.id).scores.push(score);
+    const baseSampleScore = scoreAt(candidate.x, candidate.y, sampleFrames);
+    let coarseX = candidate.x;
+    let coarseY = candidate.y;
+    let coarseScore = baseSampleScore;
+
+    for (let dy = -12; dy <= 12; dy += 4) {
+        for (let dx = -12; dx <= 12; dx += 4) {
+            if (dx === 0 && dy === 0) continue;
+            const sx = candidate.x + dx;
+            const sy = candidate.y + dy;
+            const s = scoreAt(sx, sy, sampleFrames);
+            if (s > coarseScore) {
+                coarseScore = s;
+                coarseX = sx;
+                coarseY = sy;
+            }
         }
     }
 
+    let fineX = coarseX;
+    let fineY = coarseY;
+    let fineScore = coarseScore;
+    for (let dy = -3; dy <= 3; dy += 1) {
+        for (let dx = -3; dx <= 3; dx += 1) {
+            const sx = coarseX + dx;
+            const sy = coarseY + dy;
+            const s = scoreAt(sx, sy, sampleFrames);
+            if (s > fineScore) {
+                fineScore = s;
+                fineX = sx;
+                fineY = sy;
+            }
+        }
+    }
+
+    if (fineX === candidate.x && fineY === candidate.y) return null;
+    if (fineScore <= baseSampleScore + 0.03) return null;
+
+    const refinedCandidate = {
+        ...candidate,
+        x: fineX,
+        y: fineY,
+        marginRight: Math.max(0, width - size - fineX),
+        marginBottom: Math.max(0, height - size - fineY),
+        refinedAnchor: true
+    };
+    const scores = frames.map((frame) => scoreCandidateOnFrame(frame.imageData, refinedCandidate, alphaMapOptions));
+    const summary = {
+        candidate: refinedCandidate,
+        ...summarizeCandidate(scores),
+        votes: frames.length
+    };
+    return { refinedCandidate, summary, scores };
+}
+
+function validateVideoRestoration({
+    frames,
+    position,
+    alphaMap,
+    alphaSeedGain,
+    baselineMeanConfidence,
+    baselineMeanSpatial
+}) {
+    if (!Array.isArray(frames) || !frames.length || !position || !alphaMap) {
+        return {
+            validated: true,
+            originalSpatialScore: baselineMeanSpatial ?? 0,
+            restoredSpatialScore: 0,
+            originalGradientScore: 0,
+            restoredGradientScore: 0,
+            suppressionGain: 0,
+            restoredConfidence: 0,
+            meanAbsDelta: 0
+        };
+    }
+
+    const evalFrames = pickRepresentativeSampleFrames(frames, 5);
+    const roiBox = { x: 0, y: 0, width: position.width, height: position.height };
+    let origSpatialSum = 0;
+    let origGradSum = 0;
+    let restSpatialSum = 0;
+    let restGradSum = 0;
+    let restConfSum = 0;
+    let absDeltaSum = 0;
+
+    for (const frame of evalFrames) {
+        const before = scoreVideoWatermarkFrame(frame.imageData, position, alphaMap);
+        const restored = createRestoredVideoRoi(frame.imageData, position, alphaMap, alphaSeedGain);
+        const after = scoreVideoWatermarkFrame(restored.imageData, roiBox, alphaMap);
+        origSpatialSum += before.spatial;
+        origGradSum += before.gradient;
+        restSpatialSum += after.spatial;
+        restGradSum += after.gradient;
+        restConfSum += after.confidence;
+        absDeltaSum += restored.meanAbsDelta;
+    }
+
+    const n = evalFrames.length;
+    const originalSpatialScore = origSpatialSum / n;
+    const originalGradientScore = origGradSum / n;
+    const restoredSpatialScore = restSpatialSum / n;
+    const restoredGradientScore = restGradSum / n;
+    const restoredConfidence = restConfSum / n;
+    const suppressionGain = originalSpatialScore - restoredSpatialScore;
+
+    const failedSuppression = (
+        originalSpatialScore >= 0.14 &&
+        suppressionGain < 0.025 &&
+        restoredConfidence >= (baselineMeanConfidence || 0) * 0.92
+    ) || (
+        originalGradientScore >= 0.12 &&
+        restoredGradientScore > originalGradientScore + 0.015
+    ) || (
+        (baselineMeanConfidence || 0) >= 0.15 &&
+        restoredGradientScore >= originalGradientScore * 0.96 &&
+        restoredSpatialScore >= originalSpatialScore * 0.92 &&
+        suppressionGain < 0.04
+    );
+
+    return {
+        validated: !failedSuppression,
+        originalSpatialScore,
+        restoredSpatialScore,
+        originalGradientScore,
+        restoredGradientScore,
+        suppressionGain,
+        restoredConfidence,
+        meanAbsDelta: absDeltaSum / n
+    };
+}
+
+function finalizeDiamondVideoDetection({
+    frames,
+    candidates,
+    perCandidate,
+    frameWinners,
+    width,
+    height,
+    minConfidence,
+    alphaMapOptions
+}) {
     for (const winner of frameWinners) {
         const entry = perCandidate.get(winner.candidateId);
         if (entry) entry.votes = (entry.votes || 0) + 1;
@@ -1172,31 +1450,99 @@ export function detectDiamondVideoWatermarkFromFrames({
             return b.meanConfidence - a.meanConfidence;
         });
 
-    const best = summaries[0];
+    let best = summaries[0];
+    if (best && (best.meanConfidence < 0.45 || (best.votes / Math.max(1, frames.length)) < 0.6)) {
+        // Never allow a zero-vote secondary candidate to displace an active primary via local anchor drift.
+        const probePool = best.votes > 0
+            ? summaries.filter((entry) => entry.votes > 0).slice(0, 2)
+            : summaries.slice(0, Math.min(2, summaries.length));
+        for (const entry of probePool) {
+            // Exact Gemini catalog geometries are kept pinned unless unvalidated fallback runs below.
+            if (entry.candidate?.sourceFamily === 'gemini-catalog' && entry.votes > 0) continue;
+            const refined = refineVideoCandidateLocalAnchor({
+                frames,
+                candidate: entry.candidate,
+                width,
+                height,
+                alphaMapOptions
+            });
+            if (refined && refined.summary.meanConfidence > best.meanConfidence + 0.03) {
+                best = refined.summary;
+                summaries[0] = best;
+            }
+        }
+    }
+
+    const evaluateSummaryCandidate = (summaryEntry, voteRatioOverride = null) => {
+        const candidatePos = {
+            x: summaryEntry.candidate.x,
+            y: summaryEntry.candidate.y,
+            width: summaryEntry.candidate.size,
+            height: summaryEntry.candidate.size
+        };
+        const candidateVotes = voteRatioOverride ?? (frames.length > 0 ? summaryEntry.votes / frames.length : 0);
+        const selection = selectVideoAlphaShapeForDetection({
+            frames,
+            position: candidatePos,
+            candidate: summaryEntry.candidate,
+            best: summaryEntry,
+            voteRatio: candidateVotes,
+            frameWinners,
+            alphaMapOptions
+        });
+        const validation = validateVideoRestoration({
+            frames,
+            position: candidatePos,
+            alphaMap: selection.alphaMap,
+            alphaSeedGain: selection.alphaSeed?.seedGain ?? DEFAULT_ALPHA_SEED_GAIN,
+            baselineMeanConfidence: summaryEntry.meanConfidence,
+            baselineMeanSpatial: summaryEntry.meanSpatial
+        });
+        return { summary: summaryEntry, position: candidatePos, selection, validation };
+    };
+
+    let evaluated = evaluateSummaryCandidate(best);
+    let promotedByValidation = false;
+
+    if (!evaluated.validation.validated) {
+        const fallbackCandidates = summaries.slice(1, Math.min(8, summaries.length));
+        let bestFallback = null;
+        for (const candidateSummary of fallbackCandidates) {
+            // Skip tiny false-positive overlaps when testing restoration on alternate catalog candidates.
+            const alt = evaluateSummaryCandidate(candidateSummary, 1);
+            if (!alt.validation.validated) continue;
+            const gradDrop = alt.validation.originalGradientScore - alt.validation.restoredGradientScore;
+            const spatialDrop = alt.validation.suppressionGain;
+            if (gradDrop < 0.03 && spatialDrop < 0.05) continue;
+            const altScore = gradDrop * 0.65 + spatialDrop * 0.35 + alt.summary.meanConfidence * 0.25;
+            if (!bestFallback || altScore > bestFallback.altScore) {
+                bestFallback = { ...alt, altScore };
+            }
+        }
+        if (bestFallback) {
+            best = bestFallback.summary;
+            summaries[0] = best;
+            evaluated = bestFallback;
+            promotedByValidation = true;
+        }
+    }
+
     const trackSummaries = selectIndependentVideoWatermarkTracks(summaries, { minConfidence });
     const voteRatio = frames.length > 0 ? best.votes / frames.length : 0;
     const combinedVoteRatio = frames.length > 0
         ? Math.min(1, trackSummaries.reduce((sum, summary) => sum + summary.votes, 0) / frames.length)
         : 0;
-    const isConfident =
+    let isConfident =
         best.meanConfidence >= minConfidence &&
-        (voteRatio >= 0.6 || (trackSummaries.length > 1 && combinedVoteRatio >= 0.6));
-    const position = {
-        x: best.candidate.x,
-        y: best.candidate.y,
-        width: best.candidate.size,
-        height: best.candidate.size
-    };
-    const alphaSelection = selectVideoAlphaShapeForDetection({
-        frames,
-        position,
-        candidate: best.candidate,
-        best,
-        voteRatio,
-        frameWinners,
-        alphaMapOptions
-    });
+        (promotedByValidation || voteRatio >= 0.6 || (trackSummaries.length > 1 && combinedVoteRatio >= 0.6));
+    const position = evaluated.position;
+    const alphaSelection = evaluated.selection;
     const { alphaMap, alphaSeed } = alphaSelection;
+    const restorationValidation = evaluated.validation;
+    if (isConfident && !restorationValidation.validated) {
+        isConfident = false;
+    }
+
     const detections = [{
         watermarkKind: 'diamond',
         position,
@@ -1245,6 +1591,7 @@ export function detectDiamondVideoWatermarkFromFrames({
             minConfidence,
             alphaSeed,
             alphaShape: alphaSelection.alphaShape,
+            restorationValidation,
             best: {
                 candidateId: best.candidate.id,
                 label: best.candidate.label,
@@ -1271,6 +1618,58 @@ export function detectDiamondVideoWatermarkFromFrames({
     };
 }
 
+export function detectDiamondVideoWatermarkFromFrames({
+    frames,
+    width,
+    height,
+    candidates = resolveVideoWatermarkCandidates(width, height, { includeGeminiCatalog: true }),
+    minConfidence = DEFAULT_MIN_CONFIDENCE,
+    alphaMapOptions = {}
+}) {
+    if (!Array.isArray(frames) || frames.length === 0) {
+        throw new Error('没有可用于检测的视频帧');
+    }
+    if (!candidates.length) {
+        throw new Error(`暂不支持 ${width}x${height} 的视频水印候选`);
+    }
+
+    const perCandidate = new Map(candidates.map((candidate) => [candidate.id, {
+        candidate,
+        scores: []
+    }]));
+
+    const frameWinners = [];
+    for (const frame of frames) {
+        const scored = candidates
+            .map((candidate) => scoreCandidateOnFrame(frame.imageData, candidate, alphaMapOptions))
+            .sort((a, b) => b.confidence - a.confidence);
+
+        const winner = scored[0] || null;
+        if (winner) {
+            frameWinners.push({
+                timestamp: frame.timestamp,
+                candidateId: winner.candidate.id,
+                confidence: winner.confidence
+            });
+        }
+
+        for (const score of scored) {
+            perCandidate.get(score.candidate.id).scores.push(score);
+        }
+    }
+
+    return finalizeDiamondVideoDetection({
+        frames,
+        candidates,
+        perCandidate,
+        frameWinners,
+        width,
+        height,
+        minConfidence,
+        alphaMapOptions
+    });
+}
+
 async function maybeYieldToMainThread(yieldToMainThread) {
     if (typeof yieldToMainThread === 'function') {
         await yieldToMainThread();
@@ -1281,7 +1680,7 @@ export async function detectDiamondVideoWatermarkFromFramesAsync({
     frames,
     width,
     height,
-    candidates = resolveVideoWatermarkCandidates(width, height),
+    candidates = resolveVideoWatermarkCandidates(width, height, { includeGeminiCatalog: true }),
     minConfidence = DEFAULT_MIN_CONFIDENCE,
     alphaMapOptions = {},
     yieldToMainThread = null
@@ -1319,119 +1718,16 @@ export async function detectDiamondVideoWatermarkFromFramesAsync({
         await maybeYieldToMainThread(yieldToMainThread);
     }
 
-    for (const winner of frameWinners) {
-        const entry = perCandidate.get(winner.candidateId);
-        if (entry) entry.votes = (entry.votes || 0) + 1;
-    }
-
-    const summaries = [...perCandidate.values()]
-        .map((entry) => ({
-            candidate: entry.candidate,
-            ...summarizeCandidate(entry.scores),
-            votes: entry.votes || 0
-        }))
-        .sort((a, b) => {
-            if (b.votes !== a.votes) return b.votes - a.votes;
-            return b.meanConfidence - a.meanConfidence;
-        });
-
-    const best = summaries[0];
-    const trackSummaries = selectIndependentVideoWatermarkTracks(summaries, { minConfidence });
-    const voteRatio = frames.length > 0 ? best.votes / frames.length : 0;
-    const combinedVoteRatio = frames.length > 0
-        ? Math.min(1, trackSummaries.reduce((sum, summary) => sum + summary.votes, 0) / frames.length)
-        : 0;
-    const isConfident =
-        best.meanConfidence >= minConfidence &&
-        (voteRatio >= 0.6 || (trackSummaries.length > 1 && combinedVoteRatio >= 0.6));
-    const position = {
-        x: best.candidate.x,
-        y: best.candidate.y,
-        width: best.candidate.size,
-        height: best.candidate.size
-    };
-    const alphaSelection = selectVideoAlphaShapeForDetection({
+    return finalizeDiamondVideoDetection({
         frames,
-        position,
-        candidate: best.candidate,
-        best,
-        voteRatio,
+        candidates,
+        perCandidate,
         frameWinners,
+        width,
+        height,
+        minConfidence,
         alphaMapOptions
     });
-    const { alphaMap, alphaSeed } = alphaSelection;
-    const detections = [{
-        watermarkKind: 'diamond',
-        position,
-        alphaMap,
-        alphaSeed,
-        candidate: best.candidate,
-        meanConfidence: best.meanConfidence
-    }];
-
-    for (const summary of trackSummaries.slice(1)) {
-        const candidatePosition = {
-            x: summary.candidate.x,
-            y: summary.candidate.y,
-            width: summary.candidate.size,
-            height: summary.candidate.size
-        };
-        const candidateAlphaSelection = selectVideoAlphaShapeForDetection({
-            frames,
-            position: candidatePosition,
-            candidate: summary.candidate,
-            best: summary,
-            voteRatio: frames.length > 0 ? summary.votes / frames.length : 0,
-            frameWinners,
-            alphaMapOptions
-        });
-        detections.push({
-            watermarkKind: 'diamond',
-            position: candidatePosition,
-            alphaMap: candidateAlphaSelection.alphaMap,
-            alphaSeed: candidateAlphaSelection.alphaSeed,
-            candidate: summary.candidate,
-            meanConfidence: summary.meanConfidence
-        });
-    }
-
-    return {
-        watermarkKind: 'diamond',
-        position,
-        alphaMap,
-        alphaSeed,
-        candidate: best.candidate,
-        detections,
-        isConfident,
-        summary: {
-            frameCount: frames.length,
-            minConfidence,
-            alphaSeed,
-            alphaShape: alphaSelection.alphaShape,
-            best: {
-                candidateId: best.candidate.id,
-                label: best.candidate.label,
-                meanSpatial: best.meanSpatial,
-                meanGradient: best.meanGradient,
-                meanConfidence: best.meanConfidence,
-                maxConfidence: best.maxConfidence,
-                votes: best.votes
-            },
-            candidates: summaries.map((summary) => ({
-                candidateId: summary.candidate.id,
-                label: summary.candidate.label,
-                x: summary.candidate.x,
-                y: summary.candidate.y,
-                size: summary.candidate.size,
-                meanSpatial: summary.meanSpatial,
-                meanGradient: summary.meanGradient,
-                meanConfidence: summary.meanConfidence,
-                maxConfidence: summary.maxConfidence,
-                votes: summary.votes
-            })),
-            frameWinners
-        }
-    };
 }
 
 export function selectVideoWatermarkDetection({
@@ -1472,11 +1768,108 @@ export function selectVideoWatermarkDetection({
     return veoTextDetection;
 }
 
+function detectUniversalVideoDiamondFallback({
+    frames,
+    width,
+    height,
+    alphaMapOptions = {}
+}) {
+    if (!Array.isArray(frames) || frames.length === 0) return null;
+    const base48 = getEmbeddedAlphaMap(48);
+    const base96 = getEmbeddedAlphaMap(96);
+    const base96New = getEmbeddedAlphaMap('96-20260520');
+    if (!base48 || !base96) return null;
+    const alphaMaps = {
+        48: { data: base48, size: 48 },
+        96: { data: base96, size: 96 },
+        ...(base96New ? { '96-20260520': { data: base96New, size: 96 } } : {})
+    };
+
+    const sampleIndices = [0, Math.floor(frames.length / 2), frames.length - 1]
+        .filter((v, i, arr) => v >= 0 && v < frames.length && arr.indexOf(v) === i);
+    const votes = [];
+    for (const idx of sampleIndices) {
+        const det = detectUniversalGeminiWatermark(frames[idx].imageData, alphaMaps);
+        if (det?.detected) votes.push(det);
+    }
+    if (!votes.length) return null;
+
+    votes.sort((a, b) => b.score - a.score);
+    const best = votes[0];
+    const size = best.size;
+    const candidate = {
+        id: `universal-${best.variantKey}-${size}`,
+        label: `Universal ${size}px`,
+        x: best.x,
+        y: best.y,
+        size,
+        marginRight: Math.max(0, width - size - best.x),
+        marginBottom: Math.max(0, height - size - best.y),
+        sourceFamily: 'universal-fallback',
+        alphaProfile: best.variantKey
+    };
+    const position = { x: best.x, y: best.y, width: size, height: size };
+    const scores = frames.map((frame) => scoreCandidateOnFrame(frame.imageData, candidate, {
+        ...alphaMapOptions,
+        profile: best.variantKey
+    }));
+    const summary = summarizeCandidate(scores);
+    const frameWinners = frames.map((frame, i) => ({
+        timestamp: frame.timestamp ?? i,
+        candidateId: candidate.id,
+        confidence: scores[i]?.confidence ?? best.score
+    }));
+    const bestSummary = {
+        candidateId: candidate.id,
+        label: candidate.label,
+        meanSpatial: summary.meanSpatial,
+        meanGradient: summary.meanGradient,
+        meanConfidence: Math.max(best.score, summary.meanConfidence),
+        maxConfidence: Math.max(best.score, summary.maxConfidence),
+        votes: frames.length
+    };
+    const alphaSelection = selectVideoAlphaShapeForDetection({
+        frames,
+        position,
+        candidate,
+        best: bestSummary,
+        voteRatio: 1,
+        frameWinners,
+        alphaMapOptions: { ...alphaMapOptions, profile: best.variantKey }
+    });
+    const alphaMap = alphaSelection.alphaMap;
+    const alphaSeed = alphaSelection.alphaSeed || { seedGain: 1, mode: 'universal-fallback' };
+    return {
+        watermarkKind: 'diamond',
+        position,
+        alphaMap,
+        alphaSeed,
+        candidate,
+        detections: [{
+            watermarkKind: 'diamond',
+            position,
+            alphaMap,
+            alphaSeed,
+            candidate,
+            meanConfidence: bestSummary.meanConfidence
+        }],
+        isConfident: true,
+        summary: {
+            frameCount: frames.length,
+            alphaSeed,
+            alphaShape: alphaSelection.alphaShape || { name: best.variantKey, profile: best.variantKey },
+            best: bestSummary,
+            candidates: [{ ...summary, candidateId: candidate.id, label: candidate.label, x: best.x, y: best.y, size }],
+            frameWinners: []
+        }
+    };
+}
+
 export function detectVideoWatermarkFromFrames({
     frames,
     width,
     height,
-    candidates = resolveVideoWatermarkCandidates(width, height),
+    candidates = resolveVideoWatermarkCandidates(width, height, { includeGeminiCatalog: true }),
     minConfidence = DEFAULT_MIN_CONFIDENCE,
     alphaMapOptions = {},
     veoTextOptions = {}
@@ -1500,10 +1893,20 @@ export function detectVideoWatermarkFromFrames({
         ...veoTextOptions
     });
 
-    const selected = selectVideoWatermarkDetection({
+    let selected = selectVideoWatermarkDetection({
         diamondDetection,
         veoTextDetection
     });
+
+    if (!selected || !selected.isConfident) {
+        const universalFallback = detectUniversalVideoDiamondFallback({
+            frames,
+            width,
+            height,
+            alphaMapOptions
+        });
+        if (universalFallback) selected = universalFallback;
+    }
 
     if (!selected) {
         if (!Array.isArray(candidates) || candidates.length === 0) {
@@ -1519,7 +1922,7 @@ export async function detectVideoWatermarkFromFramesAsync({
     frames,
     width,
     height,
-    candidates = resolveVideoWatermarkCandidates(width, height),
+    candidates = resolveVideoWatermarkCandidates(width, height, { includeGeminiCatalog: true }),
     minConfidence = DEFAULT_MIN_CONFIDENCE,
     alphaMapOptions = {},
     veoTextOptions = {},
@@ -1538,18 +1941,33 @@ export async function detectVideoWatermarkFromFramesAsync({
         });
     }
 
-    const veoTextDetection = await detectVeoTextWatermarkFromFramesAsync({
-        frames,
-        width,
-        height,
-        ...veoTextOptions,
-        yieldToMainThread
-    });
+    const hasHighConfidenceDiamond =
+        Boolean(diamondDetection?.isConfident) &&
+        (diamondDetection.summary?.best?.meanConfidence ?? 0) >= 0.72;
+    const veoTextDetection = hasHighConfidenceDiamond
+        ? null
+        : await detectVeoTextWatermarkFromFramesAsync({
+            frames,
+            width,
+            height,
+            ...veoTextOptions,
+            yieldToMainThread
+        });
 
-    const selected = selectVideoWatermarkDetection({
+    let selected = selectVideoWatermarkDetection({
         diamondDetection,
         veoTextDetection
     });
+
+    if (!selected || !selected.isConfident) {
+        const universalFallback = detectUniversalVideoDiamondFallback({
+            frames,
+            width,
+            height,
+            alphaMapOptions
+        });
+        if (universalFallback) selected = universalFallback;
+    }
 
     if (!selected) {
         if (!Array.isArray(candidates) || candidates.length === 0) {
@@ -1561,4 +1979,4 @@ export async function detectVideoWatermarkFromFramesAsync({
     return selected;
 }
 
-export { getVideoAlphaMap };
+export { estimateFrameAlphaGain, getVideoAlphaMap };

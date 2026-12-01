@@ -23,13 +23,13 @@ import confetti from "canvas-confetti";
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
-      { title: "Contact Us — 24/7 Creator Support & Inquiries | Bellix.us" },
+      { title: "Contact Bellix Support" },
       {
         name: "description",
         content:
           "Have a question, a project idea, or need help with our AI tools? Contact the Bellix.us team 24/7 at bellixus062@gmail.com. We respond within hours.",
       },
-      { property: "og:title", content: "Contact Us — Bellix.us AI Studio" },
+      { property: "og:title", content: "Contact Bellix Support" },
       {
         property: "og:description",
         content:
@@ -142,25 +142,24 @@ export default function ContactPage() {
         <div className="text-center space-y-4">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-md bg-[#ffe500] border-2 border-[#0b0f0d] shadow-[3px_3px_0px_#0b0f0d] text-xs sm:text-sm font-black text-[#0b0f0d] font-mono uppercase">
             <Sparkles className="size-4 text-[#0b0f0d]" />
-            <span>24/7 Dedicated Support</span>
+            <span>Bellix support</span>
           </div>
 
           <h1 className="text-4xl sm:text-6xl lg:text-7xl font-black text-[#0b0f0d] tracking-tight leading-[1.06]">
-            Let's Create Something Amazing Together
+            Contact Bellix Support
           </h1>
 
           <p className="max-w-2xl mx-auto text-lg sm:text-2xl text-[#26302b] font-semibold leading-relaxed">
-            Have a question, a project idea, or need help with our AI tools? Drop us a message.
-            Our team is here to help you 24/7.
+            Ask a question about a Bellix tool, file format or export.
           </p>
 
           {/* 3 Trust Badges */}
           <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
             <span className="inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-[#d0f471] border-2 border-[#0b0f0d] text-xs sm:text-sm font-black text-[#0b0f0d] shadow-[3px_3px_0px_#0b0f0d]">
-              <Zap className="size-4 text-[#0b0f0d]" /> 24/7 Support
+              <Zap className="size-4 text-[#0b0f0d]" /> Tool support
             </span>
             <span className="inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-white border-2 border-[#0b0f0d] text-xs sm:text-sm font-black text-[#0b0f0d] shadow-[3px_3px_0px_#0b0f0d]">
-              <ShieldCheck className="size-4 text-[#0b0f0d]" /> 100% Privacy Guaranteed
+              <ShieldCheck className="size-4 text-[#0b0f0d]" /> Account questions
             </span>
             <span className="inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-[#a8e6cf] border-2 border-[#0b0f0d] text-xs sm:text-sm font-black text-[#0b0f0d] shadow-[3px_3px_0px_#0b0f0d]">
               <Clock className="size-4 text-[#0b0f0d]" /> Quick Response Time (&lt; 2h)
@@ -178,9 +177,7 @@ export default function ContactPage() {
               </div>
 
               <p className="text-sm text-[#26302b] font-medium leading-relaxed">
-                We empower creators, agencies, and businesses with next-generation neural image and
-                video processing. Whether you need custom API integration, volume licensing, or tool
-                assistance, we're at your service.
+                Include the tool name, browser, file type and any error message.
               </p>
 
               {/* Direct Contact Cards */}
@@ -201,42 +198,13 @@ export default function ContactPage() {
                     </a>
                   </div>
                 </div>
-
-                <div className="flex items-start gap-3.5 p-4 rounded-lg bg-[#f7f5ee] border-2 border-[#0b0f0d]">
-                  <div className="size-10 rounded-md bg-[#ffe500] border-2 border-[#0b0f0d] text-[#0b0f0d] flex items-center justify-center shrink-0 shadow-[2px_2px_0px_#0b0f0d]">
-                    <MessageSquare className="size-4" />
-                  </div>
-                  <div>
-                    <span className="text-[11px] font-black uppercase tracking-wider text-[#26302b] block font-mono">
-                      Response Guarantee
-                    </span>
-                    <span className="text-xs font-bold text-[#0b0f0d]">
-                      Under 2 Hours (24/7 Availability)
-                    </span>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-3.5 p-4 rounded-lg bg-[#f7f5ee] border-2 border-[#0b0f0d]">
-                  <div className="size-10 rounded-md bg-[#a8e6cf] border-2 border-[#0b0f0d] text-[#0b0f0d] flex items-center justify-center shrink-0 shadow-[2px_2px_0px_#0b0f0d]">
-                    <MapPin className="size-4" />
-                  </div>
-                  <div>
-                    <span className="text-[11px] font-black uppercase tracking-wider text-[#26302b] block font-mono">
-                      Headquarters
-                    </span>
-                    <span className="text-xs font-bold text-[#0b0f0d]">
-                      Digital Creator Hub • United States
-                    </span>
-                  </div>
-                </div>
               </div>
 
               {/* Trust statement */}
               <div className="p-4 rounded-lg bg-[#d0f471] border-2 border-[#0b0f0d] text-[#0b0f0d] text-xs flex items-center gap-2.5 shadow-[3px_3px_0px_#0b0f0d]">
                 <ShieldCheck className="size-5 text-[#0b0f0d] shrink-0 stroke-[2.4]" />
                 <span>
-                  <strong>Privacy First:</strong> We never share your email address or inquiries with
-                  any third parties.
+                  Keep private media and passwords out of support messages.
                 </span>
               </div>
             </div>
@@ -252,8 +220,7 @@ export default function ContactPage() {
                   </div>
                   <h3 className="text-2xl font-black text-[#0b0f0d]">Message Sent Successfully!</h3>
                   <p className="text-sm font-medium text-[#26302b] max-w-md mx-auto leading-relaxed">
-                    Thank you for contacting Bellix.us. We have received your inquiry and our team
-                    will get back to you within 24 hours.
+                    Your message was sent to Bellix support.
                   </p>
                   <button
                     type="button"

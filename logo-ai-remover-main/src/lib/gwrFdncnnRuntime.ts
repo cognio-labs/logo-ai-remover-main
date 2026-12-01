@@ -72,12 +72,12 @@ export function getAllenkFdncnnTemporalReuseConfig(runtime: { executionProvider?
   }
   const hasThreadedWasm = Boolean(
     typeof globalThis !== "undefined" &&
-      (globalThis as { crossOriginIsolated?: boolean }).crossOriginIsolated &&
-      typeof SharedArrayBuffer !== "undefined",
+    (globalThis as { crossOriginIsolated?: boolean }).crossOriginIsolated &&
+    typeof SharedArrayBuffer !== "undefined",
   );
   return {
-    maxFrames: hasThreadedWasm ? 1 : 2,
-    threshold: hasThreadedWasm ? 4.5 : 6.5,
+    maxFrames: 1,
+    threshold: hasThreadedWasm ? 0.8 : 1.0,
   };
 }
 
@@ -88,7 +88,7 @@ export function resolveDetectionAllenkFdncnnSigma(detection: {
   if (detection?.watermarkKind === "veo-text" && Number.isFinite(detection.template?.cleanup?.runtimeFdncnnSigma)) {
     return detection.template!.cleanup!.runtimeFdncnnSigma!;
   }
-  return 75;
+  return 24;
 }
 
 export function resolveDetectionAllenkFdncnnPadding(
@@ -204,6 +204,7 @@ export async function resolveVideoCleanupPlan(
   detection: {
     isConfident?: boolean;
     watermarkKind?: string;
+    candidate?: { sourceFamily?: string };
     position?: unknown;
     summary?: { best?: { meanConfidence?: number } };
     template?: { cleanup?: { runtimeFdncnnSigma?: number; allenkFdncnnPadding?: number } };
@@ -226,18 +227,32 @@ export async function resolveVideoCleanupPlan(
   ) => AllenkProfile;
 
   const preset = getAutoPreset(detection, metadata);
-  const meanConfidence = detection?.summary?.best?.meanConfidence ?? 0;
-  const useFastCleanup =
-    Boolean(detection?.isConfident) &&
-    detection?.watermarkKind !== "veo-text" &&
-    meanConfidence >= 0.75;
+  const isVeoText = detection?.watermarkKind === "veo-text";
+  const isRelocatedPreset = preset.id === "relocated-review";
+  const isConfidentDiamond =
+    !isVeoText &&
+    !isRelocatedPreset &&
+    Boolean(detection?.isConfident);
 
-  if (useFastCleanup || preset.denoiseBackend !== VIDEO_DENOISE_BACKENDS.ALLENK_FDNCNN_BROWSER_SPIKE) {
+  const edgeDenoiseStrength = isVeoText
+    ? preset.edgeDenoiseStrength
+    : isConfidentDiamond
+      ? 0.45
+      : isRelocatedPreset
+        ? 0.75
+        : 0.85;
+  const residualCleanupStrength = isVeoText
+    ? preset.residualCleanupStrength
+    : 0;
+
+  // Confident Gemini diamond marks are cleaned mathematically in ~1-2ms/frame by
+  // restoreRoiWithCollarPrecision + crisp footprint polish (keeps UI near-instant & sharp).
+  if (isConfidentDiamond) {
     return {
       presetId: preset.id,
       denoiseBackend: VIDEO_DENOISE_BACKENDS.CANVAS_FOOTPRINT_POLISH,
-      edgeDenoiseStrength: useFastCleanup ? 1 : preset.edgeDenoiseStrength ?? 1,
-      residualCleanupStrength: useFastCleanup ? 1.2 : preset.residualCleanupStrength ?? 1.2,
+      edgeDenoiseStrength,
+      residualCleanupStrength: 0,
       allowLowConfidence: Boolean(preset.allowLowConfidence),
       allenkFdncnnRuntime: null,
       allenkFdncnnSigma: undefined,
@@ -252,14 +267,27 @@ export async function resolveVideoCleanupPlan(
       executionProvider?: string;
     } | null;
     signal?.throwIfAborted();
+    if (isConfidentDiamond && allenkFdncnnRuntime?.executionProvider !== "webgpu") {
+      return {
+        presetId: preset.id,
+        denoiseBackend: VIDEO_DENOISE_BACKENDS.CANVAS_FOOTPRINT_POLISH,
+        edgeDenoiseStrength,
+        residualCleanupStrength: 0,
+        allowLowConfidence: Boolean(preset.allowLowConfidence),
+        allenkFdncnnRuntime: null,
+        allenkFdncnnSigma: undefined,
+        allenkFdncnnPadding: undefined,
+        allenkFdncnnTemporalReuse: null,
+      };
+    }
     return {
       presetId: preset.id,
       denoiseBackend: VIDEO_DENOISE_BACKENDS.ALLENK_FDNCNN_BROWSER_SPIKE,
-      edgeDenoiseStrength: preset.edgeDenoiseStrength,
-      residualCleanupStrength: preset.residualCleanupStrength,
+      edgeDenoiseStrength,
+      residualCleanupStrength,
       allowLowConfidence: Boolean(preset.allowLowConfidence),
       allenkFdncnnRuntime,
-      allenkFdncnnSigma: resolveDetectionAllenkFdncnnSigma(detection),
+      allenkFdncnnSigma: isVeoText ? resolveDetectionAllenkFdncnnSigma(detection) : 24,
       allenkFdncnnPadding: resolveDetectionAllenkFdncnnPadding(detection, runtimeProfile),
       allenkFdncnnTemporalReuse: getAllenkFdncnnTemporalReuseConfig(allenkFdncnnRuntime),
     };
@@ -269,8 +297,8 @@ export async function resolveVideoCleanupPlan(
     return {
       presetId: preset.id,
       denoiseBackend: VIDEO_DENOISE_BACKENDS.CANVAS_FOOTPRINT_POLISH,
-      edgeDenoiseStrength: 1,
-      residualCleanupStrength: 1.2,
+      edgeDenoiseStrength: 0.85,
+      residualCleanupStrength: 0.45,
       allowLowConfidence: Boolean(preset.allowLowConfidence),
       allenkFdncnnRuntime: null,
       allenkFdncnnSigma: undefined,

@@ -3,9 +3,9 @@ import SynthIDVerificationPage from "@/routes/synthid-verification";
 
 export const metadata = pageMetadata(
   "/synthid-verification",
-  "SynthID Verification Studio",
-  "Verify Google DeepMind SynthID, Imagen, and C2PA digital provenance signals in images and videos. Check official verification workflows.",
-  true,
+  "Check Media Provenance and SynthID",
+  "Inspect available provenance clues in images and videos, and find Google’s official SynthID verification workflow.",
+  false,
 );
 
 export default function Page() {

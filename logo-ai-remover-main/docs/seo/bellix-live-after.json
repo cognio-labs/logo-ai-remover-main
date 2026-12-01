@@ -1,0 +1,4105 @@
+{
+  "date": "2026-11-30T07:30:59.727Z",
+  "base": "https://www.bellix.us",
+  "notes": "Raw complete HTTP HTML; first network chunk is transport-dependent, not a guaranteed React shell boundary. Browser DOM and field metrics require separate measurement.",
+  "rows": [
+    {
+      "path": "/",
+      "status": 200,
+      "finalStatus": 200,
+      "hops": [],
+      "destination": "https://www.bellix.us/",
+      "fetchMs": 271,
+      "bytes": 45543,
+      "title": "Online Image &amp; Video Editing Tools | Bellix",
+      "description": "Remove image backgrounds and clean visible marks from supported images, videos, and PDFs with Bellix. Choose a tool and review your result.",
+      "robots": "index, follow",
+      "robotsHeader": null,
+      "cacheControl": "public, max-age=0, must-revalidate",
+      "canonical": "https://www.bellix.us",
+      "headings": [
+        {
+          "level": "h1",
+          "text": "Remove Image Backgrounds and Clean Supported Watermarks"
+        },
+        {
+          "level": "h2",
+          "text": "Preview before you export"
+        },
+        {
+          "level": "h2",
+          "text": "Choose your editing tool"
+        },
+        {
+          "level": "h3",
+          "text": "Remove an image background"
+        },
+        {
+          "level": "h3",
+          "text": "Clean a visible image mark"
+        },
+        {
+          "level": "h3",
+          "text": "Clean a visible video mark"
+        },
+        {
+          "level": "h2",
+          "text": "Make something worth a second look."
+        },
+        {
+          "level": "h2",
+          "text": "Choose an editing tool"
+        },
+        {
+          "level": "h4",
+          "text": "Editing Tools"
+        },
+        {
+          "level": "h4",
+          "text": "Support"
+        }
+      ],
+      "firstChunkHasH1": true,
+      "completeHasH1": true,
+      "links": [
+        "/",
+        "/image",
+        "/video",
+        "/background-remover",
+        "/contact",
+        "/history",
+        "/#tools",
+        "/tools",
+        "mailto:bellixus062@gmail.com",
+        "/privacy-policy"
+      ],
+      "structuredData": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Organization",
+              "@id": "https://www.bellix.us/#organization",
+              "name": "Bellix",
+              "url": "https://www.bellix.us/"
+            },
+            {
+              "@type": "WebSite",
+              "@id": "https://www.bellix.us/#website",
+              "name": "Bellix",
+              "url": "https://www.bellix.us/",
+              "publisher": {
+                "@id": "https://www.bellix.us/#organization"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/watch/product-photo-cutout",
+      "status": 200,
+      "finalStatus": 200,
+      "hops": [],
+      "destination": "https://www.bellix.us/watch/product-photo-cutout",
+      "fetchMs": 569,
+      "bytes": 41961,
+      "title": "Product Photo Background Removal Demo | Bellix",
+      "description": "Watch Bellix remove the background from a product photo, preview the cutout, and request a transparent PNG export.",
+      "robots": "index, follow",
+      "robotsHeader": null,
+      "cacheControl": "public, max-age=0, must-revalidate",
+      "canonical": "https://www.bellix.us/watch/product-photo-cutout",
+      "headings": [
+        {
+          "level": "h1",
+          "text": "Product Photo Background Removal Demo"
+        },
+        {
+          "level": "h2",
+          "text": "What the demo shows"
+        },
+        {
+          "level": "h2",
+          "text": "Choose an editing tool"
+        },
+        {
+          "level": "h4",
+          "text": "Editing Tools"
+        },
+        {
+          "level": "h4",
+          "text": "Support"
+        }
+      ],
+      "firstChunkHasH1": true,
+      "completeHasH1": true,
+      "links": [
+        "/",
+        "/image",
+        "/video",
+        "/background-remover",
+        "/contact",
+        "/history",
+        "/examples/background-removal/product-photo-cutout-demo.mp4",
+        "/background-remover#cutout-examples",
+        "mailto:bellixus062@gmail.com",
+        "/privacy-policy"
+      ],
+      "structuredData": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Organization",
+              "@id": "https://www.bellix.us/#organization",
+              "name": "Bellix",
+              "url": "https://www.bellix.us/"
+            },
+            {
+              "@type": "WebSite",
+              "@id": "https://www.bellix.us/#website",
+              "name": "Bellix",
+              "url": "https://www.bellix.us/",
+              "publisher": {
+                "@id": "https://www.bellix.us/#organization"
+              }
+            }
+          ]
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "VideoObject",
+          "name": "Product Photo Background Removal Demo",
+          "description": "Watch Bellix remove the background from a product photo, preview the cutout, and request a transparent PNG export.",
+          "thumbnailUrl": "https://www.bellix.us/examples/background-removal/product-photo-cutout-demo-poster.jpg",
+          "uploadDate": "2026-11-30",
+          "duration": "PT14.4S",
+          "contentUrl": "https://www.bellix.us/examples/background-removal/product-photo-cutout-demo.mp4",
+          "inLanguage": "en"
+        }
+      ]
+    },
+    {
+      "path": "/video",
+      "status": 200,
+      "finalStatus": 200,
+      "hops": [],
+      "destination": "https://www.bellix.us/video",
+      "fetchMs": 581,
+      "bytes": 146410,
+      "title": "Gemini &amp; Veo Video Watermark Remover | Bellix",
+      "description": "Clean supported visible marks from your own Gemini or Veo video. Compare the original and the edited clip, then export an MP4.",
+      "robots": "index, follow",
+      "robotsHeader": null,
+      "cacheControl": "public, max-age=0, must-revalidate",
+      "canonical": "https://www.bellix.us/video",
+      "headings": [
+        {
+          "level": "h1",
+          "text": "Remove Gemini and Veo Video Watermarks"
+        },
+        {
+          "level": "h3",
+          "text": "Drop a Gemini or Veo video"
+        },
+        {
+          "level": "h2",
+          "text": "Clean your Gemini or Veo video in 3 simple steps"
+        },
+        {
+          "level": "h3",
+          "text": "Add your video"
+        },
+        {
+          "level": "h3",
+          "text": "Pick the file from your device"
+        },
+        {
+          "level": "h3",
+          "text": "Wait a moment, then download"
+        },
+        {
+          "level": "h2",
+          "text": "Remove the visible mark while keeping the full frame and smooth motion"
+        },
+        {
+          "level": "h3",
+          "text": "Restore the marked area frame by frame"
+        },
+        {
+          "level": "h3",
+          "text": "Full-length video processing"
+        },
+        {
+          "level": "h3",
+          "text": "Dedicated video worker"
+        },
+        {
+          "level": "h3",
+          "text": "Full-frame aware cleanup"
+        },
+        {
+          "level": "h2",
+          "text": "Remove a Gemini video watermark in 3 steps"
+        },
+        {
+          "level": "h3",
+          "text": "Upload your clip"
+        },
+        {
+          "level": "h3",
+          "text": "Mark and clean the logo"
+        },
+        {
+          "level": "h3",
+          "text": "Download the result"
+        },
+        {
+          "level": "h2",
+          "text": "Questions before you start"
+        },
+        {
+          "level": "h2",
+          "text": "Discover Inspirations"
+        },
+        {
+          "level": "h4",
+          "text": "Cool Puppy Sunglasses"
+        },
+        {
+          "level": "h4",
+          "text": "Astronaut in Floral Cave"
+        },
+        {
+          "level": "h4",
+          "text": "Baseball Batter Motion"
+        },
+        {
+          "level": "h4",
+          "text": "Cyberpunk VR Visor"
+        },
+        {
+          "level": "h4",
+          "text": "Pastel Flower Portrait"
+        },
+        {
+          "level": "h4",
+          "text": "Pop Art Mouth Logo"
+        },
+        {
+          "level": "h4",
+          "text": "Neon Studio Headphones"
+        },
+        {
+          "level": "h4",
+          "text": "Classic B&amp;W Editorial"
+        },
+        {
+          "level": "h4",
+          "text": "Futuristic Sports Car"
+        },
+        {
+          "level": "h4",
+          "text": "Glassmorphism UI Concept"
+        },
+        {
+          "level": "h4",
+          "text": "Architectural Villa Sunset"
+        },
+        {
+          "level": "h4",
+          "text": "Anime City Sunset"
+        },
+        {
+          "level": "h4",
+          "text": "Liquid Splash Cosmetics"
+        },
+        {
+          "level": "h4",
+          "text": "Fantasy Dragon Castle"
+        },
+        {
+          "level": "h4",
+          "text": "Vibrant Typography Poster"
+        },
+        {
+          "level": "h4",
+          "text": "Vintage Cinema Color Grading"
+        },
+        {
+          "level": "h4",
+          "text": "Isometric Smart Home"
+        },
+        {
+          "level": "h4",
+          "text": "Geometric Brand Identity"
+        },
+        {
+          "level": "h4",
+          "text": "Cybernetic Android Robot"
+        },
+        {
+          "level": "h4",
+          "text": "Bioluminescent Jellyfish"
+        },
+        {
+          "level": "h4",
+          "text": "Claymation Retro Drive"
+        },
+        {
+          "level": "h2",
+          "text": "Supported files and requirements"
+        },
+        {
+          "level": "h2",
+          "text": "How to use this tool"
+        },
+        {
+          "level": "h2",
+          "text": "When to use it"
+        },
+        {
+          "level": "h2",
+          "text": "What to check before downloading"
+        },
+        {
+          "level": "h2",
+          "text": "Common questions"
+        },
+        {
+          "level": "h3",
+          "text": "Will every file produce a usable result?"
+        },
+        {
+          "level": "h3",
+          "text": "What does it cost?"
+        },
+        {
+          "level": "h3",
+          "text": "How is my file handled?"
+        },
+        {
+          "level": "h2",
+          "text": "Related tools"
+        },
+        {
+          "level": "h2",
+          "text": "Choose an editing tool"
+        },
+        {
+          "level": "h4",
+          "text": "Editing Tools"
+        },
+        {
+          "level": "h4",
+          "text": "Support"
+        }
+      ],
+      "firstChunkHasH1": true,
+      "completeHasH1": true,
+      "links": [
+        "/",
+        "/image",
+        "/video",
+        "/background-remover",
+        "/contact",
+        "/history",
+        "#how-it-works",
+        "/synthid-verification",
+        "/tools",
+        "/pricing",
+        "/pdf-watermark-remover",
+        "mailto:bellixus062@gmail.com",
+        "/privacy-policy"
+      ],
+      "structuredData": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Organization",
+              "@id": "https://www.bellix.us/#organization",
+              "name": "Bellix",
+              "url": "https://www.bellix.us/"
+            },
+            {
+              "@type": "WebSite",
+              "@id": "https://www.bellix.us/#website",
+              "name": "Bellix",
+              "url": "https://www.bellix.us/",
+              "publisher": {
+                "@id": "https://www.bellix.us/#organization"
+              }
+            }
+          ]
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "HowTo",
+          "name": "How to clean a visible Gemini or Veo video corner sparkle with Bellix",
+          "step": [
+            {
+              "@type": "HowToStep",
+              "position": 1,
+              "name": "Add your video",
+              "text": "Drop your original Gemini or Veo video into the upload box, or paste it from your clipboard. MP4, MOV, WebM and MKV are supported, up to 500 MB."
+            },
+            {
+              "@type": "HowToStep",
+              "position": 2,
+              "name": "Pick the file from your device",
+              "text": "Click Browse Video. Your computer's file window opens. Browse your folders, select the video and press Open. Processing starts automatically after you choose it."
+            },
+            {
+              "@type": "HowToStep",
+              "position": 3,
+              "name": "Wait a moment, then download",
+              "text": "A progress bar shows how far processing has reached. When it is done, compare before and after and download your cleaned MP4. If the detector misses the mark, use Manual position to draw a small box around it and try again."
+            }
+          ]
+        },
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "WebApplication",
+              "name": "Gemini and Veo video cleanup",
+              "url": "https://www.bellix.us/video",
+              "applicationCategory": "MultimediaApplication",
+              "operatingSystem": "Web browser",
+              "description": "Start with MP4, MOV, WebM or MKV up to 500 MB. Codec support depends on your browser or the video worker. The output is a re-encoded MP4."
+            },
+            {
+              "@type": "BreadcrumbList",
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "Home",
+                  "item": "https://www.bellix.us/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": "Tools",
+                  "item": "https://www.bellix.us/tools"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 3,
+                  "name": "Gemini and Veo video cleanup",
+                  "item": "https://www.bellix.us/video"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/tools",
+      "status": 200,
+      "finalStatus": 200,
+      "hops": [],
+      "destination": "https://www.bellix.us/tools",
+      "fetchMs": 531,
+      "bytes": 38635,
+      "title": "Online Image &amp; Video Tools | Bellix",
+      "description": "Choose a tool to remove a photo background, clean a supported mark from an image or video, or edit a PDF.",
+      "robots": "index, follow",
+      "robotsHeader": null,
+      "cacheControl": "public, max-age=0, must-revalidate",
+      "canonical": "https://www.bellix.us/tools",
+      "headings": [
+        {
+          "level": "h1",
+          "text": "Image, Video and PDF Editing Tools"
+        },
+        {
+          "level": "h2",
+          "text": "Image Watermark Cleaner"
+        },
+        {
+          "level": "h2",
+          "text": "Video Watermark Cleaner"
+        },
+        {
+          "level": "h2",
+          "text": "Image Background Remover"
+        },
+        {
+          "level": "h2",
+          "text": "PDF Watermark Cleanup"
+        },
+        {
+          "level": "h2",
+          "text": "Choose an editing tool"
+        },
+        {
+          "level": "h4",
+          "text": "Editing Tools"
+        },
+        {
+          "level": "h4",
+          "text": "Support"
+        }
+      ],
+      "firstChunkHasH1": true,
+      "completeHasH1": true,
+      "links": [
+        "/",
+        "/image",
+        "/video",
+        "/background-remover",
+        "/contact",
+        "/history",
+        "/pdf-watermark-remover",
+        "mailto:bellixus062@gmail.com",
+        "/privacy-policy"
+      ],
+      "structuredData": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Organization",
+              "@id": "https://www.bellix.us/#organization",
+              "name": "Bellix",
+              "url": "https://www.bellix.us/"
+            },
+            {
+              "@type": "WebSite",
+              "@id": "https://www.bellix.us/#website",
+              "name": "Bellix",
+              "url": "https://www.bellix.us/",
+              "publisher": {
+                "@id": "https://www.bellix.us/#organization"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/terms-and-conditions",
+      "status": 200,
+      "finalStatus": 200,
+      "hops": [],
+      "destination": "https://www.bellix.us/terms-and-conditions",
+      "fetchMs": 473,
+      "bytes": 38670,
+      "title": "Bellix Editing Tools",
+      "description": "Explore Bellix tools for image background removal and visible mark cleanup for supported images, videos, and PDFs.",
+      "robots": "noindex, nofollow",
+      "robotsHeader": null,
+      "cacheControl": "public, max-age=0, must-revalidate",
+      "headings": [
+        {
+          "level": "h1",
+          "text": "Terms and conditions"
+        },
+        {
+          "level": "h2",
+          "text": "Required before publication"
+        },
+        {
+          "level": "h2",
+          "text": "Choose an editing tool"
+        },
+        {
+          "level": "h4",
+          "text": "Editing Tools"
+        },
+        {
+          "level": "h4",
+          "text": "Support"
+        }
+      ],
+      "firstChunkHasH1": true,
+      "completeHasH1": true,
+      "links": [
+        "/",
+        "/image",
+        "/video",
+        "/background-remover",
+        "/contact",
+        "/history",
+        "mailto:bellixus062@gmail.com",
+        "/privacy-policy"
+      ],
+      "structuredData": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Organization",
+              "@id": "https://www.bellix.us/#organization",
+              "name": "Bellix",
+              "url": "https://www.bellix.us/"
+            },
+            {
+              "@type": "WebSite",
+              "@id": "https://www.bellix.us/#website",
+              "name": "Bellix",
+              "url": "https://www.bellix.us/",
+              "publisher": {
+                "@id": "https://www.bellix.us/#organization"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/synthid-verification",
+      "status": 200,
+      "finalStatus": 200,
+      "hops": [],
+      "destination": "https://www.bellix.us/synthid-verification",
+      "fetchMs": 674,
+      "bytes": 42255,
+      "title": "Check Media Provenance and SynthID | Bellix",
+      "description": "Inspect available provenance clues in images and videos, and find Google’s official SynthID verification workflow.",
+      "robots": "noindex, nofollow",
+      "robotsHeader": null,
+      "cacheControl": "public, max-age=0, must-revalidate",
+      "canonical": "https://www.bellix.us/synthid-verification",
+      "headings": [
+        {
+          "level": "h1",
+          "text": "SynthID Verification Studio"
+        },
+        {
+          "level": "h3",
+          "text": "Drop your image or video to verify"
+        },
+        {
+          "level": "h2",
+          "text": "Choose an editing tool"
+        },
+        {
+          "level": "h4",
+          "text": "Editing Tools"
+        },
+        {
+          "level": "h4",
+          "text": "Support"
+        }
+      ],
+      "firstChunkHasH1": true,
+      "completeHasH1": true,
+      "links": [
+        "/",
+        "/image",
+        "/video",
+        "/background-remover",
+        "/contact",
+        "/history",
+        "mailto:bellixus062@gmail.com",
+        "/privacy-policy"
+      ],
+      "structuredData": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Organization",
+              "@id": "https://www.bellix.us/#organization",
+              "name": "Bellix",
+              "url": "https://www.bellix.us/"
+            },
+            {
+              "@type": "WebSite",
+              "@id": "https://www.bellix.us/#website",
+              "name": "Bellix",
+              "url": "https://www.bellix.us/",
+              "publisher": {
+                "@id": "https://www.bellix.us/#organization"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/refund-policy",
+      "status": 200,
+      "finalStatus": 200,
+      "hops": [],
+      "destination": "https://www.bellix.us/refund-policy",
+      "fetchMs": 481,
+      "bytes": 38668,
+      "title": "Bellix Editing Tools",
+      "description": "Explore Bellix tools for image background removal and visible mark cleanup for supported images, videos, and PDFs.",
+      "robots": "noindex, nofollow",
+      "robotsHeader": null,
+      "cacheControl": "public, max-age=0, must-revalidate",
+      "headings": [
+        {
+          "level": "h1",
+          "text": "Refund policy"
+        },
+        {
+          "level": "h2",
+          "text": "Required before publication"
+        },
+        {
+          "level": "h2",
+          "text": "Choose an editing tool"
+        },
+        {
+          "level": "h4",
+          "text": "Editing Tools"
+        },
+        {
+          "level": "h4",
+          "text": "Support"
+        }
+      ],
+      "firstChunkHasH1": true,
+      "completeHasH1": true,
+      "links": [
+        "/",
+        "/image",
+        "/video",
+        "/background-remover",
+        "/contact",
+        "/history",
+        "mailto:bellixus062@gmail.com",
+        "/privacy-policy"
+      ],
+      "structuredData": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Organization",
+              "@id": "https://www.bellix.us/#organization",
+              "name": "Bellix",
+              "url": "https://www.bellix.us/"
+            },
+            {
+              "@type": "WebSite",
+              "@id": "https://www.bellix.us/#website",
+              "name": "Bellix",
+              "url": "https://www.bellix.us/",
+              "publisher": {
+                "@id": "https://www.bellix.us/#organization"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/privacy-policy",
+      "status": 200,
+      "finalStatus": 200,
+      "hops": [],
+      "destination": "https://www.bellix.us/privacy-policy",
+      "fetchMs": 519,
+      "bytes": 38693,
+      "title": "Bellix Editing Tools",
+      "description": "Explore Bellix tools for image background removal and visible mark cleanup for supported images, videos, and PDFs.",
+      "robots": "noindex, nofollow",
+      "robotsHeader": null,
+      "cacheControl": "public, max-age=0, must-revalidate",
+      "headings": [
+        {
+          "level": "h1",
+          "text": "Privacy policy"
+        },
+        {
+          "level": "h2",
+          "text": "Required before publication"
+        },
+        {
+          "level": "h2",
+          "text": "Choose an editing tool"
+        },
+        {
+          "level": "h4",
+          "text": "Editing Tools"
+        },
+        {
+          "level": "h4",
+          "text": "Support"
+        }
+      ],
+      "firstChunkHasH1": true,
+      "completeHasH1": true,
+      "links": [
+        "/",
+        "/image",
+        "/video",
+        "/background-remover",
+        "/contact",
+        "/history",
+        "mailto:bellixus062@gmail.com",
+        "/privacy-policy"
+      ],
+      "structuredData": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Organization",
+              "@id": "https://www.bellix.us/#organization",
+              "name": "Bellix",
+              "url": "https://www.bellix.us/"
+            },
+            {
+              "@type": "WebSite",
+              "@id": "https://www.bellix.us/#website",
+              "name": "Bellix",
+              "url": "https://www.bellix.us/",
+              "publisher": {
+                "@id": "https://www.bellix.us/#organization"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/pricing",
+      "status": 200,
+      "finalStatus": 200,
+      "hops": [],
+      "destination": "https://www.bellix.us/pricing",
+      "fetchMs": 474,
+      "bytes": 37399,
+      "title": "Plans and Tool Credits | Bellix",
+      "description": "Review Bellix published plans, separate tool allowances, limits and manual renewal terms.",
+      "robots": "index, follow",
+      "robotsHeader": null,
+      "cacheControl": "public, max-age=0, must-revalidate",
+      "canonical": "https://www.bellix.us/pricing",
+      "headings": [
+        {
+          "level": "h1",
+          "text": "Bellix plans and credits"
+        },
+        {
+          "level": "h2",
+          "text": "Choose an editing tool"
+        },
+        {
+          "level": "h4",
+          "text": "Editing Tools"
+        },
+        {
+          "level": "h4",
+          "text": "Support"
+        }
+      ],
+      "firstChunkHasH1": true,
+      "completeHasH1": true,
+      "links": [
+        "/",
+        "/image",
+        "/video",
+        "/background-remover",
+        "/contact",
+        "/history",
+        "mailto:bellixus062@gmail.com",
+        "/privacy-policy"
+      ],
+      "structuredData": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Organization",
+              "@id": "https://www.bellix.us/#organization",
+              "name": "Bellix",
+              "url": "https://www.bellix.us/"
+            },
+            {
+              "@type": "WebSite",
+              "@id": "https://www.bellix.us/#website",
+              "name": "Bellix",
+              "url": "https://www.bellix.us/",
+              "publisher": {
+                "@id": "https://www.bellix.us/#organization"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/pdf-watermark-remover",
+      "status": 200,
+      "finalStatus": 200,
+      "hops": [],
+      "destination": "https://www.bellix.us/pdf-watermark-remover",
+      "fetchMs": 506,
+      "bytes": 54077,
+      "title": "PDF Watermark Cleanup | Bellix",
+      "description": "Try PDF watermark cleanup for documents you own or may edit. Review each output page; results depend on how the watermark is stored.",
+      "robots": "index, follow",
+      "robotsHeader": null,
+      "cacheControl": "public, max-age=0, must-revalidate",
+      "canonical": "https://www.bellix.us/pdf-watermark-remover",
+      "headings": [
+        {
+          "level": "h1",
+          "text": "A clean PDF, without rebuilding the page."
+        },
+        {
+          "level": "h2",
+          "text": "Supported files and requirements"
+        },
+        {
+          "level": "h2",
+          "text": "How to use this tool"
+        },
+        {
+          "level": "h2",
+          "text": "When to use it"
+        },
+        {
+          "level": "h2",
+          "text": "What to check before downloading"
+        },
+        {
+          "level": "h2",
+          "text": "Common questions"
+        },
+        {
+          "level": "h3",
+          "text": "Will every file produce a usable result?"
+        },
+        {
+          "level": "h3",
+          "text": "What does it cost?"
+        },
+        {
+          "level": "h3",
+          "text": "How is my file handled?"
+        },
+        {
+          "level": "h2",
+          "text": "Related tools"
+        },
+        {
+          "level": "h2",
+          "text": "Choose an editing tool"
+        },
+        {
+          "level": "h4",
+          "text": "Editing Tools"
+        },
+        {
+          "level": "h4",
+          "text": "Support"
+        }
+      ],
+      "firstChunkHasH1": true,
+      "completeHasH1": true,
+      "links": [
+        "/",
+        "/image",
+        "/video",
+        "/background-remover",
+        "/contact",
+        "/history",
+        "/tools",
+        "/pricing",
+        "mailto:bellixus062@gmail.com",
+        "/privacy-policy"
+      ],
+      "structuredData": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Organization",
+              "@id": "https://www.bellix.us/#organization",
+              "name": "Bellix",
+              "url": "https://www.bellix.us/"
+            },
+            {
+              "@type": "WebSite",
+              "@id": "https://www.bellix.us/#website",
+              "name": "Bellix",
+              "url": "https://www.bellix.us/",
+              "publisher": {
+                "@id": "https://www.bellix.us/#organization"
+              }
+            }
+          ]
+        },
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "WebApplication",
+              "name": "PDF watermark cleanup",
+              "url": "https://www.bellix.us/pdf-watermark-remover",
+              "applicationCategory": "MultimediaApplication",
+              "operatingSystem": "Web browser",
+              "description": "The document studio limits PDFs to 50 MB and 25 pages. PDF processing requires the document service to be available."
+            },
+            {
+              "@type": "BreadcrumbList",
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "Home",
+                  "item": "https://www.bellix.us/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": "Tools",
+                  "item": "https://www.bellix.us/tools"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 3,
+                  "name": "PDF watermark cleanup",
+                  "item": "https://www.bellix.us/pdf-watermark-remover"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/payment/status",
+      "status": 200,
+      "finalStatus": 200,
+      "hops": [],
+      "destination": "https://www.bellix.us/payment/status",
+      "fetchMs": 587,
+      "bytes": 37259,
+      "title": "Payment status | Bellix",
+      "description": "Explore Bellix tools for image background removal and visible mark cleanup for supported images, videos, and PDFs.",
+      "robots": "noindex, nofollow",
+      "robotsHeader": "noindex, nofollow",
+      "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate",
+      "headings": [
+        {
+          "level": "h1",
+          "text": "Payment status"
+        },
+        {
+          "level": "h2",
+          "text": "Choose an editing tool"
+        },
+        {
+          "level": "h4",
+          "text": "Editing Tools"
+        },
+        {
+          "level": "h4",
+          "text": "Support"
+        }
+      ],
+      "firstChunkHasH1": true,
+      "completeHasH1": true,
+      "links": [
+        "/",
+        "/image",
+        "/video",
+        "/background-remover",
+        "/contact",
+        "/history",
+        "/account/billing",
+        "mailto:bellixus062@gmail.com",
+        "/privacy-policy"
+      ],
+      "structuredData": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Organization",
+              "@id": "https://www.bellix.us/#organization",
+              "name": "Bellix",
+              "url": "https://www.bellix.us/"
+            },
+            {
+              "@type": "WebSite",
+              "@id": "https://www.bellix.us/#website",
+              "name": "Bellix",
+              "url": "https://www.bellix.us/",
+              "publisher": {
+                "@id": "https://www.bellix.us/#organization"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/image",
+      "status": 200,
+      "finalStatus": 200,
+      "hops": [],
+      "destination": "https://www.bellix.us/image",
+      "fetchMs": 41,
+      "bytes": 111128,
+      "title": "Gemini Image Watermark Remover | Bellix",
+      "description": "Remove a supported visible Gemini sparkle from your own image. Preview the edited corner and export a PNG or JPEG.",
+      "robots": "index, follow",
+      "robotsHeader": null,
+      "cacheControl": "public, max-age=0, must-revalidate",
+      "canonical": "https://www.bellix.us/image",
+      "headings": [
+        {
+          "level": "h1",
+          "text": "Remove the Gemini Image Watermark"
+        },
+        {
+          "level": "h3",
+          "text": "Drop Gemini images here"
+        },
+        {
+          "level": "h2",
+          "text": "Remove the Gemini sparkle in 3 simple steps"
+        },
+        {
+          "level": "h3",
+          "text": "Add your image"
+        },
+        {
+          "level": "h3",
+          "text": "Pick the file from your device"
+        },
+        {
+          "level": "h3",
+          "text": "Aim the box, process, download"
+        },
+        {
+          "level": "h2",
+          "text": "Before and after, frame by frame."
+        },
+        {
+          "level": "h3",
+          "text": "Alpine Lake Reflection"
+        },
+        {
+          "level": "h3",
+          "text": "Editorial Studio Portrait"
+        },
+        {
+          "level": "h3",
+          "text": "Liquid Emerald Caustic"
+        },
+        {
+          "level": "h3",
+          "text": "Architectural Twilight Villa"
+        },
+        {
+          "level": "h3",
+          "text": "Astronaut Floral Cavern"
+        },
+        {
+          "level": "h3",
+          "text": "Cyberpunk Neon Rain"
+        },
+        {
+          "level": "h3",
+          "text": "Desert Dune Crest"
+        },
+        {
+          "level": "h3",
+          "text": "Pacific Ocean Swells"
+        },
+        {
+          "level": "h2",
+          "text": "Three moves, no account."
+        },
+        {
+          "level": "h3",
+          "text": "Add your images"
+        },
+        {
+          "level": "h3",
+          "text": "Aim the box"
+        },
+        {
+          "level": "h3",
+          "text": "Save the clean copy"
+        },
+        {
+          "level": "h2",
+          "text": "What stays on your side."
+        },
+        {
+          "level": "h3",
+          "text": "Nothing is uploaded"
+        },
+        {
+          "level": "h3",
+          "text": "Same pixels out"
+        },
+        {
+          "level": "h3",
+          "text": "No account, no stamp"
+        },
+        {
+          "level": "h3",
+          "text": "Clear about limits"
+        },
+        {
+          "level": "h4",
+          "text": "Use it on images you created or have the legal right to edit."
+        },
+        {
+          "level": "h2",
+          "text": "Questions people ask first."
+        },
+        {
+          "level": "h2",
+          "text": "Got an image with the corner mark?"
+        },
+        {
+          "level": "h2",
+          "text": "Supported files and requirements"
+        },
+        {
+          "level": "h2",
+          "text": "How to use this tool"
+        },
+        {
+          "level": "h2",
+          "text": "When to use it"
+        },
+        {
+          "level": "h2",
+          "text": "What to check before downloading"
+        },
+        {
+          "level": "h2",
+          "text": "Common questions"
+        },
+        {
+          "level": "h3",
+          "text": "Will every file produce a usable result?"
+        },
+        {
+          "level": "h3",
+          "text": "What does it cost?"
+        },
+        {
+          "level": "h3",
+          "text": "How is my file handled?"
+        },
+        {
+          "level": "h2",
+          "text": "Related tools"
+        },
+        {
+          "level": "h2",
+          "text": "Choose an editing tool"
+        },
+        {
+          "level": "h4",
+          "text": "Editing Tools"
+        },
+        {
+          "level": "h4",
+          "text": "Support"
+        }
+      ],
+      "firstChunkHasH1": false,
+      "completeHasH1": true,
+      "links": [
+        "/",
+        "/image",
+        "/video",
+        "/background-remover",
+        "/contact",
+        "/history",
+        "#how-it-works",
+        "/synthid-verification",
+        "/tools",
+        "/pricing",
+        "/pdf-watermark-remover",
+        "mailto:bellixus062@gmail.com",
+        "/privacy-policy"
+      ],
+      "structuredData": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Organization",
+              "@id": "https://www.bellix.us/#organization",
+              "name": "Bellix",
+              "url": "https://www.bellix.us/"
+            },
+            {
+              "@type": "WebSite",
+              "@id": "https://www.bellix.us/#website",
+              "name": "Bellix",
+              "url": "https://www.bellix.us/",
+              "publisher": {
+                "@id": "https://www.bellix.us/#organization"
+              }
+            }
+          ]
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "HowTo",
+          "name": "How to clean a visible Gemini corner sparkle with Bellix",
+          "step": [
+            {
+              "@type": "HowToStep",
+              "position": 1,
+              "name": "Add your image",
+              "text": "Drop your Gemini image into the upload box, or paste it straight from your clipboard with Ctrl+V (Cmd+V on Mac). PNG, JPG and WebP are supported, and you can add several images to process in a batch."
+            },
+            {
+              "@type": "HowToStep",
+              "position": 2,
+              "name": "Pick the file from your device",
+              "text": "Click Choose image. Your computer's file window opens. Browse your folders, select the picture and press Open. It appears in the preview right away."
+            },
+            {
+              "@type": "HowToStep",
+              "position": 3,
+              "name": "Aim the box, process, download",
+              "text": "Place the box over the visible corner sparkle, then press Remove Watermark. Your copy keeps the same pixel dimensions. Compare before and after, then download it."
+            }
+          ]
+        },
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "WebApplication",
+              "name": "Gemini image watermark cleanup",
+              "url": "https://www.bellix.us/image",
+              "applicationCategory": "MultimediaApplication",
+              "operatingSystem": "Web browser",
+              "description": "Use an original PNG, JPEG or WebP up to 25 MB. Review the result before exporting PNG or JPEG."
+            },
+            {
+              "@type": "BreadcrumbList",
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "Home",
+                  "item": "https://www.bellix.us/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": "Tools",
+                  "item": "https://www.bellix.us/tools"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 3,
+                  "name": "Gemini image watermark cleanup",
+                  "item": "https://www.bellix.us/image"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/how-it-works",
+      "status": 200,
+      "finalStatus": 200,
+      "hops": [],
+      "destination": "https://www.bellix.us/how-it-works",
+      "fetchMs": 523,
+      "bytes": 38963,
+      "title": "How to Use Bellix Tools",
+      "description": "Choose a Bellix tool, select a supported file, review the processed result, and export. Learn about limitations before editing your media.",
+      "robots": "index, follow",
+      "robotsHeader": null,
+      "cacheControl": "public, max-age=0, must-revalidate",
+      "canonical": "https://www.bellix.us/how-it-works",
+      "headings": [
+        {
+          "level": "h1",
+          "text": "How to Use Bellix Editing Tools"
+        },
+        {
+          "level": "h2",
+          "text": "1. Choose the tool and file"
+        },
+        {
+          "level": "h2",
+          "text": "2. Process and inspect"
+        },
+        {
+          "level": "h2",
+          "text": "3. Export the version you need"
+        },
+        {
+          "level": "h2",
+          "text": "Choose an editing tool"
+        },
+        {
+          "level": "h4",
+          "text": "Editing Tools"
+        },
+        {
+          "level": "h4",
+          "text": "Support"
+        }
+      ],
+      "firstChunkHasH1": true,
+      "completeHasH1": true,
+      "links": [
+        "/",
+        "/image",
+        "/video",
+        "/background-remover",
+        "/contact",
+        "/history",
+        "/tools",
+        "/faq",
+        "/pricing",
+        "mailto:bellixus062@gmail.com",
+        "/privacy-policy"
+      ],
+      "structuredData": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Organization",
+              "@id": "https://www.bellix.us/#organization",
+              "name": "Bellix",
+              "url": "https://www.bellix.us/"
+            },
+            {
+              "@type": "WebSite",
+              "@id": "https://www.bellix.us/#website",
+              "name": "Bellix",
+              "url": "https://www.bellix.us/",
+              "publisher": {
+                "@id": "https://www.bellix.us/#organization"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/history",
+      "status": 200,
+      "finalStatus": 200,
+      "hops": [],
+      "destination": "https://www.bellix.us/history",
+      "fetchMs": 257,
+      "bytes": 42540,
+      "title": "Private Project History | Bellix",
+      "description": "Review your Bellix editing history in this browser tab.",
+      "robots": "noindex, nofollow",
+      "robotsHeader": "noindex, nofollow",
+      "cacheControl": "private, no-store",
+      "canonical": "https://www.bellix.us/history",
+      "headings": [
+        {
+          "level": "h1",
+          "text": "Private Project History"
+        },
+        {
+          "level": "h3",
+          "text": "No files in project history"
+        },
+        {
+          "level": "h2",
+          "text": "Choose an editing tool"
+        },
+        {
+          "level": "h4",
+          "text": "Editing Tools"
+        },
+        {
+          "level": "h4",
+          "text": "Support"
+        }
+      ],
+      "firstChunkHasH1": true,
+      "completeHasH1": true,
+      "links": [
+        "/",
+        "/image",
+        "/video",
+        "/background-remover",
+        "/contact",
+        "/history",
+        "mailto:bellixus062@gmail.com",
+        "/privacy-policy"
+      ],
+      "structuredData": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Organization",
+              "@id": "https://www.bellix.us/#organization",
+              "name": "Bellix",
+              "url": "https://www.bellix.us/"
+            },
+            {
+              "@type": "WebSite",
+              "@id": "https://www.bellix.us/#website",
+              "name": "Bellix",
+              "url": "https://www.bellix.us/",
+              "publisher": {
+                "@id": "https://www.bellix.us/#organization"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/features",
+      "status": 200,
+      "finalStatus": 200,
+      "hops": [],
+      "destination": "https://www.bellix.us/features",
+      "fetchMs": 496,
+      "bytes": 39313,
+      "title": "Image &amp; Video Tool Features | Bellix",
+      "description": "Explore background removal and supported visible watermark cleanup. Learn which Bellix tool fits your image, video, or document.",
+      "robots": "index, follow",
+      "robotsHeader": null,
+      "cacheControl": "public, max-age=0, must-revalidate",
+      "canonical": "https://www.bellix.us/features",
+      "headings": [
+        {
+          "level": "h1",
+          "text": "Compare Bellix Editing Tools"
+        },
+        {
+          "level": "h2",
+          "text": "Image background removal"
+        },
+        {
+          "level": "h2",
+          "text": "Image watermark cleanup"
+        },
+        {
+          "level": "h2",
+          "text": "Video watermark cleanup"
+        },
+        {
+          "level": "h2",
+          "text": "PDF watermark cleanup"
+        },
+        {
+          "level": "h2",
+          "text": "Choose an editing tool"
+        },
+        {
+          "level": "h4",
+          "text": "Editing Tools"
+        },
+        {
+          "level": "h4",
+          "text": "Support"
+        }
+      ],
+      "firstChunkHasH1": true,
+      "completeHasH1": true,
+      "links": [
+        "/",
+        "/image",
+        "/video",
+        "/background-remover",
+        "/contact",
+        "/history",
+        "/pdf-watermark-remover",
+        "mailto:bellixus062@gmail.com",
+        "/privacy-policy"
+      ],
+      "structuredData": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Organization",
+              "@id": "https://www.bellix.us/#organization",
+              "name": "Bellix",
+              "url": "https://www.bellix.us/"
+            },
+            {
+              "@type": "WebSite",
+              "@id": "https://www.bellix.us/#website",
+              "name": "Bellix",
+              "url": "https://www.bellix.us/",
+              "publisher": {
+                "@id": "https://www.bellix.us/#organization"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/faq",
+      "status": 200,
+      "finalStatus": 200,
+      "hops": [],
+      "destination": "https://www.bellix.us/faq",
+      "fetchMs": 494,
+      "bytes": 40084,
+      "title": "Image &amp; Video Editing Help | Bellix",
+      "description": "Get help choosing Bellix tools for background removal and supported watermark cleanup. Review format requirements and output limitations.",
+      "robots": "index, follow",
+      "robotsHeader": null,
+      "cacheControl": "public, max-age=0, must-revalidate",
+      "canonical": "https://www.bellix.us/faq",
+      "headings": [
+        {
+          "level": "h1",
+          "text": "Bellix Editing Questions"
+        },
+        {
+          "level": "h2",
+          "text": "How can I make a transparent PNG?"
+        },
+        {
+          "level": "h2",
+          "text": "What files can I use for image and video cleanup?"
+        },
+        {
+          "level": "h2",
+          "text": "What happens if a mark is unsupported?"
+        },
+        {
+          "level": "h2",
+          "text": "Who can see my editing history?"
+        },
+        {
+          "level": "h2",
+          "text": "Where can I find prices and credits?"
+        },
+        {
+          "level": "h2",
+          "text": "Choose an editing tool"
+        },
+        {
+          "level": "h4",
+          "text": "Editing Tools"
+        },
+        {
+          "level": "h4",
+          "text": "Support"
+        }
+      ],
+      "firstChunkHasH1": true,
+      "completeHasH1": true,
+      "links": [
+        "/",
+        "/image",
+        "/video",
+        "/background-remover",
+        "/contact",
+        "/history",
+        "/pricing",
+        "mailto:bellixus062@gmail.com",
+        "/privacy-policy"
+      ],
+      "structuredData": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Organization",
+              "@id": "https://www.bellix.us/#organization",
+              "name": "Bellix",
+              "url": "https://www.bellix.us/"
+            },
+            {
+              "@type": "WebSite",
+              "@id": "https://www.bellix.us/#website",
+              "name": "Bellix",
+              "url": "https://www.bellix.us/",
+              "publisher": {
+                "@id": "https://www.bellix.us/#organization"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/delivery-policy",
+      "status": 200,
+      "finalStatus": 200,
+      "hops": [],
+      "destination": "https://www.bellix.us/delivery-policy",
+      "fetchMs": 501,
+      "bytes": 38628,
+      "title": "Bellix Editing Tools",
+      "description": "Explore Bellix tools for image background removal and visible mark cleanup for supported images, videos, and PDFs.",
+      "robots": "noindex, nofollow",
+      "robotsHeader": null,
+      "cacheControl": "public, max-age=0, must-revalidate",
+      "headings": [
+        {
+          "level": "h1",
+          "text": "Delivery policy"
+        },
+        {
+          "level": "h2",
+          "text": "Required before publication"
+        },
+        {
+          "level": "h2",
+          "text": "Choose an editing tool"
+        },
+        {
+          "level": "h4",
+          "text": "Editing Tools"
+        },
+        {
+          "level": "h4",
+          "text": "Support"
+        }
+      ],
+      "firstChunkHasH1": true,
+      "completeHasH1": true,
+      "links": [
+        "/",
+        "/image",
+        "/video",
+        "/background-remover",
+        "/contact",
+        "/history",
+        "mailto:bellixus062@gmail.com",
+        "/privacy-policy"
+      ],
+      "structuredData": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Organization",
+              "@id": "https://www.bellix.us/#organization",
+              "name": "Bellix",
+              "url": "https://www.bellix.us/"
+            },
+            {
+              "@type": "WebSite",
+              "@id": "https://www.bellix.us/#website",
+              "name": "Bellix",
+              "url": "https://www.bellix.us/",
+              "publisher": {
+                "@id": "https://www.bellix.us/#organization"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/contact",
+      "status": 200,
+      "finalStatus": 200,
+      "hops": [],
+      "destination": "https://www.bellix.us/contact",
+      "fetchMs": 490,
+      "bytes": 45970,
+      "title": "Contact Bellix Support",
+      "description": "Contact Bellix with questions about image and video editing tools. Include the tool name and a description of the issue.",
+      "robots": "index, follow",
+      "robotsHeader": null,
+      "cacheControl": "public, max-age=0, must-revalidate",
+      "canonical": "https://www.bellix.us/contact",
+      "headings": [
+        {
+          "level": "h1",
+          "text": "Contact Bellix Support"
+        },
+        {
+          "level": "h2",
+          "text": "Send us a Message"
+        },
+        {
+          "level": "h2",
+          "text": "Choose an editing tool"
+        },
+        {
+          "level": "h4",
+          "text": "Editing Tools"
+        },
+        {
+          "level": "h4",
+          "text": "Support"
+        }
+      ],
+      "firstChunkHasH1": true,
+      "completeHasH1": true,
+      "links": [
+        "/",
+        "/image",
+        "/video",
+        "/background-remover",
+        "/contact",
+        "/history",
+        "mailto:bellixus062@gmail.com",
+        "/privacy-policy"
+      ],
+      "structuredData": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Organization",
+              "@id": "https://www.bellix.us/#organization",
+              "name": "Bellix",
+              "url": "https://www.bellix.us/"
+            },
+            {
+              "@type": "WebSite",
+              "@id": "https://www.bellix.us/#website",
+              "name": "Bellix",
+              "url": "https://www.bellix.us/",
+              "publisher": {
+                "@id": "https://www.bellix.us/#organization"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/clear-corner",
+      "status": 200,
+      "finalStatus": 200,
+      "hops": [],
+      "destination": "https://www.bellix.us/clear-corner",
+      "fetchMs": 546,
+      "bytes": 42530,
+      "title": "ClearCorner Video Cleanup | Bellix",
+      "description": "Review supported Gemini sparkle video cleanup with ClearCorner. Test an original export and inspect the result before use.",
+      "robots": "noindex, nofollow",
+      "robotsHeader": null,
+      "cacheControl": "public, max-age=0, must-revalidate",
+      "canonical": "https://www.bellix.us/clear-corner",
+      "headings": [
+        {
+          "level": "h1",
+          "text": "Take the sparkle off your Gemini videos."
+        },
+        {
+          "level": "h2",
+          "text": "Aim, check, save."
+        },
+        {
+          "level": "h3",
+          "text": "Shape the clean-up."
+        },
+        {
+          "level": "h2",
+          "text": "Choose an editing tool"
+        },
+        {
+          "level": "h4",
+          "text": "Editing Tools"
+        },
+        {
+          "level": "h4",
+          "text": "Support"
+        }
+      ],
+      "firstChunkHasH1": true,
+      "completeHasH1": true,
+      "links": [
+        "/",
+        "/image",
+        "/video",
+        "/background-remover",
+        "/contact",
+        "/history",
+        "mailto:bellixus062@gmail.com",
+        "/privacy-policy"
+      ],
+      "structuredData": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Organization",
+              "@id": "https://www.bellix.us/#organization",
+              "name": "Bellix",
+              "url": "https://www.bellix.us/"
+            },
+            {
+              "@type": "WebSite",
+              "@id": "https://www.bellix.us/#website",
+              "name": "Bellix",
+              "url": "https://www.bellix.us/",
+              "publisher": {
+                "@id": "https://www.bellix.us/#organization"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/checkout",
+      "status": 200,
+      "finalStatus": 200,
+      "hops": [],
+      "destination": "https://www.bellix.us/checkout",
+      "fetchMs": 286,
+      "bytes": 36987,
+      "title": "Checkout | Bellix",
+      "description": "Explore Bellix tools for image background removal and visible mark cleanup for supported images, videos, and PDFs.",
+      "robots": "noindex, nofollow",
+      "robotsHeader": "noindex, nofollow",
+      "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate",
+      "headings": [
+        {
+          "level": "h1",
+          "text": "Review your purchase"
+        },
+        {
+          "level": "h2",
+          "text": "Choose an editing tool"
+        },
+        {
+          "level": "h4",
+          "text": "Editing Tools"
+        },
+        {
+          "level": "h4",
+          "text": "Support"
+        }
+      ],
+      "firstChunkHasH1": true,
+      "completeHasH1": true,
+      "links": [
+        "/",
+        "/image",
+        "/video",
+        "/background-remover",
+        "/contact",
+        "/history",
+        "/pricing",
+        "/account",
+        "/terms-and-conditions",
+        "/refund-policy",
+        "/delivery-policy",
+        "mailto:bellixus062@gmail.com",
+        "/privacy-policy"
+      ],
+      "structuredData": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Organization",
+              "@id": "https://www.bellix.us/#organization",
+              "name": "Bellix",
+              "url": "https://www.bellix.us/"
+            },
+            {
+              "@type": "WebSite",
+              "@id": "https://www.bellix.us/#website",
+              "name": "Bellix",
+              "url": "https://www.bellix.us/",
+              "publisher": {
+                "@id": "https://www.bellix.us/#organization"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/background-remover",
+      "status": 200,
+      "finalStatus": 200,
+      "hops": [],
+      "destination": "https://www.bellix.us/background-remover",
+      "fetchMs": 54,
+      "bytes": 83039,
+      "title": "Remove Image Backgrounds Online | Bellix",
+      "description": "Remove the background from a photo. Review product, portrait and pet cutouts, then export a transparent PNG.",
+      "robots": "index, follow",
+      "robotsHeader": null,
+      "cacheControl": "public, max-age=0, must-revalidate",
+      "canonical": "https://www.bellix.us/background-remover",
+      "headings": [
+        {
+          "level": "h1",
+          "text": "Remove an Image Background Online"
+        },
+        {
+          "level": "h3",
+          "text": "Drop image here"
+        },
+        {
+          "level": "h2",
+          "text": "Remove a background in 3 simple steps"
+        },
+        {
+          "level": "h3",
+          "text": "Add your image"
+        },
+        {
+          "level": "h3",
+          "text": "Choose the file from your device"
+        },
+        {
+          "level": "h3",
+          "text": "Get your result"
+        },
+        {
+          "level": "h2",
+          "text": "Background removal before and after"
+        },
+        {
+          "level": "h3",
+          "text": "Product photo background removal"
+        },
+        {
+          "level": "h3",
+          "text": "Portrait and hair cutouts"
+        },
+        {
+          "level": "h3",
+          "text": "Pet photo cutouts"
+        },
+        {
+          "level": "h2",
+          "text": "Supported files and requirements"
+        },
+        {
+          "level": "h2",
+          "text": "How to use this tool"
+        },
+        {
+          "level": "h2",
+          "text": "When to use it"
+        },
+        {
+          "level": "h2",
+          "text": "What to check before downloading"
+        },
+        {
+          "level": "h2",
+          "text": "Common questions"
+        },
+        {
+          "level": "h3",
+          "text": "Will every file produce a usable result?"
+        },
+        {
+          "level": "h3",
+          "text": "What does it cost?"
+        },
+        {
+          "level": "h3",
+          "text": "How is my file handled?"
+        },
+        {
+          "level": "h2",
+          "text": "Related tools"
+        },
+        {
+          "level": "h2",
+          "text": "Choose an editing tool"
+        },
+        {
+          "level": "h4",
+          "text": "Editing Tools"
+        },
+        {
+          "level": "h4",
+          "text": "Support"
+        }
+      ],
+      "firstChunkHasH1": false,
+      "completeHasH1": true,
+      "links": [
+        "/",
+        "/image",
+        "/video",
+        "/background-remover",
+        "/contact",
+        "/history",
+        "#how-it-works",
+        "/watch/product-photo-cutout",
+        "/background-remover/sample-images",
+        "/tools",
+        "/pricing",
+        "/pdf-watermark-remover",
+        "mailto:bellixus062@gmail.com",
+        "/privacy-policy"
+      ],
+      "structuredData": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Organization",
+              "@id": "https://www.bellix.us/#organization",
+              "name": "Bellix",
+              "url": "https://www.bellix.us/"
+            },
+            {
+              "@type": "WebSite",
+              "@id": "https://www.bellix.us/#website",
+              "name": "Bellix",
+              "url": "https://www.bellix.us/",
+              "publisher": {
+                "@id": "https://www.bellix.us/#organization"
+              }
+            }
+          ]
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "HowTo",
+          "name": "How to remove an image background with Bellix",
+          "step": [
+            {
+              "@type": "HowToStep",
+              "position": 1,
+              "name": "Add your image",
+              "text": "Drop your photo into the upload box, or paste it straight from your clipboard with Ctrl+V (Cmd+V on Mac). PNG, JPG, WebP and AVIF are supported."
+            },
+            {
+              "@type": "HowToStep",
+              "position": 2,
+              "name": "Choose the file from your device",
+              "text": "Click Choose image. Your computer's file window opens. Pick any photo from your folders and press Open. No photo handy? Tap one of the sample images to try it instantly."
+            },
+            {
+              "@type": "HowToStep",
+              "position": 3,
+              "name": "Get your result",
+              "text": "In a few seconds the background disappears and your subject is ready with clean edges around hair and fine details. Compare before and after, change the background if you like, then download it in HD."
+            }
+          ]
+        },
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "WebApplication",
+              "name": "Image background removal",
+              "url": "https://www.bellix.us/background-remover",
+              "applicationCategory": "MultimediaApplication",
+              "operatingSystem": "Web browser",
+              "description": "The uploader enforces a 35 MB image limit. Use PNG, JPEG, or WebP for broad browser compatibility. Export PNG to retain transparency; JPEG needs a background."
+            },
+            {
+              "@type": "BreadcrumbList",
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "Home",
+                  "item": "https://www.bellix.us/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": "Tools",
+                  "item": "https://www.bellix.us/tools"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 3,
+                  "name": "Image background removal",
+                  "item": "https://www.bellix.us/background-remover"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/background-remover/sample-images",
+      "status": 200,
+      "finalStatus": 200,
+      "hops": [],
+      "destination": "https://www.bellix.us/background-remover/sample-images",
+      "fetchMs": 502,
+      "bytes": 94637,
+      "title": "Background Removal Sample Images | Bellix",
+      "description": "Explore sample images for trying Bellix background removal.",
+      "robots": "index, follow",
+      "robotsHeader": null,
+      "cacheControl": "public, max-age=0, must-revalidate",
+      "canonical": "https://www.bellix.us/background-remover/sample-images",
+      "headings": [
+        {
+          "level": "h1",
+          "text": "See Our Background Remover in Action"
+        },
+        {
+          "level": "h2",
+          "text": "Made for More Than Portraits"
+        },
+        {
+          "level": "h3",
+          "text": "Editorial Studio Portrait"
+        },
+        {
+          "level": "h3",
+          "text": "Executive Business Portrait"
+        },
+        {
+          "level": "h3",
+          "text": "Outdoor Sunlight Portrait"
+        },
+        {
+          "level": "h3",
+          "text": "Curly Hair Fashion Model"
+        },
+        {
+          "level": "h3",
+          "text": "Cashmere Coat Studio Fashion"
+        },
+        {
+          "level": "h3",
+          "text": "Natural Beauty Close-Up"
+        },
+        {
+          "level": "h3",
+          "text": "Casual Streetwear Portrait"
+        },
+        {
+          "level": "h3",
+          "text": "Creative Designer Portrait"
+        },
+        {
+          "level": "h3",
+          "text": "Athletic Fitness Model"
+        },
+        {
+          "level": "h3",
+          "text": "Modern Professional at Work"
+        },
+        {
+          "level": "h2",
+          "text": "Ready to Remove Your Background?"
+        },
+        {
+          "level": "h2",
+          "text": "Choose an editing tool"
+        },
+        {
+          "level": "h4",
+          "text": "Editing Tools"
+        },
+        {
+          "level": "h4",
+          "text": "Support"
+        }
+      ],
+      "firstChunkHasH1": true,
+      "completeHasH1": true,
+      "links": [
+        "/",
+        "/image",
+        "/video",
+        "/background-remover",
+        "/contact",
+        "/history",
+        "mailto:bellixus062@gmail.com",
+        "/privacy-policy"
+      ],
+      "structuredData": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Organization",
+              "@id": "https://www.bellix.us/#organization",
+              "name": "Bellix",
+              "url": "https://www.bellix.us/"
+            },
+            {
+              "@type": "WebSite",
+              "@id": "https://www.bellix.us/#website",
+              "name": "Bellix",
+              "url": "https://www.bellix.us/",
+              "publisher": {
+                "@id": "https://www.bellix.us/#organization"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/api-reference",
+      "status": 200,
+      "finalStatus": 200,
+      "hops": [],
+      "destination": "https://www.bellix.us/api-reference",
+      "fetchMs": 463,
+      "bytes": 37258,
+      "title": "Bellix API Information",
+      "description": "Review Bellix API information. Confirm endpoint availability, authentication, and usage terms before planning an integration.",
+      "robots": "noindex, nofollow",
+      "robotsHeader": null,
+      "cacheControl": "public, max-age=0, must-revalidate",
+      "canonical": "https://www.bellix.us/api-reference",
+      "headings": [
+        {
+          "level": "h1",
+          "text": "Bellix API Information"
+        },
+        {
+          "level": "h2",
+          "text": "Choose an editing tool"
+        },
+        {
+          "level": "h4",
+          "text": "Editing Tools"
+        },
+        {
+          "level": "h4",
+          "text": "Support"
+        }
+      ],
+      "firstChunkHasH1": true,
+      "completeHasH1": true,
+      "links": [
+        "/",
+        "/image",
+        "/video",
+        "/background-remover",
+        "/contact",
+        "/history",
+        "mailto:bellixus062@gmail.com",
+        "/privacy-policy"
+      ],
+      "structuredData": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Organization",
+              "@id": "https://www.bellix.us/#organization",
+              "name": "Bellix",
+              "url": "https://www.bellix.us/"
+            },
+            {
+              "@type": "WebSite",
+              "@id": "https://www.bellix.us/#website",
+              "name": "Bellix",
+              "url": "https://www.bellix.us/",
+              "publisher": {
+                "@id": "https://www.bellix.us/#organization"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/affiliate",
+      "status": 200,
+      "finalStatus": 200,
+      "hops": [],
+      "destination": "https://www.bellix.us/affiliate",
+      "fetchMs": 483,
+      "bytes": 37177,
+      "title": "Bellix Partnerships",
+      "description": "Explore Bellix partnership information. Confirm current programme availability and terms with the team before participating.",
+      "robots": "noindex, nofollow",
+      "robotsHeader": null,
+      "cacheControl": "public, max-age=0, must-revalidate",
+      "canonical": "https://www.bellix.us/affiliate",
+      "headings": [
+        {
+          "level": "h1",
+          "text": "Bellix Partnerships"
+        },
+        {
+          "level": "h2",
+          "text": "Choose an editing tool"
+        },
+        {
+          "level": "h4",
+          "text": "Editing Tools"
+        },
+        {
+          "level": "h4",
+          "text": "Support"
+        }
+      ],
+      "firstChunkHasH1": true,
+      "completeHasH1": true,
+      "links": [
+        "/",
+        "/image",
+        "/video",
+        "/background-remover",
+        "/contact",
+        "/history",
+        "mailto:bellixus062@gmail.com",
+        "/privacy-policy"
+      ],
+      "structuredData": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Organization",
+              "@id": "https://www.bellix.us/#organization",
+              "name": "Bellix",
+              "url": "https://www.bellix.us/"
+            },
+            {
+              "@type": "WebSite",
+              "@id": "https://www.bellix.us/#website",
+              "name": "Bellix",
+              "url": "https://www.bellix.us/",
+              "publisher": {
+                "@id": "https://www.bellix.us/#organization"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/about",
+      "status": 200,
+      "finalStatus": 200,
+      "hops": [],
+      "destination": "https://www.bellix.us/about",
+      "fetchMs": 491,
+      "bytes": 38118,
+      "title": "About Bellix",
+      "description": "Learn about Bellix, an online studio for image background removal and supported visible watermark cleanup.",
+      "robots": "index, follow",
+      "robotsHeader": null,
+      "cacheControl": "public, max-age=0, must-revalidate",
+      "canonical": "https://www.bellix.us/about",
+      "headings": [
+        {
+          "level": "h1",
+          "text": "About Bellix"
+        },
+        {
+          "level": "h2",
+          "text": "What you can do"
+        },
+        {
+          "level": "h2",
+          "text": "Get help"
+        },
+        {
+          "level": "h2",
+          "text": "Choose an editing tool"
+        },
+        {
+          "level": "h4",
+          "text": "Editing Tools"
+        },
+        {
+          "level": "h4",
+          "text": "Support"
+        }
+      ],
+      "firstChunkHasH1": true,
+      "completeHasH1": true,
+      "links": [
+        "/",
+        "/image",
+        "/video",
+        "/background-remover",
+        "/contact",
+        "/history",
+        "/tools",
+        "mailto:bellixus062@gmail.com",
+        "/privacy-policy"
+      ],
+      "structuredData": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Organization",
+              "@id": "https://www.bellix.us/#organization",
+              "name": "Bellix",
+              "url": "https://www.bellix.us/"
+            },
+            {
+              "@type": "WebSite",
+              "@id": "https://www.bellix.us/#website",
+              "name": "Bellix",
+              "url": "https://www.bellix.us/",
+              "publisher": {
+                "@id": "https://www.bellix.us/#organization"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/gemini-image-watermark-remover",
+      "status": 308,
+      "finalStatus": 200,
+      "hops": [
+        {
+          "status": 308,
+          "from": "https://www.bellix.us/gemini-image-watermark-remover",
+          "to": "https://www.bellix.us/image"
+        }
+      ],
+      "destination": "https://www.bellix.us/image",
+      "fetchMs": 141,
+      "bytes": 111128,
+      "title": "Gemini Image Watermark Remover | Bellix",
+      "description": "Remove a supported visible Gemini sparkle from your own image. Preview the edited corner and export a PNG or JPEG.",
+      "robots": "index, follow",
+      "robotsHeader": null,
+      "cacheControl": "public, max-age=0, must-revalidate",
+      "canonical": "https://www.bellix.us/image",
+      "headings": [
+        {
+          "level": "h1",
+          "text": "Remove the Gemini Image Watermark"
+        },
+        {
+          "level": "h3",
+          "text": "Drop Gemini images here"
+        },
+        {
+          "level": "h2",
+          "text": "Remove the Gemini sparkle in 3 simple steps"
+        },
+        {
+          "level": "h3",
+          "text": "Add your image"
+        },
+        {
+          "level": "h3",
+          "text": "Pick the file from your device"
+        },
+        {
+          "level": "h3",
+          "text": "Aim the box, process, download"
+        },
+        {
+          "level": "h2",
+          "text": "Before and after, frame by frame."
+        },
+        {
+          "level": "h3",
+          "text": "Alpine Lake Reflection"
+        },
+        {
+          "level": "h3",
+          "text": "Editorial Studio Portrait"
+        },
+        {
+          "level": "h3",
+          "text": "Liquid Emerald Caustic"
+        },
+        {
+          "level": "h3",
+          "text": "Architectural Twilight Villa"
+        },
+        {
+          "level": "h3",
+          "text": "Astronaut Floral Cavern"
+        },
+        {
+          "level": "h3",
+          "text": "Cyberpunk Neon Rain"
+        },
+        {
+          "level": "h3",
+          "text": "Desert Dune Crest"
+        },
+        {
+          "level": "h3",
+          "text": "Pacific Ocean Swells"
+        },
+        {
+          "level": "h2",
+          "text": "Three moves, no account."
+        },
+        {
+          "level": "h3",
+          "text": "Add your images"
+        },
+        {
+          "level": "h3",
+          "text": "Aim the box"
+        },
+        {
+          "level": "h3",
+          "text": "Save the clean copy"
+        },
+        {
+          "level": "h2",
+          "text": "What stays on your side."
+        },
+        {
+          "level": "h3",
+          "text": "Nothing is uploaded"
+        },
+        {
+          "level": "h3",
+          "text": "Same pixels out"
+        },
+        {
+          "level": "h3",
+          "text": "No account, no stamp"
+        },
+        {
+          "level": "h3",
+          "text": "Clear about limits"
+        },
+        {
+          "level": "h4",
+          "text": "Use it on images you created or have the legal right to edit."
+        },
+        {
+          "level": "h2",
+          "text": "Questions people ask first."
+        },
+        {
+          "level": "h2",
+          "text": "Got an image with the corner mark?"
+        },
+        {
+          "level": "h2",
+          "text": "Supported files and requirements"
+        },
+        {
+          "level": "h2",
+          "text": "How to use this tool"
+        },
+        {
+          "level": "h2",
+          "text": "When to use it"
+        },
+        {
+          "level": "h2",
+          "text": "What to check before downloading"
+        },
+        {
+          "level": "h2",
+          "text": "Common questions"
+        },
+        {
+          "level": "h3",
+          "text": "Will every file produce a usable result?"
+        },
+        {
+          "level": "h3",
+          "text": "What does it cost?"
+        },
+        {
+          "level": "h3",
+          "text": "How is my file handled?"
+        },
+        {
+          "level": "h2",
+          "text": "Related tools"
+        },
+        {
+          "level": "h2",
+          "text": "Choose an editing tool"
+        },
+        {
+          "level": "h4",
+          "text": "Editing Tools"
+        },
+        {
+          "level": "h4",
+          "text": "Support"
+        }
+      ],
+      "firstChunkHasH1": false,
+      "completeHasH1": true,
+      "links": [
+        "/",
+        "/image",
+        "/video",
+        "/background-remover",
+        "/contact",
+        "/history",
+        "#how-it-works",
+        "/synthid-verification",
+        "/tools",
+        "/pricing",
+        "/pdf-watermark-remover",
+        "mailto:bellixus062@gmail.com",
+        "/privacy-policy"
+      ],
+      "structuredData": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Organization",
+              "@id": "https://www.bellix.us/#organization",
+              "name": "Bellix",
+              "url": "https://www.bellix.us/"
+            },
+            {
+              "@type": "WebSite",
+              "@id": "https://www.bellix.us/#website",
+              "name": "Bellix",
+              "url": "https://www.bellix.us/",
+              "publisher": {
+                "@id": "https://www.bellix.us/#organization"
+              }
+            }
+          ]
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "HowTo",
+          "name": "How to clean a visible Gemini corner sparkle with Bellix",
+          "step": [
+            {
+              "@type": "HowToStep",
+              "position": 1,
+              "name": "Add your image",
+              "text": "Drop your Gemini image into the upload box, or paste it straight from your clipboard with Ctrl+V (Cmd+V on Mac). PNG, JPG and WebP are supported, and you can add several images to process in a batch."
+            },
+            {
+              "@type": "HowToStep",
+              "position": 2,
+              "name": "Pick the file from your device",
+              "text": "Click Choose image. Your computer's file window opens. Browse your folders, select the picture and press Open. It appears in the preview right away."
+            },
+            {
+              "@type": "HowToStep",
+              "position": 3,
+              "name": "Aim the box, process, download",
+              "text": "Place the box over the visible corner sparkle, then press Remove Watermark. Your copy keeps the same pixel dimensions. Compare before and after, then download it."
+            }
+          ]
+        },
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "WebApplication",
+              "name": "Gemini image watermark cleanup",
+              "url": "https://www.bellix.us/image",
+              "applicationCategory": "MultimediaApplication",
+              "operatingSystem": "Web browser",
+              "description": "Use an original PNG, JPEG or WebP up to 25 MB. Review the result before exporting PNG or JPEG."
+            },
+            {
+              "@type": "BreadcrumbList",
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "Home",
+                  "item": "https://www.bellix.us/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": "Tools",
+                  "item": "https://www.bellix.us/tools"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 3,
+                  "name": "Gemini image watermark cleanup",
+                  "item": "https://www.bellix.us/image"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/gemini-video-watermark-remover",
+      "status": 308,
+      "finalStatus": 200,
+      "hops": [
+        {
+          "status": 308,
+          "from": "https://www.bellix.us/gemini-video-watermark-remover",
+          "to": "https://www.bellix.us/video"
+        }
+      ],
+      "destination": "https://www.bellix.us/video",
+      "fetchMs": 78,
+      "bytes": 146410,
+      "title": "Gemini &amp; Veo Video Watermark Remover | Bellix",
+      "description": "Clean supported visible marks from your own Gemini or Veo video. Compare the original and the edited clip, then export an MP4.",
+      "robots": "index, follow",
+      "robotsHeader": null,
+      "cacheControl": "public, max-age=0, must-revalidate",
+      "canonical": "https://www.bellix.us/video",
+      "headings": [
+        {
+          "level": "h1",
+          "text": "Remove Gemini and Veo Video Watermarks"
+        },
+        {
+          "level": "h3",
+          "text": "Drop a Gemini or Veo video"
+        },
+        {
+          "level": "h2",
+          "text": "Clean your Gemini or Veo video in 3 simple steps"
+        },
+        {
+          "level": "h3",
+          "text": "Add your video"
+        },
+        {
+          "level": "h3",
+          "text": "Pick the file from your device"
+        },
+        {
+          "level": "h3",
+          "text": "Wait a moment, then download"
+        },
+        {
+          "level": "h2",
+          "text": "Remove the visible mark while keeping the full frame and smooth motion"
+        },
+        {
+          "level": "h3",
+          "text": "Restore the marked area frame by frame"
+        },
+        {
+          "level": "h3",
+          "text": "Full-length video processing"
+        },
+        {
+          "level": "h3",
+          "text": "Dedicated video worker"
+        },
+        {
+          "level": "h3",
+          "text": "Full-frame aware cleanup"
+        },
+        {
+          "level": "h2",
+          "text": "Remove a Gemini video watermark in 3 steps"
+        },
+        {
+          "level": "h3",
+          "text": "Upload your clip"
+        },
+        {
+          "level": "h3",
+          "text": "Mark and clean the logo"
+        },
+        {
+          "level": "h3",
+          "text": "Download the result"
+        },
+        {
+          "level": "h2",
+          "text": "Questions before you start"
+        },
+        {
+          "level": "h2",
+          "text": "Discover Inspirations"
+        },
+        {
+          "level": "h4",
+          "text": "Cool Puppy Sunglasses"
+        },
+        {
+          "level": "h4",
+          "text": "Astronaut in Floral Cave"
+        },
+        {
+          "level": "h4",
+          "text": "Baseball Batter Motion"
+        },
+        {
+          "level": "h4",
+          "text": "Cyberpunk VR Visor"
+        },
+        {
+          "level": "h4",
+          "text": "Pastel Flower Portrait"
+        },
+        {
+          "level": "h4",
+          "text": "Pop Art Mouth Logo"
+        },
+        {
+          "level": "h4",
+          "text": "Neon Studio Headphones"
+        },
+        {
+          "level": "h4",
+          "text": "Classic B&amp;W Editorial"
+        },
+        {
+          "level": "h4",
+          "text": "Futuristic Sports Car"
+        },
+        {
+          "level": "h4",
+          "text": "Glassmorphism UI Concept"
+        },
+        {
+          "level": "h4",
+          "text": "Architectural Villa Sunset"
+        },
+        {
+          "level": "h4",
+          "text": "Anime City Sunset"
+        },
+        {
+          "level": "h4",
+          "text": "Liquid Splash Cosmetics"
+        },
+        {
+          "level": "h4",
+          "text": "Fantasy Dragon Castle"
+        },
+        {
+          "level": "h4",
+          "text": "Vibrant Typography Poster"
+        },
+        {
+          "level": "h4",
+          "text": "Vintage Cinema Color Grading"
+        },
+        {
+          "level": "h4",
+          "text": "Isometric Smart Home"
+        },
+        {
+          "level": "h4",
+          "text": "Geometric Brand Identity"
+        },
+        {
+          "level": "h4",
+          "text": "Cybernetic Android Robot"
+        },
+        {
+          "level": "h4",
+          "text": "Bioluminescent Jellyfish"
+        },
+        {
+          "level": "h4",
+          "text": "Claymation Retro Drive"
+        },
+        {
+          "level": "h2",
+          "text": "Supported files and requirements"
+        },
+        {
+          "level": "h2",
+          "text": "How to use this tool"
+        },
+        {
+          "level": "h2",
+          "text": "When to use it"
+        },
+        {
+          "level": "h2",
+          "text": "What to check before downloading"
+        },
+        {
+          "level": "h2",
+          "text": "Common questions"
+        },
+        {
+          "level": "h3",
+          "text": "Will every file produce a usable result?"
+        },
+        {
+          "level": "h3",
+          "text": "What does it cost?"
+        },
+        {
+          "level": "h3",
+          "text": "How is my file handled?"
+        },
+        {
+          "level": "h2",
+          "text": "Related tools"
+        },
+        {
+          "level": "h2",
+          "text": "Choose an editing tool"
+        },
+        {
+          "level": "h4",
+          "text": "Editing Tools"
+        },
+        {
+          "level": "h4",
+          "text": "Support"
+        }
+      ],
+      "firstChunkHasH1": true,
+      "completeHasH1": true,
+      "links": [
+        "/",
+        "/image",
+        "/video",
+        "/background-remover",
+        "/contact",
+        "/history",
+        "#how-it-works",
+        "/synthid-verification",
+        "/tools",
+        "/pricing",
+        "/pdf-watermark-remover",
+        "mailto:bellixus062@gmail.com",
+        "/privacy-policy"
+      ],
+      "structuredData": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Organization",
+              "@id": "https://www.bellix.us/#organization",
+              "name": "Bellix",
+              "url": "https://www.bellix.us/"
+            },
+            {
+              "@type": "WebSite",
+              "@id": "https://www.bellix.us/#website",
+              "name": "Bellix",
+              "url": "https://www.bellix.us/",
+              "publisher": {
+                "@id": "https://www.bellix.us/#organization"
+              }
+            }
+          ]
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "HowTo",
+          "name": "How to clean a visible Gemini or Veo video corner sparkle with Bellix",
+          "step": [
+            {
+              "@type": "HowToStep",
+              "position": 1,
+              "name": "Add your video",
+              "text": "Drop your original Gemini or Veo video into the upload box, or paste it from your clipboard. MP4, MOV, WebM and MKV are supported, up to 500 MB."
+            },
+            {
+              "@type": "HowToStep",
+              "position": 2,
+              "name": "Pick the file from your device",
+              "text": "Click Browse Video. Your computer's file window opens. Browse your folders, select the video and press Open. Processing starts automatically after you choose it."
+            },
+            {
+              "@type": "HowToStep",
+              "position": 3,
+              "name": "Wait a moment, then download",
+              "text": "A progress bar shows how far processing has reached. When it is done, compare before and after and download your cleaned MP4. If the detector misses the mark, use Manual position to draw a small box around it and try again."
+            }
+          ]
+        },
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "WebApplication",
+              "name": "Gemini and Veo video cleanup",
+              "url": "https://www.bellix.us/video",
+              "applicationCategory": "MultimediaApplication",
+              "operatingSystem": "Web browser",
+              "description": "Start with MP4, MOV, WebM or MKV up to 500 MB. Codec support depends on your browser or the video worker. The output is a re-encoded MP4."
+            },
+            {
+              "@type": "BreadcrumbList",
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "Home",
+                  "item": "https://www.bellix.us/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": "Tools",
+                  "item": "https://www.bellix.us/tools"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 3,
+                  "name": "Gemini and Veo video cleanup",
+                  "item": "https://www.bellix.us/video"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/remove/image",
+      "status": 308,
+      "finalStatus": 200,
+      "hops": [
+        {
+          "status": 308,
+          "from": "https://www.bellix.us/remove/image",
+          "to": "https://www.bellix.us/image"
+        }
+      ],
+      "destination": "https://www.bellix.us/image",
+      "fetchMs": 74,
+      "bytes": 111128,
+      "title": "Gemini Image Watermark Remover | Bellix",
+      "description": "Remove a supported visible Gemini sparkle from your own image. Preview the edited corner and export a PNG or JPEG.",
+      "robots": "index, follow",
+      "robotsHeader": null,
+      "cacheControl": "public, max-age=0, must-revalidate",
+      "canonical": "https://www.bellix.us/image",
+      "headings": [
+        {
+          "level": "h1",
+          "text": "Remove the Gemini Image Watermark"
+        },
+        {
+          "level": "h3",
+          "text": "Drop Gemini images here"
+        },
+        {
+          "level": "h2",
+          "text": "Remove the Gemini sparkle in 3 simple steps"
+        },
+        {
+          "level": "h3",
+          "text": "Add your image"
+        },
+        {
+          "level": "h3",
+          "text": "Pick the file from your device"
+        },
+        {
+          "level": "h3",
+          "text": "Aim the box, process, download"
+        },
+        {
+          "level": "h2",
+          "text": "Before and after, frame by frame."
+        },
+        {
+          "level": "h3",
+          "text": "Alpine Lake Reflection"
+        },
+        {
+          "level": "h3",
+          "text": "Editorial Studio Portrait"
+        },
+        {
+          "level": "h3",
+          "text": "Liquid Emerald Caustic"
+        },
+        {
+          "level": "h3",
+          "text": "Architectural Twilight Villa"
+        },
+        {
+          "level": "h3",
+          "text": "Astronaut Floral Cavern"
+        },
+        {
+          "level": "h3",
+          "text": "Cyberpunk Neon Rain"
+        },
+        {
+          "level": "h3",
+          "text": "Desert Dune Crest"
+        },
+        {
+          "level": "h3",
+          "text": "Pacific Ocean Swells"
+        },
+        {
+          "level": "h2",
+          "text": "Three moves, no account."
+        },
+        {
+          "level": "h3",
+          "text": "Add your images"
+        },
+        {
+          "level": "h3",
+          "text": "Aim the box"
+        },
+        {
+          "level": "h3",
+          "text": "Save the clean copy"
+        },
+        {
+          "level": "h2",
+          "text": "What stays on your side."
+        },
+        {
+          "level": "h3",
+          "text": "Nothing is uploaded"
+        },
+        {
+          "level": "h3",
+          "text": "Same pixels out"
+        },
+        {
+          "level": "h3",
+          "text": "No account, no stamp"
+        },
+        {
+          "level": "h3",
+          "text": "Clear about limits"
+        },
+        {
+          "level": "h4",
+          "text": "Use it on images you created or have the legal right to edit."
+        },
+        {
+          "level": "h2",
+          "text": "Questions people ask first."
+        },
+        {
+          "level": "h2",
+          "text": "Got an image with the corner mark?"
+        },
+        {
+          "level": "h2",
+          "text": "Supported files and requirements"
+        },
+        {
+          "level": "h2",
+          "text": "How to use this tool"
+        },
+        {
+          "level": "h2",
+          "text": "When to use it"
+        },
+        {
+          "level": "h2",
+          "text": "What to check before downloading"
+        },
+        {
+          "level": "h2",
+          "text": "Common questions"
+        },
+        {
+          "level": "h3",
+          "text": "Will every file produce a usable result?"
+        },
+        {
+          "level": "h3",
+          "text": "What does it cost?"
+        },
+        {
+          "level": "h3",
+          "text": "How is my file handled?"
+        },
+        {
+          "level": "h2",
+          "text": "Related tools"
+        },
+        {
+          "level": "h2",
+          "text": "Choose an editing tool"
+        },
+        {
+          "level": "h4",
+          "text": "Editing Tools"
+        },
+        {
+          "level": "h4",
+          "text": "Support"
+        }
+      ],
+      "firstChunkHasH1": false,
+      "completeHasH1": true,
+      "links": [
+        "/",
+        "/image",
+        "/video",
+        "/background-remover",
+        "/contact",
+        "/history",
+        "#how-it-works",
+        "/synthid-verification",
+        "/tools",
+        "/pricing",
+        "/pdf-watermark-remover",
+        "mailto:bellixus062@gmail.com",
+        "/privacy-policy"
+      ],
+      "structuredData": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Organization",
+              "@id": "https://www.bellix.us/#organization",
+              "name": "Bellix",
+              "url": "https://www.bellix.us/"
+            },
+            {
+              "@type": "WebSite",
+              "@id": "https://www.bellix.us/#website",
+              "name": "Bellix",
+              "url": "https://www.bellix.us/",
+              "publisher": {
+                "@id": "https://www.bellix.us/#organization"
+              }
+            }
+          ]
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "HowTo",
+          "name": "How to clean a visible Gemini corner sparkle with Bellix",
+          "step": [
+            {
+              "@type": "HowToStep",
+              "position": 1,
+              "name": "Add your image",
+              "text": "Drop your Gemini image into the upload box, or paste it straight from your clipboard with Ctrl+V (Cmd+V on Mac). PNG, JPG and WebP are supported, and you can add several images to process in a batch."
+            },
+            {
+              "@type": "HowToStep",
+              "position": 2,
+              "name": "Pick the file from your device",
+              "text": "Click Choose image. Your computer's file window opens. Browse your folders, select the picture and press Open. It appears in the preview right away."
+            },
+            {
+              "@type": "HowToStep",
+              "position": 3,
+              "name": "Aim the box, process, download",
+              "text": "Place the box over the visible corner sparkle, then press Remove Watermark. Your copy keeps the same pixel dimensions. Compare before and after, then download it."
+            }
+          ]
+        },
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "WebApplication",
+              "name": "Gemini image watermark cleanup",
+              "url": "https://www.bellix.us/image",
+              "applicationCategory": "MultimediaApplication",
+              "operatingSystem": "Web browser",
+              "description": "Use an original PNG, JPEG or WebP up to 25 MB. Review the result before exporting PNG or JPEG."
+            },
+            {
+              "@type": "BreadcrumbList",
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "Home",
+                  "item": "https://www.bellix.us/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": "Tools",
+                  "item": "https://www.bellix.us/tools"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 3,
+                  "name": "Gemini image watermark cleanup",
+                  "item": "https://www.bellix.us/image"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/remove/video",
+      "status": 308,
+      "finalStatus": 200,
+      "hops": [
+        {
+          "status": 308,
+          "from": "https://www.bellix.us/remove/video",
+          "to": "https://www.bellix.us/video"
+        }
+      ],
+      "destination": "https://www.bellix.us/video",
+      "fetchMs": 75,
+      "bytes": 146410,
+      "title": "Gemini &amp; Veo Video Watermark Remover | Bellix",
+      "description": "Clean supported visible marks from your own Gemini or Veo video. Compare the original and the edited clip, then export an MP4.",
+      "robots": "index, follow",
+      "robotsHeader": null,
+      "cacheControl": "public, max-age=0, must-revalidate",
+      "canonical": "https://www.bellix.us/video",
+      "headings": [
+        {
+          "level": "h1",
+          "text": "Remove Gemini and Veo Video Watermarks"
+        },
+        {
+          "level": "h3",
+          "text": "Drop a Gemini or Veo video"
+        },
+        {
+          "level": "h2",
+          "text": "Clean your Gemini or Veo video in 3 simple steps"
+        },
+        {
+          "level": "h3",
+          "text": "Add your video"
+        },
+        {
+          "level": "h3",
+          "text": "Pick the file from your device"
+        },
+        {
+          "level": "h3",
+          "text": "Wait a moment, then download"
+        },
+        {
+          "level": "h2",
+          "text": "Remove the visible mark while keeping the full frame and smooth motion"
+        },
+        {
+          "level": "h3",
+          "text": "Restore the marked area frame by frame"
+        },
+        {
+          "level": "h3",
+          "text": "Full-length video processing"
+        },
+        {
+          "level": "h3",
+          "text": "Dedicated video worker"
+        },
+        {
+          "level": "h3",
+          "text": "Full-frame aware cleanup"
+        },
+        {
+          "level": "h2",
+          "text": "Remove a Gemini video watermark in 3 steps"
+        },
+        {
+          "level": "h3",
+          "text": "Upload your clip"
+        },
+        {
+          "level": "h3",
+          "text": "Mark and clean the logo"
+        },
+        {
+          "level": "h3",
+          "text": "Download the result"
+        },
+        {
+          "level": "h2",
+          "text": "Questions before you start"
+        },
+        {
+          "level": "h2",
+          "text": "Discover Inspirations"
+        },
+        {
+          "level": "h4",
+          "text": "Cool Puppy Sunglasses"
+        },
+        {
+          "level": "h4",
+          "text": "Astronaut in Floral Cave"
+        },
+        {
+          "level": "h4",
+          "text": "Baseball Batter Motion"
+        },
+        {
+          "level": "h4",
+          "text": "Cyberpunk VR Visor"
+        },
+        {
+          "level": "h4",
+          "text": "Pastel Flower Portrait"
+        },
+        {
+          "level": "h4",
+          "text": "Pop Art Mouth Logo"
+        },
+        {
+          "level": "h4",
+          "text": "Neon Studio Headphones"
+        },
+        {
+          "level": "h4",
+          "text": "Classic B&amp;W Editorial"
+        },
+        {
+          "level": "h4",
+          "text": "Futuristic Sports Car"
+        },
+        {
+          "level": "h4",
+          "text": "Glassmorphism UI Concept"
+        },
+        {
+          "level": "h4",
+          "text": "Architectural Villa Sunset"
+        },
+        {
+          "level": "h4",
+          "text": "Anime City Sunset"
+        },
+        {
+          "level": "h4",
+          "text": "Liquid Splash Cosmetics"
+        },
+        {
+          "level": "h4",
+          "text": "Fantasy Dragon Castle"
+        },
+        {
+          "level": "h4",
+          "text": "Vibrant Typography Poster"
+        },
+        {
+          "level": "h4",
+          "text": "Vintage Cinema Color Grading"
+        },
+        {
+          "level": "h4",
+          "text": "Isometric Smart Home"
+        },
+        {
+          "level": "h4",
+          "text": "Geometric Brand Identity"
+        },
+        {
+          "level": "h4",
+          "text": "Cybernetic Android Robot"
+        },
+        {
+          "level": "h4",
+          "text": "Bioluminescent Jellyfish"
+        },
+        {
+          "level": "h4",
+          "text": "Claymation Retro Drive"
+        },
+        {
+          "level": "h2",
+          "text": "Supported files and requirements"
+        },
+        {
+          "level": "h2",
+          "text": "How to use this tool"
+        },
+        {
+          "level": "h2",
+          "text": "When to use it"
+        },
+        {
+          "level": "h2",
+          "text": "What to check before downloading"
+        },
+        {
+          "level": "h2",
+          "text": "Common questions"
+        },
+        {
+          "level": "h3",
+          "text": "Will every file produce a usable result?"
+        },
+        {
+          "level": "h3",
+          "text": "What does it cost?"
+        },
+        {
+          "level": "h3",
+          "text": "How is my file handled?"
+        },
+        {
+          "level": "h2",
+          "text": "Related tools"
+        },
+        {
+          "level": "h2",
+          "text": "Choose an editing tool"
+        },
+        {
+          "level": "h4",
+          "text": "Editing Tools"
+        },
+        {
+          "level": "h4",
+          "text": "Support"
+        }
+      ],
+      "firstChunkHasH1": true,
+      "completeHasH1": true,
+      "links": [
+        "/",
+        "/image",
+        "/video",
+        "/background-remover",
+        "/contact",
+        "/history",
+        "#how-it-works",
+        "/synthid-verification",
+        "/tools",
+        "/pricing",
+        "/pdf-watermark-remover",
+        "mailto:bellixus062@gmail.com",
+        "/privacy-policy"
+      ],
+      "structuredData": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Organization",
+              "@id": "https://www.bellix.us/#organization",
+              "name": "Bellix",
+              "url": "https://www.bellix.us/"
+            },
+            {
+              "@type": "WebSite",
+              "@id": "https://www.bellix.us/#website",
+              "name": "Bellix",
+              "url": "https://www.bellix.us/",
+              "publisher": {
+                "@id": "https://www.bellix.us/#organization"
+              }
+            }
+          ]
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "HowTo",
+          "name": "How to clean a visible Gemini or Veo video corner sparkle with Bellix",
+          "step": [
+            {
+              "@type": "HowToStep",
+              "position": 1,
+              "name": "Add your video",
+              "text": "Drop your original Gemini or Veo video into the upload box, or paste it from your clipboard. MP4, MOV, WebM and MKV are supported, up to 500 MB."
+            },
+            {
+              "@type": "HowToStep",
+              "position": 2,
+              "name": "Pick the file from your device",
+              "text": "Click Browse Video. Your computer's file window opens. Browse your folders, select the video and press Open. Processing starts automatically after you choose it."
+            },
+            {
+              "@type": "HowToStep",
+              "position": 3,
+              "name": "Wait a moment, then download",
+              "text": "A progress bar shows how far processing has reached. When it is done, compare before and after and download your cleaned MP4. If the detector misses the mark, use Manual position to draw a small box around it and try again."
+            }
+          ]
+        },
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "WebApplication",
+              "name": "Gemini and Veo video cleanup",
+              "url": "https://www.bellix.us/video",
+              "applicationCategory": "MultimediaApplication",
+              "operatingSystem": "Web browser",
+              "description": "Start with MP4, MOV, WebM or MKV up to 500 MB. Codec support depends on your browser or the video worker. The output is a re-encoded MP4."
+            },
+            {
+              "@type": "BreadcrumbList",
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "Home",
+                  "item": "https://www.bellix.us/"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": "Tools",
+                  "item": "https://www.bellix.us/tools"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 3,
+                  "name": "Gemini and Veo video cleanup",
+                  "item": "https://www.bellix.us/video"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/upscale",
+      "status": 404,
+      "finalStatus": 404,
+      "hops": [],
+      "destination": "https://www.bellix.us/upscale",
+      "fetchMs": 290,
+      "bytes": 37350,
+      "title": "Bellix Editing Tools",
+      "description": "Explore Bellix tools for image background removal and visible mark cleanup for supported images, videos, and PDFs.",
+      "robots": "noindex",
+      "robotsHeader": null,
+      "cacheControl": "public, max-age=0, must-revalidate",
+      "headings": [
+        {
+          "level": "h1",
+          "text": "404"
+        },
+        {
+          "level": "h2",
+          "text": "Page not found"
+        },
+        {
+          "level": "h2",
+          "text": "Choose an editing tool"
+        },
+        {
+          "level": "h4",
+          "text": "Editing Tools"
+        },
+        {
+          "level": "h4",
+          "text": "Support"
+        }
+      ],
+      "firstChunkHasH1": true,
+      "completeHasH1": true,
+      "links": [
+        "/",
+        "/image",
+        "/video",
+        "/background-remover",
+        "/contact",
+        "/history",
+        "mailto:bellixus062@gmail.com",
+        "/privacy-policy"
+      ],
+      "structuredData": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Organization",
+              "@id": "https://www.bellix.us/#organization",
+              "name": "Bellix",
+              "url": "https://www.bellix.us/"
+            },
+            {
+              "@type": "WebSite",
+              "@id": "https://www.bellix.us/#website",
+              "name": "Bellix",
+              "url": "https://www.bellix.us/",
+              "publisher": {
+                "@id": "https://www.bellix.us/#organization"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/video-enhancer",
+      "status": 404,
+      "finalStatus": 404,
+      "hops": [],
+      "destination": "https://www.bellix.us/video-enhancer",
+      "fetchMs": 46,
+      "bytes": 37350,
+      "title": "Bellix Editing Tools",
+      "description": "Explore Bellix tools for image background removal and visible mark cleanup for supported images, videos, and PDFs.",
+      "robots": "noindex",
+      "robotsHeader": null,
+      "cacheControl": "public, max-age=0, must-revalidate",
+      "headings": [
+        {
+          "level": "h1",
+          "text": "404"
+        },
+        {
+          "level": "h2",
+          "text": "Page not found"
+        },
+        {
+          "level": "h2",
+          "text": "Choose an editing tool"
+        },
+        {
+          "level": "h4",
+          "text": "Editing Tools"
+        },
+        {
+          "level": "h4",
+          "text": "Support"
+        }
+      ],
+      "firstChunkHasH1": true,
+      "completeHasH1": true,
+      "links": [
+        "/",
+        "/image",
+        "/video",
+        "/background-remover",
+        "/contact",
+        "/history",
+        "mailto:bellixus062@gmail.com",
+        "/privacy-policy"
+      ],
+      "structuredData": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Organization",
+              "@id": "https://www.bellix.us/#organization",
+              "name": "Bellix",
+              "url": "https://www.bellix.us/"
+            },
+            {
+              "@type": "WebSite",
+              "@id": "https://www.bellix.us/#website",
+              "name": "Bellix",
+              "url": "https://www.bellix.us/",
+              "publisher": {
+                "@id": "https://www.bellix.us/#organization"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/seo-missing-page-check",
+      "status": 404,
+      "finalStatus": 404,
+      "hops": [],
+      "destination": "https://www.bellix.us/seo-missing-page-check",
+      "fetchMs": 33,
+      "bytes": 37350,
+      "title": "Bellix Editing Tools",
+      "description": "Explore Bellix tools for image background removal and visible mark cleanup for supported images, videos, and PDFs.",
+      "robots": "noindex",
+      "robotsHeader": null,
+      "cacheControl": "public, max-age=0, must-revalidate",
+      "headings": [
+        {
+          "level": "h1",
+          "text": "404"
+        },
+        {
+          "level": "h2",
+          "text": "Page not found"
+        },
+        {
+          "level": "h2",
+          "text": "Choose an editing tool"
+        },
+        {
+          "level": "h4",
+          "text": "Editing Tools"
+        },
+        {
+          "level": "h4",
+          "text": "Support"
+        }
+      ],
+      "firstChunkHasH1": true,
+      "completeHasH1": true,
+      "links": [
+        "/",
+        "/image",
+        "/video",
+        "/background-remover",
+        "/contact",
+        "/history",
+        "mailto:bellixus062@gmail.com",
+        "/privacy-policy"
+      ],
+      "structuredData": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Organization",
+              "@id": "https://www.bellix.us/#organization",
+              "name": "Bellix",
+              "url": "https://www.bellix.us/"
+            },
+            {
+              "@type": "WebSite",
+              "@id": "https://www.bellix.us/#website",
+              "name": "Bellix",
+              "url": "https://www.bellix.us/",
+              "publisher": {
+                "@id": "https://www.bellix.us/#organization"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/account/billing",
+      "status": 200,
+      "finalStatus": 200,
+      "hops": [],
+      "destination": "https://www.bellix.us/account/billing",
+      "fetchMs": 899,
+      "bytes": 37299,
+      "title": "Your Account | Bellix",
+      "description": "Explore Bellix tools for image background removal and visible mark cleanup for supported images, videos, and PDFs.",
+      "robots": "noindex, nofollow",
+      "robotsHeader": "noindex, nofollow",
+      "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate",
+      "headings": [
+        {
+          "level": "h1",
+          "text": "Your Bellix account"
+        },
+        {
+          "level": "h2",
+          "text": "Choose an editing tool"
+        },
+        {
+          "level": "h4",
+          "text": "Editing Tools"
+        },
+        {
+          "level": "h4",
+          "text": "Support"
+        }
+      ],
+      "firstChunkHasH1": true,
+      "completeHasH1": true,
+      "links": [
+        "/",
+        "/image",
+        "/video",
+        "/background-remover",
+        "/contact",
+        "/history",
+        "/tools",
+        "mailto:bellixus062@gmail.com",
+        "/privacy-policy"
+      ],
+      "structuredData": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Organization",
+              "@id": "https://www.bellix.us/#organization",
+              "name": "Bellix",
+              "url": "https://www.bellix.us/"
+            },
+            {
+              "@type": "WebSite",
+              "@id": "https://www.bellix.us/#website",
+              "name": "Bellix",
+              "url": "https://www.bellix.us/",
+              "publisher": {
+                "@id": "https://www.bellix.us/#organization"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/account",
+      "status": 200,
+      "finalStatus": 200,
+      "hops": [],
+      "destination": "https://www.bellix.us/account",
+      "fetchMs": 279,
+      "bytes": 37286,
+      "title": "Your Account | Bellix",
+      "description": "Explore Bellix tools for image background removal and visible mark cleanup for supported images, videos, and PDFs.",
+      "robots": "noindex, nofollow",
+      "robotsHeader": "noindex, nofollow",
+      "cacheControl": "private, no-cache, no-store, max-age=0, must-revalidate",
+      "headings": [
+        {
+          "level": "h1",
+          "text": "Your Bellix account"
+        },
+        {
+          "level": "h2",
+          "text": "Choose an editing tool"
+        },
+        {
+          "level": "h4",
+          "text": "Editing Tools"
+        },
+        {
+          "level": "h4",
+          "text": "Support"
+        }
+      ],
+      "firstChunkHasH1": true,
+      "completeHasH1": true,
+      "links": [
+        "/",
+        "/image",
+        "/video",
+        "/background-remover",
+        "/contact",
+        "/history",
+        "/tools",
+        "mailto:bellixus062@gmail.com",
+        "/privacy-policy"
+      ],
+      "structuredData": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Organization",
+              "@id": "https://www.bellix.us/#organization",
+              "name": "Bellix",
+              "url": "https://www.bellix.us/"
+            },
+            {
+              "@type": "WebSite",
+              "@id": "https://www.bellix.us/#website",
+              "name": "Bellix",
+              "url": "https://www.bellix.us/",
+              "publisher": {
+                "@id": "https://www.bellix.us/#organization"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

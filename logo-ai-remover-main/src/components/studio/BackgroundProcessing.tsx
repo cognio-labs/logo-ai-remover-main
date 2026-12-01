@@ -34,8 +34,16 @@ export function BackgroundProcessing({
 }) {
   const [boundary, setBoundary] = useState(0);
   const [ready, setReady] = useState(false);
+  const [elapsedMs, setElapsedMs] = useState(0);
+  const startedAt = useRef(performance.now());
   const completeRef = useRef(onComplete);
   completeRef.current = onComplete;
+
+  useEffect(() => {
+    if (ready) return;
+    const timer = window.setInterval(() => setElapsedMs(performance.now() - startedAt.current), 250);
+    return () => window.clearInterval(timer);
+  }, [ready]);
 
   useEffect(() => {
     if (!result || !ready) return;
@@ -44,7 +52,7 @@ export function BackgroundProcessing({
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const advance = (now: number) => {
       start ??= now;
-      const fraction = reduced ? 1 : Math.min(1, (now - start) / 1600);
+      const fraction = reduced ? 1 : Math.min(1, (now - start) / 300);
       setBoundary(fraction * 100);
       if (fraction < 1) frame = requestAnimationFrame(advance);
       else completeRef.current();
@@ -54,7 +62,7 @@ export function BackgroundProcessing({
   }, [result, ready]);
 
   return (
-    <section className="bellix-processing" aria-label="Background removal" aria-busy="true">
+    <section className="bellix-processing" aria-label="Background removal" aria-busy={!ready}>
       <div className="bellix-file-header">
         <div className="bellix-file">
           <FileImage size={17} />
@@ -99,23 +107,16 @@ export function BackgroundProcessing({
             className={`bellix-beam ${ready ? "bellix-beam-reveal" : "bellix-beam-scanning"}`}
             style={ready ? { top: `${boundary}%` } : undefined}
           />
-          {!ready && (
-            <div className="bellix-particles" aria-hidden="true">
-              <i />
-              <i />
-              <i />
-            </div>
-          )}
         </div>
       </div>
-      <div className="bellix-status-footer" role="status" aria-live="polite">
+      <div className="bellix-status-footer">
         <FlowerLoader />
         <div>
-          <strong>{ready ? "Revealing your transparent result..." : stage}</strong>
+          <strong role="status">{ready ? "Background removed" : stage}</strong>
           <small>
             {ready
-              ? "Showing the completed AI cutout"
-              : "AI is analyzing your image. Fine details may need manual refinement."}
+              ? "Revealing the transparent cutout"
+              : `${(elapsedMs / 1000).toFixed(1)}s elapsed`}
           </small>
         </div>
         <span className="bellix-live-dot" aria-hidden="true" />

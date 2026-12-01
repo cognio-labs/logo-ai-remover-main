@@ -204,7 +204,14 @@ function dilateAllenkEllipse5x5(values, width, height) {
     return output;
 }
 
-function createAllenkOpenCvGradientMask({ alphaMap, width, height, strength }) {
+function resolveAlphaMapForRoi(alphaMap, width, height) {
+    const sourceSize = inferSquareSize(alphaMap);
+    return sourceSize > 0
+        ? resizeSquareAlphaMapOpenCv(alphaMap, sourceSize, width, height)
+        : alphaMap;
+}
+
+function computeNormalizedAlphaGradient(alphaMap, width, height) {
     if (!alphaMap || width <= 0 || height <= 0 || alphaMap.length < width * height) {
         return new Float32Array(0);
     }
@@ -251,6 +258,12 @@ function createAllenkOpenCvGradientMask({ alphaMap, width, height, strength }) {
     for (let i = 0; i < normalized.length; i++) {
         normalized[i] = Math.sqrt(clamp((gradient[i] - minGradient) * scale, 0, 1));
     }
+    return normalized;
+}
+
+function createAllenkOpenCvGradientMask({ alphaMap, width, height, strength }) {
+    const normalized = computeNormalizedAlphaGradient(alphaMap, width, height);
+    if (!normalized.length) return normalized;
 
     const expanded = dilateAllenkEllipse5x5(normalized, width, height);
     const blurred = gaussianBlurFloatMap(expanded, width, height, 2);
@@ -283,16 +296,55 @@ function createAllenkGradientMask({
     height = width,
     strength = ALLENK_FDNCNN_MODEL.defaultStrength
 } = {}) {
-    const sourceSize = inferSquareSize(alphaMap);
-    const resizedAlphaMap = sourceSize > 0
-        ? resizeSquareAlphaMapOpenCv(alphaMap, sourceSize, width, height)
-        : alphaMap;
+    const resizedAlphaMap = resolveAlphaMapForRoi(alphaMap, width, height);
 
     return createAllenkOpenCvGradientMask({
         alphaMap: resizedAlphaMap,
         width,
         height,
         strength
+    });
+}
+
+function createAllenkRimReleaseMask({
+    alphaMap,
+    width,
+    height = width,
+    paddedRoi = null
+} = {}) {
+    if (!alphaMap || !paddedRoi?.inner || width <= 0 || height <= 0) {
+        return null;
+    }
+
+    const resizedAlphaMap = resolveAlphaMapForRoi(alphaMap, width, height);
+    const normalized = computeNormalizedAlphaGradient(resizedAlphaMap, width, height);
+    if (!normalized.length) return null;
+
+    // Dilate by 1px around the crisp alpha contour so FDnCNN is released strictly on
+    // watermark-aligned perimeter ringing while scene structure away from the rim stays guarded.
+    const tightRim = new Float32Array(normalized.length);
+    for (let y = 0; y < height; y++) {
+        for (let x = 0; x < width; x++) {
+            let maxVal = 0;
+            for (let dy = -1; dy <= 1; dy++) {
+                const yy = y + dy;
+                if (yy < 0 || yy >= height) continue;
+                for (let dx = -1; dx <= 1; dx++) {
+                    const xx = x + dx;
+                    if (xx < 0 || xx >= width) continue;
+                    maxVal = Math.max(maxVal, normalized[yy * width + xx] || 0);
+                }
+            }
+            tightRim[y * width + x] = clamp(maxVal * 1.45, 0, 1);
+        }
+    }
+
+    return embedAllenkRoiWeights({
+        roiWeights: tightRim,
+        roiWidth: width,
+        roiHeight: height,
+        paddedRoi,
+        blurSigma: 0.65
     });
 }
 
@@ -586,7 +638,8 @@ function blendAllenkDenoisedRoi({
     width = 0,
     height = 0,
     preserveHighpassStrength = 0,
-    protectStructure = false
+    protectStructure = false,
+    rimReleaseMask = null
 } = {}) {
     if (!originalData || !denoisedData || !weights || originalData.length !== denoisedData.length) {
         return new Uint8ClampedArray(originalData || 0);
@@ -612,8 +665,9 @@ function blendAllenkDenoisedRoi({
 
     for (let pixel = 0; pixel < pixelCount; pixel++) {
         const rawWeight = clamp(weights[pixel] || 0, 0, 1);
+        const rimRelease = rimReleaseMask ? clamp(rimReleaseMask[pixel] || 0, 0, 1) : 0;
         const structureFactor = structureGuard
-            ? Math.max(0.08, 1 - (structureGuard[pixel] || 0) * 0.92)
+            ? Math.max(0.08, 1 - (structureGuard[pixel] || 0) * 0.92 * (1 - rimRelease))
             : 1;
         const weight = rawWeight * structureFactor;
         if (weight <= 0) continue;
@@ -647,6 +701,7 @@ export {
     calculateAllenkVirtualPaddedRoi,
     convertAllenkFdncnnOutputToRgba,
     createAllenkGradientMask,
+    createAllenkRimReleaseMask,
     embedAllenkRoiWeights,
     extractAllenkVirtualImageData,
     normalizeAllenkFdncnnOptions

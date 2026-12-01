@@ -1,7 +1,9 @@
 "use client";
+import { SynthIDLink } from "@/components/site/SynthIDLink";
 
+import { emitToolEvent } from "@/lib/tool-events";
+import { saveMediaBlob } from "@/lib/historyDb";
 import { useUserStore } from "@/lib/userStore";
-import { reserveLocal, finishLocal } from '@/lib/account-processing';
 
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState, useCallback, useId } from "react";
@@ -34,9 +36,10 @@ import {
   AlertCircle,
 } from "lucide-react";
 import { toast } from "sonner";
-import { cleanGeminiWatermarkPrecision } from "@/lib/geminiPrecisionEngine";
+import type { DetectionDiagnosticStatus } from "@/lib/geminiPrecisionEngine";
 import { HowItWorksGuide } from "@/components/site/HowItWorksGuide";
 import { howItWorksGuides } from "@/data/howItWorksGuides";
+import { PulsingLoader } from "@/components/site/PulsingLoader";
 
 export const Route = createFileRoute("/gemini-image-watermark-remover")({
   head: () => ({
@@ -47,9 +50,9 @@ export const Route = createFileRoute("/gemini-image-watermark-remover")({
       {
         name: "description",
         content:
-          "Take the sparkle logo off your Google Gemini AI images. 100% private in-browser canvas processing. Free, batch support, original 4K/8K resolution preserved.",
+          "Take the sparkle logo off your Gemini images. 100% private in-browser canvas processing. Free, batch support, original 4K/8K resolution preserved.",
       },
-      { rel: "canonical", href: "https://www.bellix.us/gemini-image-watermark-remover" },
+      { rel: "canonical", href: "https://www.bellix.us/image" },
     ],
   }),
   component: GeminiImageWatermarkRemoverPage,
@@ -278,6 +281,11 @@ interface ImageItem {
   width: number;
   height: number;
   cleaned?: boolean;
+  status?: DetectionDiagnosticStatus;
+  diagnosticCode?: string;
+  diagnosticReason?: string;
+  confidence?: number;
+  errorMessage?: string;
 }
 
 interface GallerySample {
@@ -445,7 +453,7 @@ function GallerySampleCard({ sample, index }: { sample: GallerySample; index: nu
     isDragging.current = false;
     try {
       (e.currentTarget as HTMLElement).releasePointerCapture(e.pointerId);
-    } catch (_) {}
+    } catch (_) { }
   };
 
   return (
@@ -473,6 +481,10 @@ function GallerySampleCard({ sample, index }: { sample: GallerySample; index: nu
           <img
             src={sample.afterURL}
             alt="Clean sample"
+            width={sample.width}
+            height={sample.height}
+            loading="lazy"
+            decoding="async"
             className="absolute inset-0 size-full object-cover pointer-events-none"
           />
 
@@ -484,6 +496,10 @@ function GallerySampleCard({ sample, index }: { sample: GallerySample; index: nu
             <img
               src={sample.beforeURL}
               alt="Original with sparkle"
+              width={sample.width}
+              height={sample.height}
+              loading="lazy"
+              decoding="async"
               className="absolute inset-0 size-full object-cover pointer-events-none"
             />
           </div>
@@ -520,12 +536,20 @@ function GallerySampleCard({ sample, index }: { sample: GallerySample; index: nu
           <img
             src={sample.loupe[0]}
             alt="Before"
+            width={40}
+            height={40}
+            loading="lazy"
+            decoding="async"
             className="size-10 rounded-md object-cover border-2 border-[#0b0f0d]"
             title="Corner with sparkle"
           />
           <img
             src={sample.loupe[1]}
             alt="After"
+            width={40}
+            height={40}
+            loading="lazy"
+            decoding="async"
             className="size-10 rounded-md object-cover border-2 border-[#0b0f0d]"
             title="Corner restored"
           />
@@ -554,19 +578,22 @@ export default function GeminiImageWatermarkRemoverPage() {
   const [scanProgress, setScanProgress] = useState(0);
 
   const runWithLiveScanProgress = useCallback(async <T,>(task: Promise<T>): Promise<T> => {
-    const liveSteps = [
-      { stage: 0, progress: 25 },
-      { stage: 1, progress: 50 },
-      { stage: 2, progress: 72 },
-      { stage: 3, progress: 90 },
+    const start = performance.now();
+    const stages = [
+      { at: 18, labelIdx: 0 },
+      { at: 42, labelIdx: 1 },
+      { at: 68, labelIdx: 2 },
+      { at: 86, labelIdx: 3 },
     ];
-    let stepIdx = 0;
+    setScanStage(0);
+    setScanProgress(12);
     const timer = setInterval(() => {
-      stepIdx = Math.min(stepIdx + 1, liveSteps.length - 1);
-      const nextStep = liveSteps[stepIdx];
-      setScanStage(nextStep.stage);
-      setScanProgress(nextStep.progress);
-    }, 120);
+      const elapsed = performance.now() - start;
+      const eased = Math.min(96, Math.round(12 + 84 * (1 - Math.exp(-elapsed / 420))));
+      setScanProgress(eased);
+      const st = stages.findIndex((s) => eased < s.at);
+      setScanStage(st === -1 ? 3 : st);
+    }, 45);
     try {
       const done = await task;
       setScanStage(4);
@@ -613,17 +640,39 @@ export default function GeminiImageWatermarkRemoverPage() {
       afterCanvas.width = W;
       afterCanvas.height = H;
       const g = afterCanvas.getContext("2d", { willReadFrequently: true });
-      if (!g) return item;
+      if (!g) {
+        return {
+          ...item,
+          afterURL: item.beforeURL,
+          cleaned: false,
+          status: "processing-error",
+          diagnosticCode: "CONTEXT_2D_UNAVAILABLE",
+          diagnosticReason: "Could not initialize canvas 2D context.",
+          errorMessage: "Could not initialize canvas 2D context.",
+          key: `${sPct}|${mPct}`,
+        };
+      }
 
       // Draw original
       g.drawImage(item.canvas, 0, 0);
 
       let watermarkCleaned = false;
       let directBlob: Blob | undefined;
+      let status: DetectionDiagnosticStatus = "no-watermark";
+      let diagnosticCode = "NO_WATERMARK_FOUND";
+      let diagnosticReason = "no-watermark-found";
+      let confidence = 0;
+      let errorMessage: string | undefined;
+
       try {
+        const { cleanGeminiWatermarkPrecision } = await import("@/lib/geminiPrecisionEngine");
         const cleanResult = await cleanGeminiWatermarkPrecision(afterCanvas, {
           sourceFile: item.sourceFile,
         });
+        status = cleanResult.status;
+        diagnosticCode = cleanResult.diagnostic.code;
+        diagnosticReason = cleanResult.diagnostic.reason;
+        confidence = cleanResult.confidence;
 
         if (cleanResult.applied) {
           g.clearRect(0, 0, W, H);
@@ -642,16 +691,46 @@ export default function GeminiImageWatermarkRemoverPage() {
           }
         }
       } catch (err) {
-        console.warn("Watermark precision engine processing error:", err);
+        status = "processing-error";
+        diagnosticCode = "PROCESSING_ERROR";
+        errorMessage = err instanceof Error ? err.message : "Image processing failed.";
+        diagnosticReason = errorMessage;
+        console.error("[GWR-UI] Processing error:", err);
       }
 
+      // Preserve exact original bytes/URL untouched whenever watermark removal did not apply!
+      let afterURL = item.beforeURL;
+      if (watermarkCleaned) {
+        const blob =
+          directBlob ??
+          (await new Promise<Blob | null>((resolve) => afterCanvas.toBlob(resolve, "image/png")));
+        if (!blob) {
+          return {
+            ...item,
+            afterURL: item.beforeURL,
+            rect: R,
+            loupe: generateLoupes(item.canvas, item.canvas, R),
+            key: `${sPct}|${mPct}`,
+            cleaned: false,
+            status: "processing-error",
+            diagnosticCode: "ENCODE_FAILED",
+            diagnosticReason: "Could not encode restored PNG output.",
+            errorMessage: "Could not encode restored PNG output.",
+          };
+        }
+        afterURL = URL.createObjectURL(blob);
+        const job = useUserStore.getState().addJob({
+          file_name: item.name,
+          file_type: "image",
+          status: "completed",
+          quality: `${W} × ${H}`,
+          credits_used: 0,
+        });
+        saveMediaBlob(job.id, blob);
+        emitToolEvent("processing_completed", "gemini-image-watermark-remover");
+      }
 
-      const blob =
-        directBlob ??
-        (await new Promise<Blob | null>((resolve) => afterCanvas.toBlob(resolve, "image/png")));
-      if (!blob) throw new Error("Could not encode image for processing.");
-      const afterURL = URL.createObjectURL(blob);
-      const loupes = generateLoupes(item.canvas, afterCanvas, R);
+      const loupes = generateLoupes(item.canvas, watermarkCleaned ? afterCanvas : item.canvas, R);
 
       return {
         ...item,
@@ -660,27 +739,40 @@ export default function GeminiImageWatermarkRemoverPage() {
         loupe: loupes,
         key: `${sPct}|${mPct}`,
         cleaned: watermarkCleaned,
+        status,
+        diagnosticCode,
+        diagnosticReason,
+        confidence,
+        errorMessage,
       };
     },
     []
   );
 
-  // Handle file uploads (multiple images)
+  // Handle file uploads (multiple images of all sizes and browser-supported formats)
   const handleIncomingFiles = useCallback(
     async (fileList: FileList | File[]) => {
       setValidationError(null);
-      const supported = new Set(["image/png", "image/jpeg", "image/webp"]);
+      const imageExtRe = /\.(png|jpe?g|webp|bmp|gif|avif|tiff?|svg|ico)$/i;
       const files = Array.from(fileList);
-      const invalid = files.find((file) => !supported.has(file.type) || file.size > 25 * 1024 * 1024);
+      const invalid = files.find((file) => {
+        if (file.size === 0) return true;
+        if (file.type && !file.type.startsWith("image/")) return true;
+        if (!file.type && file.name && !imageExtRe.test(file.name)) return true;
+        return false;
+      });
       if (invalid) {
-        const reason = !supported.has(invalid.type) ? "Only PNG, JPG/JPEG, and WebP files are supported." : "Images must be 25 MB or smaller.";
+        const reason =
+          invalid.size === 0
+            ? "Selected file is empty (0 bytes)."
+            : "Unsupported file format — choose an image file (PNG, JPG, WebP, BMP, GIF, AVIF, TIFF).";
         setValidationError(reason);
         toast.error(reason);
         return;
       }
       const validFiles = files;
       if (validFiles.length === 0) {
-        toast.error("Please drop JPG, PNG, or WebP images.");
+        toast.error("Please drop an image file.");
         return;
       }
 
@@ -699,7 +791,7 @@ export default function GeminiImageWatermarkRemoverPage() {
         });
         if (!loaded || !img.naturalWidth || !img.naturalHeight) {
           URL.revokeObjectURL(objUrl);
-          toast.error(`Could not open ${file.name}`);
+          toast.error(`Could not decode ${file.name} — unsupported or corrupted image file.`);
           continue;
         }
 
@@ -735,6 +827,7 @@ export default function GeminiImageWatermarkRemoverPage() {
       setScanProgress(10);
 
       // Run inpainting immediately without artificial delay while updating scan stage cleanly
+      emitToolEvent("tool_started", "gemini-image-watermark-remover");
       const processedItems = await runWithLiveScanProgress(
         Promise.all(newItems.map((item) => processItem(item, sizePct, marginPct)))
       );
@@ -748,6 +841,8 @@ export default function GeminiImageWatermarkRemoverPage() {
       setIsProcessing(false);
       setScanProgress(0);
       const cleanedCount = processedItems.filter((p) => p.cleaned).length;
+      const errItem = processedItems.find((p) => p.status === "processing-error" || p.status === "unsupported-input");
+      const lowConfItem = processedItems.find((p) => p.status === "low-confidence");
       if (cleanedCount === processedItems.length) {
         toast.success(
           processedItems.length > 1
@@ -756,7 +851,15 @@ export default function GeminiImageWatermarkRemoverPage() {
         );
       } else if (cleanedCount > 0) {
         toast.warning(
-          `Cleaned ${cleanedCount} of ${processedItems.length} images. No supported visible Gemini sparkle was detected in the remaining ${processedItems.length - cleanedCount} image(s) — originals preserved.`
+          `Cleaned ${cleanedCount} of ${processedItems.length} images. Remaining image(s) were preserved untouched.`
+        );
+      } else if (errItem) {
+        toast.error(
+          errItem.errorMessage || errItem.diagnosticReason || "Image processing failed — original preserved untouched."
+        );
+      } else if (lowConfItem) {
+        toast.warning(
+          "Possible Gemini sparkle match fell below confidence threshold — original image preserved untouched."
         );
       } else {
         toast.warning(
@@ -780,6 +883,7 @@ export default function GeminiImageWatermarkRemoverPage() {
       setScanProgress(10);
 
       try {
+        emitToolEvent("tool_started", "gemini-image-watermark-remover");
         const processedList = await runWithLiveScanProgress(
           Promise.all(pending.map((item) => processItem(item, sizePct, marginPct)))
         );
@@ -791,6 +895,8 @@ export default function GeminiImageWatermarkRemoverPage() {
           })
         );
         const cleanedCount = processedList.filter((p) => p.cleaned).length;
+        const errItem = processedList.find((p) => p.status === "processing-error" || p.status === "unsupported-input");
+        const lowConfItem = processedList.find((p) => p.status === "low-confidence");
         if (cleanedCount === processedList.length) {
           toast.success(
             pending.length > 1
@@ -799,7 +905,15 @@ export default function GeminiImageWatermarkRemoverPage() {
           );
         } else if (cleanedCount > 0) {
           toast.warning(
-            `Cleaned ${cleanedCount} of ${processedList.length} image(s). Remaining image(s) had no detectable visible Gemini sparkle and were kept untouched.`
+            `Cleaned ${cleanedCount} of ${processedList.length} image(s). Remaining image(s) were preserved untouched.`
+          );
+        } else if (errItem) {
+          toast.error(
+            errItem.errorMessage || errItem.diagnosticReason || "Image processing failed — original preserved untouched."
+          );
+        } else if (lowConfItem) {
+          toast.warning(
+            "Possible Gemini sparkle match fell below confidence threshold — original image preserved untouched."
           );
         } else {
           toast.warning(
@@ -842,9 +956,19 @@ export default function GeminiImageWatermarkRemoverPage() {
     setSliderPos(pct);
   };
 
-  // Download single image
+  // Download single image (preserving untouched original file bytes if detection did not apply)
   const downloadCleanImage = async (item: ImageItem, format: "png" | "jpeg" = "png") => {
     if (!item.afterURL) return;
+    if (!item.cleaned) {
+      const a = document.createElement("a");
+      a.href = item.beforeURL;
+      a.download = item.name;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      toast.info(`Downloaded original untouched ${item.name} (${item.width} × ${item.height}).`);
+      return;
+    }
     let downloadUrl = item.afterURL;
     if (format === "jpeg") {
       const image = new Image();
@@ -877,7 +1001,7 @@ export default function GeminiImageWatermarkRemoverPage() {
         file_type: "image",
         status: "completed",
         quality: `${item.width}x${item.height} Clean`,
-        credits_used: 1,
+        credits_used: 0,
         file_url: item.beforeURL,
         result_url: item.afterURL,
       });
@@ -915,7 +1039,7 @@ export default function GeminiImageWatermarkRemoverPage() {
               </div>
 
               <h1 className="text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight text-[#0b0f0d] leading-[1.04]">
-                Take the sparkle off your Gemini images.
+                Remove the Gemini Image Watermark
               </h1>
 
               <p className="text-lg sm:text-xl text-[#26302b] font-semibold leading-relaxed max-w-xl">
@@ -935,7 +1059,7 @@ export default function GeminiImageWatermarkRemoverPage() {
                 </span>
                 <span className="inline-flex items-center gap-2 px-3.5 py-2 rounded-md bg-[#a8e6cf] border-2 border-[#0b0f0d] text-xs sm:text-sm font-black text-[#0b0f0d] shadow-[3px_3px_0px_#0b0f0d]">
                   <ShieldCheck className="size-4 text-[#0b0f0d] shrink-0 stroke-[2.5]" />
-                  <span>Full 4K / 8K original size kept</span>
+                  <span>Original dimensions</span>
                 </span>
               </div>
               <a
@@ -945,6 +1069,7 @@ export default function GeminiImageWatermarkRemoverPage() {
                 <span>See how it works</span>
                 <ArrowRight className="size-4 stroke-[2.5]" />
               </a>
+              <SynthIDLink />
             </div>
 
             {/* Right: The SINGLE Upload, Preview, Process & Result Workspace */}
@@ -988,11 +1113,10 @@ export default function GeminiImageWatermarkRemoverPage() {
                     }
                   }}
                   onClick={() => fileInputRef.current?.click()}
-                  className={`relative min-h-[440px] sm:min-h-[520px] lg:min-h-[580px] rounded-xl border-[3px] border-[#0b0f0d] p-6 sm:p-8 flex flex-col items-center justify-center text-center transition-all duration-150 group cursor-pointer ${
-                    isDraggingOver
+                  className={`relative min-h-[440px] sm:min-h-[520px] lg:min-h-[580px] rounded-xl border-[3px] border-[#0b0f0d] p-6 sm:p-8 flex flex-col items-center justify-center text-center transition-all duration-150 group cursor-pointer ${isDraggingOver
                       ? "bg-[#d0f471] shadow-[9px_9px_0px_#0b0f0d] -translate-x-0.5 -translate-y-0.5"
                       : "bg-white hover:bg-[#fffef5] shadow-[7px_7px_0px_#0b0f0d]"
-                  }`}
+                    }`}
                 >
                   {/* Viewfinder brackets */}
                   <div className="absolute inset-4 pointer-events-none">
@@ -1006,9 +1130,9 @@ export default function GeminiImageWatermarkRemoverPage() {
                     <Upload className="size-9 text-[#0b0f0d] stroke-[2.4]" />
                   </span>
 
-                  <h3 className="text-2xl sm:text-3xl font-black text-[#0b0f0d] tracking-tight">
+                  <h2 className="text-2xl sm:text-3xl font-black text-[#0b0f0d] tracking-tight">
                     Drop Gemini images here
-                  </h3>
+                  </h2>
 
                   <p className="text-base text-[#26302b] font-semibold mt-2 max-w-sm leading-relaxed">
                     <kbd className="px-2 py-0.5 rounded bg-[#ffe500] border-2 border-[#0b0f0d] font-mono text-xs font-black text-[#0b0f0d]">
@@ -1033,7 +1157,7 @@ export default function GeminiImageWatermarkRemoverPage() {
                   </button>
 
                   <span className="mt-5 px-3 py-1 rounded bg-[#f7f5ee] border-2 border-[#0b0f0d] text-xs font-mono font-bold text-[#0b0f0d]">
-                    PNG, JPG and WebP supported
+                    All image sizes & dimensions supported
                   </span>
 
                   {validationError && (
@@ -1048,42 +1172,65 @@ export default function GeminiImageWatermarkRemoverPage() {
               {/* STATES 2, 3, 4: UPLOADED / PROCESSING / COMPLETED IN THE SAME SINGLE CONTAINER */}
               {currentItem && (
                 <div
-                  className="gemini-workspace overflow-hidden rounded-2xl sm:rounded-3xl border border-zinc-800 bg-black p-4 sm:p-6 text-white shadow-2xl transition-all"
+                  role="region"
+                  className="gemini-workspace overflow-hidden rounded-2xl sm:rounded-3xl border-[3px] border-[#0b0f0d] bg-white p-4 sm:p-6 text-[#0b0f0d] shadow-[7px_7px_0px_#0b0f0d] transition-all"
                   aria-label="Image cleanup workspace"
-                  style={{ backgroundColor: "#000000", color: "#FFFFFF" }}
+                  style={{ backgroundColor: "#FFFFFF", color: "#0b0f0d" }}
                 >
                   {/* Top Bar inside the container */}
-                  <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-zinc-800">
+                  <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[#0b0f0d]/15">
                     <div className="flex items-center gap-2">
                       {isProcessing ? (
                         <span
-                          className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-lime-400/20 border border-lime-400/30 text-xs font-mono font-bold text-[#d0f471] shadow-xs"
-                          style={{ color: "#d0f471" }}
+                          className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#d0f471]/40 border border-[#0b0f0d]/25 text-xs font-mono font-bold text-[#0b0f0d] shadow-xs"
+                          style={{ color: "#0b0f0d" }}
                         >
-                          <span className="size-2 rounded-full bg-[#d0f471] animate-ping" />
+                          <span className="size-2 rounded-full bg-[#10241e] animate-ping" />
                           <span>Scanning watermark...</span>
                         </span>
                       ) : currentItem.afterURL ? (
-                        <span
-                          className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-xs font-mono font-bold text-emerald-300 shadow-xs"
-                          style={{ color: "#6ee7b7" }}
-                        >
-                          <Check className="size-3.5 text-emerald-400" />
-                          <span>Restoration complete</span>
-                        </span>
+                        currentItem.cleaned ? (
+                          <span
+                            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 border border-emerald-500/40 text-xs font-mono font-bold text-emerald-900 shadow-xs"
+                            style={{ color: "#065f46" }}
+                          >
+                            <Check className="size-3.5 text-emerald-700" />
+                            <span>Restoration complete</span>
+                          </span>
+                        ) : currentItem.status === "processing-error" || currentItem.status === "unsupported-input" ? (
+                          <span
+                            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-100 border border-red-500/40 text-xs font-mono font-bold text-red-900 shadow-xs"
+                            style={{ color: "#991b1b" }}
+                          >
+                            <AlertCircle className="size-3.5 text-red-700" />
+                            <span>{currentItem.status === "unsupported-input" ? "Unsupported input · Original preserved" : "Processing error · Original preserved"}</span>
+                          </span>
+                        ) : (
+                          <span
+                            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100 border border-amber-500/40 text-xs font-mono font-bold text-amber-900 shadow-xs"
+                            style={{ color: "#92400e" }}
+                          >
+                            <AlertCircle className="size-3.5 text-amber-700" />
+                            <span>
+                              {currentItem.status === "low-confidence"
+                                ? "Low-confidence match skipped · Original preserved"
+                                : "No supported sparkle detected · Original preserved"}
+                            </span>
+                          </span>
+                        )
                       ) : (
                         <span
-                          className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-zinc-800 border border-zinc-700 text-xs font-mono font-bold text-white shadow-xs"
-                          style={{ color: "#FFFFFF" }}
+                          className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#f7f5ee] border border-[#0b0f0d]/20 text-xs font-mono font-bold text-[#0b0f0d] shadow-xs"
+                          style={{ color: "#0b0f0d" }}
                         >
-                          <FileCheck2 className="size-3.5 text-[#d0f471]" style={{ color: "#d0f471" }} />
+                          <FileCheck2 className="size-3.5 text-[#10241e]" style={{ color: "#10241e" }} />
                           <span>Image ready to scan</span>
                         </span>
                       )}
                     </div>
 
-                    <div className="flex items-center gap-2 text-xs font-mono font-bold" style={{ color: "#FFFFFF" }}>
-                      <span className="text-white" style={{ color: "#FFFFFF" }}>{currentItem.width} × {currentItem.height} px</span>
+                    <div className="gemini-dimensions flex items-center gap-2 text-xs font-mono font-bold" style={{ color: "#26302b" }}>
+                      <span className="text-[#26302b]" style={{ color: "#26302b" }}>{currentItem.width} × {currentItem.height} px</span>
                     </div>
                   </div>
 
@@ -1096,13 +1243,16 @@ export default function GeminiImageWatermarkRemoverPage() {
                           type="button"
                           onClick={() => setCurrentIndex(idx)}
                           className={`flex items-center gap-2 px-3 py-1.5 rounded-xl border text-xs font-semibold transition-all shrink-0 cursor-pointer ${idx === currentIndex
-                              ? "border-[#d0f471] bg-zinc-800 text-white"
-                              : "border-zinc-800 bg-zinc-900 text-zinc-400 hover:bg-zinc-800 hover:text-white"
+                            ? "border-[#0b0f0d] bg-[#d0f471] text-[#0b0f0d]"
+                            : "border-[#0b0f0d]/20 bg-[#f7f5ee] text-[#26302b] hover:bg-[#e9ece4] hover:text-[#0b0f0d]"
                             }`}
-                          style={{ color: "#FFFFFF" }}
+                          style={{
+                            backgroundColor: idx === currentIndex ? "#d0f471" : "#f7f5ee",
+                            color: idx === currentIndex ? "#0b0f0d" : "#26302b",
+                          }}
                         >
-                          <span className="size-2 rounded-full" style={{ backgroundColor: item.afterURL ? "#d0f471" : "#f59e0b" }} />
-                          <span className="max-w-[120px] truncate" style={{ color: "#FFFFFF" }}>{item.name}</span>
+                          <span className="size-2 rounded-full" style={{ backgroundColor: item.afterURL ? "#16a34a" : "#f59e0b" }} />
+                          <span className="max-w-[120px] truncate">{item.name}</span>
                         </button>
                       ))}
                     </div>
@@ -1111,7 +1261,7 @@ export default function GeminiImageWatermarkRemoverPage() {
                   {/* STATE 2: UPLOADED (Before Scan) */}
                   {!isProcessing && !currentItem.afterURL && (
                     <div className="pt-3.5 space-y-3.5">
-                      <div className="relative mx-auto w-full min-h-[460px] sm:min-h-[540px] lg:min-h-[600px] max-h-[75vh] overflow-hidden rounded-2xl bg-[#050505] border border-zinc-800 flex items-center justify-center shadow-inner">
+                      <div className="relative mx-auto w-full min-h-[460px] sm:min-h-[540px] lg:min-h-[600px] max-h-[75vh] overflow-hidden rounded-2xl bg-white border border-[#0b0f0d]/15 flex items-center justify-center shadow-inner">
                         <img
                           src={currentItem.beforeURL}
                           alt="Uploaded preview"
@@ -1124,12 +1274,12 @@ export default function GeminiImageWatermarkRemoverPage() {
                       </div>
 
                       {/* Compact Action Bar */}
-                      <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-zinc-800">
+                      <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-[#0b0f0d]/15">
                         <button
                           type="button"
                           onClick={() => runScan(currentItem)}
                           disabled={isProcessing}
-                          className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#d0f471] hover:bg-[#dbff83] text-black font-extrabold text-xs sm:text-sm shadow-lg hover:shadow-[0_0_20px_rgba(208,244,113,0.4)] hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer disabled:opacity-50 disabled:pointer-events-none"
+                          className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#d0f471] hover:bg-[#dbff83] border border-[#0b0f0d] text-black font-extrabold text-xs sm:text-sm shadow-sm hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer disabled:opacity-50 disabled:pointer-events-none"
                           style={{ backgroundColor: "#d0f471", color: "#000000" }}
                         >
                           <Sparkles className="size-4 text-black fill-black" style={{ color: "#000000" }} />
@@ -1140,11 +1290,11 @@ export default function GeminiImageWatermarkRemoverPage() {
                           type="button"
                           onClick={() => fileInputRef.current?.click()}
                           disabled={isProcessing}
-                          className="inline-flex items-center justify-center gap-1.5 px-4 py-3 rounded-xl bg-zinc-800 hover:bg-zinc-700 border border-zinc-600 text-white font-bold text-xs sm:text-sm hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer shadow-sm"
-                          style={{ backgroundColor: "#27272a", color: "#FFFFFF" }}
+                          className="inline-flex items-center justify-center gap-1.5 px-4 py-3 rounded-xl bg-[#f7f5ee] hover:bg-[#e9ece4] border border-[#0b0f0d]/25 text-[#0b0f0d] font-bold text-xs sm:text-sm hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer shadow-sm"
+                          style={{ backgroundColor: "#f7f5ee", color: "#0b0f0d" }}
                         >
-                          <RotateCcw className="size-3.5 text-white" style={{ color: "#FFFFFF" }} />
-                          <span style={{ color: "#FFFFFF" }}>Replace Image</span>
+                          <RotateCcw className="size-3.5 text-[#0b0f0d]" style={{ color: "#0b0f0d" }} />
+                          <span style={{ color: "#0b0f0d" }}>Replace Image</span>
                         </button>
 
                         <button
@@ -1156,11 +1306,11 @@ export default function GeminiImageWatermarkRemoverPage() {
                               setCurrentIndex(Math.max(0, newItems.length - 1));
                             }
                           }}
-                          className="ml-auto inline-flex items-center justify-center gap-1.5 px-3.5 py-3 rounded-xl bg-red-950/80 hover:bg-red-900 border border-red-500/50 text-red-200 hover:text-white font-bold text-xs sm:text-sm hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer shadow-sm"
-                          style={{ backgroundColor: "#450a0a", color: "#fee2e2" }}
+                          className="ml-auto inline-flex items-center justify-center gap-1.5 px-3.5 py-3 rounded-xl bg-red-50 hover:bg-red-100 border border-red-300 text-red-700 font-bold text-xs sm:text-sm hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer shadow-sm"
+                          style={{ backgroundColor: "#fef2f2", color: "#b91c1c" }}
                         >
-                          <X className="size-3.5 text-red-300" style={{ color: "#fca5a5" }} />
-                          <span style={{ color: "#fee2e2" }}>Remove</span>
+                          <X className="size-3.5 text-red-600" style={{ color: "#dc2626" }} />
+                          <span style={{ color: "#b91c1c" }}>Remove</span>
                         </button>
                       </div>
                     </div>
@@ -1169,44 +1319,23 @@ export default function GeminiImageWatermarkRemoverPage() {
                   {/* STATE 3: PROCESSING */}
                   {isProcessing && (
                     <div className="pt-3.5">
-                      <div className="gemini-scan-stage relative mx-auto w-full min-h-[460px] sm:min-h-[540px] lg:min-h-[600px] max-h-[75vh] flex items-center justify-center overflow-hidden rounded-2xl border border-zinc-800 bg-[#050505]">
+                      <div className="gemini-scan-stage relative mx-auto w-full min-h-[460px] sm:min-h-[540px] lg:min-h-[600px] max-h-[75vh] flex items-center justify-center overflow-hidden rounded-2xl border border-[#0b0f0d]/15 bg-white">
                         <img
                           src={currentItem.beforeURL}
-                          alt="Original image being scanned"
-                          className="absolute inset-0 size-full object-contain opacity-40 max-h-[72vh]"
+                          alt="Original image being processed"
+                          className="absolute inset-0 size-full object-contain opacity-30 max-h-[72vh]"
                         />
-                        <div className="gemini-scan-beam" />
-                        <div className="relative z-10 w-[min(90%,380px)] rounded-2xl border border-zinc-700 bg-black/95 p-6 shadow-2xl backdrop-blur">
-                          <div className="flex items-center justify-between text-sm font-semibold" style={{ color: "#FFFFFF" }}>
-                            <span style={{ color: "#FFFFFF" }}>
-                              {[
-                                "Loading original image",
-                                "Analyzing image dimensions",
-                                "Detecting watermark artifacts",
-                                "Applying corner restoration",
-                                "Generating final preview",
-                              ][scanStage]}
-                            </span>
-                            <span className="text-[#d0f471] font-bold" style={{ color: "#d0f471" }}>{scanProgress}%</span>
-                          </div>
-                          <div className="mt-4 h-2 overflow-hidden rounded-full bg-zinc-800">
-                            <div
-                              className="h-full rounded-full bg-[#d0f471] transition-all duration-300"
-                              style={{ width: `${scanProgress}%` }}
-                            />
-                          </div>
-                          <div className="mt-4 grid gap-1.5 text-xs font-mono" style={{ color: "#FFFFFF" }}>
-                            {["Load", "Measure", "Detect", "Restore", "Preview"].map((label, index) => (
-                              <span
-                                key={label}
-                                className={index <= scanStage ? "text-[#d0f471] font-semibold" : "text-zinc-400"}
-                                style={{ color: index <= scanStage ? "#d0f471" : "#a1a1aa" }}
-                              >
-                                {index < scanStage ? "✓" : index === scanStage ? "◉" : "○"} {label}
-                              </span>
-                            ))}
-                          </div>
-                        </div>
+                        <PulsingLoader
+                          progress={scanProgress}
+                          label={[
+                            "Loading image",
+                            "Detecting corner sparkle",
+                            "Restoring clean background",
+                            "Polishing details",
+                            "Finalizing preview",
+                          ][scanStage] || "Processing..."}
+                          sublabel="Fast precision cleanup"
+                        />
                       </div>
                     </div>
                   )}
@@ -1216,7 +1345,7 @@ export default function GeminiImageWatermarkRemoverPage() {
                     <div className="pt-3.5 space-y-3.5">
                       <div
                         ref={sliderRef}
-                        className="gemini-compare relative mx-auto w-full min-h-[460px] sm:min-h-[540px] lg:min-h-[600px] max-h-[75vh] overflow-hidden rounded-2xl bg-[#050505] select-none shadow-inner border border-zinc-800 flex items-center justify-center"
+                        className="gemini-compare relative mx-auto w-full min-h-[460px] sm:min-h-[540px] lg:min-h-[600px] max-h-[75vh] overflow-hidden rounded-2xl bg-white select-none shadow-inner border border-[#0b0f0d]/15 flex items-center justify-center"
                         onPointerMove={(event) => {
                           if (isDraggingSlider.current) updateSliderPos(event.clientX);
                         }}
@@ -1279,14 +1408,14 @@ export default function GeminiImageWatermarkRemoverPage() {
                         </span>
                         <span
                           className="gemini-after-badge absolute right-3.5 top-3.5 rounded-full bg-[#d0f471] px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-black shadow-md select-none pointer-events-none"
-                          style={{ color: "#000000", backgroundColor: "#d0f471" }}
+                          style={{ color: "#000000", backgroundColor: currentItem.cleaned ? "#d0f471" : "#fde68a" }}
                         >
-                          After · Local Result
+                          {currentItem.cleaned ? "After · Result" : "After · Original Preserved"}
                         </span>
 
                         {/* Interactive 4x / 8x Zoom Loupe HUD */}
                         {loupeZoom !== "off" && currentItem.loupe && (
-                          <div className="absolute bottom-4 right-4 z-30 w-64 sm:w-72 rounded-2xl border-2 border-[#d0f471] bg-black/95 p-3 shadow-2xl backdrop-blur-md animate-in fade-in zoom-in-95 duration-150 select-none">
+                          <div className="gemini-loupe-hud absolute bottom-4 right-4 z-30 w-64 sm:w-72 rounded-2xl border-2 border-[#d0f471] bg-black/95 p-3 shadow-2xl backdrop-blur-md animate-in fade-in zoom-in-95 duration-150 select-none">
                             <div className="flex items-center justify-between pb-2 mb-2 border-b border-zinc-800">
                               <div className="flex items-center gap-1.5">
                                 <Sparkles className="size-3.5 text-[#d0f471]" />
@@ -1357,7 +1486,13 @@ export default function GeminiImageWatermarkRemoverPage() {
                             </div>
 
                             <div className="mt-2 text-center text-[10px] font-mono text-zinc-400">
-                              <span className="text-emerald-400 font-semibold">✓ Zero star outline</span> • 100% clean background
+                              {currentItem.cleaned ? (
+                                <><span className="text-emerald-400 font-semibold">✓ Zero star outline</span> • 100% clean background</>
+                              ) : (
+                                <span className="text-amber-300 font-semibold">
+                                  Original image preserved untouched ({currentItem.diagnosticCode || "NO_WATERMARK"})
+                                </span>
+                              )}
                             </div>
                           </div>
                         )}
@@ -1368,54 +1503,57 @@ export default function GeminiImageWatermarkRemoverPage() {
                         <div className="flex items-center gap-1.5">
                           <button
                             type="button"
-                            className="inline-flex items-center justify-center size-8 rounded-lg border border-zinc-700 bg-zinc-800 hover:bg-zinc-700 text-white transition-all cursor-pointer shadow-sm"
+                            className="inline-flex items-center justify-center size-8 rounded-lg border border-[#0b0f0d]/25 bg-[#f7f5ee] hover:bg-[#e9ece4] text-[#0b0f0d] transition-all cursor-pointer shadow-sm"
                             onClick={() => setZoom((value) => Math.max(1, value - 0.1))}
                             aria-label="Zoom out"
                             title="Zoom out"
-                            style={{ backgroundColor: "#27272a", color: "#FFFFFF" }}
+                            style={{ backgroundColor: "#f7f5ee", color: "#0b0f0d" }}
                           >
-                            <ZoomOut className="size-3.5 text-white" style={{ color: "#FFFFFF" }} />
+                            <ZoomOut className="size-3.5 text-[#0b0f0d]" style={{ color: "#0b0f0d" }} />
                           </button>
                           <span
-                            className="min-w-12 text-center text-xs font-mono font-bold text-white"
-                            style={{ color: "#FFFFFF" }}
+                            className="gemini-zoom-text min-w-12 text-center text-xs font-mono font-bold text-[#0b0f0d]"
+                            style={{ color: "#0b0f0d" }}
                           >
                             {Math.round(zoom * 100)}%
                           </span>
                           <button
                             type="button"
-                            className="inline-flex items-center justify-center size-8 rounded-lg border border-zinc-700 bg-zinc-800 hover:bg-zinc-700 text-white transition-all cursor-pointer shadow-sm"
+                            className="inline-flex items-center justify-center size-8 rounded-lg border border-[#0b0f0d]/25 bg-[#f7f5ee] hover:bg-[#e9ece4] text-[#0b0f0d] transition-all cursor-pointer shadow-sm"
                             onClick={() => setZoom((value) => Math.min(2.5, value + 0.1))}
                             aria-label="Zoom in"
                             title="Zoom in"
-                            style={{ backgroundColor: "#27272a", color: "#FFFFFF" }}
+                            style={{ backgroundColor: "#f7f5ee", color: "#0b0f0d" }}
                           >
-                            <ZoomIn className="size-3.5 text-white" style={{ color: "#FFFFFF" }} />
+                            <ZoomIn className="size-3.5 text-[#0b0f0d]" style={{ color: "#0b0f0d" }} />
                           </button>
                           <button
                             type="button"
-                            className="inline-flex items-center justify-center size-8 rounded-lg border border-zinc-700 bg-zinc-800 hover:bg-zinc-700 text-white transition-all cursor-pointer shadow-sm"
+                            className="inline-flex items-center justify-center size-8 rounded-lg border border-[#0b0f0d]/25 bg-[#f7f5ee] hover:bg-[#e9ece4] text-[#0b0f0d] transition-all cursor-pointer shadow-sm"
                             onClick={() => {
                               setZoom(1);
                               setSliderPos(50);
                             }}
                             aria-label="Reset comparison"
                             title="Reset comparison & zoom"
-                            style={{ backgroundColor: "#27272a", color: "#FFFFFF" }}
+                            style={{ backgroundColor: "#f7f5ee", color: "#0b0f0d" }}
                           >
-                            <RotateCcw className="size-3.5 text-white" style={{ color: "#FFFFFF" }} />
+                            <RotateCcw className="size-3.5 text-[#0b0f0d]" style={{ color: "#0b0f0d" }} />
                           </button>
 
                           {/* 4x / 8x Corner Zoom Loupe Toggle */}
-                          <div className="flex items-center gap-1 bg-zinc-900 border border-zinc-700 rounded-lg p-0.5 ml-1">
+                          <div className="flex items-center gap-1 bg-[#f7f5ee] border border-[#0b0f0d]/25 rounded-lg p-0.5 ml-1">
                             <button
                               type="button"
                               onClick={() => setLoupeZoom((prev) => (prev === "4x" ? "off" : "4x"))}
-                              className={`px-2 py-1 rounded text-xs font-mono font-bold transition-all cursor-pointer ${
-                                loupeZoom === "4x"
+                              className={`px-2 py-1 rounded text-xs font-mono font-bold transition-all cursor-pointer ${loupeZoom === "4x"
                                   ? "bg-[#d0f471] text-black shadow-xs"
-                                  : "text-zinc-300 hover:text-white hover:bg-zinc-800"
-                              }`}
+                                  : "text-[#26302b] hover:text-[#0b0f0d] hover:bg-white"
+                                }`}
+                              style={{
+                                backgroundColor: loupeZoom === "4x" ? "#d0f471" : "transparent",
+                                color: loupeZoom === "4x" ? "#000000" : "#26302b",
+                              }}
                               title="4x Corner Magnification Loupe"
                             >
                               🔍 4x Loupe
@@ -1423,11 +1561,14 @@ export default function GeminiImageWatermarkRemoverPage() {
                             <button
                               type="button"
                               onClick={() => setLoupeZoom((prev) => (prev === "8x" ? "off" : "8x"))}
-                              className={`px-2 py-1 rounded text-xs font-mono font-bold transition-all cursor-pointer ${
-                                loupeZoom === "8x"
+                              className={`px-2 py-1 rounded text-xs font-mono font-bold transition-all cursor-pointer ${loupeZoom === "8x"
                                   ? "bg-[#d0f471] text-black shadow-xs"
-                                  : "text-zinc-300 hover:text-white hover:bg-zinc-800"
-                              }`}
+                                  : "text-[#26302b] hover:text-[#0b0f0d] hover:bg-white"
+                                }`}
+                              style={{
+                                backgroundColor: loupeZoom === "8x" ? "#d0f471" : "transparent",
+                                color: loupeZoom === "8x" ? "#000000" : "#26302b",
+                              }}
                               title="8x Corner Magnification Loupe"
                             >
                               🔍 8x Loupe
@@ -1437,23 +1578,23 @@ export default function GeminiImageWatermarkRemoverPage() {
 
                         <button
                           type="button"
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-zinc-700 bg-zinc-800 hover:bg-zinc-700 text-white text-xs font-bold transition-all cursor-pointer shadow-sm"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#0b0f0d]/25 bg-[#f7f5ee] hover:bg-[#e9ece4] text-[#0b0f0d] text-xs font-bold transition-all cursor-pointer shadow-sm"
                           onClick={() => setFullscreen(true)}
-                          style={{ backgroundColor: "#27272a", color: "#FFFFFF" }}
+                          style={{ backgroundColor: "#f7f5ee", color: "#0b0f0d" }}
                         >
-                          <Maximize2 className="size-3.5 text-white" style={{ color: "#FFFFFF" }} />
-                          <span style={{ color: "#FFFFFF" }}>Fullscreen</span>
+                          <Maximize2 className="size-3.5 text-[#0b0f0d]" style={{ color: "#0b0f0d" }} />
+                          <span style={{ color: "#0b0f0d" }}>Fullscreen</span>
                         </button>
                       </div>
 
                       {/* Compact CTA Row Directly Under Image */}
-                      <div className="pt-2 border-t border-zinc-800 space-y-2">
+                      <div className="pt-2 border-t border-[#0b0f0d]/15 space-y-2">
                         <div className="flex flex-wrap items-center gap-2">
                           {/* Download PNG (Primary CTA, compact & sleek) */}
                           <button
                             type="button"
                             onClick={() => downloadCleanImage(currentItem, "png")}
-                            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#d0f471] hover:bg-[#dbff83] text-black font-bold text-xs sm:text-sm shadow-md transition-all cursor-pointer"
+                            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#d0f471] hover:bg-[#dbff83] border border-[#0b0f0d] text-black font-bold text-xs sm:text-sm shadow-sm transition-all cursor-pointer"
                             style={{ backgroundColor: "#d0f471", color: "#000000" }}
                           >
                             <Download className="size-4 text-black" style={{ color: "#000000" }} />
@@ -1464,24 +1605,24 @@ export default function GeminiImageWatermarkRemoverPage() {
                           <button
                             type="button"
                             onClick={() => downloadCleanImage(currentItem, "jpeg")}
-                            className="inline-flex items-center justify-center px-3.5 py-2.5 rounded-xl bg-white hover:bg-zinc-200 text-black font-bold text-xs sm:text-sm border border-white/40 shadow-sm transition-all cursor-pointer"
-                            style={{ backgroundColor: "#FFFFFF", color: "#000000" }}
+                            className="inline-flex items-center justify-center px-3.5 py-2.5 rounded-xl bg-white hover:bg-[#f7f5ee] text-[#0b0f0d] font-bold text-xs sm:text-sm border border-[#0b0f0d]/30 shadow-sm transition-all cursor-pointer"
+                            style={{ backgroundColor: "#FFFFFF", color: "#0b0f0d" }}
                           >
-                            <span style={{ color: "#000000", fontWeight: "700" }}>JPEG</span>
+                            <span style={{ color: "#0b0f0d", fontWeight: "700" }}>JPEG</span>
                           </button>
 
                           {/* Replace Image */}
                           <button
                             type="button"
                             onClick={() => fileInputRef.current?.click()}
-                            className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 border border-zinc-600 text-white text-xs sm:text-sm font-bold transition-all cursor-pointer shadow-sm"
-                            style={{ backgroundColor: "#27272a", color: "#FFFFFF" }}
+                            className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-[#f7f5ee] hover:bg-[#e9ece4] border border-[#0b0f0d]/25 text-[#0b0f0d] text-xs sm:text-sm font-bold transition-all cursor-pointer shadow-sm"
+                            style={{ backgroundColor: "#f7f5ee", color: "#0b0f0d" }}
                           >
-                            <RotateCcw className="size-3.5 text-white" style={{ color: "#FFFFFF" }} />
-                            <span style={{ color: "#FFFFFF" }}>Replace Image</span>
+                            <RotateCcw className="size-3.5 text-[#0b0f0d]" style={{ color: "#0b0f0d" }} />
+                            <span style={{ color: "#0b0f0d" }}>Replace Image</span>
                           </button>
 
-                          {/* Remove Button (Clearly visible red text and background!) */}
+                          {/* Remove Button */}
                           <button
                             type="button"
                             onClick={() => {
@@ -1491,11 +1632,11 @@ export default function GeminiImageWatermarkRemoverPage() {
                                 setCurrentIndex(Math.max(0, newItems.length - 1));
                               }
                             }}
-                            className="ml-auto inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-red-950/80 hover:bg-red-900 border border-red-500/50 text-red-200 hover:text-white text-xs sm:text-sm font-bold transition-all cursor-pointer shadow-sm"
-                            style={{ backgroundColor: "#450a0a", color: "#fee2e2" }}
+                            className="ml-auto inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-red-50 hover:bg-red-100 border border-red-300 text-red-700 text-xs sm:text-sm font-bold transition-all cursor-pointer shadow-sm"
+                            style={{ backgroundColor: "#fef2f2", color: "#b91c1c" }}
                           >
-                            <X className="size-3.5 text-red-300" style={{ color: "#fca5a5" }} />
-                            <span style={{ color: "#fee2e2" }}>Remove</span>
+                            <X className="size-3.5 text-red-600" style={{ color: "#dc2626" }} />
+                            <span style={{ color: "#b91c1c" }}>Remove</span>
                           </button>
                         </div>
 
@@ -1504,10 +1645,10 @@ export default function GeminiImageWatermarkRemoverPage() {
                           <button
                             type="button"
                             onClick={downloadAllImages}
-                            className="w-full rounded-xl border border-zinc-700 bg-zinc-800 hover:bg-zinc-700 text-white px-3.5 py-2 font-bold text-xs shadow-xs transition-colors cursor-pointer inline-flex items-center justify-center gap-2"
-                            style={{ backgroundColor: "#27272a", color: "#FFFFFF" }}
+                            className="w-full rounded-xl border border-[#0b0f0d]/25 bg-[#f7f5ee] hover:bg-[#e9ece4] text-[#0b0f0d] px-3.5 py-2 font-bold text-xs shadow-xs transition-colors cursor-pointer inline-flex items-center justify-center gap-2"
+                            style={{ backgroundColor: "#f7f5ee", color: "#0b0f0d" }}
                           >
-                            <Download className="size-3.5 text-white" />
+                            <Download className="size-3.5 text-[#0b0f0d]" style={{ color: "#0b0f0d" }} />
                             <span>Download All ({items.filter((item) => item.afterURL).length}) Clean Images</span>
                           </button>
                         )}
@@ -1584,7 +1725,7 @@ export default function GeminiImageWatermarkRemoverPage() {
                 className="gemini-after-badge absolute right-4 top-4 rounded-full bg-[#d0f471] px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#10241e] shadow-md select-none"
                 style={{ color: "#10241e", backgroundColor: "#d0f471" }}
               >
-                After · Local Result
+                After · Result
               </span>
             </div>
           </div>
@@ -1691,8 +1832,8 @@ export default function GeminiImageWatermarkRemoverPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {[
               { icon: Lock, title: "Nothing is uploaded", desc: "Images are opened and edited in an HTML5 canvas inside this page. No external server receives your private files.", bg: "bg-[#d0f471]" },
-              { icon: FileImage, title: "Same pixels out", desc: "The result retains 100% of the original width and height. Only the small patch in the corner is reconstructed.", bg: "bg-[#ffe500]" },
-              { icon: CheckCircle2, title: "No account, no stamp", desc: "There is no sign-in, subscription, or watermark added to your picture. You get your clean image back instantly.", bg: "bg-[#a8e6cf]" },
+              { icon: FileImage, title: "Same pixels out", desc: "A successful export keeps the source dimensions. Compare the edited corner with the original.", bg: "bg-[#ffe500]" },
+              { icon: CheckCircle2, title: "No account, no stamp", desc: "There is no sign-in, subscription, or watermark added to your picture. Review the result before exporting.", bg: "bg-[#a8e6cf]" },
               { icon: ShieldCheck, title: "Clear about limits", desc: "It removes the visible corner sparkle only. Invisible provenance data such as Google SynthID is not altered.", bg: "bg-[#bae6fd]" },
             ].map((card) => (
               <div key={card.title} className="rounded-xl bg-white p-6 border-[2.5px] border-[#0b0f0d] shadow-[5px_5px_0px_#0b0f0d] space-y-3">
@@ -1715,7 +1856,7 @@ export default function GeminiImageWatermarkRemoverPage() {
                 Use it on images you created or have the legal right to edit.
               </h4>
               <p className="text-sm text-[#0b0f0d] font-semibold leading-relaxed">
-                If a platform or client requires you to label AI-generated work, continue to follow their guidelines. Removing the visible corner mark does not change the provenance of the media.
+                If a platform or client requires you to label generated media, continue to follow their guidelines. The media retains its provenance after visible cleanup.
               </p>
             </div>
           </div>
@@ -1758,7 +1899,7 @@ export default function GeminiImageWatermarkRemoverPage() {
               },
               {
                 q: "Which file formats are supported?",
-                a: "JPG, PNG, and WebP images. All outputs are exported as full-fidelity lossless PNG files at the original width and height.",
+                a: "PNG, JPEG and WebP are good starting formats. Export as PNG or JPEG.",
               },
               {
                 q: "Can I clean multiple Gemini images at the same time?",
@@ -1816,7 +1957,7 @@ export default function GeminiImageWatermarkRemoverPage() {
           </div>
 
           <div className="mt-8 text-center text-xs font-mono font-bold text-[#26302b]">
-            <span>ClearCorner runs 100% in your browser. No files leave your device. • Not affiliated with Google or Gemini.</span>
+            <span>The image cleanup engine processes your file in the browser. Bellix is independent of Google.</span>
           </div>
         </div>
       </section>

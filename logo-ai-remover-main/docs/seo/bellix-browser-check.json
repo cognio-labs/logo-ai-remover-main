@@ -1,0 +1,11 @@
+{
+  "base": "http://localhost:5686",
+  "checks": [
+    "Desktop navigation order passed",
+    "Mobile navigation order and viewport width passed at 390 × 844",
+    "Image and video SynthID links open separately and retain the editing tab",
+    "Image result saved and downloaded in its tab, hidden in a second tab, cleared on reload"
+  ],
+  "measurements": [],
+  "copyMatches": []
+}

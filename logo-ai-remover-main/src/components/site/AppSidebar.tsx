@@ -111,13 +111,13 @@ export const SIDEBAR_NAV_ITEMS = [
     icon: Scissors,
   },
   {
-    name: "Gemini Sparkle",
-    path: "/gemini-image-watermark-remover",
+    name: "Image cleaner",
+    path: "/image",
     icon: Sparkles,
   },
   {
     name: "Video cleaner",
-    path: "/gemini-video-watermark-remover",
+    path: "/video",
     icon: ScanLine,
   },
   {

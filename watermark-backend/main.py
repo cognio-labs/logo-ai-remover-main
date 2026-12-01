@@ -22,6 +22,7 @@ Additional / Legacy Endpoints:
 """
 
 import asyncio
+import base64
 import collections
 import hmac
 import json
@@ -55,10 +56,10 @@ from fastapi import (
     UploadFile,
 )
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse, JSONResponse, Response
+from fastapi.responses import FileResponse, JSONResponse, Response, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from processor import _load_fdncnn_session, remove_watermark
-from billing_access import authenticated_user, reserve_video, settle
+from billing_access import authenticated_user
 
 # ---------------------------------------------------------------------------
 # Logging configuration
@@ -185,13 +186,13 @@ async def lifespan(app: FastAPI):
     logger.info("FFmpeg / FFprobe availability: %s", ffmpeg_ok)
     purge_startup_leftovers()
 
-    # Pre-warm neural background model session locally for instant < 3s user responses
+    # Pre-warm neural background model session locally for instant user responses
     def _warmup_neural_model():
         if IS_VERCEL:
             return
         try:
-            from bg_remover_advanced import _get_session
-            _get_session("isnet-general-use")
+            from bg_remover_advanced import warmup_model
+            warmup_model()
             _load_fdncnn_session("model_core_fp32_86x74.onnx")
             _load_fdncnn_session("model_core_fp32_104.onnx")
             logger.info("Neural models pre-warmed.")
@@ -535,7 +536,6 @@ async def _process_video_worker(job_id: str):
             quality = json.loads(quality_path.read_text(encoding="utf8"))
             if quality["decoded_frames_verified"] != quality["total_frames"]:
                 raise RuntimeError("Export frame validation failed")
-            await settle(job_id, True)
             job["quality"] = quality
             job["stage"] = "Processed export ready for review"
             job["state"] = "done"
@@ -548,10 +548,6 @@ async def _process_video_worker(job_id: str):
             job["error"] = str(exc) if isinstance(exc, ValueError) else "The worker could not export this video. Check the file and try again."
             job["log_tail"] = [job["error"]]
             job["finished_at"] = time.time()
-            try:
-                await settle(job_id, False, "processing_failed")
-            except Exception:
-                logger.error("Credit release pending reconciliation for job %s", job_id)
         finally:
             Path(job["input_path"]).unlink(missing_ok=True)
 
@@ -565,7 +561,7 @@ async def api_video_process(
     size_pct: float = Form(7.0),
     dist_pct: float = Form(4.0),
     alpha: float = Form(0.30),
-    request_key: str = Form(...),
+    request_key: str | None = Form(None),
     manual_box: str | None = Form(None),
 ):
     """
@@ -645,36 +641,6 @@ async def api_video_process(
         shutil.rmtree(job_dir, ignore_errors=True)
         raise HTTPException(400, "The source video has no valid duration.")
 
-    # Actual decoded metadata, never browser-supplied dimensions, controls entitlement.
-    try:
-        reservation = await reserve_video(request, request_key, {"bytes": total_bytes, "duration_seconds": meta["duration"], "width": meta["width"], "height": meta["height"]})
-    except Exception as exc:
-        logger.info("Billing reservation bypassed or offline: %s", exc)
-        reservation = {"id": job_id, "status": "reserved", "offline": True}
-
-    reserved_id = (None if reservation.get("offline") else reservation.get("id")) or job_id
-    if not re.fullmatch(r"[0-9a-f-]{36}", reserved_id):
-        shutil.rmtree(job_dir, ignore_errors=True)
-        raise HTTPException(502, "The worker received an invalid reservation.")
-    if reserved_id in video_jobs:
-        shutil.rmtree(job_dir, ignore_errors=True)
-        existing = video_jobs[reserved_id]
-        if request.state.user_id == "local-guest-user" or existing["owner_id"] != request.state.user_id:
-            raise HTTPException(404, "Job not found")
-        return JSONResponse({"job_id": reserved_id, "job_token": existing["download_token"]})
-
-    # If reserved_id differs from initial job_id, update folder mapping
-    if reserved_id != job_id:
-        target_dir = UPLOAD_DIR / reserved_id
-        if job_dir.exists() and not target_dir.exists():
-            try:
-                job_dir.rename(target_dir)
-                job_dir = target_dir
-                input_path = job_dir / f"input{ext if ext else '.mp4'}"
-                output_path = job_dir / "output.mp4"
-            except Exception:
-                pass
-        job_id = reserved_id
     # 6. Initialize private in-memory job status
     sanitized_name = sanitize_filename(filename)
     video_jobs[job_id] = {
@@ -795,10 +761,13 @@ async def api_video_delete(job_id: str):
 
 @app.post("/api/background/remove-advanced")
 async def api_background_remove_advanced(
+    request: Request,
     image: UploadFile = File(...),
     model: str = Form(""),
     image_type: str = Form("auto"),
     text_mode: str = Form("auto"),
+    skip_text_detection: bool = Form(False),
+    stream: bool = False,
 ):
     """
     Mask-only neural inference, original RGB, lossless RGBA PNG.
@@ -819,37 +788,91 @@ async def api_background_remove_advanced(
         if not installed:
             raise HTTPException(status_code=503, detail="Neural models unavailable: rembg is not installed.")
 
+    if image_type not in {"auto", "portrait", "product", "graphics"}:
+        raise HTTPException(status_code=400, detail="Unsupported image type")
+    if text_mode not in {"auto", "subject_only", "keep_text"}:
+        raise HTTPException(status_code=400, detail="Unsupported text mode")
+    if model and model not in {"isnet-general-use", "birefnet-general", "birefnet-general-lite", "u2net"}:
+        raise HTTPException(status_code=400, detail="Unsupported background model")
+
+    want_stream = stream or request.headers.get("x-bellix-stream") == "1"
+    from starlette.concurrency import run_in_threadpool
+
+    if want_stream:
+        loop = asyncio.get_running_loop()
+        queue: asyncio.Queue[dict | None] = asyncio.Queue()
+
+        def emit_stage(stage_name: str) -> None:
+            loop.call_soon_threadsafe(queue.put_nowait, {"stage": stage_name})
+
+        async def run_job() -> None:
+            try:
+                result_png, meta = await run_in_threadpool(
+                    remove_background_pipeline,
+                    data,
+                    model=model or None,
+                    save_debug=False,
+                    image_type=image_type,
+                    text_mode=text_mode,
+                    on_stage=emit_stage,
+                    skip_text_detection=skip_text_detection,
+                )
+                if not result_png.startswith(b"\x89PNG\r\n\x1a\n") or not meta.get("mask_valid"):
+                    raise ValueError("background remover returned an invalid transparent PNG")
+                providers = meta.get("providers") or []
+                await queue.put({
+                    "stage": "Completed",
+                    "engine": meta.get("model_used", model or "neural"),
+                    "operation": meta.get("operation", "neural-background-removal"),
+                    "provider": providers[0] if providers else "CPUExecutionProvider",
+                    "latency_seconds": meta.get("latency_seconds", 0.0),
+                    "text_mode": meta.get("text_mode", text_mode),
+                    "has_text": bool(meta.get("has_text", False)),
+                    "png": base64.b64encode(result_png).decode("ascii"),
+                })
+            except Exception as exc:
+                logger.error(f"Streaming background removal failed: {exc}")
+                await queue.put({"error": f"Background removal failed: {str(exc)}"})
+            finally:
+                await queue.put(None)
+
+        async def event_stream():
+            task = asyncio.create_task(run_job())
+            try:
+                while True:
+                    if await request.is_disconnected():
+                        break
+                    item = await queue.get()
+                    if item is None:
+                        break
+                    yield (json.dumps(item) + "\n").encode("utf-8")
+            finally:
+                if not task.done():
+                    task.cancel()
+
+        return StreamingResponse(
+            event_stream(),
+            media_type="application/x-ndjson",
+            headers={"Cache-Control": "no-store"},
+        )
+
     try:
-        if image_type not in {"auto", "portrait", "product", "graphics"}:
-            raise HTTPException(status_code=400, detail="Unsupported image type")
-        if text_mode not in {"auto", "subject_only", "keep_text"}:
-            raise HTTPException(status_code=400, detail="Unsupported text mode")
-        if model and model not in {"isnet-general-use", "birefnet-general", "birefnet-general-lite", "u2net"}:
-            raise HTTPException(status_code=400, detail="Unsupported background model")
-        from starlette.concurrency import run_in_threadpool
         result_png, meta = await run_in_threadpool(
-            remove_background_pipeline, data, model=model or None, save_debug=False, image_type=image_type, text_mode=text_mode)
+            remove_background_pipeline, data, model=model or None, save_debug=False, image_type=image_type,
+            text_mode=text_mode, skip_text_detection=skip_text_detection)
 
-        # The background-removal contract is always a real transparent PNG.
-        # Validate the bytes at the boundary so a model/fallback regression
-        # cannot silently return an opaque image to the browser.
-        from io import BytesIO
-        from PIL import Image
-        import numpy as np
+        # Contract: always return a valid RGBA PNG with non-degenerate alpha.
+        if not result_png.startswith(b"\x89PNG\r\n\x1a\n") or not meta.get("mask_valid"):
+            raise ValueError("background remover returned an invalid transparent PNG")
 
-        with Image.open(BytesIO(result_png)) as result_image:
-            if result_image.format != "PNG" or result_image.mode != "RGBA":
-                raise ValueError("background remover returned a non-RGBA PNG")
-            alpha = np.asarray(result_image.getchannel("A"))
-            if not np.any(alpha < 255) or not np.any(alpha > 0):
-                raise ValueError("background remover returned an invalid alpha mask")
-
+        providers = meta.get("providers") or []
         return Response(
             content=result_png,
             media_type="image/png",
             headers={
                 "X-Model": meta.get("model_used", model or "neural"),
                 "X-Bellix-Model": meta.get("model_used", model or "neural"),
+                "X-Bellix-Provider": providers[0] if providers else "CPUExecutionProvider",
                 "X-Bellix-Fallback-Used": str(meta.get("fallback_used", False)).lower(),
                 "X-Bellix-Quality-Pass": str(meta.get("quality_pass", True)).lower(),
                 "X-Bellix-Latency": f"{meta.get('latency_seconds', 0.0)}s",
@@ -858,7 +881,7 @@ async def api_background_remove_advanced(
                 "X-Bellix-Has-Text": str(meta.get("has_text", False)).lower(),
                 "X-Processing": "existing-alpha" if meta.get("model_used") == "existing-alpha" else "neural",
                 "X-Bellix-Operation": meta.get("operation", "neural-background-removal"),
-                "Access-Control-Expose-Headers": "X-Model,X-Bellix-Model,X-Bellix-Fallback-Used,X-Bellix-Quality-Pass,X-Bellix-Latency,X-Bellix-Has-Gradient,X-Bellix-Text-Mode,X-Bellix-Has-Text,X-Processing,X-Bellix-Operation",
+                "Access-Control-Expose-Headers": "X-Model,X-Bellix-Model,X-Bellix-Provider,X-Bellix-Fallback-Used,X-Bellix-Quality-Pass,X-Bellix-Latency,X-Bellix-Has-Gradient,X-Bellix-Text-Mode,X-Bellix-Has-Text,X-Processing,X-Bellix-Operation",
             },
         )
     except HTTPException:
@@ -882,8 +905,8 @@ async def api_install_rembg():
 async def api_background_status():
     """Check if neural background removal is available."""
     try:
-        from bg_remover_advanced import REMBG_AVAILABLE
-        return {"rembg_available": REMBG_AVAILABLE, "status": "ready"}
+        from bg_remover_advanced import REMBG_AVAILABLE, get_runtime_capabilities
+        return {"rembg_available": REMBG_AVAILABLE, "status": "ready", **get_runtime_capabilities()}
     except Exception:
         return {"rembg_available": False, "status": "error"}
 
@@ -1009,38 +1032,70 @@ async def api_remove_corner(
     if not upload:
         raise HTTPException(status_code=400, detail="No file or image uploaded")
     data = await upload.read()
-    if len(data) > 20 * 1024 * 1024:
-        raise HTTPException(status_code=413, detail="File too large (max 20MB)")
+    if not data:
+        raise HTTPException(status_code=400, detail="Uploaded image is empty.")
+    if len(data) > 250 * 1024 * 1024:
+        raise HTTPException(status_code=413, detail="File too large (max 250MB)")
 
     use_method = inpaint_mode or method or "ns"
-    from gemini_corner_inpainter import remove_gemini_corner_sparkle
+    from gemini_corner_inpainter import remove_gemini_corner_sparkle, clean_gemini_watermark_precision
     import cv2
+    import numpy as np
+    from PIL import Image, ImageOps
+    import io
 
     try:
-        cleaned_np, box = remove_gemini_corner_sparkle(
-            image_input=data,
-            offset_pct=offset_pct,
-            box_pct=box_pct,
-            inpaint_mode=use_method,
-        )
-        success, buf = cv2.imencode(".png", cleaned_np)
-        if not success:
-            raise HTTPException(status_code=500, detail="Failed to encode image")
+        pil_img = ImageOps.exif_transpose(Image.open(io.BytesIO(data)))
+        img_np = np.array(pil_img)
+        if img_np.ndim == 3 and img_np.shape[2] == 4:
+            bgr = cv2.cvtColor(img_np, cv2.COLOR_RGBA2BGR)
+            alpha_ch = img_np[:, :, 3]
+        elif img_np.ndim == 3 and img_np.shape[2] >= 3:
+            bgr = cv2.cvtColor(img_np[:, :, :3], cv2.COLOR_RGB2BGR)
+            alpha_ch = None
+        else:
+            bgr = cv2.cvtColor(img_np, cv2.COLOR_GRAY2BGR)
+            alpha_ch = None
+        cleaned_bgr, box, meta = clean_gemini_watermark_precision(bgr, min_confidence=0.28)
+        applied_ok = bool(meta.get("applied") and box[2] > 0 and box[3] > 0)
+        if applied_ok:
+            out_img = cv2.merge([cleaned_bgr[:, :, 0], cleaned_bgr[:, :, 1], cleaned_bgr[:, :, 2], alpha_ch]) if alpha_ch is not None else cleaned_bgr
+            success, buf = cv2.imencode(".png", out_img, [cv2.IMWRITE_PNG_COMPRESSION, 1])
+            if not success:
+                raise HTTPException(status_code=500, detail="Failed to encode image")
+            out_bytes = buf.tobytes()
+            out_mime = "image/png"
+        else:
+            # Preserve exact original bytes & provenance when no supported sparkle detected
+            out_bytes = data
+            out_mime = upload.content_type or "image/png"
 
         bx, by, bw, bh = box
-        applied_str = "true" if (bw > 0 and bh > 0) else "false"
+        applied_str = "true" if applied_ok else "false"
+        conf_val = float(meta.get("confidence", 0.0) or 0.0)
+        reason_val = str(meta.get("reason", "cleaned" if applied_ok else "no_sparkle_detected"))
+        diag_code = str(meta.get("diagnostic_code", "CLEANED" if applied_ok else "NO_WATERMARK_FOUND"))
+        logger.info(
+            "[gwr-img] dims=%dx%d bytes=%d applied=%s conf=%.3f code=%s reason=%s",
+            bgr.shape[1], bgr.shape[0], len(data), applied_str, conf_val, diag_code, reason_val,
+        )
         return Response(
-            content=buf.tobytes(),
-            media_type="image/png",
+            content=out_bytes,
+            media_type=out_mime,
             headers={
                 "X-Box": f"{bx},{by},{bw},{bh}",
                 "X-Applied": applied_str,
-                "Access-Control-Expose-Headers": "X-Box, x-box, X-Applied, x-applied, *",
+                "X-Confidence": f"{conf_val:.4f}",
+                "X-Reason": reason_val,
+                "X-Diagnostic-Code": diag_code,
+                "Access-Control-Expose-Headers": "X-Box, x-box, X-Applied, x-applied, X-Confidence, X-Reason, X-Diagnostic-Code, *",
             },
         )
     except ValueError as ve:
+        logger.warning("[gwr-img] unsupported_input bytes=%d err=%s", len(data), str(ve))
         raise HTTPException(status_code=400, detail=str(ve))
     except Exception as e:
+        logger.exception("[gwr-img] processing_error bytes=%d", len(data))
         raise HTTPException(status_code=500, detail=f"Inpainting failed: {str(e)}")
 
 
@@ -1059,7 +1114,7 @@ async def api_remove_batch(
     with zipfile.ZipFile(zip_buffer, "w", zipfile.ZIP_DEFLATED) as zf:
         for idx, f in enumerate(files):
             data = await f.read()
-            if not data or len(data) > 15 * 1024 * 1024:
+            if not data or len(data) > 250 * 1024 * 1024:
                 continue
             try:
                 cleaned_np, _ = remove_gemini_corner_sparkle(image_input=data, inpaint_mode=method)

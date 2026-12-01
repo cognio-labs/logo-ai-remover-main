@@ -24,7 +24,7 @@ const TEMPLATE_METADATA = Object.freeze({
         allenkObservedRegion: Object.freeze({ x: 682, y: 1254, width: 23, height: 10 }),
         cleanup: Object.freeze({
             allenkObservedFdncnnSigma: 20,
-            runtimeFdncnnSigma: 90,
+            runtimeFdncnnSigma: 32,
             allenkFdncnnPadding: 32
         })
     }),
@@ -38,7 +38,7 @@ const TEMPLATE_METADATA = Object.freeze({
         observedSeedScale: 1,
         cleanup: Object.freeze({
             allenkObservedFdncnnSigma: 20,
-            runtimeFdncnnSigma: 90,
+            runtimeFdncnnSigma: 32,
             allenkFdncnnPadding: 38
         })
     }),
@@ -52,7 +52,7 @@ const TEMPLATE_METADATA = Object.freeze({
         observedSeedScale: 1,
         cleanup: Object.freeze({
             allenkObservedFdncnnSigma: 20,
-            runtimeFdncnnSigma: 90,
+            runtimeFdncnnSigma: 32,
             allenkFdncnnPadding: 44
         })
     })

@@ -1,0 +1,95 @@
+{
+  "conditions": "390 × 844, 4× CPU throttle, 100 ms imposed latency, 2 Mbps down, cold browser context, one run per route and phase",
+  "rows": [
+    {
+      "base": "https://www.bellix.us",
+      "path": "/",
+      "status": 200,
+      "lcpMs": 2460,
+      "cls": 0,
+      "htmlBytes": 53377,
+      "overflow": 0,
+      "stage": "production-before"
+    },
+    {
+      "base": "https://www.bellix.us",
+      "path": "/background-remover",
+      "status": 200,
+      "lcpMs": 2140,
+      "cls": 0,
+      "htmlBytes": 155366,
+      "overflow": 0,
+      "stage": "production-before"
+    },
+    {
+      "base": "https://www.bellix.us",
+      "path": "/tools",
+      "status": 200,
+      "lcpMs": 2036,
+      "cls": 0,
+      "htmlBytes": 45597,
+      "overflow": 0,
+      "stage": "production-before"
+    },
+    {
+      "base": "http://localhost:5681",
+      "path": "/",
+      "status": 200,
+      "lcpMs": 2204,
+      "cls": 0,
+      "htmlBytes": 46598,
+      "overflow": 0,
+      "stage": "local-interim"
+    },
+    {
+      "base": "http://localhost:5681",
+      "path": "/background-remover",
+      "status": 200,
+      "lcpMs": 2572,
+      "cls": 0,
+      "htmlBytes": 73286,
+      "overflow": 0,
+      "stage": "local-interim"
+    },
+    {
+      "base": "http://localhost:5681",
+      "path": "/tools",
+      "status": 200,
+      "lcpMs": 4656,
+      "cls": 0,
+      "htmlBytes": 38224,
+      "overflow": 0,
+      "stage": "local-interim"
+    },
+    {
+      "base": "https://www.bellix.us",
+      "path": "/",
+      "status": 200,
+      "lcpMs": 2216,
+      "cls": 0,
+      "htmlBytes": 45543,
+      "overflow": 0,
+      "stage": "production-after"
+    },
+    {
+      "base": "https://www.bellix.us",
+      "path": "/background-remover",
+      "status": 200,
+      "lcpMs": 2784,
+      "cls": 0,
+      "htmlBytes": 83039,
+      "overflow": 0,
+      "stage": "production-after"
+    },
+    {
+      "base": "https://www.bellix.us",
+      "path": "/tools",
+      "status": 200,
+      "lcpMs": 3564,
+      "cls": 0,
+      "htmlBytes": 38635,
+      "overflow": 0,
+      "stage": "production-after"
+    }
+  ]
+}

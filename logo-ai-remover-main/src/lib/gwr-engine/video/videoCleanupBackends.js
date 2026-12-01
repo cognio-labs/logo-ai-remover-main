@@ -3,13 +3,14 @@ import {
     calculateAllenkRuntimeRoi,
     calculateAllenkVirtualPaddedRoi,
     createAllenkGradientMask,
+    createAllenkRimReleaseMask,
     embedAllenkRoiWeights,
     extractAllenkVirtualImageData,
     normalizeAllenkFdncnnOptions
 } from '../core/allenkFdncnnDenoise.js';
 
 const DEFAULT_RESIDUAL_CLEANUP_STRENGTH = 1.5;
-const DEFAULT_HIGH_QUALITY_CLEANUP = false;
+const DEFAULT_HIGH_QUALITY_CLEANUP = true;
 const DEFAULT_TEXTURE_REPAIR = false;
 const DEFAULT_TEXTURE_REPAIR_STRENGTH = 0.85;
 const DEFAULT_DENOISE_BACKEND = 'none';
@@ -1148,13 +1149,22 @@ function prepareAllenkFdncnnRuntimeInput(ctx, position, alphaMap, {
         paddedRoi,
         blurSigma: 1
     });
+    const rimReleaseMask = !useVirtualRoi
+        ? createAllenkRimReleaseMask({
+            alphaMap,
+            width: position.width,
+            height: position.height,
+            paddedRoi
+        })
+        : null;
 
     return {
         options,
         paddedRoi,
         visible,
         padded,
-        weights
+        weights,
+        rimReleaseMask
     };
 }
 
@@ -1223,7 +1233,8 @@ function applyAllenkFdncnnDenoisedPatch(ctx, prepared, denoised) {
         weights: prepared.weights,
         width: prepared.padded.width,
         height: prepared.padded.height,
-        protectStructure: true
+        protectStructure: true,
+        rimReleaseMask: prepared.rimReleaseMask || null
     });
 
     const patch = cropAllenkVisiblePatch(prepared, blended);

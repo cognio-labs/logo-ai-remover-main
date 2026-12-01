@@ -15,11 +15,26 @@
 .gemini-scan-stage { isolation: isolate; }
 .gemini-scan-beam { position: absolute; z-index: 2; top: -15%; left: 0; width: 100%; height: 2px; background: #d0f471; box-shadow: 0 0 18px 5px rgba(208,244,113,.8); animation: gemini-scan 2.2s ease-in-out infinite; pointer-events: none; }
 @keyframes gemini-scan { 0%, 100% { transform: translateY(0); opacity: .35; } 50% { transform: translateY(520px); opacity: 1; } }
+.gemini-pulse-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  border: 2px solid rgba(208, 244, 113, 0.72);
+  will-change: transform, opacity;
+  pointer-events: none;
+  animation: geminiPulseRing 1.35s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+.gemini-pulse-ring-2 { animation-delay: 0.45s; }
+.gemini-pulse-ring-3 { animation-delay: 0.9s; }
+@keyframes geminiPulseRing {
+  0% { transform: scale(0.65); opacity: 0.9; }
+  100% { transform: scale(1.65); opacity: 0; }
+}
 .gemini-icon-button, .gemini-secondary-button { display: inline-flex; align-items: center; justify-content: center; gap: .45rem; border: 1px solid rgba(255,255,255,.16); border-radius: .8rem; background: rgba(255,255,255,.08); color: white; transition: background .2s ease, border-color .2s ease, transform .2s ease; }
 .gemini-icon-button { width: 2.2rem; height: 2.2rem; }
 .gemini-secondary-button { padding: .65rem .85rem; font-size: .75rem; font-weight: 700; }
 @media (max-width: 640px) { .gemini-scroll-progress { height: 2px; } .gemini-compare { aspect-ratio: 4 / 5; } }
-@media (prefers-reduced-motion: reduce) { .gemini-scroll-progress, .gemini-icon-button, .gemini-secondary-button { transition: none; } .gemini-scan-beam { animation: none; top: 50%; } }
+@media (prefers-reduced-motion: reduce) { .gemini-scroll-progress, .gemini-icon-button, .gemini-secondary-button { transition: none; } .gemini-scan-beam { animation: none; top: 50%; } .gemini-pulse-ring { animation: none; opacity: 0.45; transform: scale(1); } }
 
 /* ==========================================================================
    Processing Dots Loader
@@ -147,26 +162,26 @@ button.gemini-scan-button:disabled * {
 }
 
 /* ==========================================================================
-   Image Workspace (#000000 pure black container) - Strict Contrast
+   Image Workspace (#FFFFFF crisp white container) - Strict Contrast
    ========================================================================== */
 .gemini-workspace {
-  background-color: #000000 !important;
-  color: #FFFFFF !important;
+  background-color: #ffffff !important;
+  color: #0b0f0d !important;
 }
 .gemini-workspace h2,
 .gemini-workspace h3,
 .gemini-workspace p {
-  color: #FFFFFF !important;
+  color: #0b0f0d !important;
 }
 .gemini-workspace .gemini-kicker {
-  color: #d0f471 !important;
+  color: #10241e !important;
 }
 .gemini-workspace .gemini-dimensions,
 .gemini-workspace .gemini-dimensions * {
-  color: #FFFFFF !important;
+  color: #26302b !important;
 }
 .gemini-workspace .gemini-dimensions .text-\[\#d0f471\] {
-  color: #d0f471 !important;
+  color: #10241e !important;
 }
 
 /* Badges inside slider */
@@ -177,50 +192,49 @@ button.gemini-scan-button:disabled * {
 }
 .gemini-workspace .gemini-after-badge {
   color: #000000 !important;
-  background-color: #d0f471 !important;
 }
 
 /* Zoom Percentage Label */
 .gemini-workspace .gemini-zoom-text {
-  color: #FFFFFF !important;
+  color: #0b0f0d !important;
 }
 
 /* Toolbar Buttons (ZoomOut, ZoomIn, Reset, Fullscreen) */
 .gemini-workspace .gemini-icon-button,
 button.gemini-icon-button {
-  color: #FFFFFF !important;
-  background-color: #27272a !important;
-  border-color: #52525b !important;
+  color: #0b0f0d !important;
+  background-color: #f7f5ee !important;
+  border-color: rgba(11, 15, 13, 0.25) !important;
 }
 .gemini-workspace .gemini-icon-button svg,
 button.gemini-icon-button svg {
-  color: #FFFFFF !important;
-  stroke: #FFFFFF !important;
+  color: #0b0f0d !important;
+  stroke: #0b0f0d !important;
 }
 
 .gemini-workspace .gemini-secondary-button,
 button.gemini-secondary-button {
-  color: #FFFFFF !important;
-  background-color: #27272a !important;
-  border-color: #52525b !important;
+  color: #0b0f0d !important;
+  background-color: #f7f5ee !important;
+  border-color: rgba(11, 15, 13, 0.25) !important;
 }
 .gemini-workspace .gemini-secondary-button svg,
 button.gemini-secondary-button svg {
-  color: #FFFFFF !important;
-  stroke: #FFFFFF !important;
+  color: #0b0f0d !important;
+  stroke: #0b0f0d !important;
 }
 
 /* Remove Button */
 .gemini-workspace .gemini-remove-button,
 button.gemini-remove-button {
-  color: #fee2e2 !important;
-  background-color: #450a0a !important;
-  border-color: rgba(239, 68, 68, 0.5) !important;
+  color: #b91c1c !important;
+  background-color: #fef2f2 !important;
+  border-color: rgba(220, 38, 38, 0.4) !important;
 }
 .gemini-workspace .gemini-remove-button svg,
 button.gemini-remove-button svg {
-  color: #fca5a5 !important;
-  stroke: #fca5a5 !important;
+  color: #dc2626 !important;
+  stroke: #dc2626 !important;
 }
 
 /* Slider Handle */
@@ -3864,38 +3878,38 @@ a[class~="bg-[#E11D48]"] {
 }
 
 .gemini-page .gemini-workspace h2 {
-  color: #FFFFFF !important;
+  color: #0b0f0d !important;
 }
 .gemini-page .gemini-workspace p {
-  color: #E8EFE9 !important;
+  color: #26302b !important;
 }
 .gemini-page .gemini-workspace .gemini-kicker {
-  color: #C4D0C8 !important;
+  color: #10241e !important;
 }
 .gemini-page .gemini-workspace .gemini-zoom-text {
-  color: #FFFFFF !important;
+  color: #0b0f0d !important;
 }
 
 
-/* Strict contrast overrides for Gemini Workspace */
+/* Strict contrast overrides for Gemini Workspace (White card surface) */
 .gemini-workspace {
-  background-color: #000000 !important;
+  background-color: #ffffff !important;
 }
 
 .gemini-workspace h2,
 .gemini-workspace h3,
 .gemini-workspace p,
 .gemini-workspace div {
-  color: #FFFFFF;
+  color: #0b0f0d;
 }
 
 .gemini-workspace button {
-  color: #FFFFFF !important;
+  color: #0b0f0d !important;
 }
 
 .gemini-workspace button svg {
-  color: #FFFFFF !important;
-  stroke: #FFFFFF !important;
+  color: #0b0f0d !important;
+  stroke: #0b0f0d !important;
 }
 
 .gemini-workspace button[style*="#d0f471"],
@@ -3908,19 +3922,21 @@ a[class~="bg-[#E11D48]"] {
 
 .gemini-workspace button[style*="#FFFFFF"],
 .gemini-workspace button[style*="#ffffff"],
+.gemini-workspace button[style*="#f7f5ee"],
 .gemini-workspace button[style*="#FFFFFF"] *,
-.gemini-workspace button[style*="#ffffff"] * {
-  color: #000000 !important;
+.gemini-workspace button[style*="#ffffff"] *,
+.gemini-workspace button[style*="#f7f5ee"] * {
+  color: #0b0f0d !important;
 }
 
-.gemini-workspace button[style*="#450a0a"],
-.gemini-workspace button[style*="#450a0a"] * {
-  color: #fee2e2 !important;
+.gemini-workspace button[style*="#fef2f2"],
+.gemini-workspace button[style*="#fef2f2"] * {
+  color: #b91c1c !important;
+  stroke: #dc2626 !important;
 }
 
 .gemini-workspace .gemini-after-badge {
   color: #000000 !important;
-  background-color: #d0f471 !important;
 }
 
 .gemini-workspace .gemini-before-badge {
@@ -3928,3 +3944,125 @@ a[class~="bg-[#E11D48]"] {
   background-color: rgba(0, 0, 0, 0.9) !important;
 }
 
+.gemini-workspace .gemini-loupe-hud button,
+.gemini-workspace .gemini-loupe-hud button svg {
+  color: #FFFFFF !important;
+  stroke: #FFFFFF !important;
+}
+
+
+
+/* ==========================================================================
+   Liquid Fill Progress - Video Watermark Removal
+   GPU-composited wave animation (will-change: transform on inner layers).
+   Only transform + opacity are animated - no layout thrash.
+   ========================================================================== */
+
+.liquid-fill-vessel {
+  position: relative;
+  width: 100%;
+  height: 38px;
+  border-radius: 12px;
+  border: 2.5px solid #0b0f0d;
+  background: #ffffff;
+  overflow: hidden;
+  box-shadow: inset 0 2px 6px rgba(11, 15, 13, 0.12);
+}
+
+.liquid-fill-stream {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  background: linear-gradient(180deg, #e4ff85 0%, #d0f471 35%, #aae340 100%);
+  border-right: 2.5px solid #0b0f0d;
+  transition: width 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  overflow: hidden;
+  will-change: width;
+}
+
+.liquid-wave-layer {
+  position: absolute;
+  top: -8px;
+  left: 0;
+  width: 200%;
+  height: 18px;
+  background: radial-gradient(ellipse 32px 14px at 16px 8px, #ffffff 45%, transparent 48%) repeat-x;
+  background-size: 32px 16px;
+  will-change: transform;
+}
+
+.liquid-wave-stream-1 {
+  animation: liquidWaveH 1.8s linear infinite;
+  opacity: 0.75;
+}
+
+.liquid-wave-stream-2 {
+  top: -5px;
+  opacity: 0.45;
+  background-size: 24px 12px;
+  animation: liquidWaveH 1.2s linear infinite reverse;
+}
+
+@keyframes liquidWaveH {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.liquid-fill-sheen {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 44%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.7) 0%, rgba(255, 255, 255, 0.12) 80%, transparent 100%);
+  pointer-events: none;
+}
+
+.liquid-bubble {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.85);
+  pointer-events: none;
+  animation: liquidBubbleFloat 2.2s ease-in-out infinite;
+}
+
+@keyframes liquidBubbleFloat {
+  0% {
+    transform: translateY(14px) scale(0.6);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.85;
+  }
+  80% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateY(-8px) scale(1.1);
+    opacity: 0;
+  }
+}
+
+.liquid-fill-label-badge {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font-size: 11px;
+  font-weight: 900;
+  color: #0b0f0d;
+  pointer-events: none;
+  letter-spacing: 0.05em;
+  z-index: 2;
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.85);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .liquid-wave-stream-1,
+  .liquid-wave-stream-2 { animation: none; }
+  .liquid-bubble { animation: none; display: none; }
+  .liquid-fill-stream { transition: width 0.1s linear; }
+}

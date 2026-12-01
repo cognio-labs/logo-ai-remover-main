@@ -1,0 +1,36 @@
+{
+  "agentRows": [
+    {
+      "agent": "OAI-SearchBot",
+      "status": 200,
+      "robots": null
+    },
+    {
+      "agent": "Googlebot",
+      "status": 200,
+      "robots": null
+    },
+    {
+      "agent": "Googlebot-Image",
+      "status": 200,
+      "robots": null
+    },
+    {
+      "agent": "bingbot",
+      "status": 200,
+      "robots": null
+    },
+    {
+      "agent": "PerplexityBot",
+      "status": 200,
+      "robots": null
+    }
+  ],
+  "robotsStatus": 200,
+  "robots": "User-agent: *\nAllow: /\nDisallow: /api/\n\nUser-agent: OAI-SearchBot\nDisallow: /api/\n\nUser-agent: GPTBot\nDisallow: /\n\nSitemap: https://www.bellix.us/sitemap.xml\n",
+  "range": {
+    "status": 206,
+    "contentRange": "bytes 0-1023/140654"
+  },
+  "videoWorkerStatus": 503
+}

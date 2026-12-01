@@ -1,0 +1,12 @@
+{
+  "workerResponse": 500,
+  "toolCompleted": true,
+  "primaryResult": "Background Removed Successfully",
+  "export": "bellix_clean_bg_1796024067964.png",
+  "dataLayer": [
+    "tool_opened",
+    "tool_started",
+    "processing_completed",
+    "download_requested"
+  ]
+}

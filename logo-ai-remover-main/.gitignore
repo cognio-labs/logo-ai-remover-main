@@ -49,3 +49,7 @@ backend/models/weights/*
 .vercel
 .playwright-cli/
 test_*.png
+
+# Canva dev-only token store (never commit encrypted tokens)
+.canva-dev/
+.env.local

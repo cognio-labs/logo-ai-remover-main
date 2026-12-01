@@ -85,10 +85,10 @@ const loadState = () => {
   }
 };
 
-const saveState = (user: UserProfile, isLoggedIn: boolean, jobs: JobItem[]) => {
+const saveState = (user: UserProfile, isLoggedIn: boolean) => {
   if (typeof window === "undefined") return;
   try {
-    window.localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify({ user, isLoggedIn, jobs }));
+    window.localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify({ user, isLoggedIn }));
   } catch {}
 };
 
@@ -97,9 +97,7 @@ const saved = loadState();
 export const useUserStore = create<UserState>((set, get) => ({
   user: saved?.user || DEFAULT_USER,
   isLoggedIn: saved?.isLoggedIn ?? true,
-  jobs: (saved?.jobs || []).filter(
-    (j: JobItem) => !j.id.startsWith("job_0") && j.file_name !== "cyberpunk_portrait_midjourney.png" && j.file_name !== "Quotes_Templates14.jpeg"
-  ),
+  jobs: [],
 
   login: (email, name, role) => {
     const newUser: UserProfile = {
@@ -108,13 +106,15 @@ export const useUserStore = create<UserState>((set, get) => ({
       name: name || email.split("@")[0],
       role: role || "user",
     };
+    if (get().user.email !== email) get().clearAllJobs();
     set({ user: newUser, isLoggedIn: true });
-    saveState(newUser, true, get().jobs);
+    saveState(newUser, true);
   },
 
   logout: () => {
+    get().clearAllJobs();
     set({ isLoggedIn: false });
-    saveState(get().user, false, get().jobs);
+    saveState(get().user, false);
   },
 
   setPlan: (plan) => {
@@ -125,14 +125,14 @@ export const useUserStore = create<UserState>((set, get) => ({
       credits: Math.max(get().user.credits, creditAllowance),
     };
     set({ user: updated });
-    saveState(updated, get().isLoggedIn, get().jobs);
+    saveState(updated, get().isLoggedIn);
   },
 
   toggleRole: () => {
     const newRole = get().user.role === "admin" ? "user" : "admin";
     const updated = { ...get().user, role: newRole as UserRole };
     set({ user: updated });
-    saveState(updated, get().isLoggedIn, get().jobs);
+    saveState(updated, get().isLoggedIn);
   },
 
   deductCredit: () => {
@@ -140,52 +140,48 @@ export const useUserStore = create<UserState>((set, get) => ({
     const nextCredits = current > 1 ? current - 1 : 999;
     const updated = { ...get().user, credits: nextCredits };
     set({ user: updated });
-    saveState(updated, get().isLoggedIn, get().jobs);
+    saveState(updated, get().isLoggedIn);
     return true;
   },
 
   refundCredit: (amount = 1) => {
     const updated = { ...get().user, credits: get().user.credits + amount };
     set({ user: updated });
-    saveState(updated, get().isLoggedIn, get().jobs);
+    saveState(updated, get().isLoggedIn);
   },
 
   addCredits: (amount) => {
     const updated = { ...get().user, credits: get().user.credits + amount };
     set({ user: updated });
-    saveState(updated, get().isLoggedIn, get().jobs);
+    saveState(updated, get().isLoggedIn);
   },
 
   addJob: (jobData) => {
     const newJob: JobItem = {
       ...jobData,
-      id: `job_${Date.now()}`,
+      id: crypto.randomUUID(),
       user_id: get().user.id,
       created_at: new Date().toISOString(),
     };
     const updatedJobs = [newJob, ...get().jobs];
     set({ jobs: updatedJobs });
-    saveState(get().user, get().isLoggedIn, updatedJobs);
     return newJob;
   },
 
   updateJob: (id, updates) => {
     const updatedJobs = get().jobs.map((j) => (j.id === id ? { ...j, ...updates } : j));
     set({ jobs: updatedJobs });
-    saveState(get().user, get().isLoggedIn, updatedJobs);
   },
 
   deleteJob: (id) => {
     deleteMediaBlob(id);
     const updatedJobs = get().jobs.filter((j) => j.id !== id);
     set({ jobs: updatedJobs });
-    saveState(get().user, get().isLoggedIn, updatedJobs);
   },
 
   clearAllJobs: () => {
     clearAllMediaBlobs();
     set({ jobs: [] });
-    saveState(get().user, get().isLoggedIn, []);
   },
 
   retryJob: (id) => {
@@ -220,7 +216,7 @@ export const useUserStore = create<UserState>((set, get) => ({
         last_credit_reset: new Date().toISOString(),
       };
       set({ user: updated });
-      saveState(updated, get().isLoggedIn, get().jobs);
+      saveState(updated, get().isLoggedIn);
     }
   },
 }));

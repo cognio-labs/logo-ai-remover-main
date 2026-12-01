@@ -32,7 +32,7 @@ export const Route = createFileRoute("/history")({
       {
         name: "description",
         content:
-          "Browse, inspect and re-download all your clean AI-processed images, videos and transparent PNGs.",
+          "Browse, inspect and re-download all your edited images, videos and transparent PNGs.",
       },
     ],
   }),
@@ -52,7 +52,7 @@ type ToolMeta = {
 
 const TOOL_CONFIGS: Record<string, ToolMeta> = {
   "background-remover": {
-    name: "AI Background Remover",
+    name: "Background Remover",
     shortName: "Background Remover",
     icon: Wand2,
     badgeBg: "bg-emerald-500/10",
@@ -62,7 +62,7 @@ const TOOL_CONFIGS: Record<string, ToolMeta> = {
     gradient: "from-emerald-500/20 to-lime-500/20",
   },
   image: {
-    name: "Gemini Image Cleaner",
+    name: "Image Cleaner",
     shortName: "Image Cleaner",
     icon: Sparkles,
     badgeBg: "bg-purple-500/10",
@@ -72,7 +72,7 @@ const TOOL_CONFIGS: Record<string, ToolMeta> = {
     gradient: "from-purple-500/20 to-indigo-500/20",
   },
   video: {
-    name: "Gemini & Veo Video Cleaner",
+    name: "Video Cleaner",
     shortName: "Video Cleaner",
     icon: Video,
     badgeBg: "bg-cyan-500/10",
@@ -82,13 +82,13 @@ const TOOL_CONFIGS: Record<string, ToolMeta> = {
     gradient: "from-cyan-500/20 to-blue-500/20",
   },
   upscale: {
-    name: "AI Image Upscaler",
-    shortName: "AI Upscaler",
+    name: "Image Upscaler",
+    shortName: "Image Upscaler",
     icon: Layers,
     badgeBg: "bg-blue-500/10",
     badgeText: "text-blue-700",
     badgeBorder: "border-blue-500/25",
-    tabLabel: "⚡ AI Upscaler",
+    tabLabel: "⚡ Image Upscaler",
     gradient: "from-blue-500/20 to-indigo-500/20",
   },
 };
@@ -138,10 +138,9 @@ function HistoryCard({
     let active = true;
     let createdBlobUrl: string | null = null;
 
-    // Load from IndexedDB persistent storage
     getMediaBlob(item.id).then((blob) => {
       if (!active) return;
-      if (blob && blob.size > 0) {
+      if (blob && blob.type.startsWith("image/") && blob.size > 0) {
         createdBlobUrl = URL.createObjectURL(blob);
         setThumbSrc(createdBlobUrl);
         setHasError(false);
@@ -329,80 +328,38 @@ export default function HistoryPage() {
     });
   }, [jobs, tab, search]);
 
-  // Load preview blob from IndexedDB if modal opens
+  // Release each preview when it closes or the item changes.
   useEffect(() => {
+    if (!previewItem) return;
     let active = true;
-    if (previewItem) {
-      getMediaBlob(previewItem.id).then((blob) => {
-        if (!active) return;
-        if (blob) {
-          const url = URL.createObjectURL(blob);
-          setPreviewBlobUrl(url);
-        } else {
-          setPreviewBlobUrl(
-            previewItem.thumbnail_url || previewItem.result_url || previewItem.file_url || null
-          );
-        }
-      });
-    } else {
-      if (previewBlobUrl && previewBlobUrl.startsWith("blob:")) {
-        URL.revokeObjectURL(previewBlobUrl);
+    let url: string | undefined;
+    getMediaBlob(previewItem.id).then((blob) => {
+      if (active && blob) {
+        url = URL.createObjectURL(blob);
+        setPreviewBlobUrl(url);
       }
-      setPreviewBlobUrl(null);
-    }
+    });
     return () => {
       active = false;
+      if (url) URL.revokeObjectURL(url);
     };
   }, [previewItem]);
 
   const handleDownload = async (item: JobItem) => {
+    const blob = await getMediaBlob(item.id);
+    if (!blob?.size) {
+      toast.error("This export is unavailable in the current tab.");
+      return;
+    }
     const ext = item.file_type === "video" ? "mp4" : "png";
-    const cleanName = `bellix_clean_${item.file_name.replace(/\.[^/.]+$/, "")}.${ext}`;
-
-    // 1. Try to fetch from IndexedDB permanent storage
-    try {
-      const storedBlob = await getMediaBlob(item.id);
-      if (storedBlob && storedBlob.size > 0) {
-        const blobUrl = URL.createObjectURL(storedBlob);
-        const a = document.createElement("a");
-        a.href = blobUrl;
-        a.download = cleanName;
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        setTimeout(() => URL.revokeObjectURL(blobUrl), 4000);
-        toast.success(`Downloaded ${cleanName}!`);
-        return;
-      }
-    } catch {
-      // Continue to fallback
-    }
-
-    // 2. Try URL if available
-    const url = item.result_url || item.thumbnail_url || item.file_url;
-    if (url) {
-      try {
-        const res = await fetch(url);
-        if (res.ok) {
-          const blob = await res.blob();
-          const blobUrl = URL.createObjectURL(blob);
-          const a = document.createElement("a");
-          a.href = blobUrl;
-          a.download = cleanName;
-          document.body.appendChild(a);
-          a.click();
-          document.body.removeChild(a);
-          setTimeout(() => URL.revokeObjectURL(blobUrl), 4000);
-          toast.success(`Downloaded ${cleanName}!`);
-          return;
-        }
-      } catch {
-        // Fallback below
-      }
-    }
-
-    // 3. Fallback: prompt or notify
-    toast.error("Original media file has expired from cache. Please process a new file.");
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `bellix_clean_${item.file_name.replace(/\.[^/.]+$/, "")}.${ext}`;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
   };
 
   const handleDelete = (id: string, name: string) => {
@@ -425,13 +382,13 @@ export default function HistoryPage() {
           <div className="space-y-2">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-md bg-[#ffe500] border-2 border-[#0b0f0d] text-xs font-black text-[#0b0f0d] shadow-[3px_3px_0px_#0b0f0d] font-mono">
               <Clock className="size-3.5 text-[#0b0f0d]" />
-              <span>Cloud Project Archive &amp; Studio Assets</span>
+              <span>This tab only</span>
             </div>
             <h1 className="text-3xl sm:text-5xl font-black text-[#0b0f0d] tracking-tight">
-              Project History
+              Private Project History
             </h1>
             <p className="text-sm sm:text-base text-[#26302b] font-medium max-w-2xl">
-              Search, inspect, and re-download your clean AI transparent cutouts, watermark-free images, and clean videos.
+              Review and download edits made in this tab. History clears when you reload or close the tab. Download anything you want to keep.
             </p>
           </div>
 
@@ -527,7 +484,7 @@ export default function HistoryPage() {
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-lg text-sm font-black bg-[#d0f471] hover:bg-[#ffe500] text-[#0b0f0d] border-2 border-[#0b0f0d] shadow-[4px_4px_0px_#0b0f0d] transition-all cursor-pointer"
               >
                 <Sparkles className="size-4 text-[#0b0f0d]" />
-                <span>Open AI Background Studio</span>
+                <span>Open Background Remover</span>
               </Link>
             </div>
           </div>
@@ -538,7 +495,7 @@ export default function HistoryPage() {
               <HistoryCard
                 key={item.id}
                 item={item}
-                onInspect={setPreviewItem}
+                onInspect={(item) => { setPreviewBlobUrl(null); setPreviewItem(item); }}
                 onDownload={handleDownload}
                 onDelete={handleDelete}
               />
@@ -602,22 +559,22 @@ export default function HistoryPage() {
             >
               {previewItem.file_type === "video" ? (
                 <video
-                  src={previewBlobUrl || previewItem.result_url || previewItem.file_url}
+                  src={previewBlobUrl || undefined}
                   controls
                   autoPlay
                   playsInline
                   className="max-h-[60vh] max-w-full rounded-xl shadow-2xl"
                 />
-              ) : previewBlobUrl || previewItem.thumbnail_url || previewItem.result_url ? (
+              ) : previewBlobUrl ? (
                 <img
-                  src={previewBlobUrl || previewItem.thumbnail_url || previewItem.result_url}
+                  src={previewBlobUrl}
                   alt={previewItem.file_name}
                   className="max-h-[60vh] max-w-full object-contain rounded-xl shadow-2xl"
                 />
               ) : (
                 <div className="text-center p-8 space-y-2 text-white/80">
                   <ImageIcon className="size-12 mx-auto text-[#d0f471]" />
-                  <p className="text-sm font-semibold">Preview media is being loaded from local store</p>
+                  <p className="text-sm font-semibold">Preview is unavailable in this tab</p>
                 </div>
               )}
             </div>
@@ -634,7 +591,7 @@ export default function HistoryPage() {
               </div>
               <div className="flex items-center gap-1.5 text-[#d0f471]">
                 <ShieldCheck className="size-4" />
-                <span>32-Bit RGBA True Alpha &bull; Bellix Neural Engine</span>
+                <span>Stored in this tab</span>
               </div>
             </div>
           </div>

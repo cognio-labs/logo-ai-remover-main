@@ -1,11 +1,16 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import Image from "next/image";
 import { Check, Download, MousePointer2, Play, Sparkles, Upload, Video, Folder, HardDrive, Image as ImageIcon, Laptop } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import type { GuideVisual, HowItWorksGuideData } from "@/data/howItWorksGuides";
-import { VideoCompareSlider } from "./VideoCompareSlider";
 import "./how-it-works-guide.css";
+
+const VideoCompareSlider = dynamic(
+  () => import("./VideoCompareSlider").then((mod) => mod.VideoCompareSlider),
+  { ssr: false },
+);
 
 const IMAGE_PICKER_ITEMS = [
   { name: "portrait_model.jpg", src: "/guide/thumb_portrait.webp", size: "2.8 MB" },
@@ -68,8 +73,8 @@ function GuideArtwork({ visual }: { visual: GuideVisual }) {
     const items = isVideo ? VIDEO_PICKER_ITEMS : isGeminiImage ? GEMINI_IMAGE_PICKER_ITEMS : IMAGE_PICKER_ITEMS;
     const selectedIndex = isGeminiImage ? 0 : 3;
     const selectedItem = items[selectedIndex];
-    const windowTitle = isVideo ? "Videos > Camera Roll" : isGeminiImage ? "Pictures > Gemini AI Creations" : "Pictures > Camera Roll";
-    const activeFolder = isVideo ? "Videos" : isGeminiImage ? "Gemini AI" : "Pictures";
+    const windowTitle = isVideo ? "Videos > Camera Roll" : isGeminiImage ? "Pictures > Gemini Creations" : "Pictures > Camera Roll";
+    const activeFolder = isVideo ? "Videos" : isGeminiImage ? "Gemini" : "Pictures";
 
     return (
       <div className="guide-art guide-picker-art" role="img" aria-label="File picker illustration with real photos">
@@ -103,8 +108,11 @@ function GuideArtwork({ visual }: { visual: GuideVisual }) {
                     <img
                       src={item.src}
                       alt={item.name}
+                      width={224}
+                      height={224}
                       className="guide-file-thumb-img"
                       loading="lazy"
+                      decoding="async"
                     />
                     {isVideo && (
                       <span className="guide-file-thumb-play">
@@ -112,7 +120,7 @@ function GuideArtwork({ visual }: { visual: GuideVisual }) {
                       </span>
                     )}
                     {isSelected && (
-                      <span className="guide-file-thumb-check" aria-label="Selected file">
+                      <span className="guide-file-thumb-check" aria-hidden="true">
                         <Check aria-hidden="true" />
                       </span>
                     )}
@@ -142,7 +150,7 @@ function GuideArtwork({ visual }: { visual: GuideVisual }) {
   if (isResult) {
     if (visual === "video-result") {
       return (
-        <div className="guide-art guide-result-art has-sparkle" role="img" aria-label="Before and after video cleanup result with real synchronized playback">
+        <div className="guide-art guide-result-art has-sparkle" role="region" aria-label="Before and after video cleanup result with real synchronized playback">
           <div className="guide-mini-progress"><span /></div>
           <div className="guide-result-frame is-video-frame">
             <VideoCompareSlider
@@ -185,21 +193,26 @@ function GuideArtwork({ visual }: { visual: GuideVisual }) {
                 src="/guide/bg_after_portrait.webp"
                 alt="Clean cutout with transparent background"
                 className="guide-scene-img"
-                loading="eager"
+                loading="lazy"
+                decoding="async"
               />
             ) : isSparkle ? (
               <img
                 src="/guide/gemini_sparkle_after.webp"
-                alt="Clean AI artwork without Gemini watermark"
+                alt="Clean artwork without Gemini watermark"
+                width={692}
+                height={464}
                 className="guide-scene-img"
-                loading="eager"
+                loading="lazy"
+                decoding="async"
               />
             ) : (
               <img
                 src="/hero-after-clean.png"
                 alt="Cleaned image without watermark"
                 className="guide-scene-img"
-                loading="eager"
+                loading="lazy"
+                decoding="async"
               />
             )}
           </div>
@@ -215,21 +228,26 @@ function GuideArtwork({ visual }: { visual: GuideVisual }) {
                 src="/guide/bg_before_portrait.webp"
                 alt="Original photo with background"
                 className="guide-scene-img"
-                loading="eager"
+                loading="lazy"
+                decoding="async"
               />
             ) : isSparkle ? (
               <img
                 src="/guide/gemini_sparkle_before.webp"
-                alt="Original AI artwork with Gemini watermark"
+                alt="Original artwork with Gemini watermark"
+                width={692}
+                height={464}
                 className="guide-scene-img"
-                loading="eager"
+                loading="lazy"
+                decoding="async"
               />
             ) : (
               <img
                 src="/hero-before-gemini.png"
                 alt="Original image with watermark"
                 className="guide-scene-img"
-                loading="eager"
+                loading="lazy"
+                decoding="async"
               />
             )}
             {isSparkle && (
@@ -267,7 +285,7 @@ function GuideArtwork({ visual }: { visual: GuideVisual }) {
       <div className="guide-corner guide-corner-a" /><div className="guide-corner guide-corner-b" />
       <div className="guide-corner guide-corner-c" /><div className="guide-corner guide-corner-d" />
       <span className="guide-upload-icon">{isVideo ? <Video aria-hidden="true" /> : <Upload aria-hidden="true" />}</span>
-      <p>{isVideo ? "Drop a Gemini or Veo video" : isGeminiImage ? "Drop your Gemini AI image" : "Drop your image here"}</p>
+      <p>{isVideo ? "Drop a Gemini or Veo video" : isGeminiImage ? "Drop your Gemini image" : "Drop your image here"}</p>
       <small><kbd>Ctrl+V</kbd> / <kbd>Cmd+V</kbd></small>
       <div className="guide-upload-actions">
         <span className="guide-faux-button">{isVideo ? "Browse Video" : "Choose image"}</span>
@@ -278,6 +296,10 @@ function GuideArtwork({ visual }: { visual: GuideVisual }) {
         <img
           src={isVideo ? "/guide/thumb_video_1.webp" : isGeminiImage ? "/guide/gemini_thumb_upload.webp" : "/guide/thumb_portrait.webp"}
           alt="File preview being dropped"
+          width={96}
+          height={96}
+          loading="lazy"
+          decoding="async"
           className="guide-dropping-thumb"
         />
         <span className="guide-dropping-badge">{isVideo ? "MP4" : isGeminiImage ? "WEBP" : "PNG"}</span>

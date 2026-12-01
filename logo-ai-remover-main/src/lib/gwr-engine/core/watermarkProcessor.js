@@ -35,6 +35,11 @@ import {
 import { runImageWatermarkPipeline } from './imageWatermarkPipeline.js';
 import { refineV2MediumEdge } from './v2MediumEdgeRefinement.js';
 import {
+    applyUnifiedPrecisionFallbackOrPolish,
+    detectUniversalGeminiWatermark,
+    restoreUniversalGeminiWatermark
+} from './precisionUnifiedCleaner.js';
+import {
     createImageWatermarkPipelineCleanupConfig,
     createImageWatermarkPipelineRequest
 } from './imageWatermarkPipelineRequest.js';
@@ -6294,11 +6299,82 @@ export const watermarkProcessorTestInternals = Object.freeze({
     materializeSmallAnchorRelocationCandidate
 });
 
+function buildUnifiedAlphaMaps(options) {
+    const maps = {};
+    if (options?.alpha48) maps['48'] = { data: options.alpha48, size: 48 };
+    if (options?.alpha96) maps['96'] = { data: options.alpha96, size: 96 };
+    if (options?.alpha96Variants?.['20260520']) {
+        maps['96-20260520'] = { data: options.alpha96Variants['20260520'], size: 96 };
+    }
+    return maps;
+}
+
 export function processWatermarkImageData(imageData, options = {}) {
+    const alphaMaps = buildUnifiedAlphaMaps(options);
+    let fastDetection = null;
+    if (
+        options.adaptiveMode !== 'off' &&
+        alphaMaps['48'] &&
+        alphaMaps['96']
+    ) {
+        fastDetection = detectUniversalGeminiWatermark(imageData, alphaMaps);
+        if (
+            fastDetection.detected &&
+            (Math.max(imageData.width, imageData.height) <= 640 || fastDetection.score >= 0.42)
+        ) {
+            const restored = restoreUniversalGeminiWatermark(imageData, fastDetection, alphaMaps);
+            if (restored) {
+                return {
+                    imageData: restored.imageData,
+                    meta: {
+                        applied: true,
+                        reason: Math.max(imageData.width, imageData.height) <= 640
+                            ? 'unified-precision-fast-cropped'
+                            : 'unified-precision-fast',
+                        decisionTier: 'unified-precision',
+                        source: `unified-${restored.polarity}-${restored.variantKey}`,
+                        size: restored.position.width,
+                        position: restored.position,
+                        alphaGain: Number((restored.coreAlpha / 0.502).toFixed(3)),
+                        coreAlpha: restored.coreAlpha,
+                        config: {
+                            logoSize: restored.position.width,
+                            marginRight: Math.max(0, imageData.width - restored.position.x - restored.position.width),
+                            marginBottom: Math.max(0, imageData.height - restored.position.y - restored.position.height),
+                            alphaVariant: restored.variantKey
+                        },
+                        detection: {
+                            adaptiveConfidence: fastDetection.score,
+                            processedSpatialScore: 0,
+                            processedGradientScore: 0
+                        },
+                        diagnostic: {
+                            category: 'cleaned',
+                            code: 'CLEANED_UNIFIED_FAST',
+                            bestCandidateScore: fastDetection.score,
+                            threshold: 0.34,
+                            width: imageData.width,
+                            height: imageData.height
+                        }
+                    }
+                };
+            }
+        }
+    }
+
+    // Avoid redundant 1.8s adaptive full-region sweep when unified 21-size detector already scored < 0.24
+    const pipelineOptions = (
+        fastDetection &&
+        !fastDetection.detected &&
+        (fastDetection.bestScore ?? 0) < 0.24
+    )
+        ? { ...options, adaptiveMode: 'off' }
+        : options;
+
     const instrumentationByCandidateId = new Map();
     const result = runImageWatermarkPipeline(createImageWatermarkPipelineRequest({
         imageData,
-        options,
+        options: pipelineOptions,
         nowMs,
         cloneImageData,
         alphaGainCandidates: ALPHA_GAIN_CANDIDATES,
@@ -6336,5 +6412,28 @@ export function processWatermarkImageData(imageData, options = {}) {
                 : instrumentationByCandidateId.get(selectedCandidateId)?.[0]) ?? null
     });
     refineV2MediumEdge(imageData, finalized.imageData, finalized.meta, options.alpha48);
+    if (options.adaptiveMode !== 'off' && alphaMaps['48'] && alphaMaps['96']) {
+        if (
+            fastDetection &&
+            !fastDetection.detected &&
+            !finalized?.meta?.applied
+        ) {
+            return {
+                ...finalized,
+                meta: {
+                    ...(finalized?.meta || {}),
+                    diagnostic: {
+                        category: fastDetection.reason === 'low-confidence' ? 'low-confidence' : 'no-watermark',
+                        code: fastDetection.code || 'NO_WATERMARK_FOUND',
+                        bestCandidateScore: fastDetection.bestScore ?? 0,
+                        threshold: fastDetection.threshold ?? 0.34,
+                        width: imageData.width,
+                        height: imageData.height
+                    }
+                }
+            };
+        }
+        return applyUnifiedPrecisionFallbackOrPolish(imageData, finalized, alphaMaps);
+    }
     return finalized;
 }

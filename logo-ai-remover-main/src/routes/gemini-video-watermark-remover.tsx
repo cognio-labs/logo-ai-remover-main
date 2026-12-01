@@ -1,4 +1,5 @@
 "use client";
+import { SynthIDLink } from "@/components/site/SynthIDLink";
 
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
@@ -31,8 +32,8 @@ export const Route = createFileRoute("/gemini-video-watermark-remover")({
         content:
           "Remove Google Gemini stars and Veo video watermarks frame by frame with AI. Restore clean video with consistent motion and no blur — supports MP4 and MOV.",
       },
-      { rel: "canonical", href: "https://www.bellix.us/gemini-video-watermark-remover" },
-      { property: "og:url", content: "https://www.bellix.us/gemini-video-watermark-remover" },
+      { rel: "canonical", href: "https://www.bellix.us/video" },
+      { property: "og:url", content: "https://www.bellix.us/video" },
       { property: "og:title", content: "AI Video Watermark Remover — Remove Gemini & Veo Watermarks" },
       {
         property: "og:description",
@@ -61,7 +62,7 @@ export const Route = createFileRoute("/gemini-video-watermark-remover")({
           "@context": "https://schema.org",
           "@type": "SoftwareApplication",
           name: "AI Video Watermark Remover",
-          url: "https://www.bellix.us/gemini-video-watermark-remover",
+          url: "https://www.bellix.us/video",
           applicationCategory: "VideoEditor",
           operatingSystem: "Web",
           description:
@@ -293,59 +294,77 @@ export default function GeminiVideoRemoverPage() {
 
   return (
     <div className="min-h-screen bg-[#f7f5ee] text-[#0b0f0d] font-sans pb-24">
-      {/* 1. HERO & UPLOAD SECTION */}
-      <section className="relative pt-12 pb-16 sm:pt-20 sm:pb-24 px-4 sm:px-6 lg:px-8 bg-white text-[#0b0f0d] border-b-[3px] border-[#0b0f0d] overflow-hidden">
-        <div className="relative mx-auto max-w-7xl z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-            {/* Left Copy (lg:col-span-5) */}
-            <div className="lg:col-span-5 space-y-6 text-left">
-              {/* Badge */}
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-md bg-[#ffe500] border-2 border-[#0b0f0d] shadow-[3px_3px_0px_#0b0f0d]">
-                <img src="/gemini-logo.png" alt="Gemini" className="size-4 object-contain" />
-                <span className="text-xs sm:text-sm font-black text-[#0b0f0d] tracking-wide uppercase font-mono">
-                  Gemini &amp; Veo Video Cleaner
-                </span>
-              </div>
+      {/* 1. HERO & UPLOAD SECTION (Landscape Header + Wide Dual-View Card Below) */}
+      <section className="relative pt-10 pb-16 sm:pt-14 sm:pb-20 px-4 sm:px-6 lg:px-8 bg-white text-[#0b0f0d] border-b-[3px] border-[#0b0f0d] overflow-hidden">
+        <div className="relative mx-auto max-w-6xl z-10 space-y-10">
+          {/* Top Landscape Hero Copy & CTAs */}
+          <div className="max-w-4xl mx-auto text-center space-y-5">
+            {/* Badge */}
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-md bg-[#ffe500] border-2 border-[#0b0f0d] shadow-[3px_3px_0px_#0b0f0d]">
+              <img src="/gemini-logo.png" alt="Gemini" className="size-4 object-contain" />
+              <span className="text-xs sm:text-sm font-black text-[#0b0f0d] tracking-wide uppercase font-mono">
+                Gemini &amp; Veo Video Cleaner
+              </span>
+            </div>
 
-              {/* Main Heading */}
-              <h1 className="text-4xl sm:text-6xl lg:text-7xl font-black text-[#0b0f0d] tracking-tight leading-[1.04]">
-                Remove Gemini and Veo Video Watermarks.
-              </h1>
+            {/* Landscape Main Heading */}
+            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-[#0b0f0d] tracking-tight leading-[1.06]">
+              Remove Gemini and Veo Video Watermarks
+            </h1>
 
-              {/* Subheading */}
-              <p className="text-lg sm:text-xl text-[#26302b] font-semibold leading-relaxed max-w-xl">
-                Remove supported visible sparkle marks from your original Gemini or Veo export.
-                Processing starts as soon as you choose a video.
-              </p>
+            {/* Subheading */}
+            <p className="text-base sm:text-xl text-[#26302b] font-semibold leading-relaxed max-w-2xl mx-auto">
+              Clean supported visible marks from a Gemini or Veo clip you own or have permission to edit. Compare the full clip before exporting.
+            </p>
 
-              {/* 3 Value Points — High-contrast Brutalist Cards */}
-              <div className="flex flex-wrap items-center gap-3 pt-2">
-                <span className="inline-flex items-center gap-2 px-3.5 py-2 rounded-md bg-[#d0f471] border-2 border-[#0b0f0d] text-xs sm:text-sm font-black text-[#0b0f0d] shadow-[3px_3px_0px_#0b0f0d]">
-                  <CheckCircle2 className="size-4 text-[#0b0f0d] shrink-0 stroke-[2.5]" />
-                  <span>Original resolution</span>
-                </span>
-                <span className="inline-flex items-center gap-2 px-3.5 py-2 rounded-md bg-white border-2 border-[#0b0f0d] text-xs sm:text-sm font-black text-[#0b0f0d] shadow-[3px_3px_0px_#0b0f0d]">
-                  <ShieldCheck className="size-4 text-[#0b0f0d] shrink-0 stroke-[2.5]" />
-                  <span>100% Private &amp; secure</span>
-                </span>
-                <span className="inline-flex items-center gap-2 px-3.5 py-2 rounded-md bg-[#a8e6cf] border-2 border-[#0b0f0d] text-xs sm:text-sm font-black text-[#0b0f0d] shadow-[3px_3px_0px_#0b0f0d]">
-                  <Zap className="size-4 text-[#0b0f0d] shrink-0 stroke-[2.5]" />
-                  <span>Fast AI inpainting</span>
-                </span>
-              </div>
+            {/* Value Points */}
+            <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
+              <span className="inline-flex items-center gap-2 px-3.5 py-2 rounded-md bg-[#d0f471] border-2 border-[#0b0f0d] text-xs sm:text-sm font-black text-[#0b0f0d] shadow-[3px_3px_0px_#0b0f0d]">
+                <CheckCircle2 className="size-4 text-[#0b0f0d] shrink-0 stroke-[2.5]" />
+                <span>Restore or crop</span>
+              </span>
+              <span className="inline-flex items-center gap-2 px-3.5 py-2 rounded-md bg-white border-2 border-[#0b0f0d] text-xs sm:text-sm font-black text-[#0b0f0d] shadow-[3px_3px_0px_#0b0f0d]">
+                <ShieldCheck className="size-4 text-[#0b0f0d] shrink-0 stroke-[2.5]" />
+                <span>Browser processing when available</span>
+              </span>
+              <span className="inline-flex items-center gap-2 px-3.5 py-2 rounded-md bg-[#a8e6cf] border-2 border-[#0b0f0d] text-xs sm:text-sm font-black text-[#0b0f0d] shadow-[3px_3px_0px_#0b0f0d]">
+                <Zap className="size-4 text-[#0b0f0d] shrink-0 stroke-[2.5]" />
+                <span>Side-by-side preview</span>
+              </span>
+            </div>
+
+            {/* Hero CTA Buttons */}
+            <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+              <button
+                type="button"
+                onClick={() => {
+                  const card = document.getElementById("gemini-video-upload-card");
+                  const input = card?.querySelector('input[type="file"]') as HTMLInputElement | null;
+                  if (input) {
+                    input.click();
+                  } else {
+                    card?.scrollIntoView({ behavior: "smooth", block: "center" });
+                  }
+                }}
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-[#d0f471] hover:bg-[#ffe500] border-2 border-[#0b0f0d] text-sm sm:text-base font-black text-[#0b0f0d] shadow-[4px_4px_0px_#0b0f0d] transition-all cursor-pointer"
+              >
+                <Upload className="size-4 stroke-[2.5]" />
+                <span>Upload Video</span>
+              </button>
               <a
                 href="#how-it-works"
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-white hover:bg-[#ffe500] border-2 border-[#0b0f0d] text-sm font-black text-[#0b0f0d] shadow-[3px_3px_0px_#0b0f0d] transition-all"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-white hover:bg-[#ffe500] border-2 border-[#0b0f0d] text-sm sm:text-base font-black text-[#0b0f0d] shadow-[4px_4px_0px_#0b0f0d] transition-all"
               >
                 <span>See how it works</span>
                 <ArrowRight className="size-4 stroke-[2.5]" />
               </a>
+              <SynthIDLink />
             </div>
+          </div>
 
-            {/* Right: JobVideoCleaner Upload Area (lg:col-span-7) */}
-            <div className="lg:col-span-7 w-full">
-              <JobVideoCleaner />
-            </div>
+          {/* Wide Landscape Upload & Dual Comparison Card Below Header */}
+          <div className="w-full max-w-6xl mx-auto">
+            <JobVideoCleaner />
           </div>
 
           {/* Trust Guarantees */}
@@ -383,7 +402,7 @@ export default function GeminiVideoRemoverPage() {
               {
                 icon: FileVideo,
                 title: "Full-length video processing",
-                desc: "Upload MP4, MOV, WebM or MKV and export an MP4 at source resolution.",
+                desc: "Import a supported clip and review the MP4 export. Crop mode changes the framing.",
                 badge: "4 upload formats",
                 accent: "bg-[#ffe500]",
               },
@@ -532,11 +551,10 @@ export default function GeminiVideoRemoverPage() {
                 key={cat}
                 type="button"
                 onClick={() => setSelectedCategory(cat)}
-                className={`px-4 py-2 rounded-md text-xs font-black border-2 border-[#0b0f0d] transition-all cursor-pointer ${
-                  selectedCategory === cat
+                className={`px-4 py-2 rounded-md text-xs font-black border-2 border-[#0b0f0d] transition-all cursor-pointer ${selectedCategory === cat
                     ? "bg-[#d0f471] text-[#0b0f0d] shadow-[3px_3px_0px_#0b0f0d]"
                     : "bg-white text-[#0b0f0d] hover:bg-[#ffe500] shadow-[2px_2px_0px_#0b0f0d]"
-                }`}
+                  }`}
               >
                 {cat}
               </button>

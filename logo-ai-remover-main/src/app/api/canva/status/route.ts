@@ -1,0 +1,91 @@
+import { NextResponse } from "next/server";
+import {
+  checkCapabilities,
+  getCanvaConfig,
+  getCanvaPublicStatus,
+  getValidToken,
+  isCanvaIntegrationEnabled,
+  readTokens,
+} from "@/lib/server/canva";
+
+export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
+
+export async function GET() {
+  const devEnabled = isCanvaIntegrationEnabled();
+
+  if (!devEnabled) {
+    return NextResponse.json({
+      devEnabled: false,
+      configured: false,
+      connected: false,
+      hasBackgroundRemovalCapability: false,
+      scope: null,
+      expiresAt: null,
+    });
+  }
+
+  const publicStatus = getCanvaPublicStatus();
+
+  let config;
+  try {
+    config = getCanvaConfig();
+  } catch (err) {
+    return NextResponse.json({
+      devEnabled: true,
+      configured: false,
+      connected: false,
+      hasBackgroundRemovalCapability: false,
+      scope: null,
+      expiresAt: null,
+      message: err instanceof Error ? err.message : "Configuration error",
+      details: {
+        hasClientId: Boolean(publicStatus.clientId),
+        hasClientSecret: publicStatus.hasSecret,
+        hasRedirectUri: Boolean(publicStatus.redirectUri),
+        hasEncryptionKey: publicStatus.hasEncryptionKey,
+      },
+    });
+  }
+
+  // Check stored tokens
+  const tokens = await readTokens(config.encryptionKey);
+  if (!tokens) {
+    return NextResponse.json({
+      devEnabled: true,
+      configured: true,
+      connected: false,
+      hasBackgroundRemovalCapability: false,
+      scope: null,
+      expiresAt: null,
+    });
+  }
+
+  // Verify connection by obtaining a valid token and checking capabilities
+  try {
+    const validAccessToken = await getValidToken(config);
+    const { capabilities, hasBackgroundRemoval } =
+      await checkCapabilities(validAccessToken);
+
+    return NextResponse.json({
+      devEnabled: true,
+      configured: true,
+      connected: true,
+      hasBackgroundRemovalCapability: hasBackgroundRemoval,
+      capabilities,
+      scope: tokens.scope,
+      expiresAt: tokens.expiresAt,
+    });
+  } catch (err) {
+    return NextResponse.json({
+      devEnabled: true,
+      configured: true,
+      connected: true,
+      hasBackgroundRemovalCapability: false,
+      scope: tokens.scope,
+      expiresAt: tokens.expiresAt,
+      warning:
+        err instanceof Error ? err.message : "Capability verification failed",
+    });
+  }
+}

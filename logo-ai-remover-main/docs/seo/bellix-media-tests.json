@@ -1,0 +1,23 @@
+{
+  "checks": [
+    {
+      "watchPage": {
+        "duration": 14.4,
+        "width": 960,
+        "captionTracks": 1
+      }
+    },
+    "Dashboard delta and CSV export passed",
+    "Video upload displayed compact SynthID comparison control with no Up / Down button",
+    {
+      "videoExport": "cleaned-video-test-fixture.mp4",
+      "isolatedHistory": true,
+      "events": [
+        "tool_opened",
+        "tool_started",
+        "processing_completed",
+        "download_requested"
+      ]
+    }
+  ]
+}

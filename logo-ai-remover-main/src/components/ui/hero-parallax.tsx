@@ -230,7 +230,7 @@ export const Header = ({
             <ArrowUpRight className="size-4" />
           </Link>
           <Link
-            to="/gemini-video-watermark-remover"
+            to="/video"
             className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-rose-200 bg-white px-5 text-sm text-gray-800 shadow-sm transition hover:border-rose-300 hover:bg-rose-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400"
           >
             <Video className="size-4 text-rose-600" />

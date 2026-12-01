@@ -1,4 +1,5 @@
 "use client";
+import { queueMeasurementEvent } from "@/lib/tool-events";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import Script from "next/script";
@@ -222,7 +223,22 @@ export function PaymentStatusPanel({
   }
   useEffect(() => {
     void load();
-  }, [orderId]);
+  }, [orderId, contractId]);
+  useEffect(() => {
+    if (order?.status !== "paid" || !order.currency) return;
+    const key = `bellix.purchase.${order.id}`;
+    try {
+      if (sessionStorage.getItem(key)) return;
+      sessionStorage.setItem(key, "1");
+    } catch {
+      // GA4 can deduplicate purchase events by transaction ID.
+    }
+    queueMeasurementEvent("purchase", {
+      transaction_id: order.id,
+      currency: order.currency,
+      value: order.amount / 100,
+    });
+  }, [order]);
   return (
     <section className="mx-auto max-w-3xl px-5 py-16 space-y-6">
       <h1 className="text-4xl font-semibold">Payment status</h1>

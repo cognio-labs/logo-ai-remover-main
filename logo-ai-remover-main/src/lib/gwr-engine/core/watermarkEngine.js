@@ -138,7 +138,10 @@ export class WatermarkEngine {
         });
         const processWatermarkImageDataMs = now() - processingStartedAt;
         const writeStartedAt = now();
-        ctx.putImageData(result.imageData, 0, 0);
+        const outputImageData = (typeof ImageData !== 'undefined' && !(result.imageData instanceof ImageData))
+            ? new ImageData(new Uint8ClampedArray(result.imageData.data), result.imageData.width, result.imageData.height)
+            : result.imageData;
+        ctx.putImageData(outputImageData, 0, 0);
         const putImageDataMs = now() - writeStartedAt;
         canvas.__watermarkMeta = result.meta;
         canvas.__watermarkTiming = {

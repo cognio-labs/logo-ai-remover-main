@@ -1,6 +1,6 @@
 import { AccountPanel } from "@/components/account/AccountPanel";
 import { notFound } from "next/navigation";
-export const metadata = { title: "Your Account | Bellix", robots: { index: false, follow: false } };
+export const metadata = { title: "Your Account", robots: { index: false, follow: false } };
 export default async function Page({ params }: { params: Promise<{ section?: string[] }> }) {
   const { section = [] } = await params;
   if (

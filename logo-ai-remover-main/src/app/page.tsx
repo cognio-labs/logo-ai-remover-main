@@ -3,8 +3,8 @@ import HomePage from "@/routes/index";
 
 export const metadata = pageMetadata(
   "/",
-  "AI Image & Video Editing Tools",
-  "Remove image backgrounds and clean supported Gemini image, video, and PDF watermarks with Bellix. Choose a tool and review your result.",
+  "Online Image & Video Editing Tools",
+  "Remove image backgrounds and clean visible marks from supported images, videos, and PDFs with Bellix. Choose a tool and review your result.",
   true,
 );
 

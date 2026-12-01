@@ -30,6 +30,12 @@ export type GeminiVideoResult = {
   frameEstimate: number | null;
   status: string;
   detection: string;
+  watermarkRegion?: {
+    x: number;
+    y: number;
+    width: number;
+    height: number;
+  } | null;
   qualityAudit: {
     status: "review-required" | "unchanged" | "unavailable";
     sampledFrames: number;
@@ -189,7 +195,7 @@ async function auditExportRegion(
       };
     }
 
-    const tailFractions = [0.1, 0.9];
+    const tailFractions = [0.08, 0.92];
     const [beforeTail, afterTail] = await Promise.all([
       sampleRegion(file, rect, tailFractions, signal),
       sampleRegion(blob, rect, tailFractions, signal),
@@ -199,7 +205,7 @@ async function auditExportRegion(
     const changedPixelRatio = totalPixels ? (midCheck.changed + tailCheck.changed) / totalPixels : 0;
     return {
       status: changedPixelRatio < 0.01 ? "unchanged" : "review-required",
-      sampledFrames: 3,
+      sampledFrames: 1 + tailFractions.length,
       changedPixelRatio,
     };
   } catch (error) {
@@ -373,11 +379,11 @@ export async function processWithGeminiEngine(
     message: "Scanning video for watermark...",
   });
 
-  const yieldToMainThread = createThrottledYieldToMainThread(8);
+  const yieldToMainThread = createThrottledYieldToMainThread(12);
   const detected = await detectGeminiVideoWatermark(file, {
     signal,
     fastDetection: true,
-    sampleCount: 12,
+    sampleCount: 8,
     yieldToMainThread,
     onProgress: (info: { progress?: number }) => {
       signal?.throwIfAborted();
@@ -387,7 +393,7 @@ export async function processWithGeminiEngine(
         progress: 0.05 + raw * 0.1,
         processedFrames: null,
         frameEstimate: null,
-        message: "Scanning video for watermark...",
+        message: "Fast precision scanning watermark...",
       });
     },
   });
@@ -407,6 +413,8 @@ export async function processWithGeminiEngine(
     signal,
     detection: detected,
     fastDetection: true,
+    sampleCount: 8,
+    highQualityCleanup: true,
     denoiseBackend: cleanupPlan.denoiseBackend,
     edgeDenoiseStrength: cleanupPlan.edgeDenoiseStrength,
     residualCleanupStrength: cleanupPlan.residualCleanupStrength,
@@ -430,6 +438,8 @@ export async function processWithGeminiEngine(
       frameEstimate?: number;
     }) => {
       signal?.throwIfAborted();
+      // Detection phase (0..0.15) was already completed cleanly; keep progress strictly monotonic.
+      if (info.phase === "detect") return;
       const rawProgress =
         typeof info.progress === "number" ? Math.max(0, Math.min(1, info.progress)) : 0;
       const processedFrames =
@@ -439,33 +449,24 @@ export async function processWithGeminiEngine(
 
       let phase: GeminiVideoPhase = "processing";
       let message = "Removing watermark...";
+      let scaledProgress = 0.15 + rawProgress * 0.81;
 
-      if (info.phase === "detect") {
-        phase = "detecting";
-        message = "Scanning video for watermark...";
-      } else if (info.phase === "export") {
-        if (rawProgress > 0.94) {
-          phase = "encoding";
-          message = "Finalizing video export...";
-        } else {
-          phase = "processing";
-          message =
-            frameEstimate && processedFrames
-              ? `Processing frame ${processedFrames} of ${frameEstimate}...`
-              : "Removing watermark...";
-        }
+      if (info.phase === "export" && rawProgress > 0.94) {
+        phase = "encoding";
+        message = "Finalizing video export...";
       }
 
-      if (rawProgress !== lastProgress || processedFrames !== null) {
+      scaledProgress = Math.max(lastProgress, Math.min(0.96, scaledProgress));
+      if (scaledProgress !== lastProgress || processedFrames !== null) {
         const now = typeof performance !== "undefined" ? performance.now() : Date.now();
-        if (phase === "processing" && rawProgress < 0.99 && now - lastProgressAt < 90) {
+        if (phase === "processing" && scaledProgress < 0.95 && now - lastProgressAt < 90) {
           return;
         }
         lastProgressAt = now;
-        lastProgress = rawProgress;
+        lastProgress = scaledProgress;
         onProgress({
           phase,
-          progress: rawProgress,
+          progress: scaledProgress,
           processedFrames,
           frameEstimate,
           message,
@@ -542,12 +543,23 @@ export async function processWithGeminiEngine(
     );
   }
 
+  const watermarkRegion =
+    detectionPos && sourceShape.width > 0 && sourceShape.height > 0
+      ? {
+          x: Math.max(0, Math.min(1, detectionPos.x / sourceShape.width)),
+          y: Math.max(0, Math.min(1, detectionPos.y / sourceShape.height)),
+          width: Math.max(0.01, Math.min(1, detectionPos.width / sourceShape.width)),
+          height: Math.max(0.01, Math.min(1, detectionPos.height / sourceShape.height)),
+        }
+      : null;
+
   return {
     blob,
     processedFrames,
     frameEstimate,
     status: "Completed",
     detection: detectionStr,
+    watermarkRegion,
     qualityAudit,
   };
 }

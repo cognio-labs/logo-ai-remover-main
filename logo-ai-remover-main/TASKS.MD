@@ -21,6 +21,7 @@ Baseline: 2026-09-25. Unchecked items are proposed work, not implemented fixes. 
 ## P1 — Reliable end-to-end product
 
 - [ ] **OPS-01: Deployed tool verification.** Use authorized fixtures for cleanup, enhancement, upscale, background and PDF. Acceptance: upload → status → result → download works; real limits and failures are documented.
+- [ ] **Background remover: Canva photo validation.** After credit approval, compare real Canva PNGs against the ten requested photo categories. The Canva preview path remains restricted to approved local runs.
 - [ ] **OPS-02: Restart-safe jobs.** Define recovery and introduce durable queue/shared metadata where needed. Acceptance: restart cannot silently strand jobs; duplicate submissions cannot conflict.
 - [ ] **UX-01: Branding/navigation.** Remove Pilio references, implement policy destinations and check CTAs. Acceptance: consistent metadata/name and no dead legal controls.
 - [ ] **PROD-03: Authoritative limits/plans.** Resolve daily/monthly credits, 60/120-second/unlimited durations and upload/export limits. Acceptance: one server contract drives UI and validation.
@@ -60,3 +61,17 @@ Completing this documentation setup does not complete the product backlog.
 - [ ] BG-MODEL-COMPARISON: Complete paired BiRefNet category evaluation on sufficient memory/CUDA hardware. Current corrected Lite/General runs fail decoder allocation; do not claim visual pass. Auto authored-alpha logo preservation is verified; opaque graphics, scene remnants, glass and fine fur remain unapproved. Detailed evidence: watermark-backend/BACKGROUND_QUALITY_REPORT.md.
 
 - [ ] Review the exact original clips from the reported video screenshots when available. The local regression artifacts and verified format coverage are documented in watermark-backend/VIDEO_AUDIT.md.
+
+## 2026-11-30 release follow-up
+
+- [ ] Obtain Search Console Full user, Bing Read/Write, GA4 Viewer/Editor and GTM container access. Record the baseline and submit the production sitemap.
+- [ ] Verify the production video and document workers with authorized fixtures and document actual billing, authentication and retention settings.
+- [ ] Track 30/60/90-day search and editing performance in docs/seo/bellix-dashboard.html.
+- [x] Connect the development Canva draft app through OAuth and confirm the account capability.
+- [ ] With explicit approval and an existing allowance that incurs no additional charge, verify one Phase 2 job with a non-sensitive fixture.
+# E2B follow-up (2026-12-01)
+
+- Configure a real server-side `E2B_API_KEY` and run the small approved smoke test in `docs/E2B-INTEGRATION.md`.
+- Before general availability, replace the process-local rate limit with a shared limit and add durable private output storage if asynchronous downloads are required.
+- Benchmark image preprocessing, conversion, comparison, and validation against the existing local Sharp path before wiring E2B into public background removal.
+

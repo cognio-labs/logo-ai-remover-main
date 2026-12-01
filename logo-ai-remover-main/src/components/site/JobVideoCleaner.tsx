@@ -1,4 +1,5 @@
 "use client";
+import { SynthIDLink } from "@/components/site/SynthIDLink";
 import { emitToolEvent } from "@/lib/tool-events";
 
 import { accountFetch } from "@/components/account/AccountPanel";
@@ -21,10 +22,15 @@ import {
   Sparkles,
   AlertTriangle,
   CheckCircle2,
+  Columns2,
+  Search,
+  Gauge,
 } from "lucide-react";
 import { toast } from "sonner";
 import { VideoCompareSlider } from "@/components/site/VideoCompareSlider";
-import { processWithGeminiEngine } from "@/lib/geminiVideoEngine";
+import { VideoZoomLens200 } from "@/components/site/VideoZoomLens200";
+import { createProcessedFramePreview, processWithGeminiEngine } from "@/lib/geminiVideoEngine";
+import { ProcessingDots } from "@/components/ui/ProcessingDots";
 type Point = [number, number];
 type Selection = [number, number, number, number];
 type WorkerResponse = {
@@ -44,6 +50,9 @@ type WorkerResponse = {
     decoded_frames_verified: number;
     total_frames: number;
     method?: string;
+    watermark_box?: [number, number, number, number];
+    width?: number;
+    height?: number;
   };
   log_tail?: string[];
 };
@@ -77,11 +86,26 @@ export function JobVideoCleaner() {
   const [cleanUrl, setCleanUrl] = useState<string | null>(null);
   const [framePreviewUrl, setFramePreviewUrl] = useState<string | null>(null);
   const [resultNote, setResultNote] = useState<string | null>(null);
+  const [watermarkRegion, setWatermarkRegion] = useState<{
+    x: number;
+    y: number;
+    width: number;
+    height: number;
+  } | undefined>(undefined);
+  const [previewLayout] = useState<"side-by-side" | "up-down">("side-by-side");
+  const [playbackRate, setPlaybackRate] = useState<0.25 | 0.5 | 1>(0.5);
+  const [showPreviewLens, setShowPreviewLens] = useState<boolean>(false);
+  const [previewLensZoom, setPreviewLensZoom] = useState<4 | 8>(8);
+  const [previewLensFocus, setPreviewLensFocus] = useState<{ x: number; y: number }>({
+    x: 0.9,
+    y: 0.9,
+  });
 
   const processingControllerRef = useRef<AbortController | null>(null);
   const origUrlRef = useRef<string | null>(null);
   const cleanUrlRef = useRef<string | null>(null);
   const framePreviewRef = useRef<string | null>(null);
+  const syncLockRef = useRef<boolean>(false);
 
   const [manual, setManual] = useState(false);
   const [selection, setSelection] = useState<Selection | null>(null);
@@ -94,7 +118,7 @@ export function JobVideoCleaner() {
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
   const [seekValue, setSeekValue] = useState(0);
-  const [isMuted, setIsMuted] = useState(false);
+  const [isMuted, setIsMuted] = useState(true);
 
   // Processing State
   const [isProcessing, setIsProcessing] = useState(false);
@@ -107,6 +131,7 @@ export function JobVideoCleaner() {
 
   const fileInputRef = useRef<HTMLInputElement>(null);
   const origVideoRef = useRef<HTMLVideoElement>(null);
+  const secondVideoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
     return () => {
@@ -124,9 +149,12 @@ export function JobVideoCleaner() {
   }, []);
 
   const clearFramePreview = useCallback(() => {
-    if (framePreviewRef.current) URL.revokeObjectURL(framePreviewRef.current);
+    const stale = framePreviewRef.current;
     framePreviewRef.current = null;
     setFramePreviewUrl(null);
+    if (stale) {
+      window.setTimeout(() => URL.revokeObjectURL(stale), 1500);
+    }
   }, []);
 
   useEffect(() => {
@@ -148,20 +176,16 @@ export function JobVideoCleaner() {
     };
   }, [origUrl]);
 
-  // Load Video File
+  // Load Video File (allow any video size for browser WebCodecs processing)
   const loadFile = useCallback(
     (f: File) => {
-      const ok = /\.(mp4|mov|webm|mkv|avi|m4v)$/i.test(f.name);
+      const ok = /\.(mp4|mov|webm|mkv|avi|m4v)$/i.test(f.name) || (f.type && f.type.startsWith("video/"));
       if (!ok) {
-        toast.error("Choose an MP4, MOV, WebM, MKV, AVI or M4V video.");
+        toast.error("Unsupported video format. Choose an MP4, MOV, WebM, MKV, AVI or M4V video.");
         return;
       }
       if (!f.size) {
         toast.error("This file is empty. Choose a video with footage.");
-        return;
-      }
-      if (f.size > 500 * 1024 * 1024) {
-        toast.error("Choose a video smaller than 500 MB.");
         return;
       }
 
@@ -223,15 +247,103 @@ export function JobVideoCleaner() {
     return () => window.removeEventListener("paste", handlePaste);
   }, [loadFile]);
 
+  // Reset lens closed when a new file loads so user opens it when ready to inspect
+  // Keep slow-motion playback rate & both upload/processing frames synced together
+  useEffect(() => {
+    const v1 = origVideoRef.current;
+    const v2 = secondVideoRef.current;
+    if (v1) v1.playbackRate = playbackRate;
+    if (v2) v2.playbackRate = playbackRate;
+  }, [playbackRate, origUrl, previewLayout]);
+
+  useEffect(() => {
+    if (!origUrl || manual || isDone) return;
+    const v1 = origVideoRef.current;
+    const v2 = secondVideoRef.current;
+    if (!v1 || !v2) return;
+    let cancelled = false;
+
+    const startBothSynced = () => {
+      if (cancelled) return;
+      if (v1.readyState < 2 || v2.readyState < 2) return;
+      v1.playbackRate = playbackRate;
+      v2.playbackRate = playbackRate;
+      if (Math.abs(v1.currentTime - v2.currentTime) > 0.02) {
+        const minT = Math.min(v1.currentTime, v2.currentTime);
+        v1.currentTime = minT;
+        v2.currentTime = minT;
+      }
+      Promise.all([v1.play(), v2.play()])
+        .then(() => {
+          if (!cancelled) setIsPlaying(true);
+        })
+        .catch(() => {});
+    };
+
+    if (v1.readyState >= 2 && v2.readyState >= 2) {
+      v1.currentTime = 0;
+      v2.currentTime = 0;
+      startBothSynced();
+    } else {
+      v1.pause();
+      v2.pause();
+      v1.currentTime = 0;
+      v2.currentTime = 0;
+      v1.addEventListener("canplay", startBothSynced);
+      v2.addEventListener("canplay", startBothSynced);
+    }
+
+    return () => {
+      cancelled = true;
+      v1.removeEventListener("canplay", startBothSynced);
+      v2.removeEventListener("canplay", startBothSynced);
+    };
+  }, [origUrl, previewLayout, manual, isDone, playbackRate]);
+
+  // Continuous 60fps requestAnimationFrame lockstep sync while upload/processing frames play
+  useEffect(() => {
+    if (!origUrl || manual || isDone || !isPlaying) return;
+    let rafId = 0;
+    const syncStep = () => {
+      const v1 = origVideoRef.current;
+      const v2 = secondVideoRef.current;
+      if (v1 && v2 && !v1.seeking && !v2.seeking && Number.isFinite(v2.duration)) {
+        if (v1.paused !== v2.paused) {
+          if (v1.paused) v2.pause();
+          else v2.play().catch(() => {});
+        }
+        if (Math.abs(v2.currentTime - v1.currentTime) > 0.025) {
+          v2.currentTime = Math.min(v1.currentTime, v2.duration);
+        }
+      }
+      if (v1 && Number.isFinite(v1.duration) && v1.duration > 0 && !v1.seeking) {
+        setCurrentTime(v1.currentTime);
+        setSeekValue(Math.round((v1.currentTime / v1.duration) * 1000));
+      }
+      rafId = requestAnimationFrame(syncStep);
+    };
+    rafId = requestAnimationFrame(syncStep);
+    return () => cancelAnimationFrame(rafId);
+  }, [origUrl, manual, isDone, isPlaying, previewLayout]);
+
   // Synchronized Playback
   const playBoth = () => {
-    const video = origVideoRef.current;
-    video?.play().catch(() => {});
+    const v1 = origVideoRef.current;
+    const v2 = secondVideoRef.current;
+    if (v1) {
+      v1.playbackRate = playbackRate;
+      v1.play().catch(() => {});
+    }
+    if (v2) {
+      v2.playbackRate = playbackRate;
+      v2.play().catch(() => {});
+    }
     setIsPlaying(true);
   };
 
   const pauseBoth = () => {
     origVideoRef.current?.pause();
+    secondVideoRef.current?.pause();
     setIsPlaying(false);
   };
 
@@ -246,22 +358,33 @@ export function JobVideoCleaner() {
   };
 
   const handleTimeUpdate = () => {
-    const video = origVideoRef.current;
-    if (!video) return;
-    setCurrentTime(video.currentTime);
-    const dur = video.duration || 0;
+    const v1 = origVideoRef.current;
+    const v2 = secondVideoRef.current;
+    if (!v1) return;
+    setCurrentTime(v1.currentTime);
+    const dur = v1.duration || 0;
     if (dur > 0) {
-      setSeekValue(Math.round((video.currentTime / dur) * 1000));
+      setSeekValue(Math.round((v1.currentTime / dur) * 1000));
+    }
+    if (v2 && !syncLockRef.current && !v2.seeking && Number.isFinite(v2.duration) &&
+        Math.abs(v2.currentTime - v1.currentTime) > 0.04) {
+      syncLockRef.current = true;
+      v2.currentTime = Math.min(v1.currentTime, v2.duration);
+      requestAnimationFrame(() => {
+        syncLockRef.current = false;
+      });
     }
   };
 
   const handleSeek = (e: React.ChangeEvent<HTMLInputElement>) => {
     const val = Number(e.target.value);
     setSeekValue(val);
-    const video = origVideoRef.current;
-    const dur = video?.duration || 0;
+    const v1 = origVideoRef.current;
+    const v2 = secondVideoRef.current;
+    const dur = v1?.duration || 0;
     const targetTime = (val / 1000) * dur;
-    if (video) video.currentTime = targetTime;
+    if (v1) v1.currentTime = targetTime;
+    if (v2 && Number.isFinite(v2.duration)) v2.currentTime = Math.min(targetTime, v2.duration);
     setCurrentTime(targetTime);
   };
 
@@ -314,11 +437,16 @@ export function JobVideoCleaner() {
     const controller = new AbortController();
     const { signal } = controller;
     processingControllerRef.current = controller;
-    origVideoRef.current?.pause();
+    if (!manual) {
+      playBoth();
+    } else {
+      pauseBoth();
+    }
     clearFramePreview();
     if (cleanUrlRef.current) URL.revokeObjectURL(cleanUrlRef.current);
     cleanUrlRef.current = null;
     setCleanUrl(null);
+    setWatermarkRegion(undefined);
     setResultNote(null);
     setIsDone(false);
     setIsProcessing(true);
@@ -326,6 +454,7 @@ export function JobVideoCleaner() {
     setErrorDetails(null);
     setProgress(2);
     setStatusMsg("Preparing video...");
+    emitToolEvent("tool_started", "gemini-video-watermark-remover");
     let workerOrigin: string | null = null;
     let checkingConnection = false;
     let browserRejectionMessage: string | null = null;
@@ -346,14 +475,12 @@ export function JobVideoCleaner() {
         const newJob = useUserStore.getState().addJob({
           file_name: file.name,
           file_type: "video",
-          tool_name: "Gemini & Veo Video Cleaner",
+          tool_name: "Video Cleaner",
           status: "completed",
           quality: qualityLabel,
           credits_used: 0,
-          file_url: origUrl,
-          result_url: cleanBlobUrl,
         });
-        saveMediaBlob(newJob.id, blob, "video/mp4");
+        saveMediaBlob(newJob.id, blob);
       } catch {
         // The processed MP4 remains available if local history storage fails.
       }
@@ -363,6 +490,123 @@ export function JobVideoCleaner() {
     };
 
     try {
+      // Eagerly compute a single-frame cleaned preview so the Processed card shows clean output immediately
+      const currentVideo = origVideoRef.current;
+      if (currentVideo && currentVideo.videoWidth > 0 && currentVideo.readyState >= 2) {
+        createProcessedFramePreview(currentVideo)
+          .then((preview) => {
+            if (!signal.aborted && preview.applied && preview.url) {
+              setFramePreviewUrl(preview.url);
+            }
+          })
+          .catch(() => {});
+      }
+
+      // Priority 1: Check if fast FFmpeg Python worker is online and healthy
+      let usedWorker = false;
+      try {
+        const config = await fetch("/api/video-worker", { signal, cache: "no-store" }).catch(() => null);
+        const worker = config?.ok ? await readWorkerResponse(config) : null;
+        if (worker?.origin) {
+          checkingConnection = true;
+          const healthResponse = await accountFetch(`${worker.origin}/health`, {
+            signal,
+            cache: "no-store",
+          }).catch(() => null);
+          const health = healthResponse?.ok ? await readWorkerResponse(healthResponse) : null;
+          checkingConnection = false;
+          if (health?.ok && health.ffmpeg === true) {
+            workerOrigin = worker.origin;
+            setStatusMsg("Uploading video to fast engine...");
+            const form = new FormData();
+            form.append("file", file);
+            form.append("request_key", accountRequestKey.current ?? crypto.randomUUID());
+            form.append("mode", cleanMode);
+            if (position) form.append("manual_box", JSON.stringify(position));
+            const response = await accountFetch(`${workerOrigin}/api/video/process`, {
+              method: "POST",
+              body: form,
+              signal,
+            });
+            const job = await readWorkerResponse(response);
+            if (!response.ok || !job?.job_id) {
+              throw workerError(response, job, "The worker could not accept the video");
+            }
+            if (!job.job_token)
+              throw new Error("This worker requires the current video cleaner release.");
+
+            const jobId = encodeURIComponent(job.job_id);
+            const options = { signal, headers: { "X-Video-Job-Token": job.job_token } };
+            while (true) {
+              await new Promise((resolve) => setTimeout(resolve, 250));
+              signal.throwIfAborted();
+              const statusResponse = await accountFetch(
+                `${workerOrigin}/api/video/status/${jobId}`,
+                options,
+              );
+              const status = await readWorkerResponse(statusResponse);
+              if (!statusResponse.ok || !status) {
+                throw workerError(statusResponse, status, "The worker could not retrieve this job");
+              }
+              if (status.state === "error") throw new Error(status.error || "Video processing failed.");
+              if (status.state === "done") {
+                const quality = status.quality;
+                if (
+                  !quality ||
+                  quality.total_frames < 1 ||
+                  quality.frames_processed !== quality.total_frames ||
+                  quality.decoded_frames_verified !== quality.total_frames
+                ) {
+                  throw new Error("The worker did not verify every export frame.");
+                }
+                if (quality.watermark_box && quality.width && quality.height) {
+                  const [bx, by, bw, bh] = quality.watermark_box;
+                  const region = {
+                    x: bx / quality.width,
+                    y: by / quality.height,
+                    width: bw / quality.width,
+                    height: bh / quality.height,
+                  };
+                  setWatermarkRegion(region);
+                  setPreviewLensFocus({
+                    x: Math.max(0.05, Math.min(0.95, region.x + region.width / 2)),
+                    y: Math.max(0.05, Math.min(0.95, region.y + region.height / 2)),
+                  });
+                }
+                if (quality.method === "calibrated-opaque-inpainting" || quality.method === "manual-box-inpainting") {
+                  setResultNote("The worker estimated covered pixels from nearby detail. Review the restored texture and edges.");
+                }
+                break;
+              }
+              setProgress(Math.min(99, Math.max(2, status.progress ?? 0)));
+              setStatusMsg(status.stage || (status.state === "queued" ? "Waiting for the worker" : "Removing watermark..."));
+            }
+
+            setProgress(99);
+            setStatusMsg("Finalizing video...");
+            const result = await accountFetch(`${workerOrigin}/api/video/download/${jobId}`, options);
+            if (!result.ok) {
+              throw workerError(
+                result,
+                await readWorkerResponse(result),
+                "The worker could not download this MP4",
+              );
+            }
+            const blob = await result.blob();
+            signal.throwIfAborted();
+            if (!blob.size) throw new Error("The worker returned an empty MP4.");
+            if (blob.type !== "video/mp4") throw new Error("The worker returned an unexpected file type.");
+            finalizeCleanBlob(blob, "Original resolution MP4");
+            usedWorker = true;
+            return;
+          }
+        }
+      } catch (workerErr) {
+        if (signal.aborted || processingControllerRef.current !== controller) return;
+        console.info("[GWR-WORKER-FALLBACK]", workerErr);
+      }
+
+      // Priority 2: Fallback to local browser WebCodecs engine if worker is unavailable
       const canUseBrowserEngine =
         !position &&
         cleanMode === "clean" &&
@@ -381,11 +625,23 @@ export function JobVideoCleaner() {
             signal,
             (blob) => {
               if (signal.aborted) return;
-              framePreviewRef.current = URL.createObjectURL(blob);
-              setFramePreviewUrl(framePreviewRef.current);
+              const prev = framePreviewRef.current;
+              const nextUrl = URL.createObjectURL(blob);
+              framePreviewRef.current = nextUrl;
+              setFramePreviewUrl(nextUrl);
+              if (prev) {
+                window.setTimeout(() => URL.revokeObjectURL(prev), 1500);
+              }
             },
           );
           signal.throwIfAborted();
+          if (browserResult.watermarkRegion) {
+            setWatermarkRegion(browserResult.watermarkRegion);
+            setPreviewLensFocus({
+              x: Math.max(0.05, Math.min(0.95, browserResult.watermarkRegion.x + browserResult.watermarkRegion.width / 2)),
+              y: Math.max(0.05, Math.min(0.95, browserResult.watermarkRegion.y + browserResult.watermarkRegion.height / 2)),
+            });
+          }
           finalizeCleanBlob(browserResult.blob, "Browser-processed MP4");
           return;
         } catch (browserErr) {
@@ -394,102 +650,22 @@ export function JobVideoCleaner() {
           const msg = browserErr instanceof Error ? browserErr.message : String(browserErr);
           const isDetectionReject =
             /未检测到|没有检测到|置信度|no watermark|matches the original|unchanged/i.test(msg);
+          console.info("[GWR-VID-DIAG]", {
+            stage: "browser-video-engine",
+            classification: isDetectionReject ? "low-confidence" : "processing-fallback",
+            fileBytes: file.size,
+            mimeType: file.type || "unknown",
+            reason: msg.slice(0, 120),
+          });
           if (isDetectionReject) {
             browserRejectionMessage =
               "No confident Gemini sparkle was detected. Try Manual position over the visible sparkle.";
           }
-          // Fall back to the Python FastAPI worker if reachable (handles unusual codecs,
-          // low-contrast variants, dark polarity, manual boxes, and crop-and-scale).
+          throw browserErr;
         }
       }
 
-      setStatusMsg("Connecting to the video worker");
-      const config = await fetch("/api/video-worker", { signal, cache: "no-store" });
-      const worker = await readWorkerResponse(config);
-      if (!config.ok || !worker?.origin) {
-        if (browserRejectionMessage) throw new Error(browserRejectionMessage);
-        throw new Error(worker?.detail || "The video worker is unavailable.");
-      }
-      workerOrigin = worker.origin;
-
-      checkingConnection = true;
-      const healthResponse = await accountFetch(`${workerOrigin}/health`, {
-        signal,
-        cache: "no-store",
-      });
-      const health = await readWorkerResponse(healthResponse);
-      if (!healthResponse.ok || !health?.ok || health.ffmpeg !== true) {
-        if (browserRejectionMessage) throw new Error(browserRejectionMessage);
-        throw workerError(healthResponse, health, "The video worker is not ready");
-      }
-      checkingConnection = false;
-
-      setStatusMsg("Uploading video");
-      const form = new FormData();
-      form.append("file", file);
-      form.append("request_key", accountRequestKey.current ?? crypto.randomUUID());
-      form.append("mode", cleanMode);
-      if (position) form.append("manual_box", JSON.stringify(position));
-      const response = await accountFetch(`${workerOrigin}/api/video/process`, {
-        method: "POST",
-        body: form,
-        signal,
-      });
-      const job = await readWorkerResponse(response);
-      if (!response.ok || !job?.job_id) {
-        throw workerError(response, job, "The worker could not accept the video");
-      }
-      if (!job.job_token)
-        throw new Error("This worker requires the current video cleaner release.");
-
-      const jobId = encodeURIComponent(job.job_id);
-      const options = { signal, headers: { "X-Video-Job-Token": job.job_token } };
-      while (true) {
-        await new Promise((resolve) => setTimeout(resolve, 250));
-        signal.throwIfAborted();
-        const statusResponse = await accountFetch(
-          `${workerOrigin}/api/video/status/${jobId}`,
-          options,
-        );
-        const status = await readWorkerResponse(statusResponse);
-        if (!statusResponse.ok || !status) {
-          throw workerError(statusResponse, status, "The worker could not retrieve this job");
-        }
-        if (status.state === "error") throw new Error(status.error || "Video processing failed.");
-        if (status.state === "done") {
-          const quality = status.quality;
-          if (
-            !quality ||
-            quality.total_frames < 1 ||
-            quality.frames_processed !== quality.total_frames ||
-            quality.decoded_frames_verified !== quality.total_frames
-          ) {
-            throw new Error("The worker did not verify every export frame.");
-          }
-          if (quality.method === "calibrated-opaque-inpainting" || quality.method === "manual-box-inpainting") {
-            setResultNote("The worker estimated covered pixels from nearby detail. Review the restored texture and edges.");
-          }
-          break;
-        }
-        setProgress(Math.min(99, Math.max(2, status.progress ?? 0)));
-        setStatusMsg(status.stage || (status.state === "queued" ? "Waiting for the worker" : "Processing video"));
-      }
-
-      setProgress(99);
-      setStatusMsg("Finalizing video...");
-      const result = await accountFetch(`${workerOrigin}/api/video/download/${jobId}`, options);
-      if (!result.ok) {
-        throw workerError(
-          result,
-          await readWorkerResponse(result),
-          "The worker could not download this MP4",
-        );
-      }
-      const blob = await result.blob();
-      signal.throwIfAborted();
-      if (!blob.size) throw new Error("The worker returned an empty MP4.");
-      if (blob.type !== "video/mp4") throw new Error("The worker returned an unexpected file type.");
-      finalizeCleanBlob(blob, "Original resolution MP4");
+      throw new Error("No processing engine is available. Start the video worker or use a WebCodecs-compatible browser.");
     } catch (error) {
       if (signal.aborted || processingControllerRef.current !== controller) return;
       if (browserRejectionMessage && checkingConnection) {
@@ -602,7 +778,7 @@ export function JobVideoCleaner() {
           </h3>
 
           <p className="mt-3 text-sm sm:text-base text-[#26302b] font-semibold max-w-lg">
-            MP4, MOV, WebM or MKV up to 500 MB. Processing starts automatically when selected.
+            Start with MP4, MOV, WebM or MKV. Formats and large files depend on the browser or worker.
           </p>
 
           <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
@@ -674,8 +850,9 @@ export function JobVideoCleaner() {
 
   return (
     <div
-      className={`w-full rounded-xl border-[3px] border-[#0b0f0d] bg-white p-5 sm:p-7 shadow-[7px_7px_0px_#0b0f0d] space-y-5 text-left transition-all duration-200 ${
-        isPortrait ? "max-w-xl mx-auto" : "max-w-5xl mx-auto"
+      id="gemini-video-upload-card"
+      className={`w-full rounded-2xl border-[3px] border-[#0b0f0d] bg-white p-4 sm:p-6 shadow-[7px_7px_0px_#0b0f0d] space-y-5 text-left transition-all duration-200 ${
+        isPortrait ? "max-w-2xl mx-auto" : "max-w-6xl mx-auto"
       }`}
     >
       {isDone && cleanUrl && !manual && (
@@ -687,7 +864,7 @@ export function JobVideoCleaner() {
             <div>
               <h3 className="text-lg font-black text-[#0b0f0d]">Your processed video is ready</h3>
               <p className="mt-1 text-sm font-semibold text-[#0b0f0d]">
-                Drag the split slider or select Processed to review the exported video.
+                Compare Original and Processed side by side, inspect with 8x Lens Check, or download MP4.
               </p>
               {resultNote && <p className="mt-1 text-sm text-[#0b0f0d]">{resultNote}</p>}
             </div>
@@ -702,152 +879,261 @@ export function JobVideoCleaner() {
           beforeLabel="Original"
           afterLabel="Processed"
           initialRatio={videoRatio}
+          defaultViewMode={previewLayout}
+          defaultPlaybackRate={playbackRate}
+          defaultShowLens={false}
+          controlledShowLens={showPreviewLens}
+          onToggleLens={() => setShowPreviewLens((v) => !v)}
+          enableInspectionTools
+          watermarkRegion={watermarkRegion}
           defaultFit="contain"
-          autoPlay={false}
-          loop={false}
+          autoPlay
+          loop
           controlsOutside
           className="border-[#10241e]/15 shadow-none"
         />
       ) : (
-        <div
-          className={`overflow-hidden rounded-2xl border border-[#10241e]/15 bg-[#091712] transition-all duration-300 ${
-            isPortrait
-              ? "max-w-[420px] mx-auto shadow-xl"
-              : "w-full"
-          }`}
-        >
+        <div className="overflow-hidden rounded-2xl border-[2.5px] border-[#0b0f0d] bg-white shadow-[5px_5px_0px_#0b0f0d] transition-all duration-300">
           <div
-            className="relative flex items-center justify-center overflow-hidden bg-[#091712] mx-auto w-full"
-            style={
-              videoRatio > 0
-                ? {
-                    aspectRatio: `${videoRatio}`,
-                    maxHeight: "75vh",
-                    maxWidth: `calc(75vh * ${videoRatio})`,
-                  }
-                : { aspectRatio: "16/9" }
-            }
+            className={`grid gap-3 p-3 bg-white ${
+              manual
+                ? "grid-cols-1 max-w-2xl mx-auto"
+                : previewLayout === "up-down"
+                  ? "grid-cols-1 max-w-2xl mx-auto"
+                  : "grid-cols-1 md:grid-cols-2"
+            }`}
           >
-            <span className="absolute left-3 top-3 z-10 rounded-full bg-black/85 px-3 py-1 text-xs font-bold text-white">
-              {framePreviewUrl
-                ? "Processed frame preview"
-                : isProcessing
-                  ? "Scanning original video"
-                  : "Original video"}
-            </span>
-            <video
-              ref={origVideoRef}
-              src={origUrl}
-              playsInline
-              muted={isMuted}
-              autoPlay={!manual && !isProcessing}
-              preload="auto"
-              onPlay={() => setIsPlaying(true)}
-              onPause={() => setIsPlaying(false)}
-              onError={() => setPreviewError(true)}
-              className="h-full w-full cursor-pointer object-contain"
-              onClick={togglePlay}
-              onLoadedMetadata={(event) => {
-                const video = event.currentTarget;
-                setDuration(video.duration);
-                if (video.videoWidth && video.videoHeight) {
-                  setVideoRatio(video.videoWidth / video.videoHeight);
-                }
-                if (manual) video.currentTime = currentTime;
+            {/* CARD FRAME 1: ORIGINAL VIDEO (watermark stays visible for comparison) */}
+            <div
+              className="relative flex items-center justify-center overflow-hidden rounded-xl border-2 border-[#0b0f0d] bg-[#091712] mx-auto w-full cursor-crosshair"
+              style={
+                videoRatio > 0
+                  ? {
+                      aspectRatio: `${videoRatio}`,
+                      maxHeight: manual ? "70vh" : previewLayout === "up-down" ? "42vh" : "58vh",
+                    }
+                  : { aspectRatio: "16/9" }
+              }
+              onPointerMove={(e) => {
+                if (!showPreviewLens || manual) return;
+                const rect = e.currentTarget.getBoundingClientRect();
+                if (!rect.width || !rect.height) return;
+                setPreviewLensFocus({
+                  x: Math.max(0.02, Math.min(0.98, (e.clientX - rect.left) / rect.width)),
+                  y: Math.max(0.02, Math.min(0.98, (e.clientY - rect.top) / rect.height)),
+                });
               }}
-              onLoadedData={(event) => {
-                const video = event.currentTarget;
-                if (video.videoWidth && video.videoHeight && videoRatio === 0) {
-                  setVideoRatio(video.videoWidth / video.videoHeight);
-                }
-              }}
-              onTimeUpdate={handleTimeUpdate}
-              onEnded={() => setIsPlaying(false)}
-            />
-            {framePreviewUrl && (
-              <img
-                src={framePreviewUrl}
-                alt="A frame from the video with the watermark processed"
-                className="pointer-events-none absolute inset-0 size-full bg-[#091712] object-contain"
+            >
+              <span className="pointer-events-none absolute left-3 top-3 z-10 rounded-md bg-[#0b0f0d]/85 px-2.5 py-1 text-[11px] font-bold text-white shadow-sm">
+                Original
+              </span>
+              <video
+                ref={origVideoRef}
+                src={origUrl}
+                playsInline
+                loop
+                muted={isMuted}
+                autoPlay={!manual}
+                preload="auto"
+                onPlay={() => setIsPlaying(true)}
+                onPause={() => setIsPlaying(false)}
+                onError={() => setPreviewError(true)}
+                className="h-full w-full cursor-pointer object-contain"
+                onClick={togglePlay}
+                onLoadedMetadata={(event) => {
+                  const video = event.currentTarget;
+                  video.playbackRate = playbackRate;
+                  setDuration(video.duration);
+                  if (video.videoWidth && video.videoHeight) {
+                    setVideoRatio(video.videoWidth / video.videoHeight);
+                  }
+                  if (manual) video.currentTime = currentTime;
+                }}
+                onLoadedData={(event) => {
+                  const video = event.currentTarget;
+                  video.playbackRate = playbackRate;
+                  if (video.videoWidth && video.videoHeight && videoRatio === 0) {
+                    setVideoRatio(video.videoWidth / video.videoHeight);
+                  }
+                }}
+                onTimeUpdate={handleTimeUpdate}
+                onEnded={() => setIsPlaying(false)}
               />
-            )}
-            {previewError && !framePreviewUrl && (
-              <p className="absolute px-5 text-center text-sm text-white">
-                This browser cannot preview the original format. The worker can still process it.
-              </p>
-            )}
-            {manual && videoRatio > 0 && !isProcessing && (
+              {previewError && !framePreviewUrl && (
+                <p className="absolute px-5 text-center text-sm text-white">
+                  This browser cannot preview the original format. The worker can still process it.
+                </p>
+              )}
+              {manual && videoRatio > 0 && !isProcessing && (
+                <div
+                  className="absolute inset-0 z-20 touch-none cursor-crosshair"
+                  onPointerDown={(event) => {
+                    event.currentTarget.setPointerCapture(event.pointerId);
+                    selectionStart.current = selectionPoint(event);
+                    updateSelection(event);
+                  }}
+                  onPointerMove={updateSelection}
+                  onPointerUp={(event) => {
+                    updateSelection(event);
+                    selectionStart.current = null;
+                    accountRequestKey.current = crypto.randomUUID();
+                  }}
+                  onPointerCancel={() => {
+                    selectionStart.current = null;
+                    setSelection(null);
+                  }}
+                >
+                  {selection && (
+                    <div
+                      className="pointer-events-none absolute border-2 border-[#d0f471] bg-[#d0f471]/15"
+                      style={{
+                        left: `${selection[0] * 100}%`,
+                        top: `${selection[1] * 100}%`,
+                        width: `${selection[2] * 100}%`,
+                        height: `${selection[3] * 100}%`,
+                      }}
+                    />
+                  )}
+                </div>
+              )}
+            </div>
+
+            {/* CARD FRAME 2: MIRRORED / LIVE PROCESSED PREVIEW VIDEO */}
+            {!manual && (
               <div
-                className="absolute inset-0 z-20 touch-none cursor-crosshair"
-                onPointerDown={(event) => {
-                  event.currentTarget.setPointerCapture(event.pointerId);
-                  selectionStart.current = selectionPoint(event);
-                  updateSelection(event);
-                }}
-                onPointerMove={updateSelection}
-                onPointerUp={(event) => {
-                  updateSelection(event);
-                  selectionStart.current = null;
-                  accountRequestKey.current = crypto.randomUUID();
-                }}
-                onPointerCancel={() => {
-                  selectionStart.current = null;
-                  setSelection(null);
+                className="relative flex items-center justify-center overflow-hidden rounded-xl border-2 border-[#0b0f0d] bg-[#091712] mx-auto w-full cursor-crosshair"
+                style={
+                  videoRatio > 0
+                    ? {
+                        aspectRatio: `${videoRatio}`,
+                        maxHeight: previewLayout === "up-down" ? "42vh" : "58vh",
+                      }
+                    : { aspectRatio: "16/9" }
+                }
+                onPointerMove={(e) => {
+                  if (!showPreviewLens) return;
+                  const rect = e.currentTarget.getBoundingClientRect();
+                  if (!rect.width || !rect.height) return;
+                  setPreviewLensFocus({
+                    x: Math.max(0.02, Math.min(0.98, (e.clientX - rect.left) / rect.width)),
+                    y: Math.max(0.02, Math.min(0.98, (e.clientY - rect.top) / rect.height)),
+                  });
                 }}
               >
-                {selection && (
-                  <div
-                    className="pointer-events-none absolute border-2 border-[#d0f471] bg-[#d0f471]/15"
-                    style={{
-                      left: `${selection[0] * 100}%`,
-                      top: `${selection[1] * 100}%`,
-                      width: `${selection[2] * 100}%`,
-                      height: `${selection[3] * 100}%`,
-                    }}
+                <span className="pointer-events-none absolute left-3 top-3 z-10 rounded-md bg-[#0b0f0d]/85 px-2.5 py-1 text-[11px] font-bold text-white shadow-sm">
+                  Processed
+                </span>
+                <video
+                  ref={secondVideoRef}
+                  src={origUrl}
+                  playsInline
+                  loop
+                  muted
+                  autoPlay={!manual}
+                  preload="auto"
+                  onLoadedMetadata={(event) => {
+                    event.currentTarget.playbackRate = playbackRate;
+                  }}
+                  className="h-full w-full cursor-pointer object-contain"
+                  onClick={togglePlay}
+                />
+                {!isDone && framePreviewUrl && (
+                  <img
+                    src={framePreviewUrl}
+                    alt="Live watermark-removed preview"
+                    className="pointer-events-none absolute inset-0 size-full bg-[#091712] object-contain"
                   />
                 )}
               </div>
             )}
           </div>
+
+          {!manual && showPreviewLens && (
+            <div className="border-t-2 border-[#0b0f0d] bg-[#f7f5ee] px-3 py-3 flex justify-center">
+              <VideoZoomLens200
+                beforeVideoRef={origVideoRef}
+                afterVideoRef={secondVideoRef}
+                afterImageUrl={framePreviewUrl}
+                focusPoint={previewLensFocus}
+                zoomFactor={previewLensZoom}
+                onChangeZoom={setPreviewLensZoom}
+                onResetCorner={() => setPreviewLensFocus({ x: 0.9, y: 0.9 })}
+                onClose={() => setShowPreviewLens(false)}
+                beforeLabel="Original"
+                afterLabel={framePreviewUrl ? "Cleaned" : "Mirror"}
+              />
+            </div>
+          )}
         </div>
       )}
       {isProcessing && (
         <div className="rounded-xl border-[2.5px] border-[#0b0f0d] bg-[#f7f5ee] p-4 shadow-[4px_4px_0px_#0b0f0d]">
           <div
             role="status"
-            className="mb-2 flex items-center justify-between gap-3 text-xs font-black text-[#0b0f0d]"
+            className="mb-2.5 flex items-center justify-between gap-3 text-xs font-black text-[#0b0f0d]"
           >
-            <span>{statusMsg}</span>
+            <span className="inline-flex items-center gap-2">
+              <span className="relative flex size-3 items-center justify-center">
+                <span className="gemini-pulse-ring" style={{ borderColor: "rgba(16, 36, 30, 0.55)" }} />
+                <span className="relative size-2 rounded-full bg-[#10241e]" />
+              </span>
+              <span>{statusMsg}</span>
+              <ProcessingDots color="#10241e" gap="2px" size="3.5px" />
+            </span>
             <div className="flex items-center gap-2 shrink-0">
-              <span className="font-mono bg-[#ffe500] border border-[#0b0f0d] px-1.5 py-0.5 rounded">{progress}%</span>
+              <span className="font-mono bg-[#ffe500] border-[1.5px] border-[#0b0f0d] px-2 py-0.5 rounded-md shadow-[1px_1px_0px_#0b0f0d] text-xs font-black">
+                {progress}%
+              </span>
               <button
                 type="button"
                 onClick={handleCancel}
-                className="rounded border border-[#0b0f0d] bg-white px-2 py-0.5 text-[11px] font-bold text-[#0b0f0d] hover:bg-[#ffdad6] cursor-pointer"
+                className="rounded-md border-[1.5px] border-[#0b0f0d] bg-white px-2.5 py-0.5 text-[11px] font-bold text-[#0b0f0d] hover:bg-[#ffdad6] shadow-[1px_1px_0px_#0b0f0d] active:translate-y-0.5 cursor-pointer transition-all"
               >
                 Cancel
               </button>
             </div>
           </div>
+
+          {/* Liquid Fill Progress Chamber */}
           <div
             role="progressbar"
             aria-label="Video cleanup progress"
             aria-valuemin={0}
             aria-valuemax={100}
             aria-valuenow={progress}
-            className="h-3 overflow-hidden rounded-md border-2 border-[#0b0f0d] bg-white"
+            className="liquid-fill-vessel"
           >
             <div
-              className="h-full bg-[#d0f471] transition-[width] duration-200 border-r-2 border-[#0b0f0d]"
-              style={{ width: `${progress}%` }}
-            />
+              className="liquid-fill-stream"
+              style={{ width: `${Math.max(4, Math.min(100, progress))}%` }}
+            >
+              <div className="liquid-wave-layer liquid-wave-stream-1" />
+              <div className="liquid-wave-layer liquid-wave-stream-2" />
+              <div
+                className="liquid-bubble"
+                style={{ left: "20%", bottom: "4px", width: "5px", height: "5px", animationDelay: "0.2s" }}
+              />
+              <div
+                className="liquid-bubble"
+                style={{ left: "55%", bottom: "2px", width: "7px", height: "7px", animationDelay: "0.9s" }}
+              />
+              <div
+                className="liquid-bubble"
+                style={{ left: "80%", bottom: "3px", width: "4px", height: "4px", animationDelay: "1.4s" }}
+              />
+            </div>
+            <div className="liquid-fill-sheen" />
+            <div className="liquid-fill-label-badge font-mono">
+              <span className="inline-block size-1.5 rounded-full bg-[#0b0f0d] animate-pulse" />
+              <span>LIQUID CLEAN • {progress}%</span>
+            </div>
           </div>
         </div>
       )}
 
-      {/* Playback Control Bar */}
+      {/* Playback Control Bar (Dual Sync + Slow-Mo + Side-by-Side / Up-Down + 8x 200px Lens) */}
       {(!isDone || manual) && (
-        <div className="flex items-center gap-3 px-3 py-2.5 bg-white rounded-xl border-[2.5px] border-[#0b0f0d] shadow-[4px_4px_0px_#0b0f0d]">
+        <div className="flex flex-wrap items-center gap-2.5 px-3 py-2.5 bg-white rounded-xl border-[2.5px] border-[#0b0f0d] shadow-[4px_4px_0px_#0b0f0d]">
           <button
             type="button"
             onClick={togglePlay}
@@ -863,13 +1149,54 @@ export function JobVideoCleaner() {
             max={1000}
             value={seekValue}
             onChange={handleSeek}
-            className="flex-1 accent-[#0b0f0d] cursor-pointer h-2 bg-[#f7f5ee] rounded-lg"
+            className="flex-1 min-w-[110px] accent-[#0b0f0d] cursor-pointer h-2 bg-[#f7f5ee] rounded-lg"
             aria-label="Seek video position"
           />
 
-          <span className="min-w-[84px] text-right font-mono text-xs sm:text-sm font-black text-[#0b0f0d]">
+          <span className="font-mono text-xs sm:text-sm font-black text-[#0b0f0d] whitespace-nowrap">
             {fmt(currentTime)} / {fmt(duration)}
           </span>
+
+          {!manual && (
+            <div className="flex flex-wrap items-center gap-1.5">
+              <button
+                type="button"
+                aria-pressed={true}
+                className={`px-2 py-1 rounded-md border-2 border-[#0b0f0d] text-[11px] font-black cursor-pointer inline-flex items-center gap-1 ${
+                  previewLayout === "side-by-side" ? "bg-[#ffe500]" : "bg-[#f7f5ee] hover:bg-[#ffe500]"
+                }`}
+                title="Side by Side View"
+              >
+                <Columns2 className="size-3.5" />
+                <span>Side by Side</span>
+              </button>
+              <SynthIDLink compact />
+              <button
+                type="button"
+                onClick={() =>
+                  setPlaybackRate((prev) => (prev === 0.5 ? 0.25 : prev === 0.25 ? 1 : 0.5))
+                }
+                className={`px-2 py-1 rounded-md border-2 border-[#0b0f0d] text-[11px] font-black cursor-pointer inline-flex items-center gap-1 ${
+                  playbackRate < 1 ? "bg-[#d0f471]" : "bg-[#f7f5ee] hover:bg-[#ffe500]"
+                }`}
+                title="Cycle Slow-Motion speed"
+              >
+                <Gauge className="size-3.5" />
+                <span>{playbackRate}x{playbackRate < 1 ? " Slow" : ""}</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setShowPreviewLens((prev) => !prev)}
+                className={`px-2 py-1 rounded-md border-2 border-[#0b0f0d] text-[11px] font-black cursor-pointer inline-flex items-center gap-1 ${
+                  showPreviewLens ? "bg-[#ffe500]" : "bg-[#f7f5ee] hover:bg-[#ffe500]"
+                }`}
+                title="Toggle 200px 8x Zoom Lens"
+              >
+                <Search className="size-3.5" />
+                <span>{previewLensZoom}x • 200px Lens</span>
+              </button>
+            </div>
+          )}
 
           <button
             type="button"
@@ -943,7 +1270,7 @@ export function JobVideoCleaner() {
               <span className={`text-[10px] font-black px-2 py-0.5 rounded border border-[#0b0f0d] ${
                 cleanMode === "crop" ? "bg-[#ffe500] text-[#0b0f0d]" : "bg-[#d0f471] text-[#0b0f0d]"
               }`}>
-                {cleanMode === "crop" ? "Reframed export" : "Original framing"}
+                {cleanMode === "crop" ? "Cropped export" : "Original size"}
               </span>
             </div>
             <p className="text-xs text-[#1f2924] font-medium">
@@ -1017,6 +1344,22 @@ export function JobVideoCleaner() {
           {manual ? "Close manual position" : "Manual position"}
         </button>
 
+        {!manual && (
+          <button
+            type="button"
+            onClick={() => setShowPreviewLens((v) => !v)}
+            aria-pressed={showPreviewLens}
+            data-testid="cta-lens-toggle"
+            className={`inline-flex items-center gap-2 rounded-lg border-2 border-[#0b0f0d] px-5 py-2.5 text-sm font-black text-[#0b0f0d] shadow-[3px_3px_0px_#0b0f0d] cursor-pointer transition-all ${
+              showPreviewLens ? "bg-[#ffe500]" : "bg-white hover:bg-[#ffe500]"
+            }`}
+            title="Check watermark removal with 8x 200px magnification lens"
+          >
+            <Search className="size-4 text-[#0b0f0d]" />
+            <span>{showPreviewLens ? "Close 8x • 200px Lens" : "8x • 200px Lens Check"}</span>
+          </button>
+        )}
+
         {!isDone || manual ? (
           <button
             type="button"
@@ -1063,6 +1406,7 @@ export function JobVideoCleaner() {
             </button>
             <a
               href={cleanUrl || "#"}
+              onClick={() => emitToolEvent("download_requested", "gemini-video-watermark-remover")}
               download={`cleaned-${file.name.replace(/\.[^/.]+$/, "")}.mp4`}
               className="inline-flex items-center gap-2 rounded-lg bg-[#d0f471] hover:bg-[#ffe500] text-[#0b0f0d] border-[2.5px] border-[#0b0f0d] shadow-[4px_4px_0px_#0b0f0d] px-8 py-3 text-sm sm:text-base font-black uppercase tracking-wide transition-all cursor-pointer"
             >
@@ -1075,7 +1419,7 @@ export function JobVideoCleaner() {
 
       {manual && !isProcessing && (
         <p className="text-xs text-[#637069]">
-          Pause on a clear frame and drag a small box around the entire visible sparkle.
+          Pause on a clear moment and drag a small box around the entire visible sparkle.
         </p>
       )}
       {isDone && !manual && (

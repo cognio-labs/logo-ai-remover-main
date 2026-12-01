@@ -46,7 +46,7 @@ export const CREATIVE_SUITE_ASSETS: ProductCardItem[] = [
   {
     id: "image-watermark-remover",
     title: "Image Watermark Remover",
-    link: "/remove/image",
+    link: "/image",
     thumbnail: "/creative-suite/watermark_remover_city.jpg",
     badge: "Lossless Inpaint",
     category: "Temporal Inpainting",
@@ -55,7 +55,7 @@ export const CREATIVE_SUITE_ASSETS: ProductCardItem[] = [
   {
     id: "gemini-sparkle-cleaner",
     title: "Gemini Sparkle Cleaner",
-    link: "/gemini-image-watermark-remover",
+    link: "/image",
     thumbnail: "/creative-suite/pdf_cleaner_blueprint.jpg",
     badge: "100% Crisp",
     category: "Image Restoration",
@@ -67,7 +67,7 @@ export const CREATIVE_SUITE_ASSETS: ProductCardItem[] = [
   {
     id: "object-eraser",
     title: "AI Object & Logo Eraser",
-    link: "/remove/image",
+    link: "/image",
     thumbnail: "/creative-suite/inpainter_landscape.jpg",
     badge: "Zero Smudge",
     category: "LaMa Inpainting",
@@ -96,7 +96,7 @@ export const CREATIVE_SUITE_ASSETS: ProductCardItem[] = [
   {
     id: "vector-reconstruct",
     title: "Vector & Typography Reconstruction",
-    link: "/gemini-image-watermark-remover",
+    link: "/image",
     thumbnail: "/creative-suite/vector_typography.jpg",
     badge: "Lossless Paths",
     category: "Vector Synthesis",
@@ -126,7 +126,7 @@ export const CREATIVE_SUITE_ASSETS: ProductCardItem[] = [
   {
     id: "schema-clean",
     title: "Document Schema & Watermark Purge",
-    link: "/gemini-image-watermark-remover",
+    link: "/image",
     thumbnail: "/creative-suite/document_schema_clean.jpg",
     badge: "100% Vector",
     category: "Font & Vector Intact",

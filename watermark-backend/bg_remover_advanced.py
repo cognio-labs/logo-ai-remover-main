@@ -106,6 +106,12 @@ class _DirectONNXSession:
             sess_options=sess_opts,
             providers=providers or ["CPUExecutionProvider"],
         )
+        self.input_name = self.inner_session.get_inputs()[0].name
+        self.active_providers = (
+            self.inner_session.get_providers()
+            if hasattr(self.inner_session, "get_providers")
+            else ["CPUExecutionProvider"]
+        )
 
     def normalize(
         self,
@@ -114,14 +120,14 @@ class _DirectONNXSession:
         std: tuple[float, float, float],
         size: tuple[int, int],
     ) -> dict[str, np.ndarray]:
-        resized = img.convert("RGB").resize(size, Image.Resampling.LANCZOS)
+        rgb = img if img.mode == "RGB" else img.convert("RGB")
+        resized = rgb if rgb.size == size else rgb.resize(size, Image.Resampling.LANCZOS)
         arr = np.asarray(resized, dtype=np.float32)
         arr = arr / max(float(np.max(arr)), 1e-6)
         mean_arr = np.asarray(mean, dtype=np.float32).reshape(1, 1, 3)
         std_arr = np.asarray(std, dtype=np.float32).reshape(1, 1, 3)
         tensor = np.ascontiguousarray(((arr - mean_arr) / std_arr).transpose(2, 0, 1)[None])
-        input_name = self.inner_session.get_inputs()[0].name
-        return {input_name: tensor}
+        return {self.input_name: tensor}
 
 
 def _resolve_or_download_onnx(model_name: str) -> Path:
@@ -190,10 +196,57 @@ def ensure_rembg_installed() -> bool:
     return REMBG_AVAILABLE
 
 _SESSION_CACHE: dict = {}
+_SESSION_CACHE_LOCK = threading.Lock()
 _YUNET_CACHE: dict = {}
 _EASYOCR_READER = None
+_EASYOCR_CHECKED = False
 LAST_MODEL_USED: str | None = None
 _INFERENCE_LOCK = threading.Lock()
+
+_ACCELERATED_PROVIDERS = (
+    "CUDAExecutionProvider",
+    "DmlExecutionProvider",
+    "CoreMLExecutionProvider",
+    "OpenVINOExecutionProvider",
+)
+
+
+def _default_cpu_threads() -> int:
+    env_val = os.getenv("BELLIX_BG_CPU_THREADS")
+    if env_val:
+        return max(1, int(env_val))
+    return min(8, max(2, os.cpu_count() or 4))
+
+
+def _select_onnx_providers() -> list[str]:
+    if not _ONNXRUNTIME_AVAILABLE:
+        return ["CPUExecutionProvider"]
+    available = set(ort.get_available_providers())
+    selected = [p for p in _ACCELERATED_PROVIDERS if p in available]
+    selected.append("CPUExecutionProvider")
+    return selected
+
+
+def get_runtime_capabilities() -> dict[str, Any]:
+    available = list(ort.get_available_providers()) if _ONNXRUNTIME_AVAILABLE else []
+    selected = _select_onnx_providers()
+    active_providers: list[str] = []
+    for sess in _SESSION_CACHE.values():
+        if hasattr(sess, "active_providers"):
+            active_providers = list(sess.active_providers)
+            break
+    effective = active_providers or selected
+    gpu_active = any(p in _ACCELERATED_PROVIDERS for p in effective)
+    return {
+        "available_providers": available,
+        "selected_providers": selected,
+        "active_providers": effective,
+        "gpu_active": gpu_active,
+        "cpu_threads": _default_cpu_threads(),
+        "default_model": os.getenv("BELLIX_BACKGROUND_MODEL", DEFAULT_NEURAL_CHAIN[0]),
+        "warmed_models": list(_SESSION_CACHE.keys()),
+    }
+
 
 # Pure neural fallback sequence — zero OpenCV GrabCut!
 # ISNet remains default until paired visual testing approves a different model.
@@ -204,42 +257,80 @@ DEFAULT_NEURAL_CHAIN = [
     "birefnet-general",
 ]
 
+
 def _get_session(model_name: str):
     """Return a cached ONNX segmentation session for the given neural model."""
     if not REMBG_AVAILABLE:
         return None
-    if model_name not in _SESSION_CACHE:
-        logger.info(f"Loading neural model: {model_name} ...")
-        t0 = time.time()
-        try:
-            opts = ort.SessionOptions()
-            opts.intra_op_num_threads = max(1, int(os.getenv('BELLIX_BG_CPU_THREADS', '1')))
-            opts.inter_op_num_threads = 1
-            _SESSION_CACHE[model_name] = new_session(
-                model_name,
-                sess_opts=opts,
-                providers=["CPUExecutionProvider"],
-            )
-            logger.info('Model %s active providers: %s', model_name, _SESSION_CACHE[model_name].inner_session.get_providers())
-            logger.info(f"Model {model_name} loaded in {time.time()-t0:.2f}s")
-        except Exception as exc:
-            logger.exception('Failed to load neural session for %s', model_name)
-            _SESSION_CACHE.pop(model_name, None)
-            gc.collect()
-            return None
+    cached = _SESSION_CACHE.get(model_name)
+    if cached is not None:
+        return cached
+    with _SESSION_CACHE_LOCK:
+        if model_name not in _SESSION_CACHE:
+            logger.info("Loading neural model: %s", model_name)
+            t0 = time.perf_counter()
+            try:
+                opts = ort.SessionOptions()
+                opts.graph_optimization_level = ort.GraphOptimizationLevel.ORT_ENABLE_ALL
+                opts.enable_mem_pattern = True
+                opts.enable_cpu_mem_arena = True
+                opts.intra_op_num_threads = _default_cpu_threads()
+                opts.inter_op_num_threads = 1
+                providers = _select_onnx_providers()
+                try:
+                    _SESSION_CACHE[model_name] = new_session(model_name, sess_opts=opts, providers=providers)
+                except Exception:
+                    if providers != ["CPUExecutionProvider"]:
+                        logger.warning("Accelerated provider failed for %s; falling back to CPUExecutionProvider", model_name)
+                        _SESSION_CACHE[model_name] = new_session(
+                            model_name, sess_opts=opts, providers=["CPUExecutionProvider"]
+                        )
+                    else:
+                        raise
+                active = _SESSION_CACHE[model_name].inner_session.get_providers()
+                logger.info(
+                    "Model %s active providers: %s (threads=%d, loaded %.2fs)",
+                    model_name, active, opts.intra_op_num_threads, time.perf_counter() - t0,
+                )
+            except Exception:
+                logger.exception("Failed to load neural session for %s", model_name)
+                _SESSION_CACHE.pop(model_name, None)
+                gc.collect()
+                return None
     return _SESSION_CACHE.get(model_name)
+
+
+def warmup_model(model_name: str | None = None) -> bool:
+    """Pre-load session and execute a tiny warmup inference so first request is fast."""
+    target = model_name or os.getenv("BELLIX_BACKGROUND_MODEL", DEFAULT_NEURAL_CHAIN[0])
+    session = _get_session(target)
+    if session is None:
+        return False
+    try:
+        with _INFERENCE_LOCK:
+            predict_foreground_mask(session, Image.new("RGB", (64, 64), (128, 128, 128)), target)
+        return True
+    except Exception as exc:
+        logger.warning("Warmup inference failed for %s: %s", target, exc)
+        return False
 
 
 def _get_ocr_reader():
     """Lazy initialization of EasyOCR reader for Quality Gate."""
-    global _EASYOCR_READER
-    if _EASYOCR_READER is None:
-        try:
-            import easyocr
-            _EASYOCR_READER = easyocr.Reader(["en"], gpu=False, verbose=False, download_enabled=False)
-        except Exception as exc:
-            logger.debug(f"EasyOCR reader unavailable: {exc}")
+    global _EASYOCR_READER, _EASYOCR_CHECKED
+    if _EASYOCR_CHECKED:
+        return _EASYOCR_READER if _EASYOCR_READER is not False else None
+    _EASYOCR_CHECKED = True
+    try:
+        import importlib.util
+        if importlib.util.find_spec("easyocr") is None:
             _EASYOCR_READER = False
+            return None
+        import easyocr
+        _EASYOCR_READER = easyocr.Reader(["en"], gpu=False, verbose=False, download_enabled=False)
+    except Exception as exc:
+        logger.debug(f"EasyOCR reader unavailable: {exc}")
+        _EASYOCR_READER = False
     return _EASYOCR_READER if _EASYOCR_READER is not False else None
 
 
@@ -577,30 +668,35 @@ def cleanup_islands_and_holes(
     clean_alpha = alpha_f.copy()
     clean_sure_fg = sure_fg.copy()
 
-    # 1. Prune tiny disconnected dust islands from sure_fg
-    num_labels, labels, stats, centroids = cv2.connectedComponentsWithStats(
+    # 1. Prune tiny disconnected dust islands from sure_fg (vectorized LUT)
+    num_labels, labels, stats, _ = cv2.connectedComponentsWithStats(
         (clean_sure_fg > 0).astype(np.uint8), connectivity=8
     )
-    for i in range(1, num_labels):
-        area = stats[i, cv2.CC_STAT_AREA]
-        if area < min_island_area:
-            clean_sure_fg[labels == i] = 0
-            clean_alpha[labels == i] = 0.0
+    if num_labels > 1:
+        keep_lut = stats[:, cv2.CC_STAT_AREA] >= min_island_area
+        keep_lut[0] = False
+        if not np.all(keep_lut[1:]):
+            drop_mask = (labels > 0) & (~keep_lut[labels])
+            if np.any(drop_mask):
+                clean_sure_fg[drop_mask] = 0
+                clean_alpha[drop_mask] = 0.0
 
-    # 2. Fill tiny internal pinholes within the main foreground components
-    bin_fg = (clean_alpha >= 0.5).astype(np.uint8) * 255
-    bin_bg = cv2.bitwise_not(bin_fg)
-    h_labels, h_stats = cv2.connectedComponentsWithStats(bin_bg, connectivity=4)[1:3]
-    for j in range(1, len(h_stats)):
-        h_area = h_stats[j, cv2.CC_STAT_AREA]
-        bx = h_stats[j, cv2.CC_STAT_LEFT]
-        by = h_stats[j, cv2.CC_STAT_TOP]
-        bw = h_stats[j, cv2.CC_STAT_WIDTH]
-        bh = h_stats[j, cv2.CC_STAT_HEIGHT]
-        touches_border = (bx <= 1 or by <= 1 or bx + bw >= W - 1 or by + bh >= H - 1)
-        if not touches_border and h_area <= max_pinhole_area:
-            clean_alpha[h_labels == j] = 1.0
-            clean_sure_fg[h_labels == j] = 255
+    # 2. Fill tiny internal pinholes within the main foreground components (vectorized LUT)
+    bin_bg = (clean_alpha < 0.5).astype(np.uint8)
+    num_h, h_labels, h_stats, _ = cv2.connectedComponentsWithStats(bin_bg, connectivity=4)
+    if num_h > 1:
+        areas = h_stats[:, cv2.CC_STAT_AREA]
+        bx = h_stats[:, cv2.CC_STAT_LEFT]
+        by = h_stats[:, cv2.CC_STAT_TOP]
+        bw = h_stats[:, cv2.CC_STAT_WIDTH]
+        bh = h_stats[:, cv2.CC_STAT_HEIGHT]
+        touches_border = (bx <= 1) | (by <= 1) | (bx + bw >= W - 1) | (by + bh >= H - 1)
+        fill_lut = (~touches_border) & (areas <= max_pinhole_area)
+        fill_lut[0] = False
+        if np.any(fill_lut):
+            fill_mask = fill_lut[h_labels]
+            clean_alpha[fill_mask] = 1.0
+            clean_sure_fg[fill_mask] = 255
 
     return clean_alpha, clean_sure_fg
 
@@ -611,10 +707,14 @@ def pro_refine_alpha(img_rgb: np.ndarray, soft_prob: np.ndarray) -> np.ndarray:
     and anti-aliased edge blending for hair, fur, and thin structures.
     """
     h, w = img_rgb.shape[:2]
-    gray = cv2.cvtColor(img_rgb, cv2.COLOR_RGB2GRAY).astype(np.float32) / 255.0
+    gray = cv2.cvtColor(img_rgb, cv2.COLOR_RGB2GRAY).astype(np.float32) * np.float32(1.0 / 255.0)
+    prob_f = soft_prob if soft_prob.dtype == np.float32 else soft_prob.astype(np.float32)
+    if prob_f.shape != (h, w):
+        prob_f = cv2.resize(prob_f, (w, h), interpolation=cv2.INTER_LINEAR)
 
     # 1. High-frequency edge snapping via Guided Filter
-    guided_soft = fast_guided_filter(gray, soft_prob.astype(np.float32), r=6, eps=1e-4, s=2)
+    stride = 4 if max(h, w) > 1600 else 2
+    guided_soft = fast_guided_filter(gray, prob_f, r=6, eps=1e-4, s=stride)
 
     # 2. Trimap partition
     trimap, sure_fg, sure_bg = generate_trimap(guided_soft)
@@ -623,7 +723,7 @@ def pro_refine_alpha(img_rgb: np.ndarray, soft_prob: np.ndarray) -> np.ndarray:
     guided_soft, sure_fg = cleanup_islands_and_holes(guided_soft, sure_fg)
 
     # 4. Alpha calculation: lock sure core to 1.0, sure bg to 0.0
-    alpha = guided_soft.copy()
+    alpha = guided_soft
     alpha[sure_fg > 0] = 1.0
     alpha[sure_bg] = 0.0
 
@@ -639,7 +739,7 @@ def pro_refine_alpha(img_rgb: np.ndarray, soft_prob: np.ndarray) -> np.ndarray:
 def decontaminate_colors(img_rgb: np.ndarray, alpha_f: np.ndarray) -> np.ndarray:
     """
     Remove background color bleed (green fringe, white sky halo, dark backdrop cast)
-    from semi-transparent hair, fur, and cloth edges using maximum likelihood estimation.
+    from semi-transparent hair, fur, and cloth edges using fast foreground color propagation.
     Solid foreground pixels (alpha >= 0.98) and background (alpha <= 0.02) remain 100% exact.
     """
     semi = (alpha_f > 0.02) & (alpha_f < 0.98)
@@ -650,32 +750,44 @@ def decontaminate_colors(img_rgb: np.ndarray, alpha_f: np.ndarray) -> np.ndarray
     if np.all(img_rgb == img_rgb[0, 0]):
         return img_rgb.copy()
 
-    try:
-        from pymatting import estimate_foreground_ml
-        img_f = img_rgb.astype(np.float64) / 255.0
-        alpha_d = alpha_f.astype(np.float64)
-        fg_f = estimate_foreground_ml(img_f, alpha_d)
-        fg_u8 = np.clip(fg_f * 255.0, 0, 255).astype(np.uint8)
+    if os.getenv("BELLIX_USE_PYMATTING", "").lower() in ("1", "true", "yes"):
+        try:
+            from pymatting import estimate_foreground_ml
+            img_f = img_rgb.astype(np.float64) / 255.0
+            alpha_d = alpha_f.astype(np.float64)
+            fg_f = estimate_foreground_ml(img_f, alpha_d)
+            fg_u8 = np.clip(fg_f * 255.0, 0, 255).astype(np.uint8)
 
-        clean_rgb = img_rgb.copy()
-        clean_rgb[semi] = fg_u8[semi]
-        return clean_rgb
-    except ImportError:
-        pass
-    except Exception as exc:
-        logger.debug(f"PyMatting decontamination fallback: {exc}")
+            clean_rgb = img_rgb.copy()
+            clean_rgb[semi] = fg_u8[semi]
+            return clean_rgb
+        except Exception as exc:
+            logger.debug(f"PyMatting decontamination fallback: {exc}")
 
-    # Pure OpenCV foreground color propagation (no scipy/numba/pymatting needed).
-    sure_fg = (alpha_f >= 0.95).astype(np.float32)
+    # Pure OpenCV ROI foreground color propagation (no scipy/numba/pymatting overhead).
+    ys, xs = np.where(semi)
+    h, w = img_rgb.shape[:2]
+    pad = 18
+    y0 = max(0, int(ys.min()) - pad)
+    y1 = min(h, int(ys.max()) + pad + 1)
+    x0 = max(0, int(xs.min()) - pad)
+    x1 = min(w, int(xs.max()) + pad + 1)
+
+    roi_rgb = img_rgb[y0:y1, x0:x1]
+    roi_alpha = alpha_f[y0:y1, x0:x1]
+    roi_semi = semi[y0:y1, x0:x1]
+    sure_fg = (roi_alpha >= 0.95).astype(np.float32)
+
     if np.any(sure_fg > 0):
-        fg_src = img_rgb.astype(np.float32) * sure_fg[..., None]
+        fg_src = roi_rgb.astype(np.float32) * sure_fg[..., None]
         num = cv2.GaussianBlur(fg_src, (11, 11), 3.0)
         den = cv2.GaussianBlur(sure_fg, (11, 11), 3.0)
-        valid = semi & (den > 1e-4)
+        valid = roi_semi & (den > 1e-4)
         if np.any(valid):
             clean_rgb = img_rgb.copy()
+            roi_out = clean_rgb[y0:y1, x0:x1]
             est = np.clip(num / np.maximum(den[..., None], 1e-4), 0, 255).astype(np.uint8)
-            clean_rgb[valid] = est[valid]
+            roi_out[valid] = est[valid]
             return clean_rgb
     return img_rgb.copy()
 
@@ -959,6 +1071,8 @@ def _remove_background_pipeline(
     save_debug: bool = False,
     image_type: str = 'auto',
     text_mode: str = 'auto',
+    on_stage: Any = None,
+    skip_text_detection: bool = False,
 ) -> tuple[bytes, dict[str, Any]]:
     """
     Main Background Removal Pipeline returning (png_bytes, metadata).
@@ -966,6 +1080,13 @@ def _remove_background_pipeline(
     """
     global LAST_MODEL_USED
     t_start = time.time()
+
+    def _emit_stage(stage_name: str) -> None:
+        if on_stage is not None:
+            try:
+                on_stage(stage_name)
+            except Exception:
+                pass
 
     # Save debug only if locally enabled (BELLIX_DEBUG=1 or save_debug=True)
     write_debug = DEBUG or save_debug
@@ -977,7 +1098,8 @@ def _remove_background_pipeline(
 
     # Step 1: Decode image with native resolution
     pil_input = _decode_image(image_bytes)
-    img_rgb = np.array(pil_input.convert("RGB"))
+    rgb_pil = pil_input if pil_input.mode == "RGB" else pil_input.convert("RGB")
+    img_rgb = np.asarray(rgb_pil)
     h, w = img_rgb.shape[:2]
     inference_errors = []
     logger.info('Original image dimensions: %sx%s', w, h)
@@ -992,18 +1114,23 @@ def _remove_background_pipeline(
             # Existing authored alpha is authoritative in auto/graphics mode.
             # Explicit portrait/product mode requests fresh neural segmentation.
             # Do not segment the typography a second time or call this AI removal.
-            result = Image.fromarray(np.dstack([img_rgb, existing_alpha]))
+            _emit_stage("Preparing transparent PNG")
+            rgba_out = np.dstack([img_rgb, existing_alpha])
             if req_debug_dir:
+                result = Image.fromarray(rgba_out)
                 for name in ['source_alpha', 'restored_mask', 'binary_candidate', 'refined_mask', 'matting_alpha']:
                     Image.fromarray(existing_alpha).save(req_debug_dir / f'{name}.png')
                 result.save(req_debug_dir / 'final_output.png')
-            metrics = _alpha_diagnostics(existing_alpha)
+            metrics = _alpha_diagnostics(existing_alpha) if write_debug else {
+                'foreground_pixel_percentage': float(np.mean(existing_alpha > 128) * 100),
+                'transparent_pixel_percentage': float(np.mean(existing_alpha == 0) * 100),
+            }
             if req_debug_dir:
                 (req_debug_dir / 'diagnostics.json').write_text(json.dumps({
                     'operation': 'preserved-existing-transparency', 'original_dimensions': [w, h],
                     'metrics': metrics, 'inference_errors': [], 'neural_raw_mask_available': False,
                 }, indent=2), encoding='utf-8')
-            return _pil_to_png_bytes(result), {
+            return _rgba_to_png_bytes(rgba_out), {
                 'model_used': 'existing-alpha', 'operation': 'preserved-existing-transparency',
                 'image_type': image_type, 'fallback_used': False, 'mask_valid': True,
                 'metrics': metrics, 'inference_errors': [],
@@ -1018,7 +1145,7 @@ def _remove_background_pipeline(
     requested_model = model or os.getenv('BELLIX_BACKGROUND_MODEL', DEFAULT_NEURAL_CHAIN[0])
     model_chain = [requested_model] + [m for m in DEFAULT_NEURAL_CHAIN if m != requested_model]
 
-    best_result_pil = None
+    best_rgba = None
     best_meta = None
     winning_model = None
     fallback_used = False
@@ -1034,12 +1161,13 @@ def _remove_background_pipeline(
                 fallback_used = True
                 continue
 
+            _emit_stage("AI removing background")
             attempt_dir = req_debug_dir / model_name if req_debug_dir else None
             if attempt_dir:
-                raw_mask, inference_info = predict_foreground_mask(session, pil_input, model_name, debug_dir=attempt_dir)
+                raw_mask, inference_info = predict_foreground_mask(session, rgb_pil, model_name, debug_dir=attempt_dir)
             else:
-                raw_mask, inference_info = predict_foreground_mask(session, pil_input, model_name)
-            raw_alpha = np.asarray(raw_mask).copy()
+                raw_mask, inference_info = predict_foreground_mask(session, rgb_pil, model_name)
+            raw_alpha = np.asarray(raw_mask)
             logger.info(f"Model {model_name} executed in {time.time()-t_m0:.2f}s")
 
             # The validated adapter restores the foreground mask to source size.
@@ -1051,18 +1179,28 @@ def _remove_background_pipeline(
                 # around otherwise credible subjects or authored transparent text.
                 raise ValueError('No confident foreground found; select the foreground manually')
 
-            # Binary mask is diagnostic only: never use it to prune user content.
-            binary_mask = (raw_alpha > 128).astype(np.uint8) * 255
-
             # Continuous soft probability from ONNX sigmoid / normalized mask
             if 'normalized_float' in inference_info and inference_info['normalized_float'] is not None:
-                soft_prob = inference_info['normalized_float'].astype(np.float32)
+                _emit_stage("Refining edges")
+                soft_prob = inference_info['normalized_float']
+                if soft_prob.dtype != np.float32:
+                    soft_prob = soft_prob.astype(np.float32)
                 # 1. Pro Guided Matting with boundary feathering & island/hole cleanup
                 refined_alpha_f = pro_refine_alpha(img_rgb, soft_prob)
 
-                # 2. 3-Mode Text / Typography Engine
-                text_boxes = detect_text_boxes_ocr(img_rgb) if text_mode in {'auto', 'keep_text', 'subject_only'} else []
-                clean_rgb, refined_alpha_f, text_decision = apply_text_mode(img_rgb, refined_alpha_f, text_mode, text_boxes)
+                # 2. 3-Mode Text / Typography Engine (skip OCR work completely if reader unavailable)
+                needs_ocr = text_mode in {'keep_text', 'subject_only'} or (
+                    text_mode == 'auto' and not skip_text_detection
+                )
+                if needs_ocr:
+                    text_boxes = detect_text_boxes_ocr(img_rgb)
+                else:
+                    text_boxes = []
+                if text_boxes:
+                    clean_rgb, refined_alpha_f, text_decision = apply_text_mode(img_rgb, refined_alpha_f, text_mode, text_boxes)
+                else:
+                    clean_rgb = img_rgb
+                    text_decision = {"mode": text_mode, "resolved_mode": text_mode, "text_count": 0, "has_text": False}
 
                 # 3. Color Decontamination (eliminate background fringe & halos)
                 if image_type != 'graphics':
@@ -1072,21 +1210,28 @@ def _remove_background_pipeline(
             else:
                 # Fallback for synthetic/mocked unit tests
                 refined_alpha = refine_foreground_alpha(img_rgb, raw_alpha)
-                clean_rgb = img_rgb.copy()
+                clean_rgb = img_rgb
                 text_decision = {"mode": text_mode, "has_text": False}
 
             final_alpha = combine_source_alpha(Image.fromarray(refined_alpha), pil_input)
-            candidate_pil = Image.fromarray(np.dstack([clean_rgb, final_alpha]), mode='RGBA')
-            metrics = evaluate_mask_quality(final_alpha)
-            metrics.update(_alpha_diagnostics(final_alpha))
             # Structural validity is not a semantic quality guarantee.
             mask_valid = bool(np.any(final_alpha < 255) and np.any(final_alpha > 0))
+            if not mask_valid:
+                raise ValueError('Model produced an empty or fully opaque mask')
+
+            rgba_out = np.dstack([clean_rgb, final_alpha])
+            if write_debug:
+                binary_mask = (raw_alpha > 128).astype(np.uint8) * 255
+                metrics = evaluate_mask_quality(final_alpha)
+                metrics.update(_alpha_diagnostics(final_alpha))
+            else:
+                metrics = {
+                    'coverage_pct': round(float(np.mean(final_alpha > 128) * 100), 2),
+                    'is_reliable': True,
+                }
             has_gradient = False
-            logger.info('Mask %s shape=%s range=%s..%s transparent=%s soft=%s',
-                        model_name, raw_alpha.shape, raw_alpha.min(), raw_alpha.max(),
-                        int(np.count_nonzero(final_alpha == 0)),
-                        int(np.count_nonzero((final_alpha > 0) & (final_alpha < 255))))
             if write_debug and req_debug_dir:
+                candidate_pil = Image.fromarray(rgba_out, mode='RGBA')
                 for name, values in [('restored_mask', raw_alpha), ('binary_candidate', binary_mask),
                                      ('refined_mask', refined_alpha), ('matting_alpha', final_alpha)]:
                     Image.fromarray(values).save(attempt_dir / f'{name}.png')
@@ -1095,8 +1240,11 @@ def _remove_background_pipeline(
                 (attempt_dir / 'diagnostics.json').write_text(json.dumps({
                     'inference': inf_serializable, 'metrics': metrics,
                 }, indent=2), encoding='utf-8')
-            if not mask_valid:
-                raise ValueError('Model produced an empty or fully opaque mask')
+
+            inf_summary = {
+                k: v for k, v in inference_info.items()
+                if k not in ('normalized_float', 'restored_mask', 'normalized_mask')
+            } if not write_debug else {k: v for k, v in inference_info.items() if k != 'normalized_float'}
 
             meta = {
                 "model_used": model_name,
@@ -1105,7 +1253,8 @@ def _remove_background_pipeline(
                 "mask_valid": mask_valid,
                 "warnings": ["Visual quality is unverified; inspect edges and background before use."],
                 "metrics": metrics,
-                "inference": {k: v for k, v in inference_info.items() if k != 'normalized_float'},
+                "inference": inf_summary,
+                "providers": inference_info.get("providers", []),
                 "image_type": image_type,
                 "operation": "neural-background-removal",
                 "has_gradient_note": has_gradient,
@@ -1113,8 +1262,8 @@ def _remove_background_pipeline(
                 "has_text": text_decision.get("has_text", False),
             }
 
-            if mask_valid or best_result_pil is None:
-                best_result_pil = candidate_pil
+            if mask_valid or best_rgba is None:
+                best_rgba = rgba_out
                 best_meta = meta
                 winning_model = model_name
                 fallback_used = (idx > 0)
@@ -1127,17 +1276,21 @@ def _remove_background_pipeline(
             logger.exception('Inference/provider failure for %s; trying fallback', model_name)
             if req_debug_dir:
                 (req_debug_dir / 'inference_errors.json').write_text(json.dumps(inference_errors, indent=2), encoding='utf-8')
-            _SESSION_CACHE.pop(model_name, None)
-            gc.collect()
+            if not isinstance(exc, ValueError):
+                _SESSION_CACHE.pop(model_name, None)
+                gc.collect()
             fallback_used = True
             continue
 
-    if best_result_pil is None:
+    if best_rgba is None:
         if inference_errors and all('No confident foreground' in entry['error'] for entry in inference_errors):
             raise RuntimeError('No confident foreground was found. Use manual selection to choose what to keep.')
         raise RuntimeError(
             "All neural background removal models failed. Please verify system memory or try another image."
         )
+
+    _emit_stage("Preparing transparent PNG")
+    png_bytes = _rgba_to_png_bytes(best_rgba)
 
     LAST_MODEL_USED = winning_model
     elapsed = time.time() - t_start
@@ -1159,7 +1312,7 @@ def _remove_background_pipeline(
         f"(fallback_used={fallback_used}, quality_pass={best_meta['quality_pass']})"
     )
 
-    return _pil_to_png_bytes(best_result_pil), best_meta
+    return png_bytes, best_meta
 
 
 def remove_background_advanced(
@@ -1180,10 +1333,20 @@ def remove_background_pipeline(
     save_debug: bool = False,
     image_type: str = 'auto',
     text_mode: str = 'auto',
+    on_stage: Any = None,
+    skip_text_detection: bool = False,
 ) -> tuple[bytes, dict[str, Any]]:
     # Large ONNX intermediates cannot safely overlap on the CPU worker.
     with _INFERENCE_LOCK:
-        return _remove_background_pipeline(image_bytes, model=model, save_debug=save_debug, image_type=image_type, text_mode=text_mode)
+        return _remove_background_pipeline(
+            image_bytes,
+            model=model,
+            save_debug=save_debug,
+            image_type=image_type,
+            text_mode=text_mode,
+            on_stage=on_stage,
+            skip_text_detection=skip_text_detection,
+        )
 
 
 # ---------------------------------------------------------------------------
@@ -1218,9 +1381,18 @@ def _decode_image(image_bytes: bytes) -> Image.Image:
     return pil
 
 
+def _rgba_to_png_bytes(rgba: np.ndarray) -> bytes:
+    """Fast lossless RGBA PNG encoding via OpenCV."""
+    bgra = cv2.cvtColor(rgba, cv2.COLOR_RGBA2BGRA)
+    ok, buf = cv2.imencode(".png", bgra, [cv2.IMWRITE_PNG_COMPRESSION, 1])
+    if ok:
+        return buf.tobytes()
+    return _pil_to_png_bytes(Image.fromarray(rgba, mode="RGBA"))
+
+
 def _pil_to_png_bytes(pil: Image.Image) -> bytes:
     """Convert PIL image to PNG bytes."""
     buf = io.BytesIO()
-    pil.convert("RGBA").save(buf, format="PNG", optimize=False)
+    pil.convert("RGBA").save(buf, format="PNG", compress_level=1, optimize=False)
     buf.seek(0)
     return buf.read()

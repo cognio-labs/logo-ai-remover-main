@@ -45,6 +45,21 @@ self.addEventListener('message', async (event) => {
             imageBitmap.close();
         }
 
+        const meta = canvas.__watermarkMeta || null;
+        if (!meta?.applied) {
+            const emptyBuffer = new ArrayBuffer(0);
+            self.postMessage({
+                id,
+                ok: true,
+                result: {
+                    processedBuffer: emptyBuffer,
+                    mimeType: 'image/png',
+                    meta
+                }
+            }, [emptyBuffer]);
+            return;
+        }
+
         const pngBlob = await canvasToBlob(canvas, 'image/png', {
             nullBlobMessage: 'Failed to encode PNG blob'
         });
@@ -56,7 +71,7 @@ self.addEventListener('message', async (event) => {
             result: {
                 processedBuffer,
                 mimeType: 'image/png',
-                meta: canvas.__watermarkMeta || null
+                meta
             }
         }, [processedBuffer]);
     } catch (error) {

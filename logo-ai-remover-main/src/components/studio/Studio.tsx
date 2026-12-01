@@ -38,8 +38,8 @@ export const studioAssets = {
 };
 export const studioTools = [
   { name: "Background", path: "/background-remover", icon: Scissors },
-  { name: "Gemini Sparkle", path: "/gemini-image-watermark-remover", icon: Sparkles },
-  { name: "Video cleaner", path: "/gemini-video-watermark-remover", icon: ScanLine },
+  { name: "Gemini Sparkle", path: "/image", icon: Sparkles },
+  { name: "Video cleaner", path: "/video", icon: ScanLine },
 ] as const;
 
 /* -------------------------------------------------------------------------- */
@@ -134,7 +134,7 @@ const GALLERY_SAMPLES = [
     category: "EXPANSIVE HORIZON",
     title: "Alpine Architectural Masterpiece",
     desc: "Restore vast twilight skies, reflective infinity pools, and razor-sharp architectural geometry flawlessly.",
-    path: "/remove/image",
+    path: "/image",
   },
 ];
 
@@ -227,7 +227,7 @@ export function WorkflowCards() {
       navigate({ to: "/video-enhancer" });
     } else {
       toast.success(`Image "${file.name}" detected! Opening AI Image Studio...`);
-      navigate({ to: "/remove/image" });
+      navigate({ to: "/image" });
     }
   };
 
@@ -323,7 +323,7 @@ export function WorkflowCards() {
             {/* ── CARD 01 HOTSPOTS (BRING YOUR ORIGINAL) ── */}
             {/* Floating format badges in Card 01 */}
             <Link
-              to="/remove/image"
+              to="/image"
               title="Image Studio: Clean watermarks & restore images"
               className="absolute rounded-xl group cursor-pointer"
               style={{ left: "15.8%", top: "41.5%", width: "4.8%", height: "11.0%" }}
@@ -341,7 +341,7 @@ export function WorkflowCards() {
             </Link>
 
             <Link
-              to="/gemini-image-watermark-remover"
+              to="/image"
               title="Gemini Sparkle Cleaner: Remove corner AI marks"
               className="absolute rounded-xl group cursor-pointer"
               style={{ left: "27.6%", top: "42.5%", width: "4.6%", height: "10.5%" }}
@@ -400,7 +400,7 @@ export function WorkflowCards() {
 
             {/* Checklist Tool 2: Remove Watermark */}
             <Link
-              to="/gemini-video-watermark-remover"
+              to="/video"
               title="Remove Watermark: Erase logos, stamps and AI labels"
               className="absolute rounded-lg group cursor-pointer"
               style={{ left: "53.2%", top: "51.2%", width: "9.2%", height: "4.8%" }}
@@ -549,7 +549,7 @@ export function WorkflowCards() {
                   </span>
                   <div className="flex items-center gap-1.5">
                     <Link
-                      to="/remove/image"
+                      to="/image"
                       className="px-2 py-1 rounded-md bg-[#FFE4C4] text-rose-800 text-[11px] font-semibold hover:bg-[#FFD6A5]"
                     >
                       Image
@@ -615,7 +615,7 @@ export function WorkflowCards() {
                   </Link>
 
                   <Link
-                    to="/gemini-video-watermark-remover"
+                    to="/video"
                     className="flex items-center justify-between px-3 py-2 rounded-xl bg-[#FFF7ED] border border-[#FED7AA]/50 hover:border-pink-300 hover:text-pink-600 transition-colors shadow-2xs"
                   >
                     <span className="flex items-center gap-2 text-xs font-semibold text-gray-800">
@@ -865,14 +865,14 @@ const TOOL_FEATURES = [
     icon: Sparkles,
     name: "Gemini Sparkle Cleaner",
     desc: "100% clean Gemini AI corner sparkle watermark removal from images.",
-    path: "/gemini-image-watermark-remover",
+    path: "/image",
     accent: "from-sky-500 to-blue-600",
   },
   {
     icon: ScanLine,
     name: "Video Watermark",
     desc: "Frame-by-frame Gemini & Veo watermark removal at 4K/60FPS.",
-    path: "/gemini-video-watermark-remover",
+    path: "/video",
     accent: "from-indigo-500 to-violet-600",
   },
 ];
@@ -912,7 +912,7 @@ const HERO_FAN_CARDS: HeroFanCard[] = [
     id: "fan-2",
     title: "Cosmic Nebula",
     tag: "Video Cleaner",
-    path: "/gemini-video-watermark-remover",
+    path: "/video",
     image: "/creative-suite/genify_hero/card_2_nebula.jpg",
     zIndex: 20,
     yOffset: "translate-y-2 sm:translate-y-2.5 md:translate-y-3",
@@ -961,7 +961,7 @@ const HERO_FAN_CARDS: HeroFanCard[] = [
     id: "fan-6",
     title: "Dark Fantasy Knight",
     tag: "Gemini Sparkle",
-    path: "/gemini-image-watermark-remover",
+    path: "/image",
     image: "/creative-suite/genify_hero/card_6_knight.jpg",
     zIndex: 20,
     yOffset: "translate-y-2 sm:translate-y-2.5 md:translate-y-3",
@@ -1058,7 +1058,7 @@ export function StudioHome() {
               </li>
             </ul>
 
-            <Link className="studio-clean-banner-btn" to="/gemini-video-watermark-remover">
+            <Link className="studio-clean-banner-btn" to="/video">
               <span>Open video cleaner</span>
               <ArrowUpRight size={15} />
             </Link>

@@ -1,3 +1,5 @@
+import { resolveGeminiWatermarkSearchCatalogEntries } from '../core/geminiSizeCatalog.js';
+
 const REFERENCE_WIDTH = 1920;
 const REFERENCE_HEIGHT = 1080;
 
@@ -41,15 +43,85 @@ export function isReferenceGeminiVideoSize(width, height) {
     return width === REFERENCE_WIDTH && height === REFERENCE_HEIGHT;
 }
 
-export function resolveVideoWatermarkCandidates(width, height) {
+function resolveAlphaProfileForGeminiConfig(config) {
+    if (config.alphaVariant === 'v2') return '36-v2';
+    if (config.alphaVariant === '20260520') return '96-20260520';
+    return config.logoSize >= 80 ? '96' : '48';
+}
+
+export function resolveGeminiVideoWatermarkCandidates(width, height) {
     if (!Number.isFinite(width) || !Number.isFinite(height) || width <= 0 || height <= 0) {
         return [];
     }
 
-    return dedupeVideoCandidates([
+    const defaultConfig = (width > 1024 && height > 1024)
+        ? { logoSize: 96, marginRight: 64, marginBottom: 64 }
+        : { logoSize: 48, marginRight: 32, marginBottom: 32 };
+    const rawConfigs = [];
+    for (const entry of resolveGeminiWatermarkSearchCatalogEntries(width, height, defaultConfig)) {
+        const cfg = entry?.config;
+        if (!cfg) continue;
+        const isDefault = entry.source === 'default-config';
+        rawConfigs.push({
+            id: isDefault
+                ? (cfg.logoSize >= 80 ? 'gemini-default-96' : 'gemini-default-48')
+                : `gemini-catalog-${cfg.logoSize}-m${cfg.marginRight}x${cfg.marginBottom}${cfg.alphaVariant ? `-${cfg.alphaVariant}` : ''}`,
+            label: isDefault
+                ? `Gemini ${cfg.logoSize >= 80 ? 'large' : 'standard'} default, ${cfg.logoSize}px, margin ${cfg.marginRight}`
+                : `Gemini catalog ${cfg.logoSize}px, margin ${cfg.marginRight}/${cfg.marginBottom}`,
+            size: cfg.logoSize,
+            marginRight: cfg.marginRight,
+            marginBottom: cfg.marginBottom,
+            alphaProfile: resolveAlphaProfileForGeminiConfig(cfg)
+        });
+    }
+
+    // Always include 48x48 @ 32/32 fallback alongside 96x96 default for large videos.
+    if (width > 1024 && height > 1024 && !rawConfigs.some((candidate) => candidate.id === 'gemini-default-48')) {
+        rawConfigs.push({
+            id: 'gemini-default-48',
+            label: 'Gemini standard default, 48px, margin 32',
+            size: 48,
+            marginRight: 32,
+            marginBottom: 32,
+            alphaProfile: '48'
+        });
+    }
+
+    return rawConfigs
+        .map((candidate, index) =>
+            withVideoBounds(
+                buildCandidate(candidate, width, height, 1, {
+                    referenceSize: false,
+                    scaledFromReference: false,
+                    sourceCandidateId: null,
+                    sourceFamily: 'gemini-catalog',
+                    evidenceGate: 'required',
+                    exactSizeVariant: true,
+                    sourcePriority: 20 + index
+                }),
+                width,
+                height
+            )
+        )
+        .filter((candidate) => candidate.size >= 24 && isCandidateInBounds(candidate));
+}
+
+export function resolveVideoWatermarkCandidates(width, height, options = {}) {
+    if (!Number.isFinite(width) || !Number.isFinite(height) || width <= 0 || height <= 0) {
+        return [];
+    }
+
+    const veoCandidates = [
         ...getProjectedReferenceCandidates(width, height),
         ...getExplicitCandidates(width, height)
-    ]);
+    ];
+
+    if (options?.includeGeminiCatalog) {
+        veoCandidates.push(...resolveGeminiVideoWatermarkCandidates(width, height));
+    }
+
+    return dedupeVideoCandidates(veoCandidates);
 }
 
 export function getReferenceVideoWatermarkCatalog() {

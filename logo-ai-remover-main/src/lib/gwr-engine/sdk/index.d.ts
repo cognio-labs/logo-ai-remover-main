@@ -117,6 +117,16 @@ export interface WatermarkDecisionPathMeta {
 export interface WatermarkMeta {
     applied: boolean;
     skipReason: string | null;
+    reason?: string | null;
+    coreAlpha?: number;
+    diagnostic?: {
+        category: string;
+        code: string;
+        bestCandidateScore: number;
+        threshold: number;
+        width: number;
+        height: number;
+    } | null;
     size: number | null;
     position: WatermarkPosition | null;
     config: WatermarkConfig | null;

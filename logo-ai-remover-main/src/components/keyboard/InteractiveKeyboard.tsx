@@ -248,19 +248,19 @@ export function InteractiveKeyboard({
     {
       label: "Gemini Sparkle Cleaner",
       shortcut: "P",
-      route: "/gemini-image-watermark-remover",
+      route: "/image",
       desc: "Remove Gemini image corner sparkle",
     },
     {
       label: "Instant Inpaint Studio",
       shortcut: "SPACE",
-      route: "/remove/image",
+      route: "/image",
       desc: "Direct neural brush & inpaint",
     },
     {
       label: "Gemini Video Cleaner",
       shortcut: "G",
-      route: "/gemini-video-watermark-remover",
+      route: "/video",
       desc: "Specialized Gemini logo remover",
     },
   ].filter(

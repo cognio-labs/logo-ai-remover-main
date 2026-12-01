@@ -2,4 +2,10 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
+User-agent: OAI-SearchBot
+Disallow: /api/
+
+User-agent: GPTBot
+Disallow: /
+
 Sitemap: https://www.bellix.us/sitemap.xml

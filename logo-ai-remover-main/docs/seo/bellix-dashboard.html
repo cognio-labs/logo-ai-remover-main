@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bellix organic discovery dashboard</title>
+  <style>
+    :root { color-scheme: light; font: 16px/1.5 system-ui, sans-serif; color: #142018; background: #f6f6ef; }
+    body { margin: 0; }
+    main { max-width: 1150px; margin: auto; padding: 32px 18px 64px; }
+    h1 { font-size: clamp(2rem, 5vw, 3.5rem); line-height: 1.05; margin: 12px 0; }
+    h2 { margin-top: 2rem; }
+    section { padding: 16px 20px; border: 2px solid #142018; border-radius: 12px; background: white; margin-top: 20px; box-shadow: 3px 3px #142018; }
+    section > h2:first-child { margin-top: 0; }
+    .controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .scroll { overflow-x: auto; }
+    table { border-collapse: collapse; width: 100%; min-width: 600px; }
+    th, td { border-bottom: 1px solid #d7dfd3; padding: .65rem .5rem; text-align: left; }
+    thead { background: #e5f5bd; }
+    button, select, input { font: inherit; }
+    button { border: 1px solid #142018; background: #d0f471; border-radius: 6px; padding: .35rem .6rem; cursor: pointer; }
+    input[type="text"] { width: 8rem; } input[type="number"] { width: 6rem; }
+    a { color: #1b5736; }
+    .muted { color: #506057; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Bellix organic discovery</h1>
+  <p>Compare the release baseline with settled 28-day windows. A blank value means the account export or measurement is missing.</p>
+  <section aria-label="Controls">
+    <div class="controls">
+      <label>Window <select id="window"><option value="30">Day 30</option><option value="60">Day 60</option><option value="90">Day 90</option></select></label>
+      <label>Landing page <input id="landing" type="text" placeholder="All pages"></label>
+      <button id="save" type="button">Save entries</button>
+      <button id="export" type="button">Export CSV</button>
+      <a href="BELLIX-IMPLEMENTATION.md">Implementation report</a>
+    </div>
+    <p class="muted" id="status" role="status">Enter values from Search Console, Bing, GA4 and CrUX. Use the same landing-page scope and settled dates in both periods.</p>
+  </section>
+  <section>
+    <h2>Search and editing funnel</h2>
+    <div class="controls">
+      <label>Baseline dates <input id="baseline-dates" type="text" placeholder="YYYY-MM-DD …"></label>
+      <label>Current dates <input id="current-dates" type="text" placeholder="YYYY-MM-DD …"></label>
+    </div>
+    <div class="scroll"><table>
+      <thead><tr><th scope="col">Metric</th><th scope="col">Source</th><th scope="col">Baseline</th><th scope="col">Current</th><th scope="col">Change</th></tr></thead>
+      <tbody id="metrics"></tbody>
+    </table></div>
+  </section>
+  <section>
+    <h2>Release checks</h2>
+    <p>Inspect the crawl, browser checks and lab data for transport, schema and mobile rendering. Field data requires a published release and sufficient traffic.</p>
+    <ul>
+      <li><a href="bellix-live-before.json">Production crawl baseline</a></li>
+      <li><a href="bellix-live-after.json">Production crawl after implementation</a></li>
+      <li><a href="bellix-live-browser-check.json">Production navigation and History tests</a></li>
+      <li><a href="bellix-crawler-and-media-live.json">Crawler responses and demo video range test</a></li>
+      <li><a href="bellix-mobile-lab.json">Mobile lab comparison</a></li>
+    </ul>
+  </section>
+</main>
+<script>
+  const metricGroups = [
+    ["Search Console · Web", ["Clicks", "Impressions", "CTR (%)", "Non-brand clicks"]],
+    ["Search Console · Image", ["Clicks", "Impressions", "CTR (%)"]],
+    ["Search Console · Video", ["Clicks", "Impressions", "CTR (%)", "Indexed video pages"]],
+    ["Search Console · Indexing", ["Indexed pages", "Canonical URLs inspected"]],
+    ["Bing Webmaster Tools", ["Clicks", "Impressions", "Indexed pages"]],
+    ["GA4 · Organic Search", ["Landing sessions", "Tool starts", "Exports ready", "Downloads requested", "Verified sign-ups", "Confirmed purchases"]],
+    ["GA4 · Referral", ["ChatGPT sessions", "Gemini sessions", "Perplexity sessions"]],
+    ["CrUX · Mobile p75", ["LCP (ms)", "INP (ms)", "CLS"]],
+  ];
+  const metrics = metricGroups.flatMap(([source, labels]) => labels.map(label => ({ source, label })));
+  const table = document.getElementById("metrics");
+  const period = document.getElementById("window");
+  const landing = document.getElementById("landing");
+  const baselineDates = document.getElementById("baseline-dates");
+  const currentDates = document.getElementById("current-dates");
+  const status = document.getElementById("status");
+  let memory = {};
+  try { memory = JSON.parse(localStorage.getItem("bellix-discovery-v1") || "{}"); } catch {}
+  const scope = () => landing.value.trim() || "All pages";
+  const view = () => period.value + "|" + scope();
+  const blank = () => ({ baselineDates: "", currentDates: "", rows: [] });
+  const diff = (a, b, metric) => {
+    if (a === "" || b === "") return "—";
+    const change = Number(b) - Number(a);
+    const absolute = (change > 0 ? "+" : "") + Number(change.toFixed(4));
+    if (metric.label.includes("(%)")) return absolute + " pp";
+    if (Number(a) === 0 || metric.source.startsWith("CrUX")) return absolute;
+    const relative = 100 * change / Number(a);
+    return absolute + " (" + (relative > 0 ? "+" : "") + relative.toFixed(1) + "%)";
+  };
+  function render() {
+    const data = memory[view()] || blank();
+    baselineDates.value = data.baselineDates;
+    currentDates.value = data.currentDates;
+    table.replaceChildren();
+    metrics.forEach((metric, index) => {
+      const values = data.rows[index] || ["", ""];
+      const row = table.insertRow();
+      row.insertCell().textContent = metric.label;
+      row.insertCell().textContent = metric.source;
+      const inputs = values.map((value, position) => {
+        const input = document.createElement("input");
+        input.type = "number";
+        input.min = "0";
+        input.step = "any";
+        input.value = value;
+        input.setAttribute("aria-label", metric.source + " " + metric.label + (position ? " current" : " baseline"));
+        row.insertCell().append(input);
+        return input;
+      });
+      const change = row.insertCell();
+      const update = () => { change.textContent = diff(inputs[0].value, inputs[1].value, metric); };
+      inputs.forEach(input => input.addEventListener("input", update));
+      update();
+    });
+  }
+  function collect() {
+    return {
+      baselineDates: baselineDates.value,
+      currentDates: currentDates.value,
+      rows: Array.from(table.rows, row => Array.from(row.querySelectorAll("input"), input => input.value)),
+    };
+  }
+  document.getElementById("save").onclick = () => {
+    memory[view()] = collect();
+    try {
+      localStorage.setItem("bellix-discovery-v1", JSON.stringify(memory));
+      status.textContent = "Saved in this browser for " + scope() + ".";
+    } catch { status.textContent = "Saved for this session. Export a CSV to keep a copy."; }
+  };
+  document.getElementById("export").onclick = () => {
+    const data = collect();
+    const quote = field => '"' + String(field).replaceAll('"', '""') + '"';
+    const header = ["Window", "Landing page", "Baseline dates", "Current dates", "Source", "Metric", "Baseline", "Current", "Change"];
+    const rows = metrics.map((m, i) => [period.value, scope(), data.baselineDates, data.currentDates, m.source, m.label, ...data.rows[i], diff(...data.rows[i], m)]);
+    const url = URL.createObjectURL(new Blob([[header, ...rows].map(row => row.map(quote).join(",")).join("\r\n")], {type: "text/csv"}));
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "bellix-day-" + period.value + ".csv";
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
+  period.onchange = render;
+  landing.onchange = render;
+  render();
+</script>
+</body>
+</html>

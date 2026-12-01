@@ -12,8 +12,14 @@ import {
     canEncodeVideo
 } from 'mediabunny';
 import { removeWatermark } from '../core/blendModes.js';
+import { getEmbeddedAlphaMap } from '../core/embeddedAlphaMaps.js';
+import {
+    applyNormalDipoleContourPolish,
+    restoreRoiWithCollarPrecision
+} from '../core/precisionUnifiedCleaner.js';
 import {
     detectVideoWatermarkFromFramesAsync,
+    estimateFrameAlphaGain,
     scoreVideoWatermarkFrame,
     selectVideoWatermarkDetectionForFrame
 } from './videoWatermarkDetector.js';
@@ -39,11 +45,13 @@ import {
     iterateVideoSamplesWithDecoderRecovery
 } from './videoDecodeRecovery.js';
 
-const DEFAULT_SAMPLE_COUNT = 12;
+const DEFAULT_SAMPLE_COUNT = 400;
+const MAX_DETECTION_INSPECTION_FRAMES = 400;
+const MAX_FULL_DETECTION_KEYFRAMES = 24;
 const DEFAULT_ALPHA_GAIN = 1;
 const DEFAULT_ADAPTIVE_ALPHA = false;
 const DEFAULT_VIDEO_BITRATE = 12_000_000;
-const DEFAULT_VIDEO_KEY_FRAME_INTERVAL = 2;
+const DEFAULT_VIDEO_KEY_FRAME_INTERVAL = 1;
 const DEFAULT_AVC_HARDWARE_ACCELERATION = 'no-preference';
 const DEFAULT_VIDEO_LATENCY_MODE = 'quality';
 const DEFAULT_VIDEO_BITRATE_MODE = 'constant';
@@ -118,6 +126,15 @@ function resolveVideoBitrate(value) {
     return Number.isFinite(bitrate) && bitrate > 0 ? bitrate : DEFAULT_VIDEO_BITRATE;
 }
 
+export function resolveBestVideoBitrate(metadata = null) {
+    const w = Number(metadata?.width) || 1280;
+    const h = Number(metadata?.height) || 720;
+    const pixels = w * h;
+    if (pixels >= 3840 * 2160 * 0.85) return 32_000_000;
+    if (pixels >= 1920 * 1080 * 0.85) return 20_000_000;
+    return DEFAULT_VIDEO_BITRATE;
+}
+
 export function applyVideoExportDecoderColorSpace(_packet, meta) {
     if (!meta?.decoderConfig || typeof meta.decoderConfig !== 'object') return;
     meta.decoderConfig.colorSpace = { ...DEFAULT_VIDEO_COLOR_SPACE };
@@ -128,10 +145,10 @@ export function createVideoExportEncodingConfig(videoBitrate, fast = false) {
         codec: 'avc',
         bitrate: resolveVideoBitrate(videoBitrate),
         alpha: 'discard',
-        keyFrameInterval: DEFAULT_VIDEO_KEY_FRAME_INTERVAL,
+        keyFrameInterval: fast ? 2 : DEFAULT_VIDEO_KEY_FRAME_INTERVAL,
         latencyMode: fast ? 'realtime' : DEFAULT_VIDEO_LATENCY_MODE,
-        bitrateMode: DEFAULT_VIDEO_BITRATE_MODE,
-        hardwareAcceleration: DEFAULT_AVC_HARDWARE_ACCELERATION,
+        bitrateMode: fast ? 'variable' : DEFAULT_VIDEO_BITRATE_MODE,
+        hardwareAcceleration: fast ? 'prefer-hardware' : DEFAULT_AVC_HARDWARE_ACCELERATION,
         contentHint: DEFAULT_VIDEO_CONTENT_HINT,
         onEncodedPacket: applyVideoExportDecoderColorSpace
     };
@@ -251,7 +268,9 @@ export async function inspectGeminiVideoFile(file) {
         const metadata = await resolveVideoMetadata(input, videoTrack);
         return {
             ...metadata,
-            candidates: resolveVideoWatermarkCandidates(metadata.width, metadata.height)
+            candidates: resolveVideoWatermarkCandidates(metadata.width, metadata.height, {
+                includeGeminiCatalog: true
+            })
         };
     } finally {
         input.dispose();
@@ -282,10 +301,15 @@ export async function detectGeminiVideoWatermark(file, options = {}) {
         const canvas = createRuntimeCanvas(metadata.width, metadata.height);
         const ctx = get2dContext(canvas);
         const sink = new VideoSampleSink(videoTrack);
+        const inspectionCount = Math.min(
+            MAX_DETECTION_INSPECTION_FRAMES,
+            Math.max(1, Math.round(options.sampleCount ?? DEFAULT_SAMPLE_COUNT))
+        );
+        const keyframeTargetCount = Math.min(inspectionCount, MAX_FULL_DETECTION_KEYFRAMES);
         const targets = getSampleTargetTimestamps({
             firstTimestamp: metadata.firstTimestamp,
             duration: metadata.duration,
-            sampleCount: options.sampleCount ?? DEFAULT_SAMPLE_COUNT
+            sampleCount: keyframeTargetCount
         });
         const frames = [];
         let targetIndex = 0;
@@ -305,7 +329,7 @@ export async function detectGeminiVideoWatermark(file, options = {}) {
                 onProgress({
                     phase: 'detect',
                     step: 'sample',
-                    progress: 0.06 + 0.54 * Math.min(1, frames.length / targets.length),
+                    progress: 0.06 + 0.34 * Math.min(1, frames.length / targets.length),
                     metadata,
                     sampledFrames: frames.length,
                     sampleCount: targets.length
@@ -323,7 +347,7 @@ export async function detectGeminiVideoWatermark(file, options = {}) {
         onProgress({
             phase: 'detect',
             step: 'score',
-            progress: 0.65,
+            progress: 0.45,
             metadata,
             sampledFrames: frames.length,
             sampleCount: targets.length
@@ -360,6 +384,121 @@ export async function detectGeminiVideoWatermark(file, options = {}) {
             }
         }
         detection ??= await detectVideoWatermarkFromFramesAsync({ ...detectionOptions, frames });
+
+        // Streaming up-to-400-frame ROI inspection when needed (skip redundant full re-decode
+        // when fastDetection already achieved high confidence across sampled keyframes)
+        let inspectedFrames = frames.length;
+        let confidentInspectedFrames = 0;
+        const shouldRunExtendedInspect =
+            inspectionCount > frames.length &&
+            detection?.position &&
+            detection?.alphaMap &&
+            !(options.fastDetection && detection.isConfident);
+        if (shouldRunExtendedInspect) {
+            const pos = detection.position;
+            const pad = 18;
+            const padX = Math.max(0, Math.floor(pos.x - pad));
+            const padY = Math.max(0, Math.floor(pos.y - pad));
+            const padRight = Math.min(metadata.width, Math.ceil(pos.x + pos.width + pad));
+            const padBottom = Math.min(metadata.height, Math.ceil(pos.y + pos.height + pad));
+            const padW = padRight - padX;
+            const padH = padBottom - padY;
+            if (padW >= pos.width && padH >= pos.height) {
+                const localPos = {
+                    x: Math.round(pos.x - padX),
+                    y: Math.round(pos.y - padY),
+                    width: pos.width,
+                    height: pos.height
+                };
+                const inspectTargets = getSampleTargetTimestamps({
+                    firstTimestamp: metadata.firstTimestamp,
+                    duration: metadata.duration,
+                    sampleCount: inspectionCount
+                });
+                const inspectSink = new VideoSampleSink(videoTrack);
+                const cleanGains = [];
+                let streamCount = 0;
+                let inspectIdx = 0;
+                const inspectAllDecoded = Number.isFinite(metadata.frameCountEstimate) &&
+                    metadata.frameCountEstimate > 0 &&
+                    metadata.frameCountEstimate <= inspectionCount;
+
+                for await (const sample of inspectSink.samples()) {
+                    try {
+                        options.signal?.throwIfAborted();
+                        if (!inspectAllDecoded) {
+                            if (inspectIdx >= inspectTargets.length) break;
+                            if (sample.timestamp < inspectTargets[inspectIdx] && streamCount > 0) continue;
+                            while (inspectIdx < inspectTargets.length && inspectTargets[inspectIdx] <= sample.timestamp) {
+                                inspectIdx++;
+                            }
+                            if (inspectIdx === 0) inspectIdx = 1;
+                        } else if (streamCount >= inspectionCount) {
+                            break;
+                        }
+
+                        sample.draw(ctx, 0, 0, metadata.width, metadata.height);
+                        const paddedRoi = ctx.getImageData(padX, padY, padW, padH);
+                        const frameScore = scoreVideoWatermarkFrame(paddedRoi, localPos, detection.alphaMap);
+                        streamCount++;
+                        if (frameScore.confidence >= FRAME_LOW_CONFIDENCE) {
+                            confidentInspectedFrames++;
+                            if (detection.watermarkKind !== 'veo-text' && frameScore.confidence >= 0.06) {
+                                const estGain = estimateFrameAlphaGain(
+                                    paddedRoi,
+                                    localPos,
+                                    detection.alphaMap,
+                                    detection.alphaSeed?.seedGain ?? DEFAULT_ALPHA_GAIN
+                                );
+                                if (Number.isFinite(estGain) && estGain >= 0.25 && estGain <= 1.35) {
+                                    cleanGains.push(estGain);
+                                }
+                            }
+                        }
+                        if (streamCount % 25 === 0) {
+                            onProgress({
+                                phase: 'detect',
+                                step: 'inspect',
+                                progress: 0.48 + 0.48 * Math.min(1, streamCount / inspectionCount),
+                                metadata,
+                                sampledFrames: streamCount,
+                                sampleCount: inspectionCount
+                            });
+                            await yieldToMainThread();
+                        }
+                    } finally {
+                        sample.close();
+                    }
+                }
+                if (streamCount > inspectedFrames) {
+                    inspectedFrames = streamCount;
+                }
+                if (cleanGains.length >= 6 && detection.watermarkKind !== 'veo-text') {
+                    cleanGains.sort((a, b) => a - b);
+                    const medianGain = cleanGains[Math.floor(cleanGains.length / 2)];
+                    detection = {
+                        ...detection,
+                        alphaSeed: {
+                            ...(detection.alphaSeed || {}),
+                            seedGain: medianGain,
+                            mode: detection.alphaSeed?.mode || '400-frame-calibrated',
+                            inspectedFrames,
+                            confidentFrames: confidentInspectedFrames
+                        }
+                    };
+                }
+            }
+        }
+        if (detection?.summary) {
+            detection = {
+                ...detection,
+                summary: {
+                    ...detection.summary,
+                    inspectedFrames,
+                    confidentInspectedFrames
+                }
+            };
+        }
         onProgress({
             phase: 'detect',
             step: 'done',
@@ -396,8 +535,8 @@ function computeBackgroundStats(ctx, position, alphaMap, padding = 18) {
     const padBottom = Math.min(ctx.canvas.height, position.y + position.height + padding);
     const padded = ctx.getImageData(padX, padY, padRight - padX, padBottom - padY);
 
-    let sum = 0;
-    let weightSum = 0;
+    const lumas = [];
+    const weights = [];
     const lowAlphaThreshold = 0.015;
 
     for (let y = 0; y < padded.height; y++) {
@@ -420,13 +559,27 @@ function computeBackgroundStats(ctx, position, alphaMap, padding = 18) {
             if (weight <= 0) continue;
 
             const idx = (y * padded.width + x) * 4;
-            sum += lumaAt(padded.data, idx) * weight;
-            weightSum += weight;
+            lumas.push(lumaAt(padded.data, idx));
+            weights.push(weight);
+        }
+    }
+
+    if (!lumas.length) {
+        return { mean: null, padded };
+    }
+    const sorted = Float32Array.from(lumas).sort();
+    const bgMed = sorted[sorted.length >> 1];
+    let sum = 0;
+    let weightSum = 0;
+    for (let i = 0; i < lumas.length; i++) {
+        if (Math.abs(lumas[i] - bgMed) <= 36) {
+            sum += lumas[i] * weights[i];
+            weightSum += weights[i];
         }
     }
 
     return {
-        mean: weightSum > 0 ? sum / weightSum : null,
+        mean: weightSum > 0 ? sum / weightSum : bgMed,
         padded
     };
 }
@@ -464,6 +617,57 @@ function applyRoiRemoval(originalRoi, alphaMap, gain) {
         width: originalRoi.width,
         height: originalRoi.height
     }, { alphaGain: gain });
+
+    // Clipped bright-channel rescue & normal-dipole contour seam polish for crisp video frames
+    const w = candidate.width;
+    const h = candidate.height;
+    const nPix = w * h;
+    const orig = originalRoi.data;
+    const dst = candidate.data;
+    const aNorm = new Float32Array(nPix);
+    let maxA = 0;
+    for (let i = 0; i < nPix; i++) {
+        const a = Math.abs(alphaMap[i] || 0);
+        if (a > maxA) maxA = a;
+    }
+    const invMaxA = 1 / Math.max(0.1, maxA);
+    const rgbWork = new Float32Array(nPix * 3);
+    const origRgb = new Float32Array(nPix * 3);
+
+    for (let i = 0; i < nPix; i++) {
+        const a = Math.abs(alphaMap[i] || 0);
+        aNorm[i] = Math.min(1, Math.max(0, a * invMaxA));
+        const p = i * 4;
+        const r0 = orig[p];
+        const g0 = orig[p + 1];
+        const b0 = orig[p + 2];
+        origRgb[i * 3] = r0;
+        origRgb[i * 3 + 1] = g0;
+        origRgb[i * 3 + 2] = b0;
+        const maxC = Math.max(r0, g0, b0);
+        const minC = Math.min(r0, g0, b0);
+        const isSatStroke = a > 0.01 && maxC >= 249.5 && minC < 235;
+        const isAllWhite = a > 0.01 && minC >= 246;
+        for (let c = 0; c < 3; c++) {
+            let v = dst[p + c];
+            if (orig[p + c] >= 249.5 && (isSatStroke || isAllWhite)) {
+                v = Math.max(v, orig[p + c]);
+            }
+            dst[p + c] = v;
+            rgbWork[i * 3 + c] = v;
+        }
+    }
+
+    if (w >= 16 && h >= 16 && maxA > 0.05) {
+        const polished = applyNormalDipoleContourPolish(rgbWork, w, h, aNorm, 1, origRgb);
+        for (let i = 0; i < nPix; i++) {
+            const p = i * 4;
+            dst[p] = Math.round(polished[i * 3]);
+            dst[p + 1] = Math.round(polished[i * 3 + 1]);
+            dst[p + 2] = Math.round(polished[i * 3 + 2]);
+        }
+    }
+
     return candidate;
 }
 
@@ -708,7 +912,7 @@ function refineAlphaGain({
     }
 
     let lo = Math.max(0.2, seedGain - 0.3);
-    let hi = Math.min(1.15, seedGain + 0.3);
+    let hi = Math.min(1.65, Math.max(1.25, seedGain + 0.35));
     let bestGain = seedGain;
     let bestAbsDelta = Number.POSITIVE_INFINITY;
 
@@ -740,7 +944,74 @@ function refineAlphaGain({
     return bestGain;
 }
 
-function processWatermarkRoi(ctx, detection, options) {
+function restoreWatermarkRoiWithCollar(ctx, position, alphaMap, seedGain = DEFAULT_ALPHA_GAIN, trackState = null) {
+    const canvasWidth = ctx?.canvas?.width || 0;
+    const canvasHeight = ctx?.canvas?.height || 0;
+    if (!ctx || canvasWidth <= 0 || canvasHeight <= 0 || !position || !alphaMap) {
+        return seedGain;
+    }
+
+    const pad = Math.max(8, Math.round(Math.min(position.width, position.height) * 0.25));
+    const px0 = Math.max(0, position.x - pad);
+    const py0 = Math.max(0, position.y - pad);
+    const px1 = Math.min(canvasWidth, position.x + position.width + pad);
+    const py1 = Math.min(canvasHeight, position.y + position.height + pad);
+    const pW = px1 - px0;
+    const pH = py1 - py0;
+    if (pW <= 0 || pH <= 0) return seedGain;
+
+    const padded = ctx.getImageData(px0, py0, pW, pH);
+    const nPix = pW * pH;
+    const patchRgb = new Float32Array(nPix * 3);
+    for (let i = 0; i < nPix; i++) {
+        patchRgb[i * 3] = padded.data[i * 4];
+        patchRgb[i * 3 + 1] = padded.data[i * 4 + 1];
+        patchRgb[i * 3 + 2] = padded.data[i * 4 + 2];
+    }
+
+    let maxA = 0;
+    for (let i = 0; i < alphaMap.length; i++) {
+        const a = Math.abs(alphaMap[i] || 0);
+        if (a > maxA) maxA = a;
+    }
+
+    const { rgb, coreAlpha, collarProfile } = restoreRoiWithCollarPrecision({
+        patchRgb,
+        patchWidth: pW,
+        patchHeight: pH,
+        roiX: position.x - px0,
+        roiY: position.y - py0,
+        roiWidth: position.width,
+        roiHeight: position.height,
+        alphaMap,
+        candidateAlphaMaps: {
+            48: { size: 48, data: getEmbeddedAlphaMap(48) },
+            96: { size: 96, data: getEmbeddedAlphaMap(96) },
+            '36-v2': { size: 36, data: getEmbeddedAlphaMap('36-v2') },
+            '96-20260520': { size: 96, data: getEmbeddedAlphaMap('96-20260520') }
+        },
+        seedGain,
+        polarity: 'auto',
+        trackProfile: trackState?.fastCollarProfile || null
+    });
+
+    if (trackState && collarProfile) {
+        trackState.fastCollarProfile = collarProfile;
+    }
+
+    for (let i = 0; i < nPix; i++) {
+        padded.data[i * 4] = Math.max(0, Math.min(255, Math.round(rgb[i * 3])));
+        padded.data[i * 4 + 1] = Math.max(0, Math.min(255, Math.round(rgb[i * 3 + 1])));
+        padded.data[i * 4 + 2] = Math.max(0, Math.min(255, Math.round(rgb[i * 3 + 2])));
+    }
+    ctx.putImageData(padded, px0, py0);
+
+    return maxA > 0.01 && Number.isFinite(coreAlpha) && coreAlpha > 0
+        ? Math.max(0.2, Math.min(2.2, Number((coreAlpha / maxA).toFixed(3))))
+        : seedGain;
+}
+
+function processWatermarkRoi(ctx, detection, options, trackState = null) {
     const { position, alphaMap } = detection;
     const roi = ctx.getImageData(position.x, position.y, position.width, position.height);
     const frameScore = scoreVideoWatermarkFrame(
@@ -748,7 +1019,7 @@ function processWatermarkRoi(ctx, detection, options) {
         { x: 0, y: 0, width: position.width, height: position.height },
         alphaMap
     );
-    const shouldSkip = frameScore.confidence < options.lowConfidenceThreshold;
+    const shouldSkip = !options.confidentDetection && frameScore.confidence < options.lowConfidenceThreshold;
 
     if (shouldSkip) {
         return {
@@ -759,8 +1030,8 @@ function processWatermarkRoi(ctx, detection, options) {
         };
     }
 
-    const useAdaptiveAlpha = options.adaptiveAlpha && frameScore.confidence >= options.highConfidenceThreshold;
-    const alphaGain = useAdaptiveAlpha
+    const useAdaptiveAlpha = !trackState?.fastCollarProfile && options.adaptiveAlpha && frameScore.confidence >= options.highConfidenceThreshold;
+    const seedGain = useAdaptiveAlpha
         ? refineAlphaGain({
             ctx,
             originalRoi: roi,
@@ -769,9 +1040,8 @@ function processWatermarkRoi(ctx, detection, options) {
             seedGain: options.seedAlphaGain,
             previousGain: options.previousAlphaGain
         })
-        : options.seedAlphaGain;
-    const processed = applyRoiRemoval(roi, alphaMap, alphaGain);
-    ctx.putImageData(processed, position.x, position.y);
+        : (trackState?.previousAlphaGain ?? options.seedAlphaGain);
+    const alphaGain = restoreWatermarkRoiWithCollar(ctx, position, alphaMap, seedGain, trackState);
     applyVideoResidualCleanup(ctx, position, alphaMap, {
         residualCleanupStrength: options.residualCleanupStrength,
         highQualityCleanup: options.highQualityCleanup,
@@ -802,18 +1072,18 @@ function processWatermarkRoi(ctx, detection, options) {
         alphaGain,
         frameScore,
         skipped: false,
-        mode: useAdaptiveAlpha ? 'adaptive' : 'seed',
+        mode: useAdaptiveAlpha ? 'adaptive' : 'precision-collar',
         temporalRoi,
         temporalDeltaFrame,
         temporalMatchDeltaFrame
     };
 }
 
-async function processWatermarkRoiAsync(ctx, detection, options) {
+async function processWatermarkRoiAsync(ctx, detection, options, trackState = null) {
     const shouldUseAsyncCleanup = options.denoiseBackend === VIDEO_DENOISE_BACKENDS.ALLENK_FDNCNN_BROWSER_SPIKE &&
         options.allenkFdncnnRuntime;
     if (!shouldUseAsyncCleanup) {
-        return processWatermarkRoi(ctx, detection, options);
+        return processWatermarkRoi(ctx, detection, options, trackState);
     }
 
     const { position, alphaMap } = detection;
@@ -822,7 +1092,7 @@ async function processWatermarkRoiAsync(ctx, detection, options) {
         { x: 0, y: 0, width: position.width, height: position.height },
         alphaMap
     );
-    const shouldSkip = frameScore.confidence < options.lowConfidenceThreshold;
+    const shouldSkip = !options.confidentDetection && frameScore.confidence < options.lowConfidenceThreshold;
 
     if (shouldSkip) {
         return {
@@ -834,8 +1104,8 @@ async function processWatermarkRoiAsync(ctx, detection, options) {
     }
 
     const roi = ctx.getImageData(position.x, position.y, position.width, position.height);
-    const useAdaptiveAlpha = options.adaptiveAlpha && frameScore.confidence >= options.highConfidenceThreshold;
-    const alphaGain = useAdaptiveAlpha
+    const useAdaptiveAlpha = !trackState?.fastCollarProfile && options.adaptiveAlpha && frameScore.confidence >= options.highConfidenceThreshold;
+    const seedGain = useAdaptiveAlpha
         ? refineAlphaGain({
             ctx,
             originalRoi: roi,
@@ -844,9 +1114,8 @@ async function processWatermarkRoiAsync(ctx, detection, options) {
             seedGain: options.seedAlphaGain,
             previousGain: options.previousAlphaGain
         })
-        : options.seedAlphaGain;
-    const processed = applyRoiRemoval(roi, alphaMap, alphaGain);
-    ctx.putImageData(processed, position.x, position.y);
+        : (trackState?.previousAlphaGain ?? options.seedAlphaGain);
+    const alphaGain = restoreWatermarkRoiWithCollar(ctx, position, alphaMap, seedGain, trackState);
     const cleanupResult = await applyVideoResidualCleanupAsync(ctx, position, alphaMap, {
         residualCleanupStrength: options.residualCleanupStrength,
         highQualityCleanup: options.highQualityCleanup,
@@ -865,7 +1134,7 @@ async function processWatermarkRoiAsync(ctx, detection, options) {
         alphaGain,
         frameScore,
         skipped: false,
-        mode: useAdaptiveAlpha ? 'adaptive' : 'seed',
+        mode: useAdaptiveAlpha ? 'adaptive' : 'precision-collar',
         temporalRoi: null,
         temporalDeltaFrame: null,
         temporalMatchDeltaFrame: null,
@@ -885,13 +1154,14 @@ export async function processVideoWatermarkFrame(ctx, detection, trackStates = n
     const trackState = trackStates.get(trackId) || {};
     const frameResult = await processWatermarkRoiAsync(ctx, selectedDetection, {
         ...options,
+        confidentDetection: options.confidentDetection ?? Boolean(selectedDetection?.isConfident ?? detection?.isConfident),
         seedAlphaGain: selectedDetection?.alphaSeed?.seedGain ?? options.seedAlphaGain ?? DEFAULT_ALPHA_GAIN,
         previousAlphaGain: trackState.previousAlphaGain ?? null,
         previousTemporalRoi: trackState.previousTemporalRoi ?? null,
         previousTemporalDeltaFrame: trackState.previousTemporalDeltaFrame ?? null,
         previousTemporalMatchDeltaFrame: trackState.previousTemporalMatchDeltaFrame ?? null,
         allenkFdncnnFrameCache: trackState.allenkFdncnnFrameCache ?? options.allenkFdncnnFrameCache ?? {}
-    });
+    }, trackState);
 
     trackState.previousAlphaGain = frameResult.alphaGain;
     trackState.previousTemporalRoi = frameResult.skipped ? null : frameResult.temporalRoi || null;
@@ -962,7 +1232,12 @@ export async function removeGeminiVideoWatermark(file, options = {}) {
         throw new Error('视频水印检测置信度偏低，已停止导出。可打开低置信导出后重试。');
     }
 
-    let videoEncodingConfig = createVideoExportEncodingConfig(videoBitrate, options.fastEncoding);
+    const hasExplicitBitrate = Number.isFinite(Number(options.videoBitrate)) && Number(options.videoBitrate) > 0;
+    const requestedBitrate = hasExplicitBitrate
+        ? resolveVideoBitrate(options.videoBitrate)
+        : resolveBestVideoBitrate(metadata);
+
+    let videoEncodingConfig = createVideoExportEncodingConfig(requestedBitrate, options.fastEncoding);
     const canEncodeAvc = (config) => canEncodeVideo('avc', {
         width: metadata.width,
         height: metadata.height,
@@ -973,9 +1248,12 @@ export async function removeGeminiVideoWatermark(file, options = {}) {
         contentHint: config.contentHint
     });
     if (!await canEncodeAvc(videoEncodingConfig)) {
-        videoEncodingConfig = createVideoExportEncodingConfig(videoBitrate);
+        videoEncodingConfig = createVideoExportEncodingConfig(DEFAULT_VIDEO_BITRATE, false);
         if (!await canEncodeAvc(videoEncodingConfig)) {
-            throw new Error('当前浏览器不支持 WebCodecs H.264/AVC 编码，请使用新版 Chrome 或 Edge。');
+            videoEncodingConfig = createVideoExportEncodingConfig(12_000_000, false);
+            if (!await canEncodeAvc(videoEncodingConfig)) {
+                throw new Error('当前浏览器不支持 WebCodecs H.264/AVC 编码，请使用新版 Chrome 或 Edge。');
+            }
         }
     }
     let encodedFrames = 0;
@@ -1008,6 +1286,7 @@ export async function removeGeminiVideoWatermark(file, options = {}) {
     let aiDenoiseFrames = 0;
     let aiReuseFrames = 0;
     let previewCaptured = false;
+    let lastPreviewAt = 0;
     let lastTimestamp = -Infinity;
     const trackStates = new Map();
     const fallbackDuration = metadata.frameRate > 0 ? 1 / metadata.frameRate : 1 / 30;
@@ -1075,9 +1354,11 @@ export async function removeGeminiVideoWatermark(file, options = {}) {
                 } else {
                     seedFrames++;
                 }
-                if (!previewCaptured && !frameResult.skipped && options.onFramePreview && canvas.convertToBlob) {
+                const nowPreview = typeof performance !== 'undefined' ? performance.now() : Date.now();
+                if ((!previewCaptured || nowPreview - lastPreviewAt >= 350) && !frameResult.skipped && options.onFramePreview && canvas.convertToBlob) {
                     previewCaptured = true;
-                    canvas.convertToBlob({ type: 'image/webp', quality: 0.9 })
+                    lastPreviewAt = nowPreview;
+                    canvas.convertToBlob({ type: 'image/webp', quality: 0.72 })
                         .then(options.onFramePreview, () => {});
                 }
             } finally {
