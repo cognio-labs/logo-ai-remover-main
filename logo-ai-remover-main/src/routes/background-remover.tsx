@@ -41,6 +41,7 @@ import { SelectionStudio, type EditingMode } from "@/components/studio/Selection
 import { PinkScanLoader } from "@/components/site/PinkScanLoader";
 import { ProcessingDots } from "@/components/ui/ProcessingDots";
 import { BackgroundRemoverTrustVideos } from "@/components/site/BackgroundRemoverTrustVideos";
+import { BackgroundRemoverShowcaseSections } from "@/components/site/BackgroundRemoverShowcaseSections";
 import { HowItWorksGuide } from "@/components/site/HowItWorksGuide";
 import { howItWorksGuides } from "@/data/howItWorksGuides";
 import {
@@ -1130,8 +1131,9 @@ export default function BackgroundRemoverPage() {
       return;
     }
 
-    // Normalize image format (converts BMP/TIFF/AVIF to PNG for universal engine compatibility)
-    const file = await normalizeImageFile(rawFile);
+    // Rasterize SVGs for the worker and retain input handling for the other editor modes.
+    const isSvg = rawFile.type === "image/svg+xml" || /\.svg$/i.test(rawFile.name);
+    const file = editingMode !== "background" || isSvg ? await normalizeImageFile(rawFile) : rawFile;
 
     if (version !== requestVersion.current) return;
 
@@ -1352,9 +1354,8 @@ export default function BackgroundRemoverPage() {
           setStage(nextStage);
           setProgress((previous) => Math.max(previous, nextProgress));
         },
-        preserveExistingAlpha ? "auto" : "portrait",
+        preserveExistingAlpha,
         controller.signal,
-        "auto",
         file,
       );
 
@@ -1723,6 +1724,13 @@ export default function BackgroundRemoverPage() {
     toast.success("API snippet copied to clipboard!");
   };
 
+  const triggerUploadFromShowcase = () => {
+    setEditingMode("background");
+    const uploadSection = document.getElementById("upload-studio-section");
+    uploadSection?.scrollIntoView({ behavior: "smooth", block: "start" });
+    fileInputRef.current?.click();
+  };
+
   const displayImage =
     viewMode === "before" || !cutoutResult
       ? sourceUrl
@@ -1738,6 +1746,17 @@ export default function BackgroundRemoverPage() {
         className="relative pt-12 pb-20 sm:pt-16 sm:pb-24 overflow-hidden bg-white text-[#0b0f0d] border-b-[3px] border-[#0b0f0d]"
       >
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 z-10">
+          <input
+            ref={fileInputRef}
+            type="file"
+            accept="image/png,image/jpeg,image/webp,image/heic,image/heif,image/avif,image/bmp,image/tiff,image/gif,image/svg+xml,image/*"
+            className="hidden"
+            onChange={(e: ChangeEvent<HTMLInputElement>) => {
+              const file = e.target.files?.[0];
+              if (file) void handleIncomingFile(file);
+              e.target.value = "";
+            }}
+          />
           {/* ============================================================== */}
           {/* STATE 1: IDLE HERO (2-COLUMN: Left Heading Copy, Right Upload)  */}
           {/* ============================================================== */}
@@ -1779,9 +1798,9 @@ export default function BackgroundRemoverPage() {
             </label>
           )}
           {status === "idle" && (
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-              {/* Left Copy (lg:col-span-5) */}
-              <div className="lg:col-span-5 space-y-6 text-left">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+              {/* Left Copy (lg:col-span-6) */}
+              <div className="lg:col-span-6 space-y-5 text-left">
                 <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-md bg-[#ffe500] border-2 border-[#0b0f0d] text-[#0b0f0d] shadow-[3px_3px_0px_#0b0f0d]">
                   <Sparkles className="size-4 text-[#0b0f0d] stroke-[2.5]" />
                   <span className="text-xs sm:text-sm font-black text-[#0b0f0d] tracking-wider uppercase font-mono">
@@ -1789,66 +1808,70 @@ export default function BackgroundRemoverPage() {
                   </span>
                 </div>
 
-                <h1 className="text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight text-[#0b0f0d] leading-[1.04]">
-                  {editingMode === "background"
-                    ? "Remove an Image Background Online"
-                    : editingMode === "text"
-                      ? "Remove exactly the text you select."
-                      : editingMode === "object"
-                        ? "Select an object. Repair its background."
-                        : "Describe your edit. Confirm the selection."}
+                <h1 className="text-3xl sm:text-[42px] lg:text-[44px] xl:text-[50px] font-black tracking-tight text-[#0b0f0d] leading-[1.08]">
+                  {editingMode === "background" ? (
+                    <>
+                      Remove an Image
+                      <br className="hidden sm:inline" /> Background Online
+                    </>
+                  ) : editingMode === "text" ? (
+                    <>
+                      Remove exactly the
+                      <br className="hidden sm:inline" /> text you select.
+                    </>
+                  ) : editingMode === "object" ? (
+                    <>
+                      Select an object.
+                      <br className="hidden sm:inline" /> Repair its background.
+                    </>
+                  ) : (
+                    <>
+                      Describe your edit.
+                      <br className="hidden sm:inline" /> Confirm the selection.
+                    </>
+                  )}
                 </h1>
 
-                <p className="text-lg sm:text-xl text-[#26302b] font-semibold leading-relaxed max-w-xl">
+                <p className="text-base sm:text-lg text-[#26302b] font-semibold leading-relaxed max-w-xl">
                   Upload your image, inspect the real result, and refine exactly what you want to
                   keep.
                 </p>
 
                 {/* 3 Value Points */}
-                <div className="flex flex-wrap items-center gap-3 pt-2">
-                  <span className="inline-flex items-center gap-2 px-3.5 py-2 rounded-md bg-[#d0f471] border-2 border-[#0b0f0d] text-xs sm:text-sm font-black text-[#0b0f0d] shadow-[3px_3px_0px_#0b0f0d]">
-                    <CheckCircle2 className="size-4 text-[#0b0f0d] stroke-[2.5]" /> No sign-up required
+                <div className="flex flex-wrap items-center gap-2.5 pt-1">
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-[#d0f471] border-2 border-[#0b0f0d] text-xs font-black text-[#0b0f0d] shadow-[3px_3px_0px_#0b0f0d] whitespace-nowrap">
+                    <CheckCircle2 className="size-3.5 text-[#0b0f0d] stroke-[2.5]" /> No sign-up required
                   </span>
-                  <span className="inline-flex items-center gap-2 px-3.5 py-2 rounded-md bg-white border-2 border-[#0b0f0d] text-xs sm:text-sm font-black text-[#0b0f0d] shadow-[3px_3px_0px_#0b0f0d]">
-                    <ShieldCheck className="size-4 text-[#0b0f0d] stroke-[2.5]" /> Original image retained for editing
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-[#a8e6cf] border-2 border-[#0b0f0d] text-xs font-black text-[#0b0f0d] shadow-[3px_3px_0px_#0b0f0d] whitespace-nowrap">
+                    <Zap className="size-3.5 text-[#0b0f0d] stroke-[2.5]" /> Transparent PNG export
                   </span>
-                  <span className="inline-flex items-center gap-2 px-3.5 py-2 rounded-md bg-[#a8e6cf] border-2 border-[#0b0f0d] text-xs sm:text-sm font-black text-[#0b0f0d] shadow-[3px_3px_0px_#0b0f0d]">
-                    <Zap className="size-4 text-[#0b0f0d] stroke-[2.5]" /> Transparent PNG export
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-white border-2 border-[#0b0f0d] text-xs font-black text-[#0b0f0d] shadow-[3px_3px_0px_#0b0f0d] whitespace-nowrap">
+                    <ShieldCheck className="size-3.5 text-[#0b0f0d] stroke-[2.5]" /> Original image retained for editing
                   </span>
                 </div>
-                <div className="pt-2">
+
+                {/* Action Buttons */}
+                <div className="flex flex-wrap items-center gap-3 pt-1">
                   <Link
                     href="/image"
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-[#f7f5ee] hover:bg-[#ffe500] text-[#0b0f0d] text-xs sm:text-sm font-black border-2 border-[#0b0f0d] shadow-[3px_3px_0px_#0b0f0d] transition-all cursor-pointer"
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-[#f7f5ee] hover:bg-[#ffe500] text-[#0b0f0d] text-xs sm:text-sm font-black border-2 border-[#0b0f0d] shadow-[3px_3px_0px_#0b0f0d] transition-all cursor-pointer whitespace-nowrap"
                   >
                     <Play className="size-3.5 text-[#0b0f0d] fill-[#0b0f0d]" />
                     <span>Open the image cleaner</span>
                     <ArrowRight className="size-3.5 text-[#0b0f0d]" />
                   </Link>
+                  <a
+                    href="#how-it-works"
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-white hover:bg-[#d0f471] border-2 border-[#0b0f0d] text-xs sm:text-sm font-black text-[#0b0f0d] shadow-[3px_3px_0px_#0b0f0d] transition-all whitespace-nowrap"
+                  >
+                    <span>See how it works</span>
+                    <ArrowRight className="size-4 stroke-[2.5]" />
+                  </a>
                 </div>
-                <a
-                  href="#how-it-works"
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-white hover:bg-[#d0f471] border-2 border-[#0b0f0d] text-sm font-black text-[#0b0f0d] shadow-[3px_3px_0px_#0b0f0d]"
-                >
-                  <span>See how it works</span>
-                  <ArrowRight className="size-4 stroke-[2.5]" />
-                </a>
               </div>
 
-              {/* Right: Upload Dropzone Card (lg:col-span-7) */}
-              <div className="lg:col-span-7 w-full">
-                <input
-                  ref={fileInputRef}
-                  type="file"
-                  accept="image/png,image/jpeg,image/webp,image/heic,image/heif,image/avif,image/bmp,image/tiff,image/gif,image/svg+xml,image/*"
-                  className="hidden"
-                  onChange={(e: ChangeEvent<HTMLInputElement>) => {
-                    const file = e.target.files?.[0];
-                    if (file) handleIncomingFile(file);
-                    e.target.value = "";
-                  }}
-                />
-
+              {/* Right: Upload Dropzone Card (lg:col-span-6) */}
+              <div className="lg:col-span-6 w-full">
                 <div
                   id="background-upload-card"
                   tabIndex={-1}
@@ -2065,6 +2088,8 @@ export default function BackgroundRemoverPage() {
                 <p className="text-xs font-semibold text-[#0b0f0d] mt-1.5">
                   {cutoutResult.fallbackNotice && `${cutoutResult.fallbackNotice} `}
                   {cutoutResult.engine && `Engine: ${cutoutResult.engine}. `}
+                  {cutoutResult.processingTimeMs !== undefined &&
+                    `Processed in ${(cutoutResult.processingTimeMs / 1000).toFixed(1)}s. `}
                   {cutoutResult.qualityWarning && `${cutoutResult.qualityWarning} `}
                   Open Cutout to restore missing areas or erase remaining background.
                 </p>
@@ -2159,6 +2184,8 @@ export default function BackgroundRemoverPage() {
           )}
         </div>
       </section>
+
+      <BackgroundRemoverShowcaseSections onTriggerUpload={triggerUploadFromShowcase} />
 
       <HowItWorksGuide guide={howItWorksGuides.en.background} />
     </div>

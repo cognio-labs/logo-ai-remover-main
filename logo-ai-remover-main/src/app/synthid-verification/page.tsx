@@ -3,9 +3,17 @@ import SynthIDVerificationPage from "@/routes/synthid-verification";
 
 export const metadata = pageMetadata(
   "/synthid-verification",
-  "Check Media Provenance and SynthID",
-  "Inspect available provenance clues in images and videos, and find Google’s official SynthID verification workflow.",
-  false,
+  "Media Provenance & SynthID Verification Guide (Visible vs. Hidden Marks)",
+  "Understand the difference between visible corner sparkle cleanup and imperceptible provenance watermarks, and inspect official SynthID verification guidance.",
+  true,
+  {
+    keywords: [
+      "synthid verification guide",
+      "visible watermark vs synthid",
+      "ai media provenance check",
+      "does watermark remover remove synthid",
+    ],
+  },
 );
 
 export default function Page() {

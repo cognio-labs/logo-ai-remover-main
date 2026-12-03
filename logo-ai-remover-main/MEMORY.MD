@@ -92,3 +92,11 @@ Daily credits were removed from public processing and the private admin dashboar
 
 Added an opt-in admin-only E2B image check route. It uses the already-declared `e2b` package and a fixed Python script to validate/copy a PNG, with Sharp conversion and output checks. The public background-removal route remains unchanged. The local E2B key is still a placeholder, so no live E2B authentication or sandbox run was verified.
 
+## 2026-12-03 — Browser background removal
+
+The public editor runs U²-NetP in a reusable ONNX Runtime Web worker. It uses
+WebGPU when available and WASM otherwise. Cache Storage keeps the versioned
+4.57 MB model across reloads. It only stores model data. Standard editor jobs
+keep the image local. The direct API requires an explicit header for the
+authorized development Canva path. See [browser benchmarks](TESTING.MD#browser-background-removal).
+

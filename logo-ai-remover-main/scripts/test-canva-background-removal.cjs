@@ -31,6 +31,7 @@ require.extensions[".ts"] = (module, filename) => {
 
 const oauth = require("../src/lib/server/canva/oauth.ts");
 oauth.getValidToken = async () => "mock-token";
+const { isAllowedCanvaOutputUrl } = require("../src/lib/server/canva/background-removal.ts");
 const { POST } = require("../src/app/api/remove-bg/route.ts");
 const temp = fs.mkdtempSync(path.join(os.tmpdir(), "bellix-canva-test-"));
 after(() => {
@@ -72,6 +73,7 @@ function upload(image, headers = {}, options = {}, baseOrigin = origin) {
       host: requestHost,
       origin: baseOrigin,
       "sec-fetch-site": "same-origin",
+      "X-Bellix-Use-Canva": "true",
       accept: "application/x-ndjson",
       ...headers,
     },
@@ -177,9 +179,7 @@ test("AVIF and repeated uploads call Canva, poll both jobs, and return verified 
     .png()
     .toBuffer();
 
-  const repeated = await events(
-    await POST(upload(opaqueSource, {}, {}, "http://localhost:5678")),
-  );
+  const repeated = await events(await POST(upload(opaqueSource, {}, {}, "http://localhost:5678")));
   assert.equal(repeated.at(-1).engine, "canva");
   const repeatedMeta = await sharp(Buffer.from(repeated.at(-1).png, "base64")).metadata();
   assert.equal(repeatedMeta.hasAlpha, true);
@@ -191,18 +191,19 @@ test("AVIF and repeated uploads call Canva, poll both jobs, and return verified 
   assert.equal(provider.starts(), 3);
 });
 
-test("Canva failure, quota and preview denial fall back with an actionable warning", async () => {
+test("Canva failure, quota and permission denial never invoke the local worker", async () => {
   const png = await photo();
   for (const [scenario, warning] of [
-    ["failure", /could not produce/],
-    ["quota", /insufficient allowance/],
-    ["permission", /denied API access/],
+    ["failure", /Canva job ended with status failed/],
+    ["quota", /HTTP 402.*insufficient allowance/],
+    ["permission", /HTTP 403.*access denied/],
   ]) {
     const provider = mockProvider(scenario, png);
     const output = await events(await POST(upload(png)));
-    assert.equal(output.at(-1).engine, "birefnet-general-lite");
-    assert.match(output.at(-1).warning, warning);
+    assert.equal(output.at(-1).engine, "canva");
+    assert.match(output.at(-1).error, warning);
     assert.equal(provider.starts(), 1);
+    assert.ok(!provider.requests.some((url) => url.includes("127.0.0.1:5000")));
     assert.ok(!provider.requests.includes("/result.png"));
   }
 });
@@ -224,11 +225,11 @@ test("invalid, large and cross-site requests cannot start Canva", async () => {
     { "sec-fetch-site": "cross-site", accept: "image/png" },
   ]) {
     const resp = await POST(upload(png, headers));
-    assert.match(resp.headers.get("content-type"), /^image\/png/);
-    assert.equal(resp.headers.get("X-Bellix-Model"), "birefnet-general-lite");
+    assert.equal(resp.status, 403);
+    assert.match(resp.headers.get("content-type"), /^application\/json/);
   }
   assert.equal(provider.starts(), 0);
-  assert.ok(provider.requests.every((url) => url === "/api/background/remove-advanced"));
+  assert.equal(provider.requests.length, 0);
 });
 
 test("cancelling during polling prevents transformation creation", async () => {
@@ -246,4 +247,169 @@ test("cancelling during polling prevents transformation creation", async () => {
   abort.abort();
   await reader.cancel();
   assert.equal(provider.starts(), 0);
+});
+
+test("standard server requests skip Canva even with a connected account", async () => {
+  const png = await photo();
+  const provider = mockProvider("success", png);
+  const output = await events(await POST(upload(png, { "X-Bellix-Use-Canva": "" })));
+  assert.equal(output.at(-1).engine, "birefnet-general-lite");
+  assert.deepEqual(provider.requests, ["/api/background/remove-advanced"]);
+});
+
+test("output host allowlist permits https canva subdomains and blocks SSRF targets", () => {
+  assert.equal(
+    isAllowedCanvaOutputUrl(new URL("https://media-transformation.canva.com/result.png?sig=1")),
+    true,
+  );
+  assert.equal(
+    isAllowedCanvaOutputUrl(new URL("https://media.canva.com/v2/image/result.png?csig=1")),
+    true,
+  );
+  for (const badUrl of [
+    "http://media-transformation.canva.com/result.png",
+    "http://media.canva.com/result.png",
+    "https://127.0.0.1/result.png",
+    "https://169.254.169.254/latest/meta-data",
+    "https://[::1]/result.png",
+    "https://evilcanva.com/result.png",
+    "https://media.canva.com.evil.test/result.png",
+    "https://user:pass@media.canva.com/result.png",
+    "https://media.canva.com:8443/result.png",
+    "https://media.canva.com./result.png",
+    "https://canva.com/result.png",
+  ]) {
+    assert.equal(isAllowedCanvaOutputUrl(new URL(badUrl)), false, `Expected blocked: ${badUrl}`);
+  }
+});
+
+test("media.canva.com result downloads cleanly and logs only hostname without query string", async () => {
+  const png = await photo();
+  const opaqueSource = await sharp({
+    create: { width: 2, height: 2, channels: 3, background: { r: 200, g: 30, b: 20 } },
+  })
+    .png()
+    .toBuffer();
+  const baseMock = mockProvider("success", png);
+  const originalFetch = global.fetch;
+  global.fetch = async (resource, options) => {
+    const url = new URL(resource);
+    if (url.host === "media.canva.com") {
+      assert.equal(url.search, "?csig=mock-secret&token=tok-secret");
+      return new Response(png);
+    }
+    const res = await originalFetch(resource, options);
+    if (url.pathname.endsWith("/transform-job")) {
+      return jsonJob({
+        status: "success",
+        result: {
+          asset: { id: "cutout", type: "image" },
+          url: "https://media.canva.com/v2/out.png?csig=mock-secret&token=tok-secret",
+        },
+      });
+    }
+    return res;
+  };
+
+  const logged = [];
+  const origInfo = console.info;
+  console.info = (...args) => logged.push(args.join(" "));
+  try {
+    const output = await events(await POST(upload(opaqueSource)));
+    assert.equal(output.at(-1).engine, "canva");
+    assert.equal(output.at(-1).error, undefined);
+    assert.equal(baseMock.starts(), 1);
+    assert.ok(logged.some((line) => line.includes("media.canva.com")));
+    assert.ok(
+      !logged.some(
+        (line) => line.includes("mock-secret") || line.includes("tok-secret") || line.includes("?"),
+      ),
+    );
+  } finally {
+    console.info = origInfo;
+  }
+});
+
+test("disallowed output host is blocked before fetch and never logs query string", async () => {
+  const png = await photo();
+  mockProvider("success", png);
+  const originalFetch = global.fetch;
+  let fetchedEvil = false;
+  global.fetch = async (resource, options) => {
+    const url = new URL(resource);
+    if (url.host === "evilcanva.com") {
+      fetchedEvil = true;
+      return new Response(png);
+    }
+    const res = await originalFetch(resource, options);
+    if (url.pathname.endsWith("/transform-job")) {
+      return jsonJob({
+        status: "success",
+        result: {
+          asset: { id: "cutout", type: "image" },
+          url: "https://evilcanva.com/out.png?signature=topsecret123",
+        },
+      });
+    }
+    return res;
+  };
+
+  const logged = [];
+  const origInfo = console.info;
+  const origError = console.error;
+  console.info = (...args) => logged.push(args.join(" "));
+  console.error = (...args) => logged.push(args.join(" "));
+  try {
+    const output = await events(await POST(upload(png)));
+    assert.match(output.at(-1).error, /Unexpected Canva output host/);
+    assert.equal(fetchedEvil, false);
+    assert.ok(logged.some((line) => line.includes("evilcanva.com")));
+    assert.ok(!logged.some((line) => line.includes("topsecret123") || line.includes("signature=")));
+  } finally {
+    console.info = origInfo;
+    console.error = origError;
+  }
+});
+
+test("token-store ignores Supabase in development and gives actionable error on PGRST106 in Vercel production", async () => {
+  const { readTokens } = require("../src/lib/server/canva/token-store.ts");
+  const prevEnv = {
+    NODE_ENV: process.env.NODE_ENV,
+    SUPABASE_URL: process.env.SUPABASE_URL,
+    SUPABASE_SERVICE_ROLE_KEY: process.env.SUPABASE_SERVICE_ROLE_KEY,
+    VERCEL: process.env.VERCEL,
+  };
+  let supabaseCalls = 0;
+  global.fetch = async (resource) => {
+    const url = new URL(resource);
+    if (url.host === "mock.supabase.co") {
+      supabaseCalls++;
+      return Response.json(
+        { code: "PGRST106", message: "Invalid schema: bellix" },
+        { status: 406 },
+      );
+    }
+    throw new Error(`Unexpected fetch: ${url.href}`);
+  };
+  try {
+    process.env.NODE_ENV = "development";
+    process.env.SUPABASE_URL = "https://mock.supabase.co";
+    process.env.SUPABASE_SERVICE_ROLE_KEY = "mock-key";
+    delete process.env.VERCEL;
+    await readTokens("a".repeat(64));
+    assert.equal(supabaseCalls, 0);
+
+    process.env.NODE_ENV = "production";
+    process.env.VERCEL = "1";
+    await assert.rejects(
+      () => readTokens("a".repeat(64)),
+      /Could not read encrypted Canva tokens from persistent storage\. Ensure the bellix\.canva_oauth_tokens migration is applied/,
+    );
+    assert.equal(supabaseCalls, 1);
+  } finally {
+    for (const [key, value] of Object.entries(prevEnv)) {
+      if (value === undefined) delete process.env[key];
+      else process.env[key] = value;
+    }
+  }
 });

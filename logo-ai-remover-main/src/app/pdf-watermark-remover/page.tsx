@@ -5,9 +5,18 @@ import PdfWatermarkRemoverPage from "@/routes/pdf-watermark-remover";
 
 export const metadata = pageMetadata(
   "/pdf-watermark-remover",
-  "PDF Watermark Cleanup",
-  "Try PDF watermark cleanup for documents you own or may edit. Review each output page; results depend on how the watermark is stored.",
+  "PDF Watermark Remover Online — Clean Draft Layers & Overlays",
+  "Remove removable visible watermark layers and overlays from PDF files up to 50 MB and 25 pages while preserving selectable text and page layout.",
   true,
+  {
+    keywords: [
+      "pdf watermark remover",
+      "remove watermark from pdf online",
+      "clean draft overlay from pdf",
+      "pdf watermark layer cleanup",
+      "keep selectable text pdf remover",
+    ],
+  },
 );
 
 export default function Page() {

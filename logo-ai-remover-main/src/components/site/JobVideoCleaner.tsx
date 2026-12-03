@@ -864,7 +864,7 @@ export function JobVideoCleaner() {
             <div>
               <h3 className="text-lg font-black text-[#0b0f0d]">Your processed video is ready</h3>
               <p className="mt-1 text-sm font-semibold text-[#0b0f0d]">
-                Compare Original and Processed side by side, inspect with 8x Lens Check, or download MP4.
+                Compare Original and Processed side by side or download MP4.
               </p>
               {resultNote && <p className="mt-1 text-sm text-[#0b0f0d]">{resultNote}</p>}
             </div>
@@ -1344,22 +1344,6 @@ export function JobVideoCleaner() {
           {manual ? "Close manual position" : "Manual position"}
         </button>
 
-        {!manual && (
-          <button
-            type="button"
-            onClick={() => setShowPreviewLens((v) => !v)}
-            aria-pressed={showPreviewLens}
-            data-testid="cta-lens-toggle"
-            className={`inline-flex items-center gap-2 rounded-lg border-2 border-[#0b0f0d] px-5 py-2.5 text-sm font-black text-[#0b0f0d] shadow-[3px_3px_0px_#0b0f0d] cursor-pointer transition-all ${
-              showPreviewLens ? "bg-[#ffe500]" : "bg-white hover:bg-[#ffe500]"
-            }`}
-            title="Check watermark removal with 8x 200px magnification lens"
-          >
-            <Search className="size-4 text-[#0b0f0d]" />
-            <span>{showPreviewLens ? "Close 8x • 200px Lens" : "8x • 200px Lens Check"}</span>
-          </button>
-        )}
-
         {!isDone || manual ? (
           <button
             type="button"
@@ -1391,29 +1375,15 @@ export function JobVideoCleaner() {
             )}
           </button>
         ) : (
-          <>
-            <button
-              type="button"
-              disabled={isProcessing}
-              onClick={() => {
-                accountRequestKey.current = crypto.randomUUID();
-                void handleProcess();
-              }}
-              className="inline-flex items-center gap-2 rounded-lg border-2 border-[#0b0f0d] bg-[#f7f5ee] hover:bg-[#ffe500] text-[#0b0f0d] px-5 py-2.5 text-sm font-black shadow-[3px_3px_0px_#0b0f0d] transition-all cursor-pointer disabled:opacity-50"
-            >
-              <Sparkles className="size-4 text-[#0b0f0d]" />
-              <span>Re-process</span>
-            </button>
-            <a
-              href={cleanUrl || "#"}
-              onClick={() => emitToolEvent("download_requested", "gemini-video-watermark-remover")}
-              download={`cleaned-${file.name.replace(/\.[^/.]+$/, "")}.mp4`}
-              className="inline-flex items-center gap-2 rounded-lg bg-[#d0f471] hover:bg-[#ffe500] text-[#0b0f0d] border-[2.5px] border-[#0b0f0d] shadow-[4px_4px_0px_#0b0f0d] px-8 py-3 text-sm sm:text-base font-black uppercase tracking-wide transition-all cursor-pointer"
-            >
-              <Download className="size-4" />
-              <span>Download Processed MP4</span>
-            </a>
-          </>
+          <a
+            href={cleanUrl || "#"}
+            onClick={() => emitToolEvent("download_requested", "gemini-video-watermark-remover")}
+            download={`cleaned-${file.name.replace(/\.[^/.]+$/, "")}.mp4`}
+            className="inline-flex items-center gap-2 rounded-lg bg-[#d0f471] hover:bg-[#ffe500] text-[#0b0f0d] border-[2.5px] border-[#0b0f0d] shadow-[4px_4px_0px_#0b0f0d] px-8 py-3 text-sm sm:text-base font-black uppercase tracking-wide transition-all cursor-pointer"
+          >
+            <Download className="size-4" />
+            <span>Download Processed MP4</span>
+          </a>
         )}
       </div>
 

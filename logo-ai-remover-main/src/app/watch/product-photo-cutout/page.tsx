@@ -3,11 +3,19 @@ import { pageMetadata, siteUrl } from "@/lib/seo";
 
 const path = "/watch/product-photo-cutout";
 const asset = "/examples/background-removal/product-photo-cutout-demo";
-const title = "Product Photo Background Removal Demo";
+const title = "Product Photo Background Removal Video Demo — Transparent PNG";
 const description =
-  "Watch Bellix remove the background from a product photo, preview the cutout, and request a transparent PNG export.";
+  "Watch how online product background removal isolates an amber bottle, previews the checkerboard cutout, and exports a transparent PNG.";
 
-export const metadata = pageMetadata(path, title, description);
+export const metadata = pageMetadata(path, title, description, true, {
+  ogImage: `${asset}-poster.jpg`,
+  ogAlt: "Product photo background removal video demo thumbnail",
+  keywords: [
+    "product photo background removal demo",
+    "ecommerce transparent png tutorial",
+    "bottle cutout background eraser demo",
+  ],
+});
 
 export default function Page() {
   const video = {

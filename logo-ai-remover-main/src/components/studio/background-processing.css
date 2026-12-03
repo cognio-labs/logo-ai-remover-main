@@ -1,70 +1,85 @@
+.bellix-processing-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgb(12 16 28 / 52%);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
 .bellix-processing {
-  max-width: 896px;
+  width: min(760px, 100%);
+  max-height: calc(100dvh - 40px);
   margin: auto;
-  background: #fff;
-  border: 1px solid #e3e8e6;
+  background: #ffffff;
+  border: 1px solid #e7eaf2;
   border-radius: 24px;
-  box-shadow: 0 16px 48px #152d2310;
+  box-shadow: 0 28px 80px rgb(15 23 42 / 24%);
   overflow: hidden;
-  color: #202b26;
-}
-.bellix-processing .bellix-file-header {
+  color: #111827;
   display: flex;
-  justify-content: space-between;
+  flex-direction: column;
+}
+
+.bellix-proc-header {
+  padding: 20px 24px 8px;
+  text-align: center;
+}
+
+.bellix-proc-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: #111827;
+}
+
+.bellix-proc-meta {
+  margin: 4px 0 0;
+  display: inline-flex;
   align-items: center;
-  gap: 12px;
-  padding: 18px 22px;
-  border-bottom: 1px solid #edf0ee;
+  justify-content: center;
+  gap: 6px;
+  max-width: 100%;
+  font-size: 12px;
+  color: #64748b;
 }
-.bellix-file {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-width: 0;
-  font-size: 13px;
-}
-.bellix-file svg {
-  color: #009c6a;
-  flex-shrink: 0;
-}
-.bellix-file span {
+
+.bellix-proc-meta span:first-child {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  max-width: 280px;
+  max-width: 240px;
 }
-.bellix-file small {
-  color: #65736c;
+
+.bellix-proc-meta small {
+  font-size: 11px;
+  font-family: var(--font-dm-mono), ui-monospace, monospace;
+  color: #64748b;
   white-space: nowrap;
-  font: 11px monospace;
 }
-.bellix-processing button {
-  font-size: 13px;
-  padding: 6px 12px;
-  border-radius: 20px;
-  color: #52625a;
-  cursor: pointer;
-}
-.bellix-processing button:hover {
-  background: #f1f5f3;
-}
-.bellix-processing button:focus-visible {
-  outline: 2px solid #009c6a;
-  outline-offset: 2px;
-}
+
 .bellix-preview-wrap {
-  padding: 24px;
+  padding: 16px 28px 28px;
   display: flex;
   justify-content: center;
-  background: #fafcfb;
+  align-items: center;
+  background: #ffffff;
 }
+
 .bellix-preview {
   position: relative;
   overflow: hidden;
-  border-radius: 16px;
-  background: #f7f9f8;
+  border-radius: 14px;
+  background: #0f172a;
   isolation: isolate;
+  box-shadow: 0 12px 32px rgb(15 23 42 / 12%);
 }
+
 .bellix-preview img {
   position: absolute;
   inset: 0;
@@ -73,64 +88,197 @@
   object-fit: contain;
   display: block;
 }
+
+.bellix-original-img {
+  transition: filter 200ms ease;
+}
+
+.bellix-preview.is-scanning .bellix-original-img {
+  filter: brightness(0.48) saturate(0.92);
+}
+
+/* Subtle dark scrim while waiting for result */
+.bellix-dim-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 45%, rgb(10 14 28 / 24%), rgb(6 9 20 / 48%));
+}
+
+/* Pure CSS left-to-right blue-purple gradient scan bar */
+.bellix-scan-beam {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 34%;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgb(0 196 204 / 0%) 0%,
+    rgb(0 196 204 / 26%) 38%,
+    rgb(37 99 235 / 62%) 76%,
+    rgb(124 58 237 / 86%) 96%,
+    rgb(167 139 250 / 98%) 100%
+  );
+  border-right: 2px solid rgb(165 243 252 / 95%);
+  box-shadow: 6px 0 28px 4px rgb(99 102 241 / 52%);
+  mix-blend-mode: screen;
+  will-change: transform;
+  animation: bellix-scan-x 2.15s cubic-bezier(0.42, 0, 0.58, 1) infinite;
+}
+
 .bellix-reveal {
   position: absolute;
   inset: 0;
-  background-color: #fff;
+  z-index: 3;
+  background-color: #ffffff;
   background-image: conic-gradient(#edf1ef 25%, transparent 0 50%, #edf1ef 0 75%, transparent 0);
   background-size: 20px 20px;
 }
-.bellix-beam {
-  position: absolute;
-  left: 0;
-  right: 0;
-  height: 2px;
-  z-index: 2;
-  pointer-events: none;
-  background: linear-gradient(90deg, transparent, #63e4ae 20%, #fff 50%, #63e4ae 80%, transparent);
-  box-shadow: 0 0 14px 3px #00ae7255;
-}
-.bellix-beam:after {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto;
-  height: 36px;
-  background: linear-gradient(#30d18b20, transparent);
-}
-.bellix-beam-scanning {
-  animation: bellix-scan 3.4s ease-in-out infinite alternate;
-}
-.bellix-beam-reveal {
-  transform: translateY(-1px);
-}
+
+/* Soft RGB-tinted frosted footer matching the circular RGB stop bar */
 .bellix-processing .bellix-status-footer {
   display: flex;
   align-items: center;
+  justify-content: center;
+  padding: 20px 24px;
+  border-top: 1px solid #eef0f7;
+  background: linear-gradient(
+    90deg,
+    rgb(236 254 255 / 85%) 0%,
+    rgb(238 242 255 / 92%) 48%,
+    rgb(245 243 255 / 92%) 100%
+  );
+}
+
+.bellix-status-center {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   gap: 14px;
-  border-top: 1px solid #edf0ee;
-  padding: 18px 24px;
 }
-.bellix-processing .bellix-status-footer strong {
+
+.bellix-status-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+}
+
+.bellix-gradient-status {
   display: block;
-  font-size: 13px;
+  font-size: 16px;
   font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  background: linear-gradient(90deg, #00a8c5 0%, #3b66f5 50%, #8b3dff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
-.bellix-processing .bellix-status-footer small {
+
+.bellix-stage-detail {
   display: block;
-  font-size: 11px;
-  color: #65736c;
-  margin-top: 4px;
-  line-height: 1.5;
+  margin-top: 3px;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: #64748b;
+  line-height: 1.3;
 }
-.bellix-live-dot {
-  margin-left: auto;
-  width: 6px;
-  height: 6px;
+
+/* Circular RGB Ring Stop Button */
+.bellix-rgb-stop-btn {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 9999px;
+  background: transparent;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
   flex-shrink: 0;
-  border-radius: 50%;
-  background: #00a36c;
-  animation: bellix-breathe 2.4s ease-in-out infinite;
+  transition: transform 150ms ease;
 }
+
+.bellix-rgb-stop-btn:hover {
+  transform: scale(1.05);
+}
+
+.bellix-rgb-stop-btn:active {
+  transform: scale(0.96);
+}
+
+.bellix-rgb-stop-btn:focus-visible {
+  outline: 2px solid #4f46e5;
+  outline-offset: 4px;
+}
+
+.bellix-rgb-glow {
+  position: absolute;
+  inset: -3px;
+  border-radius: 9999px;
+  background: conic-gradient(
+    from 0deg,
+    rgb(0 212 255 / 45%),
+    rgb(59 130 246 / 45%),
+    rgb(139 92 246 / 55%),
+    rgb(236 72 153 / 40%),
+    rgb(0 212 255 / 45%)
+  );
+  filter: blur(7px);
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+.bellix-rgb-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: conic-gradient(
+    from 0deg,
+    #00e5ff 0deg,
+    #2563eb 85deg,
+    #7c3aed 175deg,
+    #ec4899 245deg,
+    #00e5ff 305deg,
+    rgb(226 232 240 / 75%) 330deg,
+    #00e5ff 360deg
+  );
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 50%);
+  pointer-events: none;
+}
+
+.bellix-rgb-stop-btn.is-spinning .bellix-rgb-ring,
+.bellix-rgb-stop-btn.is-spinning .bellix-rgb-glow {
+  animation: bellix-rgb-spin 1.35s linear infinite;
+}
+
+.bellix-rgb-core {
+  position: relative;
+  z-index: 1;
+  width: 36px;
+  height: 36px;
+  border-radius: 9999px;
+  background: #ffffff;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 1px 4px rgb(15 23 42 / 10%);
+}
+
+.bellix-rgb-stop-square {
+  width: 14px;
+  height: 14px;
+  border-radius: 3.5px;
+  background: #111318;
+  display: block;
+}
+
+/* Preserved FlowerLoader for SelectionStudio */
 .bellix-flower {
   position: relative;
   display: inline-block;
@@ -167,80 +315,67 @@
   bottom: 0;
   transform: rotate(270deg);
 }
-.bellix-particles i {
-  position: absolute;
-  width: 3px;
-  height: 3px;
-  background: #dcffeb;
-  border-radius: 50%;
-  left: 17%;
-  top: 28%;
-  animation: bellix-drift 4s ease-in-out infinite;
-  box-shadow: 0 0 5px #24c489;
+
+@keyframes bellix-scan-x {
+  0% {
+    transform: translateX(-110%);
+  }
+  100% {
+    transform: translateX(305%);
+  }
 }
-.bellix-particles i:nth-child(2) {
-  left: 79%;
-  top: 61%;
-  animation-delay: -1.3s;
+
+@keyframes bellix-rgb-spin {
+  to {
+    transform: rotate(360deg);
+  }
 }
-.bellix-particles i:nth-child(3) {
-  left: 63%;
-  top: 15%;
-  animation-delay: -2.6s;
-}
+
 @keyframes bellix-turn {
   to {
     transform: rotate(360deg);
   }
 }
+
 @keyframes bellix-breathe {
   50% {
     opacity: 0.55;
   }
 }
-@keyframes bellix-scan {
-  from {
-    top: 2%;
-  }
-  to {
-    top: 98%;
-  }
-}
-@keyframes bellix-drift {
-  50% {
-    transform: translate(8px, -12px);
-    opacity: 0.25;
-  }
-}
+
 @media (max-width: 540px) {
-  .bellix-processing .bellix-file-header {
+  .bellix-processing-overlay {
     padding: 12px;
-    flex-wrap: wrap;
   }
-  .bellix-file {
-    flex-wrap: wrap;
-    gap: 6px;
-    max-width: 76%;
+  .bellix-processing {
+    max-height: calc(100dvh - 24px);
+    border-radius: 18px;
   }
-  .bellix-file span {
-    max-width: 170px;
+  .bellix-proc-header {
+    padding: 16px 14px 6px;
   }
-  .bellix-file small {
-    width: 100%;
-    padding-left: 23px;
+  .bellix-proc-meta span:first-child {
+    max-width: 165px;
   }
   .bellix-preview-wrap {
-    padding: 12px;
+    padding: 12px 14px 18px;
   }
   .bellix-processing .bellix-status-footer {
-    padding: 14px;
+    padding: 16px 14px;
+  }
+  .bellix-gradient-status {
+    font-size: 15px;
   }
 }
+
 @media (prefers-reduced-motion: reduce) {
-  .bellix-processing * {
+  .bellix-processing *,
+  .bellix-flower,
+  .bellix-flower span {
     animation: none !important;
+    transition: none !important;
   }
-  .bellix-beam-scanning {
+  .bellix-scan-beam {
     display: none;
   }
 }

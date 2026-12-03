@@ -5,6 +5,7 @@ import {
   isCanvaBackgroundRemovalAuthorized,
   tryCanvaBackgroundRemoval,
 } from "@/lib/server/canva/background-removal";
+import { isCanvaIntegrationEnabled } from "@/lib/server/canva/config";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -173,15 +174,23 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  const useCanva =
-    isCanvaBackgroundRemovalAuthorized(req) &&
-    !form.has("model") &&
-    form.get("image_type") !== "graphics" &&
-    (!form.has("text_mode") || form.get("text_mode") === "auto");
+  const canvaRequested = req.headers.get("X-Bellix-Use-Canva") === "true";
+  if (canvaRequested && !isCanvaBackgroundRemovalAuthorized(req)) {
+    const canvaEnabled =
+      isCanvaIntegrationEnabled() &&
+      process.env.CANVA_BG_REMOVAL_TRANSFORM_ENABLED !== "false";
+    return Response.json(
+      {
+        error: canvaEnabled
+          ? "Canva request is not authorized for this origin."
+          : "Canva background removal is not enabled on this server.",
+      },
+      { status: canvaEnabled ? 403 : 503 },
+    );
+  }
   if (!req.headers.get("accept")?.includes("application/x-ndjson")) {
     try {
-      let fallbackNotice: string | undefined;
-      if (useCanva) {
+      if (canvaRequested) {
         const canvaResult = await tryCanvaBackgroundRemoval(bytes, metadata, req.signal, () => {});
         if ("png" in canvaResult) {
           req.signal.throwIfAborted();
@@ -194,7 +203,7 @@ export async function POST(req: NextRequest) {
           if (canvaResult.warning) headers.set("X-Bellix-Quality-Warning", canvaResult.warning);
           return new Response(canvaResult.png, { status: 200, headers });
         }
-        fallbackNotice = canvaResult.warning;
+        return Response.json({ error: canvaResult.warning }, { status: 502 });
       }
       const result = await removeWithWorker(form, image, req.signal).catch((error: unknown) => {
         req.signal.throwIfAborted();
@@ -209,7 +218,6 @@ export async function POST(req: NextRequest) {
       req.signal.throwIfAborted();
       const response = new Response(validation.png, { status: result.status, headers: result.headers });
       if (validation.warning) response.headers.set("X-Bellix-Quality-Warning", validation.warning);
-      if (fallbackNotice) response.headers.set("X-Bellix-Fallback-Notice", fallbackNotice);
       return response;
     } catch (error) {
       console.error("Background removal request failed", error);
@@ -225,9 +233,8 @@ export async function POST(req: NextRequest) {
       const send = (event: object) => {
         if (!signal.aborted) controller.enqueue(encoder.encode(JSON.stringify(event) + "\n"));
       };
-      let warning: string | undefined;
       try {
-        if (useCanva) {
+        if (canvaRequested) {
           const result = await tryCanvaBackgroundRemoval(bytes, metadata, signal, (stage, percent) =>
             send({ stage, percent }),
           );
@@ -241,7 +248,8 @@ export async function POST(req: NextRequest) {
             });
             return;
           }
-          warning = result.warning;
+          send({ engine: "canva", error: result.warning || "Canva background removal failed." });
+          return;
         }
         send({ stage: "Sending image to the processor" });
         const fallback = await removeWithWorker(form, image, signal, (stage) => send({ stage }));
@@ -254,13 +262,10 @@ export async function POST(req: NextRequest) {
           operation: fallback.headers.get("X-Bellix-Operation"),
           png: validated.png.toString("base64"),
           qualityWarning: validated.warning,
-          warning,
         });
       } catch (error) {
         send({
-          error: [warning, error instanceof Error ? error.message : "The Bellix image worker could not process the image."]
-            .filter(Boolean)
-            .join(" "),
+          error: error instanceof Error ? error.message : "The Bellix image worker could not process the image.",
         });
       } finally {
         if (!cancellation.signal.aborted) controller.close();

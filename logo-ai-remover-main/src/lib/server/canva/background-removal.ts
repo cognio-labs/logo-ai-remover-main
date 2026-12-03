@@ -1,4 +1,5 @@
 import { randomUUID } from "node:crypto";
+import { isIP } from "node:net";
 import { setTimeout as delay } from "node:timers/promises";
 import sharp, { type Metadata } from "sharp";
 import { checkCapabilities } from "./capabilities";
@@ -10,6 +11,35 @@ const API = "https://api.canva.com/rest/v1";
 const MAX_OUTPUT_BYTES = 50 * 1024 * 1024;
 const MAX_CANVA_PIXELS = 25_000_000;
 const CANVA_TIMEOUT_MS = 60_000;
+const ALLOWED_CANVA_OUTPUT_HOSTS = new Set(["media-transformation.canva.com"]);
+const VALID_OUTPUT_HOSTNAME_RE =
+  /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)+$/;
+
+export function isAllowedCanvaOutputUrl(url: URL): boolean {
+  if (url.protocol !== "https:" || url.username || url.password || url.port) {
+    return false;
+  }
+  const hostname = url.hostname.toLowerCase();
+  const ipCandidate = hostname.startsWith("[") && hostname.endsWith("]") ? hostname.slice(1, -1) : hostname;
+  if (!hostname || isIP(ipCandidate) !== 0 || !VALID_OUTPUT_HOSTNAME_RE.test(hostname)) {
+    return false;
+  }
+  return ALLOWED_CANVA_OUTPUT_HOSTS.has(hostname) || hostname.endsWith(".canva.com");
+}
+
+function redactCanvaText(value: string, token?: string) {
+  return value
+    .replace(/Bearer\s+[^\s"',}]+/giu, "Bearer [REDACTED]")
+    .replace(/(access_token|refresh_token|client_secret)["']?\s*[:=]\s*["']?[^\s"',}]+/giu, "$1=[REDACTED]")
+    .replace(/\b[A-Za-z0-9_-]{30,}\b/gu, "[REDACTED]")
+    .replaceAll(token ?? "\u0000", "[REDACTED]")
+    .slice(0, 4_000);
+}
+
+function logCanvaResponse(endpoint: string, status: number, body: string, token?: string) {
+  const safeBody = redactCanvaText(body, token);
+  console.info(`[canva] ${endpoint} HTTP ${status}${status >= 400 ? ` error body: ${safeBody || "(empty)"}` : ""}`);
+}
 
 class CanvaRequestError extends Error {
   constructor(readonly status: number) {
@@ -25,6 +55,7 @@ type Job = {
   status: "in_progress" | "success" | "failed";
   asset?: Asset;
   result?: { asset?: Asset; url?: string };
+  error?: string | { code?: string; message?: string };
 };
 
 export function isCanvaBackgroundRemovalAuthorized(req: Request): boolean {
@@ -67,14 +98,17 @@ export async function tryCanvaBackgroundRemoval(
     return { warning: "Canva requires a supported single-frame photo for this workflow." };
   }
   const signal = AbortSignal.any([requestSignal, AbortSignal.timeout(CANVA_TIMEOUT_MS)]);
+  let failureStage = "authorization";
   try {
     progress("Connecting to Canva", 30);
     const token = await getValidToken(getCanvaConfig(), signal);
+    failureStage = "capability check";
     if (!(await checkCapabilities(token, signal)).hasBackgroundRemoval) {
       return { warning: "Canva background removal is unavailable for the connected account." };
     }
 
     // Canva accepts PNG, JPEG, and WebP. Normalize other single-frame formats or oriented photos without resizing.
+    failureStage = "image preparation";
     const normalize =
       !["png", "jpeg", "webp"].includes(format ?? "") || (metadata.orientation ?? 1) !== 1;
     if (!normalize) await sharp(bytes).stats();
@@ -94,8 +128,15 @@ export async function tryCanvaBackgroundRemoval(
         cache: "no-store",
         redirect: "error",
       });
+      const responseBody = await response.text();
+      logCanvaResponse(path, response.status, responseBody, token);
       if (!response.ok) throw new CanvaRequestError(response.status);
-      const data = (await response.json()) as { job: Job };
+      let data: { job: Job };
+      try {
+        data = JSON.parse(responseBody) as { job: Job };
+      } catch {
+        throw new Error(`Canva returned invalid JSON from ${path}`);
+      }
       return data.job;
     }
 
@@ -108,12 +149,18 @@ export async function tryCanvaBackgroundRemoval(
           job = await apiJob(jobPath);
         }
       }
-      if (job.status !== "success") throw new Error("Canva job did not succeed");
+      if (job.status !== "success") {
+        const jobError = typeof job.error === "string"
+          ? job.error
+          : job.error?.code || job.error?.message;
+        throw new Error(jobError ? `Canva job failed: ${jobError}` : `Canva job ended with status ${job.status}.`);
+      }
       return job;
     }
 
     const uploadPath = "/asset-uploads";
     const jobKey = randomUUID();
+    failureStage = "asset upload";
     progress("Uploading image to Canva", 40);
     const upload = await poll(
       uploadPath,
@@ -134,6 +181,7 @@ export async function tryCanvaBackgroundRemoval(
 
     const transformPath = "/image-transformations";
     signal.throwIfAborted();
+    failureStage = "background transformation";
     progress("Removing background with Canva", 60);
     const transformation = await poll(
       transformPath,
@@ -153,13 +201,19 @@ export async function tryCanvaBackgroundRemoval(
       throw new Error("Missing full-resolution image");
     }
 
-    const url = new URL(transformation.result.url);
-    if (url.origin !== "https://media-transformation.canva.com" || url.username || url.password) {
+    const url = URL.parse(transformation.result.url);
+    if (!url) {
+      throw new Error("Unexpected Canva output host");
+    }
+    console.info(`[canva] result host: ${url.hostname}`);
+    if (!isAllowedCanvaOutputUrl(url)) {
       throw new Error("Unexpected Canva output host");
     }
     progress("Preparing transparent PNG", 85);
+    failureStage = "result download";
     const output = await fetch(url, { signal, cache: "no-store", redirect: "error" });
-    if (!output.ok || !output.body) throw new Error("Missing PNG response");
+    if (!output.ok) throw new Error(`Canva result download failed (HTTP ${output.status}).`);
+    if (!output.body) throw new Error("Canva result download had no response body.");
 
     const reader = output.body.getReader();
     const chunks: Uint8Array[] = [];
@@ -174,22 +228,30 @@ export async function tryCanvaBackgroundRemoval(
       }
       chunks.push(value);
     }
+    failureStage = "transparent PNG validation";
     return await validateCutout(Buffer.concat(chunks, size), autoOrient.width, autoOrient.height, {
       original: input,
     });
   } catch (error) {
     requestSignal.throwIfAborted();
+    const detail = redactCanvaText(error instanceof Error ? error.message : "Unknown error");
+    console.error(`[canva] ${failureStage} failed: ${detail}`);
     if (error instanceof CanvaRequestError && [402, 403].includes(error.status)) {
       return {
         warning: error.status === 402
-          ? "Canva reported insufficient allowance. Falling back to local processor."
-          : "Canva denied API access. Falling back to local processor.",
+          ? "Canva API returned HTTP 402 (insufficient allowance). Check server logs for its redacted error body."
+          : "Canva API returned HTTP 403 (access denied). Check server logs for its redacted error body.",
+      };
+    }
+    if (error instanceof CanvaRequestError) {
+      return {
+        warning: `Canva ${failureStage} request failed with HTTP ${error.status}. Check server logs for its redacted error body.`,
       };
     }
     return {
       warning: signal.aborted
         ? "Canva processing timed out."
-        : "Canva could not produce a usable transparent PNG.",
+        : `Canva ${failureStage} failed: ${detail}`,
     };
   }
 }

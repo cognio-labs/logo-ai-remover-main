@@ -5,8 +5,18 @@ import GeminiVideoRemoverPage from "@/routes/gemini-video-watermark-remover";
 
 export const metadata = pageMetadata(
   "/video",
-  "Gemini & Veo Video Watermark Remover",
-  "Clean supported visible marks from your own Gemini or Veo video. Compare the original and the edited clip, then export an MP4.",
+  "Video Watermark Remover Online — Restore or Crop MP4 & MOV",
+  "Clean visible corner logos and sparkles from Gemini, Veo, MP4, MOV, WebM, and MKV videos up to 500 MB. Inspect side-by-side at 2x zoom and export standard MP4.",
+  true,
+  {
+    keywords: [
+      "video watermark remover online",
+      "remove logo from mp4 video",
+      "crop video watermark corner",
+      "restore ai video corner mark",
+      "mp4 mov webm watermark cleaner",
+    ],
+  },
 );
 
 export default function Page() {

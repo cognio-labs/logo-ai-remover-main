@@ -98,29 +98,34 @@ function InnerEditor({
     }
 
     try {
-      canvas.dispatchEvent(new Event("bellix:render-export"));
-      const dataUrl = canvas.toDataURL("image/png");
       const fileName = `bellix_clean_bg_${Date.now()}.png`;
+      const originalPng = resolution === "max" && !state.canUndo ? cutoutImageUrl : undefined;
+      if (!originalPng) canvas.dispatchEvent(new Event("bellix:render-export"));
 
       // Save to project history with compact thumbnail and IndexedDB blob
+      const saveExport = async (blob: Blob | null) => {
+        if (!blob) return;
+        const thumbUrl = await createThumbnailDataUrl(blob, 320, 0.8);
+        const newJob = useUserStore.getState().addJob({
+          file_name: fileName,
+          file_type: "background-remover",
+          tool_name: "AI Background Remover Studio",
+          thumbnail_url: thumbUrl,
+          status: "completed",
+          quality: resolution === "max" ? "Original size" : "Standard HD",
+          credits_used: 0,
+        });
+        saveMediaBlob(newJob.id, blob);
+      };
+      const historyError = (error: unknown) => console.warn("Failed to save to history:", error);
       try {
-        canvas.toBlob(async (blob) => {
-          if (!blob) return;
-          const thumbUrl = await createThumbnailDataUrl(blob, 320, 0.8);
-          const newJob = useUserStore.getState().addJob({
-            file_name: fileName,
-            file_type: "background-remover",
-            tool_name: "AI Background Remover Studio",
-            thumbnail_url: thumbUrl,
-            status: "completed",
-            quality: resolution === "max" ? "4K UHD" : "Standard HD",
-            credits_used: 0,
-            processing_time: "1.2s",
-          });
-          saveMediaBlob(newJob.id, blob);
-        }, "image/png");
+        if (originalPng) {
+          void fetch(originalPng).then((response) => response.blob()).then(saveExport).catch(historyError);
+        } else {
+          canvas.toBlob((blob) => { void saveExport(blob).catch(historyError); }, "image/png");
+        }
       } catch (e) {
-        console.warn("Failed to save to history:", e);
+        historyError(e);
       }
 
       if (resolution === "jpg-white" || resolution === "jpg-black") {
@@ -156,11 +161,8 @@ function InnerEditor({
           toast.success(`Preview downloaded (${previewCanvas.width}×${previewCanvas.height})`);
         }
       } else {
-        // High-res Max export directly from full resolution canvas
         const link = document.createElement("a");
-        // Preserve exact backend PNG bytes (including RGB under soft alpha)
-        // when no editor changes have been made.
-        link.href = state.canUndo ? dataUrl : cutoutImageUrl;
+        link.href = originalPng ?? canvas.toDataURL("image/png");
         link.download = fileName;
         link.click();
         emitToolEvent("download_requested", "background-remover");
@@ -184,7 +186,9 @@ function InnerEditor({
       emitToolEvent("download_requested", "background-remover");
       toast.info("Downloaded cutout PNG.");
     } finally {
-      canvas.dispatchEvent(new Event("bellix:render-preview"));
+      if (resolution !== "max" || state.canUndo) {
+        canvas.dispatchEvent(new Event("bellix:render-preview"));
+      }
     }
   };
 

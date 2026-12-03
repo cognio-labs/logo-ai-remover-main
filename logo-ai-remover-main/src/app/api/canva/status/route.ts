@@ -49,7 +49,23 @@ export async function GET() {
   }
 
   // Check stored tokens
-  const tokens = await readTokens(config.encryptionKey);
+  let tokens;
+  try {
+    tokens = await readTokens(config.encryptionKey);
+  } catch (err) {
+    return NextResponse.json({
+      devEnabled: true,
+      configured: true,
+      connected: false,
+      hasBackgroundRemovalCapability: false,
+      scope: null,
+      expiresAt: null,
+      warning:
+        err instanceof Error
+          ? err.message
+          : "Could not read encrypted Canva tokens from persistent storage.",
+    });
+  }
   if (!tokens) {
     return NextResponse.json({
       devEnabled: true,
@@ -64,8 +80,7 @@ export async function GET() {
   // Verify connection by obtaining a valid token and checking capabilities
   try {
     const validAccessToken = await getValidToken(config);
-    const { capabilities, hasBackgroundRemoval } =
-      await checkCapabilities(validAccessToken);
+    const { capabilities, hasBackgroundRemoval } = await checkCapabilities(validAccessToken);
 
     return NextResponse.json({
       devEnabled: true,
@@ -84,8 +99,7 @@ export async function GET() {
       hasBackgroundRemovalCapability: false,
       scope: tokens.scope,
       expiresAt: tokens.expiresAt,
-      warning:
-        err instanceof Error ? err.message : "Capability verification failed",
+      warning: err instanceof Error ? err.message : "Capability verification failed",
     });
   }
 }

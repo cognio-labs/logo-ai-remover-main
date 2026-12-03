@@ -75,3 +75,8 @@ Completing this documentation setup does not complete the product backlog.
 - Before general availability, replace the process-local rate limit with a shared limit and add durable private output storage if asynchronous downloads are required.
 - Benchmark image preprocessing, conversion, comparison, and validation against the existing local Sharp path before wiring E2B into public background removal.
 
+## Background removal follow-up (2026-12-03)
+
+- [x] Verify the local editor with WebGPU, WASM, cached uploads and transparent exports.
+- [ ] Measure mobile performance and collect reference mattes for hair, clear glass and complex edges.
+

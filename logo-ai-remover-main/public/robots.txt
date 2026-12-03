@@ -1,11 +1,103 @@
 User-agent: *
 Allow: /
 Disallow: /api/
+Disallow: /admin
+Disallow: /checkout
+Disallow: /payment
+Disallow: /account
+Disallow: /history
 
-User-agent: OAI-SearchBot
+User-agent: Googlebot
+Allow: /
+Disallow: /api/
+Disallow: /admin
+Disallow: /checkout
+Disallow: /payment
+Disallow: /account
+Disallow: /history
+
+User-agent: Google-Extended
+Allow: /
 Disallow: /api/
 
 User-agent: GPTBot
-Disallow: /
+Allow: /
+Disallow: /api/
+Disallow: /admin
+Disallow: /checkout
+Disallow: /payment
+Disallow: /account
+Disallow: /history
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /api/
+Disallow: /admin
+Disallow: /checkout
+Disallow: /payment
+Disallow: /account
+Disallow: /history
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /api/
+Disallow: /admin
+Disallow: /checkout
+Disallow: /payment
+Disallow: /account
+Disallow: /history
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /api/
+Disallow: /admin
+Disallow: /checkout
+Disallow: /payment
+Disallow: /account
+Disallow: /history
+
+User-agent: Claude-Web
+Allow: /
+Disallow: /api/
+Disallow: /admin
+Disallow: /checkout
+Disallow: /payment
+Disallow: /account
+Disallow: /history
+
+User-agent: anthropic-ai
+Allow: /
+Disallow: /api/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /api/
+Disallow: /admin
+Disallow: /checkout
+Disallow: /payment
+Disallow: /account
+Disallow: /history
+
+User-agent: Perplexity-User
+Allow: /
+Disallow: /api/
+Disallow: /admin
+Disallow: /checkout
+Disallow: /payment
+Disallow: /account
+Disallow: /history
+
+User-agent: Bingbot
+Allow: /
+Disallow: /api/
+Disallow: /admin
+Disallow: /checkout
+Disallow: /payment
+Disallow: /account
+Disallow: /history
+
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /api/
 
 Sitemap: https://www.bellix.us/sitemap.xml

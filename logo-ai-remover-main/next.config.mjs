@@ -49,23 +49,13 @@ const nextConfig = {
         permanent: true,
       },
       {
-        source: "/gemini-image-watermark-remover",
-        destination: "/image",
-        permanent: true,
-      },
-      {
         source: "/remove/image",
-        destination: "/image",
-        permanent: true,
-      },
-      {
-        source: "/gemini-video-watermark-remover",
-        destination: "/video",
+        destination: "/gemini-image-watermark-remover",
         permanent: true,
       },
       {
         source: "/remove/video",
-        destination: "/video",
+        destination: "/gemini-video-watermark-remover",
         permanent: true,
       },
     ];
@@ -73,12 +63,12 @@ const nextConfig = {
   async headers() {
     const csp = [
       "default-src 'self'",
-      "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' 'unsafe-eval' blob: https://www.googletagmanager.com https://datafa.st https://client.crisp.chat https://checkout.razorpay.com",
+      "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' 'unsafe-eval' blob: https://www.googletagmanager.com https://datafa.st https://*.datafa.st https://client.crisp.chat https://checkout.razorpay.com",
       "style-src 'self' 'unsafe-inline' https://client.crisp.chat",
       "img-src 'self' data: blob: https:",
       "media-src 'self' data: blob: https:",
       "font-src 'self' data: https://client.crisp.chat",
-      "connect-src 'self' data: blob: http://127.0.0.1:5000 http://localhost:5000 https://staticimgly.com https://*.supabase.co wss://*.supabase.co https://www.googletagmanager.com https://www.google-analytics.com https://datafa.st https://client.crisp.chat wss://client.relay.crisp.chat https://api.razorpay.com https://lumberjack.razorpay.com",
+      "connect-src 'self' data: blob: http://127.0.0.1:5000 http://localhost:5000 https://staticimgly.com https://*.supabase.co wss://*.supabase.co https://www.googletagmanager.com https://www.google-analytics.com https://datafa.st https://*.datafa.st https://client.crisp.chat wss://client.relay.crisp.chat https://api.razorpay.com https://lumberjack.razorpay.com",
       "worker-src 'self' blob:",
       "frame-src 'self' https://www.googletagmanager.com https://api.razorpay.com https://checkout.razorpay.com",
       "frame-ancestors 'self'",
@@ -109,6 +99,10 @@ const nextConfig = {
         headers: [
           { key: "Cache-Control", value: "public, max-age=31536000, immutable" },
         ],
+      },
+      {
+        source: "/background-engine/u2netp-309c8469.onnx",
+        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
       },
       ...["/architecture.html", "/gwr-engine/video-preview.html", "/landing-pages/meng-to-sketchbook.html"].map((source) => ({
         source,

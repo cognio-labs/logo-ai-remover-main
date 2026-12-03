@@ -1,3 +1,5 @@
+import { sendDataFastGoal } from "@/lib/attribution";
+
 export type ToolEvent =
   | "tool_opened"
   | "tool_started"
@@ -5,10 +7,12 @@ export type ToolEvent =
   | "processing_completed"
   | "processing_failed"
   | "download_requested";
-// Send only the event and tool identifier. GTM owns tag delivery and consent.
+
+// Forward tool events to GTM dataLayer, custom DOM listeners, and DataFast goals.
 export function emitToolEvent(event: ToolEvent, tool: string) {
   if (typeof window === "undefined") return;
   queueMeasurementEvent(event, { tool });
+  sendDataFastGoal(event, { tool });
   window.dispatchEvent(new CustomEvent("bellix:tool-event", { detail: { event, tool } }));
 }
 

@@ -1,0 +1,108 @@
+.bellix-bg-checkerboard {
+  background-color: #ffffff;
+  background-image: repeating-conic-gradient(#eff2f6 0% 25%, #ffffff 0% 50%);
+  background-size: 20px 20px;
+}
+
+.bellix-bg-checkerboard-sm {
+  background-color: #ffffff;
+  background-image: repeating-conic-gradient(#edf0f5 0% 25%, #ffffff 0% 50%);
+  background-size: 14px 14px;
+}
+
+.bellix-bg-pill-active {
+  background: linear-gradient(90deg, #00b4d8 0%, #4f46e5 52%, #8b2cf5 100%);
+  color: #ffffff;
+  box-shadow: 0 6px 18px rgb(79 70 229 / 28%);
+}
+
+.bellix-bg-cta-btn {
+  background: linear-gradient(135deg, #8b3dff 0%, #6d28d9 100%);
+  color: #ffffff;
+  box-shadow: 0 8px 20px rgb(109 40 217 / 26%);
+  transition:
+    transform 150ms ease,
+    box-shadow 150ms ease,
+    filter 150ms ease;
+}
+
+.bellix-bg-cta-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+  box-shadow: 0 12px 24px rgb(109 40 217 / 34%);
+}
+
+.bellix-bg-cta-btn:active {
+  transform: translateY(0);
+}
+
+.bellix-bg-cta-btn:focus-visible {
+  outline: 2px solid #4f46e5;
+  outline-offset: 3px;
+}
+
+/* Showcase interactive scan wipe from original -> transparent cutout */
+.bellix-showcase-original-wipe {
+  clip-path: inset(0 0 0 0);
+  animation: bellix-showcase-reveal 1.45s cubic-bezier(0.35, 0, 0.25, 1) forwards;
+}
+
+.bellix-showcase-scan-bar {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 28%;
+  pointer-events: none;
+  z-index: 4;
+  background: linear-gradient(
+    90deg,
+    rgb(0 196 204 / 0%) 0%,
+    rgb(0 196 204 / 24%) 45%,
+    rgb(59 130 246 / 62%) 80%,
+    rgb(139 92 246 / 90%) 98%,
+    rgb(196 181 253 / 98%) 100%
+  );
+  border-right: 2px solid rgb(165 243 252 / 95%);
+  box-shadow: 6px 0 24px 3px rgb(99 102 241 / 50%);
+  mix-blend-mode: screen;
+  animation: bellix-showcase-beam 1.45s cubic-bezier(0.35, 0, 0.25, 1) forwards;
+}
+
+@keyframes bellix-showcase-reveal {
+  0% {
+    clip-path: inset(0 0 0 0);
+    filter: brightness(0.62);
+  }
+  100% {
+    clip-path: inset(0 0 0 100%);
+    filter: brightness(0.62);
+  }
+}
+
+@keyframes bellix-showcase-beam {
+  0% {
+    left: -28%;
+    opacity: 0.95;
+  }
+  88% {
+    opacity: 0.95;
+  }
+  100% {
+    left: 100%;
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bellix-showcase-original-wipe,
+  .bellix-showcase-scan-bar,
+  .bellix-bg-cta-btn {
+    animation: none !important;
+    transition: none !important;
+  }
+  .bellix-showcase-original-wipe,
+  .bellix-showcase-scan-bar {
+    display: none;
+  }
+}

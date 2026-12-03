@@ -1,12 +1,12 @@
 /**
  * AES-256-GCM encrypted token store for Canva OAuth tokens.
- * Tokens are written to .canva-dev/tokens.enc.json (gitignored).
- * Dev-only: never used in production.
+ * Uses Supabase in production and a local encrypted file in development.
  */
 
 import { createCipheriv, createDecipheriv, randomBytes } from "node:crypto";
 import { promises as fs } from "node:fs";
 import path from "node:path";
+import { createClient } from "@supabase/supabase-js";
 
 export interface CanvaTokens {
   accessToken: string;
@@ -26,6 +26,68 @@ interface EncryptedFile {
 const TOKEN_DIR = path.join(process.cwd(), ".canva-dev");
 const TOKEN_FILE = path.join(TOKEN_DIR, "tokens.enc.json");
 const ALGO = "aes-256-gcm";
+const DB_ROW_ID = "shared";
+
+function persistentStore() {
+  if (process.env.NODE_ENV !== "production") {
+    return null;
+  }
+  const url = process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  if (!url || !serviceKey) {
+    throw new Error(
+      "Canva token storage is not configured. Set SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY.",
+    );
+  }
+  return createClient(url, serviceKey, {
+    db: { schema: "bellix" },
+    auth: { persistSession: false, autoRefreshToken: false },
+  });
+}
+
+function isMissingPersistentSchemaOrTable(error: { code?: string }): boolean {
+  return error.code === "PGRST106" || error.code === "PGRST205";
+}
+
+function canUseLocalDevFallback(): boolean {
+  return (
+    !process.env.VERCEL &&
+    !process.env.VERCEL_ENV &&
+    process.env.CANVA_BG_REMOVAL_DEV_ENABLED === "true"
+  );
+}
+
+function persistentStoreError(message: string, error: { code?: string; message?: string }): Error {
+  console.error(
+    "[canva] Persistent token store error:",
+    error.code ?? "UNKNOWN",
+    error.message ?? "",
+  );
+  if (isMissingPersistentSchemaOrTable(error)) {
+    return new Error(
+      `${message} Ensure the bellix.canva_oauth_tokens migration is applied and the bellix schema is exposed in Supabase.`,
+    );
+  }
+  return new Error(message);
+}
+
+/**
+ * Returns true when it is safe to fall back to the local dev token file
+ * (non-Vercel local production server with CANVA_BG_REMOVAL_DEV_ENABLED=true).
+ * Otherwise throws an actionable Error.
+ */
+function handlePersistentStoreError(
+  message: string,
+  error: { code?: string; message?: string },
+): boolean {
+  if (isMissingPersistentSchemaOrTable(error) && canUseLocalDevFallback()) {
+    console.warn(
+      `[canva] Persistent token store unavailable (${error.code}); using local dev token file.`,
+    );
+    return true;
+  }
+  throw persistentStoreError(message, error);
+}
 
 /** Module-level write lock to prevent concurrent refresh race conditions */
 let writeLock = false;
@@ -39,10 +101,7 @@ function encrypt(plaintext: string, encryptionKey: string): EncryptedFile {
   const iv = randomBytes(12); // 12-byte IV for GCM
   const cipher = createCipheriv(ALGO, key, iv);
 
-  const encrypted = Buffer.concat([
-    cipher.update(plaintext, "utf8"),
-    cipher.final(),
-  ]);
+  const encrypted = Buffer.concat([cipher.update(plaintext, "utf8"), cipher.final()]);
   const authTag = cipher.getAuthTag();
 
   return {
@@ -61,15 +120,30 @@ function decrypt(data: EncryptedFile, encryptionKey: string): string {
   const decipher = createDecipheriv(ALGO, key, iv);
   decipher.setAuthTag(authTag);
 
-  return Buffer.concat([decipher.update(ciphertext), decipher.final()]).toString(
-    "utf8",
-  );
+  return Buffer.concat([decipher.update(ciphertext), decipher.final()]).toString("utf8");
 }
 
-/** Read tokens from disk. Returns null if no tokens are stored or if read fails. */
-export async function readTokens(
-  encryptionKey: string,
-): Promise<CanvaTokens | null> {
+/** Read tokens from persistent store or local encrypted dev file. */
+export async function readTokens(encryptionKey: string): Promise<CanvaTokens | null> {
+  const db = persistentStore();
+  if (db) {
+    const { data, error } = await db
+      .from("canva_oauth_tokens")
+      .select("encrypted_payload")
+      .eq("id", DB_ROW_ID)
+      .maybeSingle();
+    if (error) {
+      handlePersistentStoreError(
+        "Could not read encrypted Canva tokens from persistent storage.",
+        error,
+      );
+    } else {
+      if (!data?.encrypted_payload) return null;
+      return JSON.parse(
+        decrypt(data.encrypted_payload as EncryptedFile, encryptionKey),
+      ) as CanvaTokens;
+    }
+  }
   try {
     const raw = await fs.readFile(TOKEN_FILE, "utf8");
     const data: EncryptedFile = JSON.parse(raw);
@@ -80,11 +154,24 @@ export async function readTokens(
   }
 }
 
-/** Write tokens to disk using AES-256-GCM encryption. */
-export async function writeTokens(
-  tokens: CanvaTokens,
-  encryptionKey: string,
-): Promise<void> {
+/** Write tokens using AES-256-GCM encryption. */
+export async function writeTokens(tokens: CanvaTokens, encryptionKey: string): Promise<void> {
+  const db = persistentStore();
+  if (db) {
+    const { error } = await db.from("canva_oauth_tokens").upsert({
+      id: DB_ROW_ID,
+      encrypted_payload: encrypt(JSON.stringify(tokens), encryptionKey),
+      updated_at: new Date().toISOString(),
+    });
+    if (error) {
+      handlePersistentStoreError(
+        "Could not save encrypted Canva tokens to persistent storage.",
+        error,
+      );
+    } else {
+      return;
+    }
+  }
   // Simple mutex: wait up to 5 s for the lock
   let waited = 0;
   while (writeLock && waited < 5000) {
@@ -105,6 +192,18 @@ export async function writeTokens(
 
 /** Remove stored tokens (e.g. on disconnect/revoke). */
 export async function clearTokens(): Promise<void> {
+  const db = persistentStore();
+  if (db) {
+    const { error } = await db.from("canva_oauth_tokens").delete().eq("id", DB_ROW_ID);
+    if (error) {
+      handlePersistentStoreError(
+        "Could not remove encrypted Canva tokens from persistent storage.",
+        error,
+      );
+    } else {
+      return;
+    }
+  }
   try {
     await fs.unlink(TOKEN_FILE);
   } catch {

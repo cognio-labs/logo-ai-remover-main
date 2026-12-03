@@ -40,19 +40,42 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.bellix.us"),
   title: {
-    default: "Bellix Editing Tools",
+    default: "AI Watermark Remover, Background Remover & PDF Cleaner | Bellix",
     template: "%s | Bellix",
   },
   description:
-    "Explore Bellix tools for image background removal and visible mark cleanup for supported images, videos, and PDFs.",
-  authors: [{ name: "Bellix.us" }],
+    "Remove photo backgrounds, create transparent PNG cutouts, clean visible AI corner watermarks from images and videos, erase unwanted text from photos, and strip PDF watermark layers online.",
+  keywords: [
+    "ai watermark remover",
+    "remove watermark from image",
+    "background remover online",
+    "transparent png maker",
+    "gemini watermark remover",
+    "video watermark remover",
+    "remove text from image",
+    "pdf watermark remover",
+  ],
+  authors: [{ name: "Bellix" }],
+  creator: "Bellix",
+  publisher: "Bellix",
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
   openGraph: {
-    siteName: "Bellix.us",
+    siteName: "Bellix",
     type: "website",
     url: "https://www.bellix.us/",
-    title: "Bellix Editing Tools",
+    title: "AI Watermark Remover, Background Remover & PDF Cleaner | Bellix",
     description:
-      "Explore Bellix tools for image background removal and visible mark cleanup for supported images, videos, and PDFs.",
+      "Remove photo backgrounds, create transparent PNG cutouts, clean visible corner watermarks on images and videos, erase unwanted text, and clean PDFs online.",
     images: [
       {
         url: "/og-image.jpg",
@@ -64,9 +87,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Bellix Editing Tools",
+    title: "AI Watermark Remover, Background Remover & PDF Cleaner | Bellix",
     description:
-      "Explore Bellix tools for image background removal and visible mark cleanup for supported images, videos, and PDFs.",
+      "Remove photo backgrounds, create transparent PNG cutouts, clean visible corner watermarks on images and videos, erase unwanted text, and clean PDFs online.",
     images: ["/og-image.jpg"],
   },
   icons: {
@@ -102,6 +125,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             style={{ display: "none", visibility: "hidden" }}
           />
         </noscript>
+        <Script id="datafast-queue" strategy="beforeInteractive">
+          {`window.datafast = window.datafast || function () { window.datafast.q = window.datafast.q || []; window.datafast.q.push(arguments); };`}
+        </Script>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -112,7 +138,16 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                   "@type": "Organization",
                   "@id": "https://www.bellix.us/#organization",
                   name: "Bellix",
+                  alternateName: "Bellix.us",
                   url: "https://www.bellix.us/",
+                  logo: "https://www.bellix.us/android-chrome-512x512.png",
+                  email: "bellixus062@gmail.com",
+                  contactPoint: {
+                    "@type": "ContactPoint",
+                    contactType: "customer support",
+                    email: "bellixus062@gmail.com",
+                    url: "https://www.bellix.us/contact",
+                  },
                 },
                 {
                   "@type": "WebSite",
@@ -120,6 +155,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                   name: "Bellix",
                   url: "https://www.bellix.us/",
                   publisher: { "@id": "https://www.bellix.us/#organization" },
+                  potentialAction: {
+                    "@type": "SearchAction",
+                    target: "https://www.bellix.us/tools?q={search_term_string}",
+                    "query-input": "required name=search_term_string",
+                  },
                 },
               ],
             }),
@@ -132,8 +172,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </Script>
         <Script
           id="datafast-analytics"
-          strategy="lazyOnload"
-          defer
+          strategy="afterInteractive"
           data-website-id="dfid_V7j5JzvHOdmUgfGYd8ynv"
           data-domain="www.bellix.us"
           src="https://datafa.st/js/script.js"

@@ -30,6 +30,7 @@ backend/models/weights/*
 !backend/models/weights/.gitkeep
 *.tsbuildinfo
 *.onnx
+/public/background-engine/
 
 # Wrangler / Cloudflare
 .wrangler/

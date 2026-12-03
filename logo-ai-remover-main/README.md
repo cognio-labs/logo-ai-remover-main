@@ -1,5 +1,19 @@
 # Bellix.us
 
+## Background removal
+
+Open `/background-remover` to create an original-size transparent PNG. Uploads
+go through the server-side Canva integration, which checks account capability,
+creates a Canva asset, runs background removal and returns the PNG to the editor.
+`Edit in Canva` remains available on the result.
+
+`npm run dev`, `npm run dev:web`, and `npm run build` prepare the model and worker.
+The build verifies the model's SHA-256 digest. For an offline build, point
+`BELLIX_U2NETP_MODEL_FILE` at the same [ONNX release file](https://github.com/danielgatis/rembg/releases/download/v0.0.0/u2netp.onnx).
+The model comes from [U²-Net](https://github.com/xuebinqin/U-2-Net) and ships with its
+[Apache 2.0 license](public/u2net-license.txt).
+Browser developer tools expose timings in the `bellix:background-removal` performance entries.
+
 ## Gemini watermark cleanup
 
 Open `/image` to clean a supported visible Gemini watermark from

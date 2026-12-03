@@ -6,9 +6,18 @@ import BackgroundRemoverPage from "@/routes/background-remover";
 
 export const metadata = pageMetadata(
   "/background-remover",
-  "Remove Image Backgrounds Online",
-  "Remove the background from a photo. Review product, portrait and pet cutouts, then export a transparent PNG.",
+  "Background Remover Online — Cutout, Transparent PNG & Text Eraser",
+  "Remove photo backgrounds automatically online, download transparent RGBA PNG cutouts, swap studio backdrops, erase or restore fine edges, and clean unwanted text or objects.",
   true,
+  {
+    keywords: [
+      "remove background from image",
+      "online background remover",
+      "photo cutout studio",
+      "transparent png background eraser",
+      "erase object or text from photo",
+    ],
+  },
 );
 
 export default function Page() {

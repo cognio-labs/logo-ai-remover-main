@@ -1,18 +1,23 @@
 import Link from "next/link";
+import { buildFaqSchema, serializeJsonLd } from "@/lib/seo";
 
 const details = {
   "background-remover": {
     path: "/background-remover",
+    guidePath: "/transparent-background-maker",
+    guideName: "Transparent Background Maker Guide",
     cost: "Use the workspace to try a cutout. See Plans and Tool Credits for published account options.",
     name: "Image background removal",
     navName: "Image background remover",
     limits:
       "The uploader enforces a 35 MB image limit. Use PNG, JPEG, or WebP for broad browser compatibility. Export PNG to retain transparency; JPEG needs a background.",
-    use: "Product photos, portraits, and design cutouts",
+    use: "Product photos, portraits, text/object cleanup, and design cutouts",
     caution: "Hair, glass, shadows, and low-contrast edges may need manual review.",
   },
   "gemini-image-watermark-remover": {
     path: "/image",
+    guidePath: "/gemini-image-watermark-remover",
+    guideName: "Gemini Image Watermark Guide",
     cost: "The current image cleanup workspace can be used without signing in.",
     name: "Gemini image watermark cleanup",
     navName: "Image watermark cleaner",
@@ -24,6 +29,8 @@ const details = {
   },
   "gemini-video-watermark-remover": {
     path: "/video",
+    guidePath: "/gemini-video-watermark-remover",
+    guideName: "Gemini Video Watermark Guide",
     cost: "Check the workspace for processing availability and the Plans and Tool Credits page for published plans.",
     name: "Gemini and Veo video cleanup",
     navName: "Video watermark cleaner",
@@ -35,6 +42,8 @@ const details = {
   },
   "pdf-watermark-remover": {
     path: "/pdf-watermark-remover",
+    guidePath: "/ai-watermark-remover",
+    guideName: "AI Watermark Remover Hub",
     cost: "Check workspace availability before editing and see Plans and Tool Credits for published options.",
     name: "PDF watermark cleanup",
     navName: "PDF watermark cleaner",
@@ -49,6 +58,27 @@ const details = {
 export function ToolDetails({ tool }: { tool: keyof typeof details }) {
   const d = details[tool];
   const url = `https://www.bellix.us${d.path}`;
+  const privacyText =
+    tool === "gemini-video-watermark-remover"
+      ? "The tool can process video in your browser. Some modes and formats send the file to the video worker. Download your result before leaving the tab."
+      : tool === "gemini-image-watermark-remover"
+        ? "The image cleanup engine runs in your browser."
+        : "Review the selected workflow before using confidential media.";
+  const faqs = [
+    {
+      question: "Will every file produce a usable result?",
+      answer:
+        "No. Source quality, unsupported marks, browser resources, and service availability can affect processing. Keep your original.",
+    },
+    {
+      question: "What does it cost?",
+      answer: `${d.cost} See https://www.bellix.us/pricing for Plans and Tool Credits.`,
+    },
+    {
+      question: "How is my file handled?",
+      answer: privacyText,
+    },
+  ];
   const schema = {
     "@context": "https://schema.org",
     "@graph": [
@@ -57,7 +87,13 @@ export function ToolDetails({ tool }: { tool: keyof typeof details }) {
         name: d.name,
         url,
         applicationCategory: "MultimediaApplication",
-        operatingSystem: "Web browser",
+        operatingSystem: "Any (Web Browser)",
+        browserRequirements: "Requires modern HTML5 web browser",
+        offers: {
+          "@type": "Offer",
+          price: "0",
+          priceCurrency: "USD",
+        },
         description: d.limits,
       },
       {
@@ -68,6 +104,7 @@ export function ToolDetails({ tool }: { tool: keyof typeof details }) {
           { "@type": "ListItem", position: 3, name: d.name, item: url },
         ],
       },
+      buildFaqSchema(faqs),
     ],
   };
   return (
@@ -77,7 +114,7 @@ export function ToolDetails({ tool }: { tool: keyof typeof details }) {
     >
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(schema) }}
       />
       <div className="rounded-xl border-[2.5px] border-[#0b0f0d] bg-white p-6 sm:p-10 shadow-[6px_6px_0px_#0b0f0d] space-y-6 text-[#0b0f0d]">
         <nav aria-label="Breadcrumb" className="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-md bg-[#ffe500] border-2 border-[#0b0f0d] text-xs font-black text-[#0b0f0d] shadow-[2px_2px_0px_#0b0f0d]">
@@ -143,8 +180,16 @@ export function ToolDetails({ tool }: { tool: keyof typeof details }) {
         </div>
 
         <div className="pt-2 border-t-2 border-[#0b0f0d]">
-          <h2 className="text-lg font-black text-[#0b0f0d] mb-3">Related tools</h2>
+          <h2 className="text-lg font-black text-[#0b0f0d] mb-3">Related tools &amp; guides</h2>
           <ul className="flex flex-wrap gap-3">
+            <li>
+              <Link
+                href={d.guidePath}
+                className="inline-flex items-center px-4 py-2 rounded-md border-2 border-[#0b0f0d] bg-[#ffe500] hover:bg-[#d0f471] text-xs font-black text-[#0b0f0d] shadow-[3px_3px_0px_#0b0f0d] transition-all"
+              >
+                {d.guideName} →
+              </Link>
+            </li>
             {Object.entries(details)
               .filter(([key]) => key !== tool)
               .map(([key, value]) => (

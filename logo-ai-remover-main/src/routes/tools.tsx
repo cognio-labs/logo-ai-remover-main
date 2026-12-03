@@ -2,7 +2,7 @@
 
 import { createFileRoute } from "@tanstack/react-router";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 export const Route = createFileRoute("/tools")({
   head: () => ({
@@ -30,33 +30,71 @@ export const Route = createFileRoute("/tools")({
 
 const TOOLS = [
   {
-    "title": "Image Watermark Cleaner",
-    "desc": "Clean a supported corner mark from an image you own. Preview the corner and export PNG or JPEG.",
-    "to": "/image",
-    "image": "/tool-guides/image-card.webp"
+    title: "Image Watermark Cleaner",
+    desc: "Clean visible corner sparkles from PNG, JPEG, or WebP photos you own in-browser via HTML5 Canvas.",
+    to: "/image",
+    image: "/tool-guides/image-card.webp",
   },
   {
-    "title": "Video Watermark Cleaner",
-    "desc": "Clean a supported visible mark from a clip you own. Compare both versions and export MP4.",
-    "to": "/video",
-    "image": "/tool-guides/video-card.webp"
+    title: "Video Watermark Cleaner",
+    desc: "Clean supported visible marks from Gemini, Veo, MP4, MOV, WebM, and MKV videos up to 500 MB.",
+    to: "/video",
+    image: "/tool-guides/video-card.webp",
   },
   {
-    "title": "Image Background Remover",
-    "desc": "Remove the background from a product, portrait or pet photo and download a transparent PNG.",
-    "to": "/background-remover",
-    "image": "/tool-guides/background-card.webp"
+    title: "Image Background Remover",
+    desc: "Remove backgrounds from products, portraits, or pets and export transparent PNGs, plus Text & Object removal.",
+    to: "/background-remover",
+    image: "/tool-guides/background-card.webp",
   },
   {
-    "title": "PDF Watermark Cleanup",
-    "desc": "Review supported document watermark cleanup for PDFs you own or have permission to edit.",
-    "to": "/pdf-watermark-remover",
-    "image": "/tool-guides/pdf-card.webp"
-  }
+    title: "PDF Watermark Cleanup",
+    desc: "Strip removable watermark layers from PDF documents up to 50 MB and 25 pages while keeping text.",
+    to: "/pdf-watermark-remover",
+    image: "/tool-guides/pdf-card.webp",
+  },
+  {
+    title: "AI Watermark Remover Hub",
+    desc: "Compare visible corner sparkle, video, PDF, and photo text cleanup options in one workflow guide.",
+    to: "/ai-watermark-remover",
+    image: "/tool-guides/image-card.webp",
+  },
+  {
+    title: "Transparent Background Maker",
+    desc: "Inspect real product, portrait, and pet PNG cutouts and learn manual Erase/Restore edge refinement.",
+    to: "/transparent-background-maker",
+    image: "/tool-guides/background-card.webp",
+  },
+  {
+    title: "Remove Text & Objects From Photos",
+    desc: "Step-by-step guide to brushing away captions, labels, or distractions inside the studio editor.",
+    to: "/remove-text-from-image",
+    image: "/tool-guides/background-card.webp",
+  },
+  {
+    title: "Gemini Image Watermark Guide",
+    desc: "How browser-local corner sparkle reconstruction preserves original width and height cleanly.",
+    to: "/gemini-image-watermark-remover",
+    image: "/tool-guides/image-card.webp",
+  },
+  {
+    title: "Gemini & Veo Video Watermark Guide",
+    desc: "Compare Restore vs. Crop modes, synchronized 2x zoom inspection, and MP4 export specs.",
+    to: "/gemini-video-watermark-remover",
+    image: "/tool-guides/video-card.webp",
+  },
 ];
 
 export default function Tools() {
   const [search, setSearch] = useState("");
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const initialQuery = new URLSearchParams(window.location.search).get("q");
+    if (initialQuery) {
+      setSearch(initialQuery);
+    }
+  }, []);
 
   const filtered = TOOLS.filter(
     (t) =>
