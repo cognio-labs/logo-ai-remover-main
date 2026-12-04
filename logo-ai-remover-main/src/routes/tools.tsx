@@ -3,6 +3,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { IMAGE_TOOLS } from "@/lib/imageTools/catalog";
 
 export const Route = createFileRoute("/tools")({
   head: () => ({
@@ -29,6 +30,12 @@ export const Route = createFileRoute("/tools")({
 });
 
 const TOOLS = [
+  ...IMAGE_TOOLS.map((tool) => ({
+    title: tool.title,
+    desc: tool.description,
+    to: `/tools/${tool.slug}`,
+    image: tool.image,
+  })),
   {
     title: "Image Watermark Cleaner",
     desc: "Clean visible corner sparkles from PNG, JPEG, or WebP photos you own in-browser via HTML5 Canvas.",
@@ -99,7 +106,7 @@ export default function Tools() {
   const filtered = TOOLS.filter(
     (t) =>
       t.title.toLowerCase().includes(search.toLowerCase()) ||
-      t.desc.toLowerCase().includes(search.toLowerCase())
+      t.desc.toLowerCase().includes(search.toLowerCase()),
   );
 
   return (
@@ -107,7 +114,8 @@ export default function Tools() {
       <header>
         <h1>Image, Video and PDF Editing Tools</h1>
         <span>
-          Pick a tool for your file. Each tool lists supported formats and explains how to review the result.
+          Pick a tool for your file. Each tool lists supported formats and explains how to review
+          the result.
         </span>
       </header>
       <input
@@ -122,7 +130,15 @@ export default function Tools() {
       <div className="tool-grid">
         {filtered.map((tool, index) => (
           <Link key={tool.to} href={tool.to} className="relative group">
-            <img src={tool.image} alt="" loading={index === 0 ? "eager" : "lazy"} fetchPriority={index === 0 ? "high" : "auto"} width={560} height={412} className="object-cover w-full h-full" />
+            <img
+              src={tool.image}
+              alt=""
+              loading={index === 0 ? "eager" : "lazy"}
+              fetchPriority={index === 0 ? "high" : "auto"}
+              width={560}
+              height={412}
+              className="object-cover w-full h-full"
+            />
             <h2>{tool.title}</h2>
             <p>{tool.desc}</p>
           </Link>
@@ -131,4 +147,3 @@ export default function Tools() {
     </div>
   );
 }
-
