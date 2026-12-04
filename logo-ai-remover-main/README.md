@@ -1,5 +1,11 @@
 # Bellix.us
 
+## Image tools
+
+`/tools` lists the new image editors. Open a card to upload JPG, PNG, or WebP files up to 35 MB, preview the edit, and download PNG, JPG, or WebP where transparency is not required. Bulk background removal accepts up to 20 images per batch and exports completed cutouts in a ZIP.
+
+Blur, pixelation, screenshot styling, and white/black color keying use the browser canvas. Subject cutouts for the logo, background-change, background-blur, and bulk tools use Bellix's `/api/remove-bg` service. Set `BELLIX_IMAGE_TOOLS_ENGINE=canva` (the default) and configure credentials/capability flags in `docs/canva-background-removal.md`; set it to `worker` to use the Python worker instead, configured with `IMAGE_WORKER_URL` or the existing worker URL settings. Restart the server after changing the value. Cutout images are sent to that server; other listed edits stay in the browser. Animated GIF removal and AI unblur are not included because their required processing paths were not verified.
+
 ## Background removal
 
 Open `/background-remover` to create an original-size transparent PNG. Uploads

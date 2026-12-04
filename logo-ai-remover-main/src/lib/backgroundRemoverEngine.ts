@@ -101,7 +101,7 @@ export async function removeImageBackground(
   const start = performance.now();
   signal?.throwIfAborted();
   onProgress?.("Preparing image…", 15);
-  const image = sourceFile ?? await (await fetch(imageUrl, { signal })).blob();
+  const image = sourceFile ?? (await (await fetch(imageUrl, { signal })).blob());
   if (!image.size || image.size > 35 * 1024 * 1024) {
     throw new Error("Choose a non-empty image under 35 MB.");
   }
@@ -122,10 +122,9 @@ export async function removeImageBackground(
     const details = await response.json().catch(() => null);
     throw new Error(details?.error || `Canva background removal failed (HTTP ${response.status}).`);
   }
-  if (response.headers.get("X-Bellix-Model") !== "Canva") {
-    throw new Error(response.headers.get("X-Bellix-Quality-Warning") ||
-      "Canva did not return the result. Check the Canva connection, capability and API credit allowance.");
-  }
+  const engine = response.headers.get("X-Bellix-Model");
+  if (!engine)
+    throw new Error("The background service returned an unidentified result. Try again.");
   onProgress?.("Downloading Canva result…", 80);
   const resultBlob = await response.blob();
   if (resultBlob.type !== "image/png" || !resultBlob.size) {
@@ -167,7 +166,7 @@ export async function removeImageBackground(
     fileSizeFormatted: formatBytes(resultBlob.size),
     processingTimeMs,
     isRealAi: true,
-    engine: "Canva",
+    engine,
     status: "completed",
   };
 }

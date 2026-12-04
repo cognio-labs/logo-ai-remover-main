@@ -32,7 +32,9 @@ async function removeWithWorker(
     if (typeof value === "string" && value) outbound.append(field, value);
   }
   if (process.env.NODE_ENV === "production" && /localhost|127\.0\.0\.1/u.test(workerUrl)) {
-    throw new Error("The background processing service is not configured for production. Set VIDEO_WORKER_URL to your deployed worker URL.");
+    throw new Error(
+      "The background processing service is not configured for production. Set VIDEO_WORKER_URL to your deployed worker URL.",
+    );
   }
   const endpoint = `${workerUrl}/api/background/remove-advanced${onStage ? "?stream=true" : ""}`;
   let response: Response;
@@ -54,10 +56,16 @@ async function removeWithWorker(
         signal: AbortSignal.any([signal, AbortSignal.timeout(WORKER_TIMEOUT_MS)]),
       });
     } catch {
-      throw new Error("The background processing service could not be reached. Verify VIDEO_WORKER_URL and that the Python worker is running.");
+      throw new Error(
+        "The background processing service could not be reached. Verify VIDEO_WORKER_URL and that the Python worker is running.",
+      );
     }
   }
-  if (response.ok && response.headers.get("Content-Type")?.includes("application/x-ndjson") && response.body) {
+  if (
+    response.ok &&
+    response.headers.get("Content-Type")?.includes("application/x-ndjson") &&
+    response.body
+  ) {
     const reader = response.body.pipeThrough(new TextDecoderStream()).getReader();
     let pending = "";
     try {
@@ -92,7 +100,9 @@ async function removeWithWorker(
   if (!response.ok || !response.headers.get("Content-Type")?.startsWith("image/png")) {
     console.error("Background worker returned an error", response.status);
     return Response.json(
-      { error: `Background processing failed (worker HTTP ${response.status}). Check the Python worker logs.` },
+      {
+        error: `Background processing failed (worker HTTP ${response.status}). Check the Python worker logs.`,
+      },
       {
         status: 502,
       },
@@ -165,7 +175,8 @@ export async function POST(req: NextRequest) {
   }
 
   async function validateWorker(response: Response) {
-    const preserveExisting = response.headers.get("X-Bellix-Operation") === "preserved-existing-transparency";
+    const preserveExisting =
+      response.headers.get("X-Bellix-Operation") === "preserved-existing-transparency";
     return validateCutout(
       Buffer.from(await response.arrayBuffer()),
       metadata.autoOrient.width,
@@ -174,11 +185,11 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  const canvaRequested = req.headers.get("X-Bellix-Use-Canva") === "true";
+  const workerRequested = process.env.BELLIX_IMAGE_TOOLS_ENGINE === "worker";
+  const canvaRequested = req.headers.get("X-Bellix-Use-Canva") === "true" && !workerRequested;
   if (canvaRequested && !isCanvaBackgroundRemovalAuthorized(req)) {
     const canvaEnabled =
-      isCanvaIntegrationEnabled() &&
-      process.env.CANVA_BG_REMOVAL_TRANSFORM_ENABLED !== "false";
+      isCanvaIntegrationEnabled() && process.env.CANVA_BG_REMOVAL_TRANSFORM_ENABLED !== "false";
     return Response.json(
       {
         error: canvaEnabled
@@ -208,20 +219,32 @@ export async function POST(req: NextRequest) {
       const result = await removeWithWorker(form, image, req.signal).catch((error: unknown) => {
         req.signal.throwIfAborted();
         console.error("Background worker unavailable", error);
-        return Response.json({ error: "The Bellix image worker could not process the image." }, { status: 502 });
+        return Response.json(
+          { error: "The Bellix image worker could not process the image." },
+          { status: 502 },
+        );
       });
       if (!result.ok) return result;
       const validation = await validateWorker(result).catch(() => null);
       if (!validation) {
-        return Response.json({ error: "The image worker returned an unusable cutout." }, { status: 502 });
+        return Response.json(
+          { error: "The image worker returned an unusable cutout." },
+          { status: 502 },
+        );
       }
       req.signal.throwIfAborted();
-      const response = new Response(validation.png, { status: result.status, headers: result.headers });
+      const response = new Response(validation.png, {
+        status: result.status,
+        headers: result.headers,
+      });
       if (validation.warning) response.headers.set("X-Bellix-Quality-Warning", validation.warning);
       return response;
     } catch (error) {
       console.error("Background removal request failed", error);
-      return Response.json({ error: error instanceof Error ? error.message : "Background processing failed." }, { status: 503 });
+      return Response.json(
+        { error: error instanceof Error ? error.message : "Background processing failed." },
+        { status: 503 },
+      );
     }
   }
 
@@ -235,8 +258,11 @@ export async function POST(req: NextRequest) {
       };
       try {
         if (canvaRequested) {
-          const result = await tryCanvaBackgroundRemoval(bytes, metadata, signal, (stage, percent) =>
-            send({ stage, percent }),
+          const result = await tryCanvaBackgroundRemoval(
+            bytes,
+            metadata,
+            signal,
+            (stage, percent) => send({ stage, percent }),
           );
           if ("png" in result) {
             signal.throwIfAborted();
@@ -265,7 +291,10 @@ export async function POST(req: NextRequest) {
         });
       } catch (error) {
         send({
-          error: error instanceof Error ? error.message : "The Bellix image worker could not process the image.",
+          error:
+            error instanceof Error
+              ? error.message
+              : "The Bellix image worker could not process the image.",
         });
       } finally {
         if (!cancellation.signal.aborted) controller.close();
