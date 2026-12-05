@@ -1,7 +1,12 @@
+/*
+!logo-ai-remover-main
+!logo-ai-remover-main/**
 node_modules
 */node_modules
 .next
 */.next
+*/.vercel
+logo-ai-remover-main/.vercel
 .venv
 venv
 watermark-backend/uploads

@@ -1,9 +1,0 @@
-.venv
-venv
-backend/storage
-backend/models/weights
-.git
-.agents
-*.pyc
-__pycache__
-bun.lock

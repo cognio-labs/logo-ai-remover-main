@@ -47,39 +47,14 @@ const TOOLS = [
     to: "/video",
   },
   {
-    title: "Image Background Remover",
-    desc: "Remove backgrounds from products, portraits, or pets and export transparent PNGs, plus Text & Object removal.",
+    title: "GIF Background Remover",
+    desc: "Remove backgrounds from GIFs, products, portraits, or pets and export transparent PNGs, plus Text & Object removal.",
     to: "/background-remover",
   },
   {
     title: "PDF Watermark Cleanup",
     desc: "Strip removable watermark layers from PDF documents up to 50 MB and 25 pages while keeping text.",
     to: "/pdf-watermark-remover",
-  },
-  {
-    title: "AI Watermark Remover Hub",
-    desc: "Compare visible corner sparkle, video, PDF, and photo text cleanup options in one workflow guide.",
-    to: "/ai-watermark-remover",
-  },
-  {
-    title: "Transparent Background Maker",
-    desc: "Inspect real product, portrait, and pet PNG cutouts and learn manual Erase/Restore edge refinement.",
-    to: "/transparent-background-maker",
-  },
-  {
-    title: "Remove Text & Objects From Photos",
-    desc: "Step-by-step guide to brushing away captions, labels, or distractions inside the studio editor.",
-    to: "/remove-text-from-image",
-  },
-  {
-    title: "Gemini Image Watermark Guide",
-    desc: "How browser-local corner sparkle reconstruction preserves original width and height cleanly.",
-    to: "/gemini-image-watermark-remover",
-  },
-  {
-    title: "Gemini & Veo Video Watermark Guide",
-    desc: "Compare Restore vs. Crop modes, synchronized 2x zoom inspection, and MP4 export specs.",
-    to: "/gemini-video-watermark-remover",
   },
 ];
 

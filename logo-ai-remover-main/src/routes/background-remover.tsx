@@ -1749,13 +1749,14 @@ export default function BackgroundRemoverPage() {
       : bgType === "transparent"
         ? cutoutResult?.transparentBlobUrl
         : cutoutResult?.compositeBlobUrl;
+  const heroComparison = SHOWCASE_ITEMS.find((item) => item.id === "people")!;
 
   return (
-    <div className="min-h-screen bg-[#f7f5ee] text-[#0b0f0d] font-sans pb-24">
+    <div className="min-h-screen bg-white text-slate-900 font-sans pb-24">
       {/* 1. HERO SECTION */}
       <section
         id="upload-studio-section"
-        className="relative pt-6 pb-10 sm:pt-14 sm:pb-20 overflow-hidden bg-white text-[#0b0f0d] border-b-[3px] border-[#0b0f0d]"
+        className="relative overflow-hidden bg-[linear-gradient(180deg,#eaf0ff_0%,#f5f7ff_58%,#ffffff_100%)] pb-12 pt-8 text-slate-900 sm:pb-16 sm:pt-10"
       >
         <div className="relative max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 z-10">
           <input
@@ -1773,7 +1774,23 @@ export default function BackgroundRemoverPage() {
           {/* STATE 1: IDLE HERO (2-COLUMN: Left Heading Copy, Right Upload)  */}
           {/* ============================================================== */}
           {status === "idle" && (
-            <div className="grid grid-cols-2 sm:flex sm:flex-wrap justify-center gap-2 mb-4 sm:mb-6" aria-label="Editing mode">
+            <div className="mx-auto mb-5 max-w-4xl text-center sm:mb-6">
+              <h1 className="text-balance text-[36px] font-light leading-[1.05] tracking-[-0.045em] text-[#111827] sm:text-[50px]">
+                {editingMode === "background"
+                  ? "Online Background Remover"
+                  : editingMode === "text"
+                    ? "Online Text Remover"
+                    : editingMode === "object"
+                      ? "Online Object Remover"
+                      : "Smart Custom Image Edit"}
+              </h1>
+              <p className="mx-auto mt-3 max-w-3xl text-[13px] leading-5 text-slate-600 sm:text-[14px]">
+                Upload your image, inspect the real result, and refine exactly what you want to keep.
+              </p>
+            </div>
+          )}
+          {status === "idle" && (
+            <div className="mb-3 flex flex-wrap justify-center gap-2" aria-label="Editing mode">
               {(
                 [
                   ["background", "Background Remover"],
@@ -1787,10 +1804,10 @@ export default function BackgroundRemoverPage() {
                   type="button"
                   aria-pressed={editingMode === mode}
                   onClick={() => setEditingMode(mode)}
-                  className={`rounded-md border-2 border-[#0b0f0d] px-2.5 py-1.5 sm:px-4 sm:py-2 text-[11px] sm:text-sm font-black transition-all cursor-pointer truncate ${
+                  className={`rounded-xl border px-3 py-2 text-[11px] font-medium transition-colors cursor-pointer whitespace-nowrap sm:px-4 sm:text-sm ${
                     editingMode === mode
-                      ? "bg-[#d0f471] text-[#0b0f0d] shadow-[3px_3px_0px_#0b0f0d]"
-                      : "bg-white text-[#0b0f0d] hover:bg-[#ffe500] shadow-[2px_2px_0px_#0b0f0d]"
+                      ? "border-[#853df5] bg-[#853df5] text-white shadow-sm"
+                      : "border-slate-200 bg-white/85 text-slate-700 hover:border-violet-300 hover:bg-white"
                   }`}
                 >
                   {label}
@@ -1799,20 +1816,20 @@ export default function BackgroundRemoverPage() {
             </div>
           )}
           {status === "idle" && editingMode === "background" && (
-            <label className="flex justify-center items-center gap-2 text-[11px] sm:text-xs font-bold text-[#26302b] mb-4 sm:mb-6 cursor-pointer px-2 text-center">
+            <label className="mb-5 flex cursor-pointer items-center justify-center gap-2 px-2 text-center text-[11px] font-medium text-slate-600 sm:text-xs">
               <input
                 type="checkbox"
                 checked={preserveExistingAlpha}
                 onChange={(e) => setPreserveExistingAlpha(e.target.checked)}
-                className="accent-[#0b0f0d] size-4 shrink-0"
+                className="size-4 shrink-0 accent-[#853df5]"
               />
               Preserve existing PNG transparency. Uncheck to compute a new selection.
             </label>
           )}
           {status === "idle" && (
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-12 items-center">
+            <div className="mx-auto grid max-w-[1010px] grid-cols-1 items-stretch gap-5 lg:grid-cols-2">
               {/* Left Copy (lg:col-span-6) */}
-              <div className="lg:col-span-6 space-y-3.5 sm:space-y-5 text-left">
+              <div className="hidden" aria-hidden="true">
                 <div className="inline-flex items-center gap-2 px-3 py-1 sm:px-4 sm:py-1.5 rounded-md bg-[#ffe500] border-2 border-[#0b0f0d] text-[#0b0f0d] shadow-[3px_3px_0px_#0b0f0d]">
                   <Sparkles className="size-3.5 sm:size-4 text-[#0b0f0d] stroke-[2.5]" />
                   <span className="text-[10px] sm:text-sm font-black text-[#0b0f0d] tracking-wider uppercase font-mono">
@@ -1882,8 +1899,27 @@ export default function BackgroundRemoverPage() {
                 </div>
               </div>
 
-              {/* Right: Upload Dropzone Card (lg:col-span-6) */}
-              <div className="lg:col-span-6 w-full">
+              {/* Single transparent-cutout sample */}
+              <div
+                className="relative aspect-[16/9] min-h-[250px] overflow-hidden rounded-2xl border border-slate-200 shadow-[0_18px_50px_rgba(35,60,110,.10)] sm:min-h-[280px]"
+                style={{
+                  backgroundColor: "#fff",
+                  backgroundImage:
+                    "linear-gradient(45deg,#e6ebf2 25%,transparent 25%),linear-gradient(-45deg,#e6ebf2 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#e6ebf2 75%),linear-gradient(-45deg,transparent 75%,#e6ebf2 75%)",
+                  backgroundPosition: "0 0,0 10px,10px -10px,-10px 0",
+                  backgroundSize: "20px 20px",
+                }}
+              >
+                <img
+                  src={heroComparison.cutoutImage}
+                  alt="Woman with background removed"
+                  className="absolute inset-0 size-full object-contain p-3 sm:p-5"
+                  loading="eager"
+                />
+              </div>
+
+              {/* Right: Upload Dropzone Card */}
+              <div className="w-full">
                 <div
                   id="background-upload-card"
                   tabIndex={-1}
@@ -1901,20 +1937,12 @@ export default function BackgroundRemoverPage() {
                   }}
                   onDrop={handleDropArea}
                   onClick={() => fileInputRef.current?.click()}
-                  className={`relative min-h-[290px] sm:min-h-[480px] lg:min-h-[540px] rounded-xl border-[3px] border-[#0b0f0d] p-4 sm:p-8 flex flex-col items-center justify-center text-center transition-all duration-150 group cursor-pointer ${
+                  className={`group relative flex min-h-[250px] cursor-pointer flex-col items-center justify-center rounded-2xl border border-dashed p-4 text-center transition-all duration-200 sm:min-h-[280px] sm:p-6 ${
                     isDragging
-                      ? "bg-[#d0f471] shadow-[9px_9px_0px_#0b0f0d] -translate-x-0.5 -translate-y-0.5"
-                      : "bg-white hover:bg-[#fffef5] shadow-[6px_6px_0px_#0b0f0d] sm:shadow-[7px_7px_0px_#0b0f0d]"
+                      ? "border-violet-500 bg-violet-50 shadow-[0_16px_40px_rgba(133,61,245,.14)]"
+                      : "border-[#d1d9e8] bg-white/85 shadow-[0_18px_50px_rgba(35,60,110,.08)] hover:border-violet-300 hover:bg-white"
                   }`}
                 >
-                  {/* Viewfinder brackets */}
-                  <div className="absolute inset-3 sm:inset-4 pointer-events-none">
-                    <div className="absolute top-0 left-0 size-4 sm:size-6 border-t-[3px] border-l-[3px] border-[#0b0f0d]" />
-                    <div className="absolute top-0 right-0 size-4 sm:size-6 border-t-[3px] border-r-[3px] border-[#0b0f0d]" />
-                    <div className="absolute bottom-0 left-0 size-4 sm:size-6 border-b-[3px] border-l-[3px] border-[#0b0f0d]" />
-                    <div className="absolute bottom-0 right-0 size-4 sm:size-6 border-b-[3px] border-r-[3px] border-[#0b0f0d]" />
-                  </div>
-
                   {/* Inline Error Alert if any */}
                   {inlineError && (
                     <div
@@ -1938,20 +1966,20 @@ export default function BackgroundRemoverPage() {
                     </div>
                   )}
 
-                  <span className="size-14 sm:size-20 rounded-xl bg-[#d0f471] text-[#0b0f0d] border-[2.5px] border-[#0b0f0d] flex items-center justify-center shadow-[4px_4px_0px_#0b0f0d] mb-3 sm:mb-5 group-hover:scale-105 transition-transform">
-                    <Upload className="size-6 sm:size-9 text-[#0b0f0d] stroke-[2.4]" />
+                  <span className="mb-3 flex size-14 items-center justify-center rounded-2xl bg-violet-100 text-violet-700 transition-transform group-hover:scale-105 sm:mb-4 sm:size-16">
+                    <Upload className="size-6 stroke-[2.2] sm:size-7" />
                   </span>
 
-                  <h3 className="text-xl sm:text-3xl font-black text-[#0b0f0d] tracking-tight">
-                    Drop image here
+                  <h3 className="text-lg font-medium tracking-tight text-slate-800 sm:text-xl">
+                    Drop files here or
                   </h3>
 
                   <p className="text-xs sm:text-base text-[#26302b] font-semibold mt-1 sm:mt-2 max-w-sm leading-relaxed">
-                    <kbd className="px-1.5 py-0.5 rounded bg-[#ffe500] border-2 border-[#0b0f0d] font-mono text-[11px] sm:text-xs font-black text-[#0b0f0d]">
+                    <kbd className="rounded bg-violet-50 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-violet-700 sm:text-xs">
                       Ctrl+V
                     </kbd>{" "}
                     /{" "}
-                    <kbd className="px-1.5 py-0.5 rounded bg-[#ffe500] border-2 border-[#0b0f0d] font-mono text-[11px] sm:text-xs font-black text-[#0b0f0d]">
+                    <kbd className="rounded bg-violet-50 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-violet-700 sm:text-xs">
                       Cmd+V
                     </kbd>
                   </p>
@@ -1962,20 +1990,20 @@ export default function BackgroundRemoverPage() {
                       e.stopPropagation();
                       fileInputRef.current?.click();
                     }}
-                    className="mt-3.5 sm:mt-5 px-5 py-2.5 sm:px-7 sm:py-3 rounded-lg bg-[#d0f471] hover:bg-[#ffe500] text-[#0b0f0d] font-black text-xs sm:text-base border-2 border-[#0b0f0d] shadow-[4px_4px_0px_#0b0f0d] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0px_#0b0f0d] transition-all cursor-pointer inline-flex items-center gap-2"
+                    className="mt-3 inline-flex cursor-pointer items-center gap-2 rounded-xl bg-[#853df5] px-6 py-2.5 text-xs font-semibold text-white shadow-[0_8px_20px_rgba(133,61,245,.20)] transition hover:bg-[#7431e0] sm:mt-4 sm:py-3 sm:text-sm"
                   >
-                    <Upload className="size-4 text-[#0b0f0d] stroke-[2.5]" />
+                    <Upload className="size-4 text-white stroke-[2.5]" />
                     <span>Choose image</span>
                   </button>
 
-                  <span className="mt-3.5 sm:mt-5 px-2.5 py-1 rounded bg-[#f7f5ee] border-2 border-[#0b0f0d] text-[10px] sm:text-xs font-mono font-bold text-[#0b0f0d]">
+                  <span className="mt-3 rounded border border-slate-200 bg-slate-50 px-2.5 py-1 font-mono text-[9px] font-semibold text-slate-600 sm:mt-4 sm:text-[10px]">
                     PNG, JPG, WebP and AVIF supported
                   </span>
 
                   {/* Sample images */}
-                  <div className="mt-4 sm:mt-6 pt-3.5 sm:pt-5 border-t-2 border-[#0b0f0d] w-full max-w-sm">
-                    <p className="text-[10px] sm:text-xs text-[#0b0f0d] font-black uppercase tracking-wider mb-2.5 sm:mb-3 font-mono">
-                      No image? Try one of these:
+                  <div className="mt-3 w-full max-w-sm border-t border-slate-200 pt-3 sm:mt-4">
+                    <p className="mb-2.5 text-[9px] font-semibold uppercase tracking-[.12em] text-slate-500 sm:text-[10px]">
+                      No image? Try one of these
                     </p>
                     <div className="flex items-center justify-center gap-3">
                       {SHOWCASE_ITEMS.map((item) => (
@@ -1993,7 +2021,7 @@ export default function BackgroundRemoverPage() {
                               toast.error("Could not load sample");
                             }
                           }}
-                          className="group/thumb relative size-12 rounded-lg overflow-hidden border-2 border-[#0b0f0d] shadow-[2px_2px_0px_#0b0f0d] hover:scale-105 transition-all cursor-pointer"
+                          className="group/thumb relative size-10 cursor-pointer overflow-hidden rounded-xl border border-slate-200 shadow-sm transition-all hover:scale-105 sm:size-11"
                           title={`Try ${item.title}`}
                         >
                           <img
@@ -2010,6 +2038,14 @@ export default function BackgroundRemoverPage() {
                     </div>
                   </div>
                 </div>
+              </div>
+              <div className="col-span-full flex justify-center gap-5 text-xs font-medium text-slate-500">
+                <Link href="/image" className="transition hover:text-violet-700">
+                  Image cleaner <ArrowRight className="ml-1 inline size-3" />
+                </Link>
+                <a href="#how-it-works" className="transition hover:text-violet-700">
+                  How it works <ArrowRight className="ml-1 inline size-3" />
+                </a>
               </div>
             </div>
           )}
