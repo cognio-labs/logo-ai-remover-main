@@ -30,10 +30,9 @@ function HeroSection() {
             <span className="eyebrow-pip" /> THE CREATIVE FINISHING STUDIO
           </p>
           <h1>
-            Remove Image <br />
-            Backgrounds and <br />
+            Remove Backgrounds &amp;{" "}
             <em className="not-italic font-black">
-              Clean Supported Watermarks
+              Clean Watermarks
             </em>
           </h1>
           <p className="hero-description">
@@ -41,10 +40,10 @@ function HeroSection() {
           </p>
           <div className="hero-actions">
             <Link className="button button-lime cursor-pointer font-bold" href="/#tools">
-              Choose an Editing Tool <ArrowRight size={17} />
+              Choose a Tool <ArrowRight size={15} />
             </Link>
             <Link className="button button-outline-light cursor-pointer font-medium" href="/tools">
-              <span className="text-[#0b0f0d] text-xs font-black">▶</span> Explore All Tools
+              <span className="text-[#0b0f0d] text-xs font-black">▶</span> All Tools
             </Link>
           </div>
           <div className="hero-assurances" aria-label="Editing workflow">

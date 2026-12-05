@@ -112,7 +112,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { name: "twitter:image", content: "https://www.bellix.us/og-image.jpg" },
       // Google Search Console
-      { name: "google-site-verification", content: "bikuobkAr5CwX5mR65nkqvX7yUyQLeI6j2MBY58NHJ8" },
+      { name: "google-site-verification", content: "KSXj3dzW7av4X81_tDYQxtjOXmEmJM0XVLYXpqdAGAE" },
     ],
     links: [
       { rel: "preconnect", href: "https://fonts.googleapis.com" },

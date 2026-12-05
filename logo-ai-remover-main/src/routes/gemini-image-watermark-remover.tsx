@@ -439,7 +439,11 @@ function GallerySampleCard({ sample, index }: { sample: GallerySample; index: nu
 
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     isDragging.current = true;
-    (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+    try {
+      (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+    } catch {
+      // Ignore pointer capture failures on unsupported touch drivers
+    }
     updatePos(e.clientX);
   };
 
@@ -458,10 +462,10 @@ function GallerySampleCard({ sample, index }: { sample: GallerySample; index: nu
 
   return (
     <div
-      className="group rounded-xl border-[2.5px] border-[#0b0f0d] bg-white p-4 shadow-[5px_5px_0px_#0b0f0d] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[7px_7px_0px_#0b0f0d] transition-all flex flex-col justify-between"
+      className="group rounded-xl border-[2.5px] border-[#0b0f0d] bg-white p-3 sm:p-4 shadow-[5px_5px_0px_#0b0f0d] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[7px_7px_0px_#0b0f0d] transition-all flex flex-col justify-between"
     >
       <div>
-        <div className="flex items-center justify-between text-xs font-mono font-black text-[#0b0f0d] pb-2 border-b-2 border-[#0b0f0d] mb-3">
+        <div className="flex items-center justify-between text-[11px] sm:text-xs font-mono font-black text-[#0b0f0d] pb-2 border-b-2 border-[#0b0f0d] mb-2.5 sm:mb-3">
           <span>FRAME 0{index + 1}</span>
           <span className="px-1.5 py-0.5 rounded bg-[#f7f5ee] border border-[#0b0f0d] font-bold">
             {sample.width}×{sample.height} px
@@ -475,7 +479,7 @@ function GallerySampleCard({ sample, index }: { sample: GallerySample; index: nu
           onPointerMove={handlePointerMove}
           onPointerUp={handlePointerUp}
           onPointerCancel={handlePointerUp}
-          className="relative aspect-[3/4] min-h-[380px] sm:min-h-[420px] rounded-lg border-2 border-[#0b0f0d] overflow-hidden bg-black select-none cursor-ew-resize touch-none"
+          className="relative aspect-[4/3] sm:aspect-[3/4] min-h-[210px] sm:min-h-[380px] rounded-lg border-2 border-[#0b0f0d] overflow-hidden bg-black select-none cursor-ew-resize touch-none"
         >
           {/* Clean sample (After) */}
           <img
@@ -610,8 +614,10 @@ export default function GeminiImageWatermarkRemoverPage() {
   const [validationError, setValidationError] = useState<string | null>(null);
 
   const fileInputRef = useRef<HTMLInputElement>(null);
-  const sliderRef = useRef<HTMLDivElement>(null);
+  const inlineSliderRef = useRef<HTMLDivElement>(null);
+  const fullscreenSliderRef = useRef<HTMLDivElement>(null);
   const isDraggingSlider = useRef<boolean>(false);
+  const activePointerId = useRef<number | null>(null);
 
   const currentItem = items[currentIndex] || null;
 
@@ -948,12 +954,65 @@ export default function GeminiImageWatermarkRemoverPage() {
     return () => window.removeEventListener("paste", onPaste);
   }, [handleIncomingFiles]);
 
-  // Slider pointer dragging
-  const updateSliderPos = (clientX: number) => {
-    if (!sliderRef.current) return;
-    const rect = sliderRef.current.getBoundingClientRect();
+  // Slider pointer & touch dragging
+  const updateSliderPos = (clientX: number, targetEl?: HTMLElement | null) => {
+    const el =
+      targetEl ??
+      (fullscreen ? fullscreenSliderRef.current : inlineSliderRef.current);
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    if (rect.width <= 0) return;
     const pct = Math.max(2, Math.min(98, ((clientX - rect.left) / rect.width) * 100));
     setSliderPos(pct);
+  };
+
+  const stopSliderDrag = (el?: HTMLElement | null, pointerId?: number) => {
+    isDraggingSlider.current = false;
+    activePointerId.current = null;
+    if (el && pointerId !== undefined) {
+      try {
+        if (el.hasPointerCapture(pointerId)) {
+          el.releasePointerCapture(pointerId);
+        }
+      } catch {
+        // Ignore release errors when pointer capture was already cleared
+      }
+    }
+  };
+
+  const handleSliderPointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (event.button !== 0 && event.pointerType === "mouse") return;
+    if ((event.target as HTMLElement | null)?.closest(".gemini-loupe-hud")) return;
+    isDraggingSlider.current = true;
+    activePointerId.current = event.pointerId;
+    try {
+      event.currentTarget.setPointerCapture(event.pointerId);
+    } catch {
+      // Fallback gracefully if synthetic pointer capture is unsupported
+    }
+    updateSliderPos(event.clientX, event.currentTarget);
+  };
+
+  const handleSliderPointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (!isDraggingSlider.current) return;
+    if (activePointerId.current !== null && event.pointerId !== activePointerId.current) return;
+    updateSliderPos(event.clientX, event.currentTarget);
+  };
+
+  const handleSliderKeyDown = (event: React.KeyboardEvent<HTMLButtonElement>) => {
+    if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      setSliderPos((prev) => Math.max(2, prev - 3));
+    } else if (event.key === "ArrowRight") {
+      event.preventDefault();
+      setSliderPos((prev) => Math.min(98, prev + 3));
+    } else if (event.key === "Home") {
+      event.preventDefault();
+      setSliderPos(2);
+    } else if (event.key === "End") {
+      event.preventDefault();
+      setSliderPos(98);
+    }
   };
 
   // Download single image (preserving untouched original file bytes if detection did not apply)
@@ -1026,50 +1085,52 @@ export default function GeminiImageWatermarkRemoverPage() {
     <div className="gemini-page min-h-screen bg-[#f7f5ee] text-[#0b0f0d] font-sans pb-24">
       <div className="gemini-scroll-progress" style={{ width: `${scrollProgress}%` }} aria-hidden="true" />
       {/* ── 1. HERO SECTION & SINGLE WORKSPACE CONTAINER ── */}
-      <section className="relative pt-12 pb-16 sm:pt-20 sm:pb-24 px-4 sm:px-6 lg:px-8 bg-white text-[#0b0f0d] border-b-[3px] border-[#0b0f0d] overflow-hidden">
+      <section className="relative pt-6 pb-10 sm:pt-20 sm:pb-24 px-3.5 sm:px-6 lg:px-8 bg-white text-[#0b0f0d] border-b-[3px] border-[#0b0f0d] overflow-hidden">
         <div className="relative mx-auto max-w-7xl z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-10 lg:gap-14 items-center">
             {/* Left Copy (Constant across all states — never changes or sprouts extra cards) */}
-            <div className="lg:col-span-5 space-y-6">
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-md bg-[#ffe500] border-2 border-[#0b0f0d] shadow-[3px_3px_0px_#0b0f0d]">
-                <Sparkles className="size-4 text-[#0b0f0d] stroke-[2.5]" />
-                <span className="text-xs sm:text-sm font-black text-[#0b0f0d] tracking-wider uppercase font-mono">
+            <div className="lg:col-span-5 space-y-3.5 sm:space-y-6">
+              <div className="inline-flex items-center gap-2 px-3 py-1 sm:px-4 sm:py-1.5 rounded-md bg-[#ffe500] border-2 border-[#0b0f0d] shadow-[3px_3px_0px_#0b0f0d]">
+                <Sparkles className="size-3.5 sm:size-4 text-[#0b0f0d] stroke-[2.5]" />
+                <span className="text-[10px] sm:text-sm font-black text-[#0b0f0d] tracking-wider uppercase font-mono">
                   ClearCorner • Gemini image cleaner
                 </span>
               </div>
 
-              <h1 className="text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight text-[#0b0f0d] leading-[1.04]">
-                Remove the Gemini Image Watermark
+              <h1 className="text-[26px] sm:text-6xl lg:text-7xl font-black tracking-tight text-[#0b0f0d] leading-[1.08] text-balance">
+                Remove Gemini{" "}
+                <span className="inline sm:block">Image Watermarks</span>
               </h1>
 
-              <p className="text-lg sm:text-xl text-[#26302b] font-semibold leading-relaxed max-w-xl">
+              <p className="text-sm sm:text-xl text-[#26302b] font-semibold leading-relaxed max-w-xl">
                 Drop in a picture, aim the box at the corner mark, and get a clean copy at the exact same resolution.
-                Preview your image, then process it to remove the corner mark.
               </p>
 
               {/* 3 Value Points */}
-              <div className="flex flex-wrap items-center gap-3 pt-2">
-                <span className="inline-flex items-center gap-2 px-3.5 py-2 rounded-md bg-[#d0f471] border-2 border-[#0b0f0d] text-xs sm:text-sm font-black text-[#0b0f0d] shadow-[3px_3px_0px_#0b0f0d]">
-                  <CheckCircle2 className="size-4 text-[#0b0f0d] shrink-0 stroke-[2.5]" />
+              <div className="flex flex-wrap items-center gap-2 pt-0.5 sm:pt-2">
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3.5 sm:py-2 rounded-md bg-[#d0f471] border-2 border-[#0b0f0d] text-[11px] sm:text-sm font-black text-[#0b0f0d] shadow-[2px_2px_0px_#0b0f0d]">
+                  <CheckCircle2 className="size-3.5 sm:size-4 text-[#0b0f0d] shrink-0 stroke-[2.5]" />
                   <span>No sign-up required</span>
                 </span>
-                <span className="inline-flex items-center gap-2 px-3.5 py-2 rounded-md bg-white border-2 border-[#0b0f0d] text-xs sm:text-sm font-black text-[#0b0f0d] shadow-[3px_3px_0px_#0b0f0d]">
-                  <Layers className="size-4 text-[#0b0f0d] shrink-0 stroke-[2.5]" />
-                  <span>Batch process images</span>
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3.5 sm:py-2 rounded-md bg-white border-2 border-[#0b0f0d] text-[11px] sm:text-sm font-black text-[#0b0f0d] shadow-[2px_2px_0px_#0b0f0d]">
+                  <Layers className="size-3.5 sm:size-4 text-[#0b0f0d] shrink-0 stroke-[2.5]" />
+                  <span>Batch process</span>
                 </span>
-                <span className="inline-flex items-center gap-2 px-3.5 py-2 rounded-md bg-[#a8e6cf] border-2 border-[#0b0f0d] text-xs sm:text-sm font-black text-[#0b0f0d] shadow-[3px_3px_0px_#0b0f0d]">
-                  <ShieldCheck className="size-4 text-[#0b0f0d] shrink-0 stroke-[2.5]" />
-                  <span>Original dimensions</span>
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3.5 sm:py-2 rounded-md bg-[#a8e6cf] border-2 border-[#0b0f0d] text-[11px] sm:text-sm font-black text-[#0b0f0d] shadow-[2px_2px_0px_#0b0f0d]">
+                  <ShieldCheck className="size-3.5 sm:size-4 text-[#0b0f0d] shrink-0 stroke-[2.5]" />
+                  <span>Original resolution</span>
                 </span>
               </div>
-              <a
-                href="#how-it-works"
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-white hover:bg-[#ffe500] border-2 border-[#0b0f0d] text-sm font-black text-[#0b0f0d] shadow-[3px_3px_0px_#0b0f0d] transition-all"
-              >
-                <span>See how it works</span>
-                <ArrowRight className="size-4 stroke-[2.5]" />
-              </a>
-              <SynthIDLink />
+              <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5">
+                <a
+                  href="#how-it-works"
+                  className="inline-flex items-center justify-center gap-1.5 px-3 py-2 sm:px-4 sm:py-2 rounded-md bg-white hover:bg-[#ffe500] border-2 border-[#0b0f0d] text-xs sm:text-sm font-black text-[#0b0f0d] shadow-[3px_3px_0px_#0b0f0d] transition-all whitespace-nowrap"
+                >
+                  <span>How it works</span>
+                  <ArrowRight className="size-3.5 sm:size-4 stroke-[2.5]" />
+                </a>
+                <SynthIDLink />
+              </div>
             </div>
 
             {/* Right: The SINGLE Upload, Preview, Process & Result Workspace */}
@@ -1113,33 +1174,33 @@ export default function GeminiImageWatermarkRemoverPage() {
                     }
                   }}
                   onClick={() => fileInputRef.current?.click()}
-                  className={`relative min-h-[440px] sm:min-h-[520px] lg:min-h-[580px] rounded-xl border-[3px] border-[#0b0f0d] p-6 sm:p-8 flex flex-col items-center justify-center text-center transition-all duration-150 group cursor-pointer ${isDraggingOver
+                  className={`relative min-h-[280px] sm:min-h-[520px] lg:min-h-[580px] rounded-xl border-[3px] border-[#0b0f0d] p-4 sm:p-8 flex flex-col items-center justify-center text-center transition-all duration-150 group cursor-pointer ${isDraggingOver
                       ? "bg-[#d0f471] shadow-[9px_9px_0px_#0b0f0d] -translate-x-0.5 -translate-y-0.5"
-                      : "bg-white hover:bg-[#fffef5] shadow-[7px_7px_0px_#0b0f0d]"
+                      : "bg-white hover:bg-[#fffef5] shadow-[6px_6px_0px_#0b0f0d] sm:shadow-[7px_7px_0px_#0b0f0d]"
                     }`}
                 >
                   {/* Viewfinder brackets */}
-                  <div className="absolute inset-4 pointer-events-none">
-                    <div className="absolute top-0 left-0 size-6 border-t-[3px] border-l-[3px] border-[#0b0f0d]" />
-                    <div className="absolute top-0 right-0 size-6 border-t-[3px] border-r-[3px] border-[#0b0f0d]" />
-                    <div className="absolute bottom-0 left-0 size-6 border-b-[3px] border-l-[3px] border-[#0b0f0d]" />
-                    <div className="absolute bottom-0 right-0 size-6 border-b-[3px] border-r-[3px] border-[#0b0f0d]" />
+                  <div className="absolute inset-3 sm:inset-4 pointer-events-none">
+                    <div className="absolute top-0 left-0 size-4 sm:size-6 border-t-[3px] border-l-[3px] border-[#0b0f0d]" />
+                    <div className="absolute top-0 right-0 size-4 sm:size-6 border-t-[3px] border-r-[3px] border-[#0b0f0d]" />
+                    <div className="absolute bottom-0 left-0 size-4 sm:size-6 border-b-[3px] border-l-[3px] border-[#0b0f0d]" />
+                    <div className="absolute bottom-0 right-0 size-4 sm:size-6 border-b-[3px] border-r-[3px] border-[#0b0f0d]" />
                   </div>
 
-                  <span className="size-20 rounded-xl bg-[#d0f471] border-[2.5px] border-[#0b0f0d] text-[#0b0f0d] flex items-center justify-center shadow-[4px_4px_0px_#0b0f0d] mb-5 group-hover:scale-105 transition-transform">
-                    <Upload className="size-9 text-[#0b0f0d] stroke-[2.4]" />
+                  <span className="size-14 sm:size-20 rounded-xl bg-[#d0f471] border-[2.5px] border-[#0b0f0d] text-[#0b0f0d] flex items-center justify-center shadow-[4px_4px_0px_#0b0f0d] mb-3 sm:mb-5 group-hover:scale-105 transition-transform">
+                    <Upload className="size-6 sm:size-9 text-[#0b0f0d] stroke-[2.4]" />
                   </span>
 
-                  <h2 className="text-2xl sm:text-3xl font-black text-[#0b0f0d] tracking-tight">
+                  <h2 className="text-xl sm:text-3xl font-black text-[#0b0f0d] tracking-tight">
                     Drop Gemini images here
                   </h2>
 
-                  <p className="text-base text-[#26302b] font-semibold mt-2 max-w-sm leading-relaxed">
-                    <kbd className="px-2 py-0.5 rounded bg-[#ffe500] border-2 border-[#0b0f0d] font-mono text-xs font-black text-[#0b0f0d]">
+                  <p className="text-xs sm:text-base text-[#26302b] font-semibold mt-1 sm:mt-2 max-w-sm leading-relaxed">
+                    <kbd className="px-1.5 py-0.5 rounded bg-[#ffe500] border-2 border-[#0b0f0d] font-mono text-[11px] sm:text-xs font-black text-[#0b0f0d]">
                       Ctrl+V
                     </kbd>{" "}
                     /{" "}
-                    <kbd className="px-2 py-0.5 rounded bg-[#ffe500] border-2 border-[#0b0f0d] font-mono text-xs font-black text-[#0b0f0d]">
+                    <kbd className="px-1.5 py-0.5 rounded bg-[#ffe500] border-2 border-[#0b0f0d] font-mono text-[11px] sm:text-xs font-black text-[#0b0f0d]">
                       Cmd+V
                     </kbd>
                   </p>
@@ -1150,14 +1211,14 @@ export default function GeminiImageWatermarkRemoverPage() {
                       e.stopPropagation();
                       fileInputRef.current?.click();
                     }}
-                    className="mt-5 px-7 py-3 rounded-lg bg-[#d0f471] hover:bg-[#ffe500] text-[#0b0f0d] font-black text-sm sm:text-base border-2 border-[#0b0f0d] shadow-[4px_4px_0px_#0b0f0d] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0px_#0b0f0d] transition-all cursor-pointer inline-flex items-center gap-2"
+                    className="mt-3.5 sm:mt-5 px-5 py-2.5 sm:px-7 sm:py-3 rounded-lg bg-[#d0f471] hover:bg-[#ffe500] text-[#0b0f0d] font-black text-xs sm:text-base border-2 border-[#0b0f0d] shadow-[4px_4px_0px_#0b0f0d] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0px_#0b0f0d] transition-all cursor-pointer inline-flex items-center gap-2"
                   >
                     <Upload className="size-4 text-[#0b0f0d] stroke-[2.5]" />
                     <span>Choose image</span>
                   </button>
 
-                  <span className="mt-5 px-3 py-1 rounded bg-[#f7f5ee] border-2 border-[#0b0f0d] text-xs font-mono font-bold text-[#0b0f0d]">
-                    All image sizes & dimensions supported
+                  <span className="mt-3.5 sm:mt-5 px-2.5 py-1 rounded bg-[#f7f5ee] border-2 border-[#0b0f0d] text-[10px] sm:text-xs font-mono font-bold text-[#0b0f0d]">
+                    All image sizes &amp; dimensions supported
                   </span>
 
                   {validationError && (
@@ -1261,7 +1322,7 @@ export default function GeminiImageWatermarkRemoverPage() {
                   {/* STATE 2: UPLOADED (Before Scan) */}
                   {!isProcessing && !currentItem.afterURL && (
                     <div className="pt-3.5 space-y-3.5">
-                      <div className="relative mx-auto w-full min-h-[460px] sm:min-h-[540px] lg:min-h-[600px] max-h-[75vh] overflow-hidden rounded-2xl bg-white border border-[#0b0f0d]/15 flex items-center justify-center shadow-inner">
+                      <div className="relative mx-auto w-full min-h-[290px] sm:min-h-[540px] lg:min-h-[600px] max-h-[75vh] overflow-hidden rounded-2xl bg-white border border-[#0b0f0d]/15 flex items-center justify-center shadow-inner">
                         <img
                           src={currentItem.beforeURL}
                           alt="Uploaded preview"
@@ -1319,7 +1380,7 @@ export default function GeminiImageWatermarkRemoverPage() {
                   {/* STATE 3: PROCESSING */}
                   {isProcessing && (
                     <div className="pt-3.5">
-                      <div className="gemini-scan-stage relative mx-auto w-full min-h-[460px] sm:min-h-[540px] lg:min-h-[600px] max-h-[75vh] flex items-center justify-center overflow-hidden rounded-2xl border border-[#0b0f0d]/15 bg-white">
+                      <div className="gemini-scan-stage relative mx-auto w-full min-h-[290px] sm:min-h-[540px] lg:min-h-[600px] max-h-[75vh] flex items-center justify-center overflow-hidden rounded-2xl border border-[#0b0f0d]/15 bg-white">
                         <img
                           src={currentItem.beforeURL}
                           alt="Original image being processed"
@@ -1344,23 +1405,20 @@ export default function GeminiImageWatermarkRemoverPage() {
                   {!isProcessing && currentItem.afterURL && (
                     <div className="pt-3.5 space-y-3.5">
                       <div
-                        ref={sliderRef}
-                        className="gemini-compare relative mx-auto w-full min-h-[460px] sm:min-h-[540px] lg:min-h-[600px] max-h-[75vh] overflow-hidden rounded-2xl bg-white select-none shadow-inner border border-[#0b0f0d]/15 flex items-center justify-center"
-                        onPointerMove={(event) => {
-                          if (isDraggingSlider.current) updateSliderPos(event.clientX);
-                        }}
-                        onPointerUp={() => {
-                          isDraggingSlider.current = false;
-                        }}
-                        onPointerLeave={() => {
-                          isDraggingSlider.current = false;
-                        }}
+                        ref={inlineSliderRef}
+                        className="gemini-compare relative mx-auto w-full min-h-[320px] sm:min-h-[540px] lg:min-h-[600px] max-h-[75vh] overflow-hidden rounded-2xl bg-white select-none shadow-inner border border-[#0b0f0d]/15 flex items-center justify-center touch-none cursor-ew-resize"
+                        onPointerDown={handleSliderPointerDown}
+                        onPointerMove={handleSliderPointerMove}
+                        onPointerUp={(event) => stopSliderDrag(event.currentTarget, event.pointerId)}
+                        onPointerCancel={(event) => stopSliderDrag(event.currentTarget, event.pointerId)}
+                        onLostPointerCapture={() => stopSliderDrag()}
                       >
                         {/* After Image */}
                         <img
                           src={currentItem.afterURL}
                           alt="After: watermark removed"
-                          className="absolute inset-0 size-full object-contain transition-transform duration-200"
+                          draggable={false}
+                          className="pointer-events-none absolute inset-0 size-full object-contain transition-transform duration-200"
                           style={{ transform: `scale(${zoom})` }}
                         />
 
@@ -1372,42 +1430,42 @@ export default function GeminiImageWatermarkRemoverPage() {
                           <img
                             src={currentItem.beforeURL}
                             alt="Before: original with watermark"
-                            className="absolute inset-0 size-full object-contain"
+                            draggable={false}
+                            className="pointer-events-none absolute inset-0 size-full object-contain"
                             style={{ transform: `scale(${zoom})` }}
                           />
                         </div>
 
-                        {/* Draggable Divider Line & Handle */}
+                        {/* Draggable Divider Line & Full-Height Touch Rail */}
                         <div
-                          className="absolute inset-y-0 z-10 w-0.5 bg-[#d0f471] shadow-[0_0_16px_#d0f471]"
+                          className="absolute inset-y-0 z-10 w-12 -translate-x-1/2 cursor-ew-resize touch-none flex justify-center"
                           style={{ left: `${sliderPos}%` }}
                         >
+                          <div className="h-full w-0.5 bg-[#d0f471] shadow-[0_0_16px_#d0f471]" />
                           <button
                             type="button"
+                            role="slider"
                             aria-label="Drag before and after comparison"
-                            className="absolute left-1/2 top-1/2 flex size-10 -translate-x-1/2 -translate-y-1/2 cursor-ew-resize items-center justify-center rounded-full border-2 border-black bg-white text-black shadow-[0_8px_25px_rgba(0,0,0,0.6)] transition-transform duration-150 hover:scale-110 active:scale-95"
-                            onPointerDown={(event) => {
-                              isDraggingSlider.current = true;
-                              event.currentTarget.setPointerCapture(event.pointerId);
-                            }}
-                            onPointerMove={(event) => {
-                              if (isDraggingSlider.current) updateSliderPos(event.clientX);
-                            }}
+                            aria-valuemin={2}
+                            aria-valuemax={98}
+                            aria-valuenow={Math.round(sliderPos)}
+                            onKeyDown={handleSliderKeyDown}
+                            className="absolute left-1/2 top-1/2 flex size-10 -translate-x-1/2 -translate-y-1/2 cursor-ew-resize items-center justify-center rounded-full border-2 border-black bg-white text-black shadow-[0_8px_25px_rgba(0,0,0,0.6)] transition-transform duration-150 hover:scale-110 active:scale-95 touch-none"
                           >
-                            <ChevronLeft className="size-4 text-black" />
-                            <ChevronRight className="-ml-1.5 size-4 text-black" />
+                            <ChevronLeft className="size-4 text-black pointer-events-none" />
+                            <ChevronRight className="-ml-1.5 size-4 text-black pointer-events-none" />
                           </button>
                         </div>
 
                         {/* Corner Badges */}
                         <span
-                          className="gemini-before-badge absolute left-3.5 top-3.5 rounded-full bg-black/90 backdrop-blur-md border border-white/40 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-white shadow-md select-none pointer-events-none"
+                          className="gemini-before-badge absolute left-2.5 top-2.5 sm:left-3.5 sm:top-3.5 z-20 rounded-full bg-black/90 backdrop-blur-md border border-white/40 px-2.5 py-1 sm:px-3 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-white shadow-md select-none pointer-events-none"
                           style={{ color: "#FFFFFF", backgroundColor: "rgba(0, 0, 0, 0.9)" }}
                         >
                           Before · Original
                         </span>
                         <span
-                          className="gemini-after-badge absolute right-3.5 top-3.5 rounded-full bg-[#d0f471] px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-black shadow-md select-none pointer-events-none"
+                          className="gemini-after-badge absolute right-2.5 top-2.5 sm:right-3.5 sm:top-3.5 z-20 rounded-full bg-[#d0f471] px-2.5 py-1 sm:px-3 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-black shadow-md select-none pointer-events-none"
                           style={{ color: "#000000", backgroundColor: currentItem.cleaned ? "#d0f471" : "#fde68a" }}
                         >
                           {currentItem.cleaned ? "After · Result" : "After · Original Preserved"}
@@ -1415,7 +1473,10 @@ export default function GeminiImageWatermarkRemoverPage() {
 
                         {/* Interactive 4x / 8x Zoom Loupe HUD */}
                         {loupeZoom !== "off" && currentItem.loupe && (
-                          <div className="gemini-loupe-hud absolute bottom-4 right-4 z-30 w-64 sm:w-72 rounded-2xl border-2 border-[#d0f471] bg-black/95 p-3 shadow-2xl backdrop-blur-md animate-in fade-in zoom-in-95 duration-150 select-none">
+                          <div
+                            onPointerDown={(event) => event.stopPropagation()}
+                            className="gemini-loupe-hud absolute bottom-3 right-3 sm:bottom-4 sm:right-4 z-30 w-48 sm:w-72 rounded-2xl border-2 border-[#d0f471] bg-black/95 p-2.5 sm:p-3 shadow-2xl backdrop-blur-md animate-in fade-in zoom-in-95 duration-150 select-none"
+                          >
                             <div className="flex items-center justify-between pb-2 mb-2 border-b border-zinc-800">
                               <div className="flex items-center gap-1.5">
                                 <Sparkles className="size-3.5 text-[#d0f471]" />
@@ -1682,19 +1743,19 @@ export default function GeminiImageWatermarkRemoverPage() {
           </button>
           <div className="w-full max-w-6xl">
             <div
-              className="gemini-compare relative aspect-video max-h-[85vh] overflow-hidden rounded-2xl bg-black select-none shadow-2xl"
-              ref={sliderRef}
-              onPointerMove={(event) => {
-                if (isDraggingSlider.current) updateSliderPos(event.clientX);
-              }}
-              onPointerUp={() => {
-                isDraggingSlider.current = false;
-              }}
+              className="gemini-compare relative aspect-[4/5] sm:aspect-video max-h-[85vh] overflow-hidden rounded-2xl bg-black select-none shadow-2xl touch-none cursor-ew-resize"
+              ref={fullscreenSliderRef}
+              onPointerDown={handleSliderPointerDown}
+              onPointerMove={handleSliderPointerMove}
+              onPointerUp={(event) => stopSliderDrag(event.currentTarget, event.pointerId)}
+              onPointerCancel={(event) => stopSliderDrag(event.currentTarget, event.pointerId)}
+              onLostPointerCapture={() => stopSliderDrag()}
             >
               <img
                 src={currentItem.afterURL}
                 alt="After comparison fullscreen"
-                className="absolute inset-0 size-full object-contain"
+                draggable={false}
+                className="pointer-events-none absolute inset-0 size-full object-contain"
               />
               <div
                 className="pointer-events-none absolute inset-0"
@@ -1703,26 +1764,37 @@ export default function GeminiImageWatermarkRemoverPage() {
                 <img
                   src={currentItem.beforeURL}
                   alt="Before comparison fullscreen"
-                  className="absolute inset-0 size-full object-contain"
+                  draggable={false}
+                  className="pointer-events-none absolute inset-0 size-full object-contain"
                 />
               </div>
               <div
-                className="absolute inset-y-0 w-0.5 bg-[#d0f471] shadow-[0_0_16px_#d0f471]"
+                className="absolute inset-y-0 z-10 w-12 -translate-x-1/2 cursor-ew-resize touch-none flex justify-center"
                 style={{ left: `${sliderPos}%` }}
               >
-                <div className="absolute left-1/2 top-1/2 flex size-10 -translate-x-1/2 -translate-y-1/2 cursor-ew-resize items-center justify-center rounded-full border-2 border-[#10241e] bg-white text-[#10241e] shadow-lg">
-                  <ChevronLeft className="size-4 text-[#10241e]" />
-                  <ChevronRight className="-ml-1.5 size-4 text-[#10241e]" />
-                </div>
+                <div className="h-full w-0.5 bg-[#d0f471] shadow-[0_0_16px_#d0f471]" />
+                <button
+                  type="button"
+                  role="slider"
+                  aria-label="Drag fullscreen before and after comparison"
+                  aria-valuemin={2}
+                  aria-valuemax={98}
+                  aria-valuenow={Math.round(sliderPos)}
+                  onKeyDown={handleSliderKeyDown}
+                  className="absolute left-1/2 top-1/2 flex size-10 -translate-x-1/2 -translate-y-1/2 cursor-ew-resize items-center justify-center rounded-full border-2 border-[#10241e] bg-white text-[#10241e] shadow-lg touch-none"
+                >
+                  <ChevronLeft className="size-4 text-[#10241e] pointer-events-none" />
+                  <ChevronRight className="-ml-1.5 size-4 text-[#10241e] pointer-events-none" />
+                </button>
               </div>
               <span
-                className="gemini-before-badge absolute left-4 top-4 rounded-full bg-black/75 backdrop-blur-md border border-white/20 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-white shadow-md select-none"
+                className="gemini-before-badge absolute left-3 top-3 sm:left-4 sm:top-4 z-20 rounded-full bg-black/75 backdrop-blur-md border border-white/20 px-2.5 py-1 sm:px-3.5 text-[10px] sm:text-xs font-bold uppercase tracking-wider text-white shadow-md select-none pointer-events-none"
                 style={{ color: "#FFFFFF", backgroundColor: "rgba(0, 0, 0, 0.75)" }}
               >
                 Before · Original
               </span>
               <span
-                className="gemini-after-badge absolute right-4 top-4 rounded-full bg-[#d0f471] px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#10241e] shadow-md select-none"
+                className="gemini-after-badge absolute right-3 top-3 sm:right-4 sm:top-4 z-20 rounded-full bg-[#d0f471] px-2.5 py-1 sm:px-3.5 text-[10px] sm:text-xs font-bold uppercase tracking-wider text-[#10241e] shadow-md select-none pointer-events-none"
                 style={{ color: "#10241e", backgroundColor: "#d0f471" }}
               >
                 After · Result
@@ -1733,82 +1805,82 @@ export default function GeminiImageWatermarkRemoverPage() {
       )}
 
       {/* ── 3. CONTACT SHEET GALLERY (8 Frames with Drag Sliders) ── */}
-      <section className="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-[#f7f5ee] border-b-[3px] border-[#0b0f0d]">
-        <div className="max-w-7xl mx-auto space-y-12">
-          <div className="text-center max-w-3xl mx-auto space-y-3">
-            <span className="inline-block px-3 py-1 rounded-md bg-[#ffe500] border-2 border-[#0b0f0d] shadow-[2px_2px_0px_#0b0f0d] text-xs font-black uppercase tracking-wider text-[#0b0f0d] font-mono">
+      <section className="py-10 sm:py-24 px-3.5 sm:px-6 lg:px-8 bg-[#f7f5ee] border-b-[3px] border-[#0b0f0d]">
+        <div className="max-w-7xl mx-auto space-y-6 sm:space-y-12">
+          <div className="text-center max-w-3xl mx-auto space-y-2.5 sm:space-y-3">
+            <span className="inline-block px-3 py-1 rounded-md bg-[#ffe500] border-2 border-[#0b0f0d] shadow-[2px_2px_0px_#0b0f0d] text-[11px] sm:text-xs font-black uppercase tracking-wider text-[#0b0f0d] font-mono">
               Contact Sheet
             </span>
-            <h2 className="text-3xl sm:text-5xl lg:text-6xl font-black text-[#0b0f0d] tracking-tight">
+            <h2 className="text-2xl sm:text-5xl lg:text-6xl font-black text-[#0b0f0d] tracking-tight leading-[1.12] text-balance">
               Before and after, frame by frame.
             </h2>
-            <p className="text-base sm:text-lg text-[#26302b] font-medium max-w-2xl mx-auto">
+            <p className="text-sm sm:text-lg text-[#26302b] font-medium max-w-2xl mx-auto">
               Real interactive test frames. Inspect the before/after comparison on any card below.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
             {gallerySamples.map((sample, i) => (
               <GallerySampleCard key={sample.id} sample={sample} index={i} />
             ))}
           </div>
 
-          <p className="text-center text-xs font-mono font-bold text-[#26302b] max-w-2xl mx-auto">
+          <p className="text-center text-[11px] sm:text-xs font-mono font-bold text-[#26302b] max-w-2xl mx-auto">
             These frames demonstrate edge-blend inpainting on diverse scenes (gradients, mountains, skies, dunes). Clean results are achieved without smudging or plastic blur.
           </p>
         </div>
       </section>
 
       {/* ── 4. HOW IT WORKS IN 3 STEPS ── */}
-      <section className="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-white border-b-[3px] border-[#0b0f0d]">
-        <div className="max-w-6xl mx-auto space-y-12">
-          <div className="text-center max-w-2xl mx-auto space-y-3">
-            <span className="inline-block px-3 py-1 rounded-md bg-[#a8e6cf] border-2 border-[#0b0f0d] shadow-[2px_2px_0px_#0b0f0d] text-xs font-black uppercase tracking-wider text-[#0b0f0d] font-mono">
+      <section className="py-10 sm:py-24 px-3.5 sm:px-6 lg:px-8 bg-white border-b-[3px] border-[#0b0f0d]">
+        <div className="max-w-6xl mx-auto space-y-6 sm:space-y-12">
+          <div className="text-center max-w-2xl mx-auto space-y-2.5 sm:space-y-3">
+            <span className="inline-block px-3 py-1 rounded-md bg-[#a8e6cf] border-2 border-[#0b0f0d] shadow-[2px_2px_0px_#0b0f0d] text-[11px] sm:text-xs font-black uppercase tracking-wider text-[#0b0f0d] font-mono">
               How It Works
             </span>
-            <h2 className="text-3xl sm:text-5xl font-black text-[#0b0f0d] tracking-tight">
+            <h2 className="text-2xl sm:text-5xl font-black text-[#0b0f0d] tracking-tight leading-[1.12] text-balance">
               Three moves, no account.
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="rounded-xl bg-[#d0f471] p-8 border-[2.5px] border-[#0b0f0d] shadow-[5px_5px_0px_#0b0f0d] text-center flex flex-col justify-between">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
+            <div className="rounded-xl bg-[#d0f471] p-5 sm:p-8 border-[2.5px] border-[#0b0f0d] shadow-[5px_5px_0px_#0b0f0d] text-center flex flex-col justify-between">
               <div>
-                <span className="size-14 mx-auto rounded-lg bg-white border-2 border-[#0b0f0d] shadow-[3px_3px_0px_#0b0f0d] text-[#0b0f0d] font-black text-2xl flex items-center justify-center mb-5 font-mono">
+                <span className="size-11 sm:size-14 mx-auto rounded-lg bg-white border-2 border-[#0b0f0d] shadow-[3px_3px_0px_#0b0f0d] text-[#0b0f0d] font-black text-lg sm:text-2xl flex items-center justify-center mb-3 sm:mb-5 font-mono">
                   01
                 </span>
-                <h3 className="text-2xl font-black text-[#0b0f0d] mb-2">
+                <h3 className="text-lg sm:text-2xl font-black text-[#0b0f0d] mb-1.5 sm:mb-2">
                   Add your images
                 </h3>
-                <p className="text-sm sm:text-base font-semibold text-[#0b0f0d] leading-relaxed">
+                <p className="text-xs sm:text-base font-semibold text-[#0b0f0d] leading-relaxed">
                   Drop one or multiple Gemini pictures. Images from the same source carry the sparkle mark in the exact same bottom-right spot.
                 </p>
               </div>
             </div>
 
-            <div className="rounded-xl bg-[#ffe500] p-8 border-[2.5px] border-[#0b0f0d] shadow-[5px_5px_0px_#0b0f0d] text-center flex flex-col justify-between">
+            <div className="rounded-xl bg-[#ffe500] p-5 sm:p-8 border-[2.5px] border-[#0b0f0d] shadow-[5px_5px_0px_#0b0f0d] text-center flex flex-col justify-between">
               <div>
-                <span className="size-14 mx-auto rounded-lg bg-white border-2 border-[#0b0f0d] shadow-[3px_3px_0px_#0b0f0d] text-[#0b0f0d] font-black text-2xl flex items-center justify-center mb-5 font-mono">
+                <span className="size-11 sm:size-14 mx-auto rounded-lg bg-white border-2 border-[#0b0f0d] shadow-[3px_3px_0px_#0b0f0d] text-[#0b0f0d] font-black text-lg sm:text-2xl flex items-center justify-center mb-3 sm:mb-5 font-mono">
                   02
                 </span>
-                <h3 className="text-2xl font-black text-[#0b0f0d] mb-2">
+                <h3 className="text-lg sm:text-2xl font-black text-[#0b0f0d] mb-1.5 sm:mb-2">
                   Aim the box
                 </h3>
-                <p className="text-sm sm:text-base font-semibold text-[#0b0f0d] leading-relaxed">
+                <p className="text-xs sm:text-base font-semibold text-[#0b0f0d] leading-relaxed">
                   Turn on the target box outline and adjust the box size and distance sliders until the dashed line squarely covers the sparkle.
                 </p>
               </div>
             </div>
 
-            <div className="rounded-xl bg-[#a8e6cf] p-8 border-[2.5px] border-[#0b0f0d] shadow-[5px_5px_0px_#0b0f0d] text-center flex flex-col justify-between">
+            <div className="rounded-xl bg-[#a8e6cf] p-5 sm:p-8 border-[2.5px] border-[#0b0f0d] shadow-[5px_5px_0px_#0b0f0d] text-center flex flex-col justify-between">
               <div>
-                <span className="size-14 mx-auto rounded-lg bg-white border-2 border-[#0b0f0d] shadow-[3px_3px_0px_#0b0f0d] text-[#0b0f0d] font-black text-2xl flex items-center justify-center mb-5 font-mono">
+                <span className="size-11 sm:size-14 mx-auto rounded-lg bg-white border-2 border-[#0b0f0d] shadow-[3px_3px_0px_#0b0f0d] text-[#0b0f0d] font-black text-lg sm:text-2xl flex items-center justify-center mb-3 sm:mb-5 font-mono">
                   03
                 </span>
-                <h3 className="text-2xl font-black text-[#0b0f0d] mb-2">
+                <h3 className="text-lg sm:text-2xl font-black text-[#0b0f0d] mb-1.5 sm:mb-2">
                   Save the clean copy
                 </h3>
-                <p className="text-sm sm:text-base font-semibold text-[#0b0f0d] leading-relaxed">
+                <p className="text-xs sm:text-base font-semibold text-[#0b0f0d] leading-relaxed">
                   Compare with the slider, inspect the zoomed loupe, and save your clean PNG at the original pixel resolution.
                 </p>
               </div>
@@ -1818,44 +1890,44 @@ export default function GeminiImageWatermarkRemoverPage() {
       </section>
 
       {/* ── 5. TRUST & ETHICAL USAGE ── */}
-      <section className="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-[#f7f5ee] border-b-[3px] border-[#0b0f0d]">
-        <div className="max-w-6xl mx-auto space-y-12">
-          <div className="text-center max-w-2xl mx-auto space-y-3">
-            <span className="inline-block px-3 py-1 rounded-md bg-[#ffe500] border-2 border-[#0b0f0d] shadow-[2px_2px_0px_#0b0f0d] text-xs font-black uppercase tracking-wider text-[#0b0f0d] font-mono">
+      <section className="py-10 sm:py-24 px-3.5 sm:px-6 lg:px-8 bg-[#f7f5ee] border-b-[3px] border-[#0b0f0d]">
+        <div className="max-w-6xl mx-auto space-y-6 sm:space-y-12">
+          <div className="text-center max-w-2xl mx-auto space-y-2.5 sm:space-y-3">
+            <span className="inline-block px-3 py-1 rounded-md bg-[#ffe500] border-2 border-[#0b0f0d] shadow-[2px_2px_0px_#0b0f0d] text-[11px] sm:text-xs font-black uppercase tracking-wider text-[#0b0f0d] font-mono">
               Trust &amp; Guarantees
             </span>
-            <h2 className="text-3xl sm:text-5xl font-black text-[#0b0f0d] tracking-tight">
+            <h2 className="text-2xl sm:text-5xl font-black text-[#0b0f0d] tracking-tight leading-[1.12] text-balance">
               What stays on your side.
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5">
             {[
               { icon: Lock, title: "Nothing is uploaded", desc: "Images are opened and edited in an HTML5 canvas inside this page. No external server receives your private files.", bg: "bg-[#d0f471]" },
               { icon: FileImage, title: "Same pixels out", desc: "A successful export keeps the source dimensions. Compare the edited corner with the original.", bg: "bg-[#ffe500]" },
               { icon: CheckCircle2, title: "No account, no stamp", desc: "There is no sign-in, subscription, or watermark added to your picture. Review the result before exporting.", bg: "bg-[#a8e6cf]" },
               { icon: ShieldCheck, title: "Clear about limits", desc: "It removes the visible corner sparkle only. Invisible provenance data such as Google SynthID is not altered.", bg: "bg-[#bae6fd]" },
             ].map((card) => (
-              <div key={card.title} className="rounded-xl bg-white p-6 border-[2.5px] border-[#0b0f0d] shadow-[5px_5px_0px_#0b0f0d] space-y-3">
-                <span className={`size-12 rounded-lg ${card.bg} border-2 border-[#0b0f0d] shadow-[2px_2px_0px_#0b0f0d] text-[#0b0f0d] flex items-center justify-center`}>
-                  <card.icon className="size-6 stroke-[2.3]" />
+              <div key={card.title} className="rounded-xl bg-white p-4 sm:p-6 border-[2.5px] border-[#0b0f0d] shadow-[5px_5px_0px_#0b0f0d] space-y-2 sm:space-y-3">
+                <span className={`size-10 sm:size-12 rounded-lg ${card.bg} border-2 border-[#0b0f0d] shadow-[2px_2px_0px_#0b0f0d] text-[#0b0f0d] flex items-center justify-center`}>
+                  <card.icon className="size-5 sm:size-6 stroke-[2.3]" />
                 </span>
-                <h3 className="text-xl font-black text-[#0b0f0d]">{card.title}</h3>
-                <p className="text-sm text-[#26302b] font-medium leading-relaxed">{card.desc}</p>
+                <h3 className="text-lg sm:text-xl font-black text-[#0b0f0d]">{card.title}</h3>
+                <p className="text-xs sm:text-sm text-[#26302b] font-medium leading-relaxed">{card.desc}</p>
               </div>
             ))}
           </div>
 
           {/* Honest Usage Note */}
-          <div className="rounded-xl border-[2.5px] border-[#0b0f0d] bg-[#ffe500] p-6 sm:p-8 shadow-[5px_5px_0px_#0b0f0d] flex flex-col sm:flex-row items-start sm:items-center gap-4">
-            <span className="size-12 rounded-lg bg-white border-2 border-[#0b0f0d] shadow-[2px_2px_0px_#0b0f0d] text-[#0b0f0d] flex items-center justify-center shrink-0">
-              <ShieldCheck className="size-6 stroke-[2.4]" />
+          <div className="rounded-xl border-[2.5px] border-[#0b0f0d] bg-[#ffe500] p-4 sm:p-8 shadow-[5px_5px_0px_#0b0f0d] flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:gap-4">
+            <span className="size-10 sm:size-12 rounded-lg bg-white border-2 border-[#0b0f0d] shadow-[2px_2px_0px_#0b0f0d] text-[#0b0f0d] flex items-center justify-center shrink-0">
+              <ShieldCheck className="size-5 sm:size-6 stroke-[2.4]" />
             </span>
             <div className="space-y-1">
-              <h4 className="text-base font-black text-[#0b0f0d]">
+              <h4 className="text-sm sm:text-base font-black text-[#0b0f0d]">
                 Use it on images you created or have the legal right to edit.
               </h4>
-              <p className="text-sm text-[#0b0f0d] font-semibold leading-relaxed">
+              <p className="text-xs sm:text-sm text-[#0b0f0d] font-semibold leading-relaxed">
                 If a platform or client requires you to label generated media, continue to follow their guidelines. The media retains its provenance after visible cleanup.
               </p>
             </div>
@@ -1864,21 +1936,21 @@ export default function GeminiImageWatermarkRemoverPage() {
       </section>
 
       {/* ── 6. COMPREHENSIVE FAQ ACCORDION ── */}
-      <section className="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-white border-b-[3px] border-[#0b0f0d]">
-        <div className="max-w-4xl mx-auto space-y-10">
-          <div className="text-center space-y-3">
-            <span className="inline-block px-3 py-1 rounded-md bg-[#d0f471] border-2 border-[#0b0f0d] shadow-[2px_2px_0px_#0b0f0d] text-xs font-black uppercase tracking-wider text-[#0b0f0d] font-mono">
+      <section className="py-10 sm:py-24 px-3.5 sm:px-6 lg:px-8 bg-white border-b-[3px] border-[#0b0f0d]">
+        <div className="max-w-4xl mx-auto space-y-6 sm:space-y-10">
+          <div className="text-center space-y-2.5 sm:space-y-3">
+            <span className="inline-block px-3 py-1 rounded-md bg-[#d0f471] border-2 border-[#0b0f0d] shadow-[2px_2px_0px_#0b0f0d] text-[11px] sm:text-xs font-black uppercase tracking-wider text-[#0b0f0d] font-mono">
               FAQ
             </span>
-            <h2 className="text-3xl sm:text-5xl font-black text-[#0b0f0d] tracking-tight">
+            <h2 className="text-2xl sm:text-5xl font-black text-[#0b0f0d] tracking-tight leading-[1.12] text-balance">
               Questions people ask first.
             </h2>
-            <p className="text-base sm:text-lg text-[#26302b] font-medium">
+            <p className="text-sm sm:text-lg text-[#26302b] font-medium">
               Clear answers about privacy, output resolution, and inpainting quality.
             </p>
           </div>
 
-          <div className="divide-y-2 divide-[#0b0f0d] rounded-xl border-[2.5px] border-[#0b0f0d] bg-[#f7f5ee] px-6 sm:px-8 shadow-[6px_6px_0px_#0b0f0d]">
+          <div className="divide-y-2 divide-[#0b0f0d] rounded-xl border-[2.5px] border-[#0b0f0d] bg-[#f7f5ee] px-4 sm:px-8 shadow-[6px_6px_0px_#0b0f0d]">
             {[
               {
                 q: "Do my images get uploaded to a cloud server?",
@@ -1923,33 +1995,33 @@ export default function GeminiImageWatermarkRemoverPage() {
       </section>
 
       {/* ── 7. FINAL CALL TO ACTION ── */}
-      <section className="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-[#f7f5ee]">
+      <section className="py-10 sm:py-24 px-3.5 sm:px-6 lg:px-8 bg-[#f7f5ee]">
         <div className="max-w-5xl mx-auto">
-          <div className="rounded-xl bg-[#ffe500] border-[3px] border-[#0b0f0d] p-8 sm:p-14 text-[#0b0f0d] text-center shadow-[7px_7px_0px_#0b0f0d] relative overflow-hidden">
-            <div className="relative z-10 max-w-2xl mx-auto space-y-5">
-              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-md bg-white border-2 border-[#0b0f0d] text-[#0b0f0d] text-xs font-mono font-black shadow-[2px_2px_0px_#0b0f0d]">
+          <div className="rounded-xl bg-[#ffe500] border-[3px] border-[#0b0f0d] p-5 sm:p-14 text-[#0b0f0d] text-center shadow-[6px_6px_0px_#0b0f0d] sm:shadow-[7px_7px_0px_#0b0f0d] relative overflow-hidden">
+            <div className="relative z-10 max-w-2xl mx-auto space-y-3.5 sm:space-y-5">
+              <span className="inline-flex items-center gap-2 px-3 py-1 sm:px-4 sm:py-1.5 rounded-md bg-white border-2 border-[#0b0f0d] text-[#0b0f0d] text-[10px] sm:text-xs font-mono font-black shadow-[2px_2px_0px_#0b0f0d]">
                 <Sparkles className="size-3.5" />
                 <span>CLEAN YOUR GEMINI IMAGES NOW</span>
               </span>
 
-              <h2 className="text-3xl sm:text-5xl font-black tracking-tight text-[#0b0f0d] leading-tight">
+              <h2 className="text-2xl sm:text-5xl font-black tracking-tight text-[#0b0f0d] leading-[1.12] text-balance">
                 Got an image with the corner mark?
               </h2>
 
-              <p className="text-base sm:text-lg text-[#0b0f0d] font-semibold leading-relaxed">
+              <p className="text-sm sm:text-lg text-[#0b0f0d] font-semibold leading-relaxed">
                 Add it now and review the locally restored corner before exporting. No sign-up required.
               </p>
 
-              <div className="pt-2 flex flex-wrap justify-center gap-4">
+              <div className="pt-1 sm:pt-2 flex flex-wrap justify-center gap-4">
                 <button
                   type="button"
                   onClick={() => {
                     window.scrollTo({ top: 0, behavior: "smooth" });
                     fileInputRef.current?.click();
                   }}
-                  className="px-8 py-4 rounded-lg bg-[#d0f471] hover:bg-white text-[#0b0f0d] text-base sm:text-lg font-black border-[2.5px] border-[#0b0f0d] shadow-[5px_5px_0px_#0b0f0d] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[3px_3px_0px_#0b0f0d] transition-all cursor-pointer inline-flex items-center gap-2"
+                  className="px-6 py-3 sm:px-8 sm:py-4 rounded-lg bg-[#d0f471] hover:bg-white text-[#0b0f0d] text-sm sm:text-lg font-black border-[2.5px] border-[#0b0f0d] shadow-[5px_5px_0px_#0b0f0d] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[3px_3px_0px_#0b0f0d] transition-all cursor-pointer inline-flex items-center gap-2"
                 >
-                  <Upload className="size-5 stroke-[2.5]" />
+                  <Upload className="size-4 sm:size-5 stroke-[2.5]" />
                   <span>Add Images Free</span>
                 </button>
               </div>

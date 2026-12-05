@@ -7,6 +7,7 @@ import { usePathname, useRouter as useNextRouter, useParams as useNextParams } f
 export interface CompatLinkProps extends Omit<React.AnchorHTMLAttributes<HTMLAnchorElement>, "href"> {
   to?: string;
   href?: string;
+  prefetch?: boolean | null;
   children?: React.ReactNode;
   className?: string;
   activeProps?: { className?: string };
@@ -14,7 +15,7 @@ export interface CompatLinkProps extends Omit<React.AnchorHTMLAttributes<HTMLAnc
 }
 
 export const Link = React.forwardRef<HTMLAnchorElement, CompatLinkProps>(
-  ({ to, href, activeProps, inactiveProps, className = "", children, ...props }, ref) => {
+  ({ to, href, prefetch = true, activeProps, inactiveProps, className = "", children, ...props }, ref) => {
     const destination = href || to || "#";
     const pathname = usePathname();
     const isActive = pathname === destination || (destination !== "/" && pathname.startsWith(destination));
@@ -27,7 +28,7 @@ export const Link = React.forwardRef<HTMLAnchorElement, CompatLinkProps>(
     }
 
     return (
-      <NextLink ref={ref} href={destination} className={finalClassName} {...props}>
+      <NextLink ref={ref} href={destination} prefetch={prefetch} className={finalClassName} {...props}>
         {children}
       </NextLink>
     );

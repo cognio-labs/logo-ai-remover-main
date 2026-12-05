@@ -295,46 +295,47 @@ export default function GeminiVideoRemoverPage() {
   return (
     <div className="min-h-screen bg-[#f7f5ee] text-[#0b0f0d] font-sans pb-24">
       {/* 1. HERO & UPLOAD SECTION (Landscape Header + Wide Dual-View Card Below) */}
-      <section className="relative pt-10 pb-16 sm:pt-14 sm:pb-20 px-4 sm:px-6 lg:px-8 bg-white text-[#0b0f0d] border-b-[3px] border-[#0b0f0d] overflow-hidden">
-        <div className="relative mx-auto max-w-6xl z-10 space-y-10">
+      <section className="relative pt-6 pb-10 sm:pt-14 sm:pb-20 px-3.5 sm:px-6 lg:px-8 bg-white text-[#0b0f0d] border-b-[3px] border-[#0b0f0d] overflow-hidden">
+        <div className="relative mx-auto max-w-6xl z-10 space-y-6 sm:space-y-10">
           {/* Top Landscape Hero Copy & CTAs */}
-          <div className="max-w-4xl mx-auto text-center space-y-5">
+          <div className="max-w-4xl mx-auto text-center space-y-3.5 sm:space-y-5">
             {/* Badge */}
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-md bg-[#ffe500] border-2 border-[#0b0f0d] shadow-[3px_3px_0px_#0b0f0d]">
-              <img src="/gemini-logo.png" alt="Gemini" className="size-4 object-contain" />
-              <span className="text-xs sm:text-sm font-black text-[#0b0f0d] tracking-wide uppercase font-mono">
+            <div className="inline-flex items-center gap-2 px-3 py-1 sm:px-4 sm:py-1.5 rounded-md bg-[#ffe500] border-2 border-[#0b0f0d] shadow-[3px_3px_0px_#0b0f0d]">
+              <img src="/gemini-logo.png" alt="Gemini" className="size-3.5 sm:size-4 object-contain" />
+              <span className="text-[10px] sm:text-sm font-black text-[#0b0f0d] tracking-wide uppercase font-mono">
                 Gemini &amp; Veo Video Cleaner
               </span>
             </div>
 
             {/* Landscape Main Heading */}
-            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-[#0b0f0d] tracking-tight leading-[1.06]">
-              Remove Gemini and Veo Video Watermarks
+            <h1 className="text-[26px] sm:text-5xl lg:text-6xl font-black text-[#0b0f0d] tracking-tight leading-[1.08] text-balance">
+              Remove Gemini &amp; Veo{" "}
+              <span className="inline sm:block">Video Watermarks</span>
             </h1>
 
             {/* Subheading */}
-            <p className="text-base sm:text-xl text-[#26302b] font-semibold leading-relaxed max-w-2xl mx-auto">
+            <p className="text-sm sm:text-xl text-[#26302b] font-semibold leading-relaxed max-w-2xl mx-auto">
               Clean supported visible marks from a Gemini or Veo clip you own or have permission to edit. Compare the full clip before exporting.
             </p>
 
             {/* Value Points */}
-            <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
-              <span className="inline-flex items-center gap-2 px-3.5 py-2 rounded-md bg-[#d0f471] border-2 border-[#0b0f0d] text-xs sm:text-sm font-black text-[#0b0f0d] shadow-[3px_3px_0px_#0b0f0d]">
-                <CheckCircle2 className="size-4 text-[#0b0f0d] shrink-0 stroke-[2.5]" />
+            <div className="flex flex-wrap items-center justify-center gap-2 pt-0.5 sm:pt-1">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3.5 sm:py-2 rounded-md bg-[#d0f471] border-2 border-[#0b0f0d] text-[11px] sm:text-sm font-black text-[#0b0f0d] shadow-[2px_2px_0px_#0b0f0d]">
+                <CheckCircle2 className="size-3.5 sm:size-4 text-[#0b0f0d] shrink-0 stroke-[2.5]" />
                 <span>Restore or crop</span>
               </span>
-              <span className="inline-flex items-center gap-2 px-3.5 py-2 rounded-md bg-white border-2 border-[#0b0f0d] text-xs sm:text-sm font-black text-[#0b0f0d] shadow-[3px_3px_0px_#0b0f0d]">
-                <ShieldCheck className="size-4 text-[#0b0f0d] shrink-0 stroke-[2.5]" />
-                <span>Browser processing when available</span>
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3.5 sm:py-2 rounded-md bg-white border-2 border-[#0b0f0d] text-[11px] sm:text-sm font-black text-[#0b0f0d] shadow-[2px_2px_0px_#0b0f0d]">
+                <ShieldCheck className="size-3.5 sm:size-4 text-[#0b0f0d] shrink-0 stroke-[2.5]" />
+                <span>Browser or worker</span>
               </span>
-              <span className="inline-flex items-center gap-2 px-3.5 py-2 rounded-md bg-[#a8e6cf] border-2 border-[#0b0f0d] text-xs sm:text-sm font-black text-[#0b0f0d] shadow-[3px_3px_0px_#0b0f0d]">
-                <Zap className="size-4 text-[#0b0f0d] shrink-0 stroke-[2.5]" />
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3.5 sm:py-2 rounded-md bg-[#a8e6cf] border-2 border-[#0b0f0d] text-[11px] sm:text-sm font-black text-[#0b0f0d] shadow-[2px_2px_0px_#0b0f0d]">
+                <Zap className="size-3.5 sm:size-4 text-[#0b0f0d] shrink-0 stroke-[2.5]" />
                 <span>Side-by-side preview</span>
               </span>
             </div>
 
             {/* Hero CTA Buttons */}
-            <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+            <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center justify-center gap-2.5 sm:gap-3 pt-1 sm:pt-2 max-w-md sm:max-w-none mx-auto">
               <button
                 type="button"
                 onClick={() => {
@@ -346,19 +347,21 @@ export default function GeminiVideoRemoverPage() {
                     card?.scrollIntoView({ behavior: "smooth", block: "center" });
                   }
                 }}
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-[#d0f471] hover:bg-[#ffe500] border-2 border-[#0b0f0d] text-sm sm:text-base font-black text-[#0b0f0d] shadow-[4px_4px_0px_#0b0f0d] transition-all cursor-pointer"
+                className="inline-flex items-center justify-center gap-1.5 px-3 py-2 sm:px-6 sm:py-3 rounded-lg bg-[#d0f471] hover:bg-[#ffe500] border-2 border-[#0b0f0d] text-xs sm:text-base font-black text-[#0b0f0d] shadow-[3px_3px_0px_#0b0f0d] sm:shadow-[4px_4px_0px_#0b0f0d] transition-all cursor-pointer whitespace-nowrap"
               >
-                <Upload className="size-4 stroke-[2.5]" />
+                <Upload className="size-3.5 sm:size-4 stroke-[2.5]" />
                 <span>Upload Video</span>
               </button>
               <a
                 href="#how-it-works"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-white hover:bg-[#ffe500] border-2 border-[#0b0f0d] text-sm sm:text-base font-black text-[#0b0f0d] shadow-[4px_4px_0px_#0b0f0d] transition-all"
+                className="inline-flex items-center justify-center gap-1.5 px-3 py-2 sm:px-5 sm:py-3 rounded-lg bg-white hover:bg-[#ffe500] border-2 border-[#0b0f0d] text-xs sm:text-base font-black text-[#0b0f0d] shadow-[3px_3px_0px_#0b0f0d] sm:shadow-[4px_4px_0px_#0b0f0d] transition-all whitespace-nowrap"
               >
-                <span>See how it works</span>
-                <ArrowRight className="size-4 stroke-[2.5]" />
+                <span>How it works</span>
+                <ArrowRight className="size-3.5 sm:size-4 stroke-[2.5]" />
               </a>
-              <SynthIDLink />
+              <div className="col-span-2 flex justify-center sm:col-span-1">
+                <SynthIDLink />
+              </div>
             </div>
           </div>
 
@@ -368,7 +371,7 @@ export default function GeminiVideoRemoverPage() {
           </div>
 
           {/* Trust Guarantees */}
-          <div className="mt-12 sm:mt-16 pt-8 border-t-[2.5px] border-[#0b0f0d]">
+          <div className="mt-8 sm:mt-16 pt-6 sm:pt-8 border-t-[2.5px] border-[#0b0f0d]">
             <VideoTrustBadges />
           </div>
         </div>
@@ -377,20 +380,20 @@ export default function GeminiVideoRemoverPage() {
       <HowItWorksGuide guide={howItWorksGuides.en.geminiVideo} />
 
       {/* 2. BENTO GRID FEATURES SECTION */}
-      <section className="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-[#f7f5ee] border-b-[3px] border-[#0b0f0d]">
+      <section className="py-10 sm:py-24 px-3.5 sm:px-6 lg:px-8 bg-[#f7f5ee] border-b-[3px] border-[#0b0f0d]">
         <div className="mx-auto max-w-5xl">
-          <div className="text-center max-w-2xl mx-auto mb-14 space-y-4">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-md bg-[#ffe500] border-2 border-[#0b0f0d] shadow-[3px_3px_0px_#0b0f0d]">
+          <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-14 space-y-3 sm:space-y-4">
+            <div className="inline-flex items-center gap-2 px-3 py-1 sm:px-4 sm:py-1.5 rounded-md bg-[#ffe500] border-2 border-[#0b0f0d] shadow-[3px_3px_0px_#0b0f0d]">
               <img src="/gemini-logo.png" alt="Gemini Logo" className="size-3.5" />
-              <span className="text-xs font-black text-[#0b0f0d] uppercase font-mono">Fixed sparkle matte</span>
+              <span className="text-[11px] sm:text-xs font-black text-[#0b0f0d] uppercase font-mono">Fixed sparkle matte</span>
             </div>
-            <h2 className="text-3xl sm:text-5xl font-black text-[#0b0f0d] tracking-tight">
-              Remove the visible mark while keeping the full frame and smooth motion
+            <h2 className="text-2xl sm:text-5xl font-black text-[#0b0f0d] tracking-tight leading-[1.12] text-balance">
+              Keep the full frame and smooth motion
             </h2>
           </div>
 
           {/* Feature cards — 2x2 bento grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
             {[
               {
                 icon: ShieldCheck,
@@ -444,52 +447,52 @@ export default function GeminiVideoRemoverPage() {
       </section>
 
       {/* 4. "REMOVE A GEMINI VIDEO WATERMARK IN 3 STEPS" SECTION */}
-      <section className="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-white border-b-[3px] border-[#0b0f0d]">
+      <section className="py-10 sm:py-24 px-3.5 sm:px-6 lg:px-8 bg-white border-b-[3px] border-[#0b0f0d]">
         <div className="mx-auto max-w-5xl text-center">
-          <h2 className="text-3xl sm:text-5xl lg:text-6xl font-black text-[#0b0f0d] tracking-tight mb-14">
+          <h2 className="text-2xl sm:text-5xl lg:text-6xl font-black text-[#0b0f0d] tracking-tight leading-[1.12] text-balance mb-7 sm:mb-14">
             Remove a Gemini video watermark in 3 steps
           </h2>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 relative">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 relative">
             {/* Step 1 */}
-            <div className="flex flex-col items-center text-center p-7 sm:p-8 rounded-xl bg-[#d0f471] border-[2.5px] border-[#0b0f0d] shadow-[5px_5px_0px_#0b0f0d]">
-              <div className="size-16 rounded-lg bg-white border-2 border-[#0b0f0d] text-[#0b0f0d] flex items-center justify-center mb-5 shadow-[3px_3px_0px_#0b0f0d]">
-                <Upload className="size-7 stroke-[2.4]" />
+            <div className="flex flex-col items-center text-center p-5 sm:p-8 rounded-xl bg-[#d0f471] border-[2.5px] border-[#0b0f0d] shadow-[5px_5px_0px_#0b0f0d]">
+              <div className="size-12 sm:size-16 rounded-lg bg-white border-2 border-[#0b0f0d] text-[#0b0f0d] flex items-center justify-center mb-3 sm:mb-5 shadow-[3px_3px_0px_#0b0f0d]">
+                <Upload className="size-5 sm:size-7 stroke-[2.4]" />
               </div>
-              <span className="px-2.5 py-0.5 rounded bg-[#0b0f0d] text-[#d0f471] text-xs font-black uppercase tracking-widest mb-3 font-mono">
+              <span className="px-2.5 py-0.5 rounded bg-[#0b0f0d] text-[#d0f471] text-[10px] sm:text-xs font-black uppercase tracking-widest mb-2 sm:mb-3 font-mono">
                 Step 01
               </span>
-              <h3 className="text-xl sm:text-2xl font-black text-[#0b0f0d] mb-2">Upload your clip</h3>
-              <p className="text-sm sm:text-base text-[#0b0f0d] leading-relaxed font-semibold">
+              <h3 className="text-lg sm:text-2xl font-black text-[#0b0f0d] mb-1.5 sm:mb-2">Upload your clip</h3>
+              <p className="text-xs sm:text-base text-[#0b0f0d] leading-relaxed font-semibold">
                 Choose an MP4, MOV, WebM or MKV file up to 500 MB.
               </p>
             </div>
 
             {/* Step 2 */}
-            <div className="flex flex-col items-center text-center p-7 sm:p-8 rounded-xl bg-[#ffe500] border-[2.5px] border-[#0b0f0d] shadow-[5px_5px_0px_#0b0f0d]">
-              <div className="size-16 rounded-lg bg-white border-2 border-[#0b0f0d] text-[#0b0f0d] flex items-center justify-center mb-5 shadow-[3px_3px_0px_#0b0f0d]">
-                <Sparkles className="size-7 stroke-[2.4]" />
+            <div className="flex flex-col items-center text-center p-5 sm:p-8 rounded-xl bg-[#ffe500] border-[2.5px] border-[#0b0f0d] shadow-[5px_5px_0px_#0b0f0d]">
+              <div className="size-12 sm:size-16 rounded-lg bg-white border-2 border-[#0b0f0d] text-[#0b0f0d] flex items-center justify-center mb-3 sm:mb-5 shadow-[3px_3px_0px_#0b0f0d]">
+                <Sparkles className="size-5 sm:size-7 stroke-[2.4]" />
               </div>
-              <span className="px-2.5 py-0.5 rounded bg-[#0b0f0d] text-[#ffe500] text-xs font-black uppercase tracking-widest mb-3 font-mono">
+              <span className="px-2.5 py-0.5 rounded bg-[#0b0f0d] text-[#ffe500] text-[10px] sm:text-xs font-black uppercase tracking-widest mb-2 sm:mb-3 font-mono">
                 Step 02
               </span>
-              <h3 className="text-xl sm:text-2xl font-black text-[#0b0f0d] mb-2">Mark and clean the logo</h3>
-              <p className="text-sm sm:text-base text-[#0b0f0d] leading-relaxed font-semibold">
+              <h3 className="text-lg sm:text-2xl font-black text-[#0b0f0d] mb-1.5 sm:mb-2">Mark and clean the logo</h3>
+              <p className="text-xs sm:text-base text-[#0b0f0d] leading-relaxed font-semibold">
                 The worker detects the sparkle automatically. Use Manual position to point it at the
                 sparkle if automatic detection misses.
               </p>
             </div>
 
             {/* Step 3 */}
-            <div className="flex flex-col items-center text-center p-7 sm:p-8 rounded-xl bg-[#a8e6cf] border-[2.5px] border-[#0b0f0d] shadow-[5px_5px_0px_#0b0f0d]">
-              <div className="size-16 rounded-lg bg-white border-2 border-[#0b0f0d] text-[#0b0f0d] flex items-center justify-center mb-5 shadow-[3px_3px_0px_#0b0f0d]">
-                <Download className="size-7 stroke-[2.4]" />
+            <div className="flex flex-col items-center text-center p-5 sm:p-8 rounded-xl bg-[#a8e6cf] border-[2.5px] border-[#0b0f0d] shadow-[5px_5px_0px_#0b0f0d]">
+              <div className="size-12 sm:size-16 rounded-lg bg-white border-2 border-[#0b0f0d] text-[#0b0f0d] flex items-center justify-center mb-3 sm:mb-5 shadow-[3px_3px_0px_#0b0f0d]">
+                <Download className="size-5 sm:size-7 stroke-[2.4]" />
               </div>
-              <span className="px-2.5 py-0.5 rounded bg-[#0b0f0d] text-[#a8e6cf] text-xs font-black uppercase tracking-widest mb-3 font-mono">
+              <span className="px-2.5 py-0.5 rounded bg-[#0b0f0d] text-[#a8e6cf] text-[10px] sm:text-xs font-black uppercase tracking-widest mb-2 sm:mb-3 font-mono">
                 Step 03
               </span>
-              <h3 className="text-xl sm:text-2xl font-black text-[#0b0f0d] mb-2">Download the result</h3>
-              <p className="text-sm sm:text-base text-[#0b0f0d] leading-relaxed font-semibold">
+              <h3 className="text-lg sm:text-2xl font-black text-[#0b0f0d] mb-1.5 sm:mb-2">Download the result</h3>
+              <p className="text-xs sm:text-base text-[#0b0f0d] leading-relaxed font-semibold">
                 When processing finishes, download the cleaned MP4 from the task result.
               </p>
             </div>
@@ -498,21 +501,21 @@ export default function GeminiVideoRemoverPage() {
       </section>
 
       {/* 5. FAQ: Clear Answers */}
-      <section className="border-b-[3px] border-[#0b0f0d] bg-[#f7f5ee] px-4 py-20 sm:px-6 sm:py-24 lg:px-8">
-        <div className="mx-auto grid max-w-5xl gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-14">
+      <section className="border-b-[3px] border-[#0b0f0d] bg-[#f7f5ee] px-3.5 py-10 sm:px-6 sm:py-24 lg:px-8">
+        <div className="mx-auto grid max-w-5xl gap-6 lg:grid-cols-[0.8fr_1.2fr] lg:gap-14">
           <div>
-            <span className="inline-block px-3 py-1 rounded-md bg-[#ffe500] border-2 border-[#0b0f0d] shadow-[2px_2px_0px_#0b0f0d] text-xs font-black uppercase tracking-wider font-mono text-[#0b0f0d]">
+            <span className="inline-block px-3 py-1 rounded-md bg-[#ffe500] border-2 border-[#0b0f0d] shadow-[2px_2px_0px_#0b0f0d] text-[11px] sm:text-xs font-black uppercase tracking-wider font-mono text-[#0b0f0d]">
               Clear answers
             </span>
-            <h2 className="mt-4 text-4xl sm:text-5xl font-black tracking-tight text-[#0b0f0d]">
+            <h2 className="mt-3 sm:mt-4 text-2xl sm:text-5xl font-black tracking-tight leading-[1.12] text-balance text-[#0b0f0d]">
               Questions before you start
             </h2>
-            <p className="mt-4 max-w-md text-base sm:text-lg font-medium leading-relaxed text-[#26302b]">
+            <p className="mt-2.5 sm:mt-4 max-w-md text-sm sm:text-lg font-medium leading-relaxed text-[#26302b]">
               A simple workflow, an easy-to-read comparison, and clear expectations about processing
               and downloads.
             </p>
           </div>
-          <div className="divide-y-2 divide-[#0b0f0d] rounded-xl border-[2.5px] border-[#0b0f0d] bg-white px-6 sm:px-8 shadow-[6px_6px_0px_#0b0f0d]">
+          <div className="divide-y-2 divide-[#0b0f0d] rounded-xl border-[2.5px] border-[#0b0f0d] bg-white px-4 sm:px-8 shadow-[6px_6px_0px_#0b0f0d]">
             {VIDEO_FAQS.map((faq) => (
               <details key={faq.question} className="group py-5">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-5 text-left text-base sm:text-lg font-black text-[#0b0f0d] marker:content-none">
@@ -529,29 +532,29 @@ export default function GeminiVideoRemoverPage() {
       </section>
 
       {/* 7. "DISCOVER INSPIRATIONS" GALLERY SECTION (21 High-Definition AI Images) */}
-      <section className="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-white" id="inspirations">
+      <section className="py-10 sm:py-24 px-3.5 sm:px-6 lg:px-8 bg-white" id="inspirations">
         <div className="mx-auto max-w-7xl">
-          <div className="text-center max-w-3xl mx-auto mb-10 space-y-3">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-md bg-[#a8e6cf] border-2 border-[#0b0f0d] text-xs font-black text-[#0b0f0d] shadow-[3px_3px_0px_#0b0f0d] font-mono uppercase">
+          <div className="text-center max-w-3xl mx-auto mb-6 sm:mb-10 space-y-2.5 sm:space-y-3">
+            <div className="inline-flex items-center gap-2 px-3 py-1 sm:px-4 sm:py-1.5 rounded-md bg-[#a8e6cf] border-2 border-[#0b0f0d] text-[10px] sm:text-xs font-black text-[#0b0f0d] shadow-[3px_3px_0px_#0b0f0d] font-mono uppercase">
               <Layers className="size-3.5 text-[#0b0f0d]" />
               <span>Prompt Inspiration Library</span>
             </div>
-            <h2 className="text-3xl sm:text-5xl lg:text-6xl font-black text-[#0b0f0d] tracking-tight">
+            <h2 className="text-2xl sm:text-5xl lg:text-6xl font-black text-[#0b0f0d] tracking-tight leading-[1.12]">
               Discover Inspirations
             </h2>
-            <p className="text-base sm:text-lg font-medium text-[#26302b]">
+            <p className="text-sm sm:text-lg font-medium text-[#26302b]">
               Pick a prompt you love and start creating high-definition videos &amp; imagery
             </p>
           </div>
 
           {/* Category Filter Tabs (Pills) */}
-          <div className="flex flex-wrap items-center justify-center gap-2.5 mb-12">
+          <div className="flex flex-wrap items-center justify-center gap-2 mb-6 sm:mb-12">
             {CATEGORIES.map((cat) => (
               <button
                 key={cat}
                 type="button"
                 onClick={() => setSelectedCategory(cat)}
-                className={`px-4 py-2 rounded-md text-xs font-black border-2 border-[#0b0f0d] transition-all cursor-pointer ${selectedCategory === cat
+                className={`px-2.5 py-1.5 sm:px-4 sm:py-2 rounded-md text-[11px] sm:text-xs font-black border-2 border-[#0b0f0d] transition-all cursor-pointer ${selectedCategory === cat
                     ? "bg-[#d0f471] text-[#0b0f0d] shadow-[3px_3px_0px_#0b0f0d]"
                     : "bg-white text-[#0b0f0d] hover:bg-[#ffe500] shadow-[2px_2px_0px_#0b0f0d]"
                   }`}
@@ -562,46 +565,46 @@ export default function GeminiVideoRemoverPage() {
           </div>
 
           {/* Grid of 21 User Inspiration Cards with Visible Prompts */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5">
             {filteredInspirations.map((item) => (
               <div
                 key={item.id}
                 onClick={() => setActiveModalItem(item)}
-                className="group relative rounded-xl overflow-hidden bg-white border-[2.5px] border-[#0b0f0d] shadow-[5px_5px_0px_#0b0f0d] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[7px_7px_0px_#0b0f0d] transition-all duration-150 cursor-pointer flex flex-col justify-between"
+                className="group relative rounded-xl overflow-hidden bg-white border-[2.5px] border-[#0b0f0d] shadow-[4px_4px_0px_#0b0f0d] sm:shadow-[5px_5px_0px_#0b0f0d] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[7px_7px_0px_#0b0f0d] transition-all duration-150 cursor-pointer flex flex-col justify-between"
               >
                 {/* Visual Card Image */}
-                <div className="relative aspect-[4/3] sm:aspect-[3/4] overflow-hidden bg-[#0b0f0d]">
+                <div className="relative aspect-square sm:aspect-[3/4] overflow-hidden bg-[#0b0f0d]">
                   <img
                     src={item.img}
                     alt={item.title}
                     loading="lazy"
                     className="size-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
-                  <div className="absolute top-2.5 left-2.5 z-10">
-                    <span className="px-2.5 py-0.5 rounded bg-[#ffe500] border-2 border-[#0b0f0d] text-[10px] font-black text-[#0b0f0d] uppercase tracking-wider shadow-[2px_2px_0px_#0b0f0d]">
+                  <div className="absolute top-2 left-2 sm:top-2.5 sm:left-2.5 z-10">
+                    <span className="px-1.5 py-0.5 sm:px-2.5 rounded bg-[#ffe500] border-2 border-[#0b0f0d] text-[9px] sm:text-[10px] font-black text-[#0b0f0d] uppercase tracking-wider shadow-[2px_2px_0px_#0b0f0d]">
                       {item.category}
                     </span>
                   </div>
                 </div>
 
                 {/* Card Details: Title & Prompt */}
-                <div className="p-4 sm:p-5 bg-white flex flex-col justify-between flex-1 border-t-[2.5px] border-[#0b0f0d] space-y-3">
+                <div className="p-2.5 sm:p-5 bg-white flex flex-col justify-between flex-1 border-t-[2.5px] border-[#0b0f0d] space-y-2 sm:space-y-3">
                   <div className="flex items-center justify-between gap-1.5">
-                    <h4 className="text-sm sm:text-base font-black text-[#0b0f0d] truncate leading-snug">
+                    <h4 className="text-xs sm:text-base font-black text-[#0b0f0d] truncate leading-snug">
                       {item.title}
                     </h4>
-                    <span className="shrink-0 text-[10px] font-mono font-black text-[#0b0f0d] bg-[#d0f471] px-2 py-0.5 rounded border border-[#0b0f0d]">
+                    <span className="hidden sm:inline-block shrink-0 text-[10px] font-mono font-black text-[#0b0f0d] bg-[#d0f471] px-2 py-0.5 rounded border border-[#0b0f0d]">
                       Prompt
                     </span>
                   </div>
 
-                  <p className="text-xs sm:text-sm text-[#26302b] line-clamp-2 leading-relaxed bg-[#f7f5ee] p-3 rounded-lg border-2 border-[#0b0f0d] font-medium">
+                  <p className="text-[11px] sm:text-sm text-[#26302b] line-clamp-2 leading-relaxed bg-[#f7f5ee] p-2 sm:p-3 rounded-lg border border-[#0b0f0d] sm:border-2 font-medium">
                     "{item.prompt}"
                   </p>
 
-                  <div className="pt-1 flex items-center justify-between text-xs text-[#0b0f0d] font-black">
-                    <span className="group-hover:underline">Tap to inspect</span>
-                    <ArrowRight className="size-4 text-[#0b0f0d] group-hover:translate-x-1 transition-transform" />
+                  <div className="pt-0.5 sm:pt-1 flex items-center justify-between text-[11px] sm:text-xs text-[#0b0f0d] font-black">
+                    <span className="group-hover:underline">Inspect</span>
+                    <ArrowRight className="size-3.5 sm:size-4 text-[#0b0f0d] group-hover:translate-x-1 transition-transform" />
                   </div>
                 </div>
               </div>

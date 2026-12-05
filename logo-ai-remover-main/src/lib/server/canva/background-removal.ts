@@ -11,6 +11,8 @@ const API = "https://api.canva.com/rest/v1";
 const MAX_OUTPUT_BYTES = 50 * 1024 * 1024;
 const MAX_CANVA_PIXELS = 25_000_000;
 const CANVA_TIMEOUT_MS = 60_000;
+const LARGE_OPAQUE_PNG_BYTES = 1_000_000;
+const POLL_DELAYS_MS = [200, 250, 350, 500, 750, 1_000] as const;
 const ALLOWED_CANVA_OUTPUT_HOSTS = new Set(["media-transformation.canva.com"]);
 const VALID_OUTPUT_HOSTNAME_RE =
   /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)+$/;
@@ -98,22 +100,53 @@ export async function tryCanvaBackgroundRemoval(
     return { warning: "Canva requires a supported single-frame photo for this workflow." };
   }
   const signal = AbortSignal.any([requestSignal, AbortSignal.timeout(CANVA_TIMEOUT_MS)]);
+  const startedAt = performance.now();
   let failureStage = "authorization";
   try {
     progress("Connecting to Canva", 30);
+    const tokenStart = performance.now();
     const token = await getValidToken(getCanvaConfig(), signal);
+    const tokenMs = Math.round(performance.now() - tokenStart);
+
+    // Canva accepts PNG, JPEG, and WebP. Compress large opaque PNGs to high-quality JPEG
+    // for faster upload while keeping the original lossless buffer for final pixel restoration.
     failureStage = "capability check";
-    if (!(await checkCapabilities(token, signal)).hasBackgroundRemoval) {
+    const prepStart = performance.now();
+    const needsFormatConversion =
+      !["png", "jpeg", "webp"].includes(format ?? "") || (metadata.orientation ?? 1) !== 1;
+    const uploadAsFastJpeg =
+      !metadata.hasAlpha &&
+      (needsFormatConversion || (format === "png" && bytes.byteLength > LARGE_OPAQUE_PNG_BYTES));
+
+    const prepareUploadInput = async () => {
+      if (uploadAsFastJpeg) {
+        return {
+          input: await sharp(bytes).autoOrient().jpeg({ quality: 92, mozjpeg: false }).toBuffer(),
+          extension: "jpg",
+        };
+      }
+      if (needsFormatConversion) {
+        return {
+          input: await sharp(bytes).autoOrient().png({ compressionLevel: 1 }).toBuffer(),
+          extension: "png",
+        };
+      }
+      return {
+        input: bytes,
+        extension: format === "jpeg" ? "jpg" : format,
+      };
+    };
+
+    const [capabilities, prepared] = await Promise.all([
+      checkCapabilities(token, signal),
+      prepareUploadInput(),
+    ]);
+    const capAndPrepMs = Math.round(performance.now() - prepStart);
+    if (!capabilities.hasBackgroundRemoval) {
       return { warning: "Canva background removal is unavailable for the connected account." };
     }
 
-    // Canva accepts PNG, JPEG, and WebP. Normalize other single-frame formats or oriented photos without resizing.
-    failureStage = "image preparation";
-    const normalize =
-      !["png", "jpeg", "webp"].includes(format ?? "") || (metadata.orientation ?? 1) !== 1;
-    if (!normalize) await sharp(bytes).stats();
-    const input = normalize ? await sharp(bytes).autoOrient().png().toBuffer() : bytes;
-    const extension = normalize ? "png" : format === "jpeg" ? "jpg" : format;
+    const { input, extension } = prepared;
     if (input.byteLength >= 50_000_000) {
       return { warning: "The normalized image exceeds Canva’s upload limit." };
     }
@@ -144,8 +177,11 @@ export async function tryCanvaBackgroundRemoval(
       if (job.status === "in_progress") {
         if (!job.id || !/^[a-z0-9_-]+$/i.test(job.id)) throw new Error("Invalid Canva job ID");
         const jobPath = `${path}/${job.id}`;
+        let attempt = 0;
         while (job.status === "in_progress") {
-          await delay(1_000, undefined, { signal });
+          const waitMs = POLL_DELAYS_MS[Math.min(attempt, POLL_DELAYS_MS.length - 1)];
+          attempt += 1;
+          await delay(waitMs, undefined, { signal });
           job = await apiJob(jobPath);
         }
       }
@@ -162,6 +198,7 @@ export async function tryCanvaBackgroundRemoval(
     const jobKey = randomUUID();
     failureStage = "asset upload";
     progress("Uploading image to Canva", 40);
+    const uploadStart = performance.now();
     const upload = await poll(
       uploadPath,
       await apiJob(uploadPath, {
@@ -177,12 +214,14 @@ export async function tryCanvaBackgroundRemoval(
         body: input,
       }),
     );
+    const uploadMs = Math.round(performance.now() - uploadStart);
     if (upload.asset?.type !== "image" || !upload.asset.id) throw new Error("Missing image asset");
 
     const transformPath = "/image-transformations";
     signal.throwIfAborted();
     failureStage = "background transformation";
     progress("Removing background with Canva", 60);
+    const transformStart = performance.now();
     const transformation = await poll(
       transformPath,
       await apiJob(transformPath, {
@@ -195,6 +234,7 @@ export async function tryCanvaBackgroundRemoval(
         }),
       }),
     );
+    const transformMs = Math.round(performance.now() - transformStart);
     const resultAsset = transformation.result?.asset;
     if (resultAsset?.type !== "image" || !resultAsset.id ||
         resultAsset.id === upload.asset.id || !transformation.result?.url) {
@@ -211,6 +251,7 @@ export async function tryCanvaBackgroundRemoval(
     }
     progress("Preparing transparent PNG", 85);
     failureStage = "result download";
+    const downloadStart = performance.now();
     const output = await fetch(url, { signal, cache: "no-store", redirect: "error" });
     if (!output.ok) throw new Error(`Canva result download failed (HTTP ${output.status}).`);
     if (!output.body) throw new Error("Canva result download had no response body.");
@@ -228,10 +269,18 @@ export async function tryCanvaBackgroundRemoval(
       }
       chunks.push(value);
     }
+    const downloadMs = Math.round(performance.now() - downloadStart);
     failureStage = "transparent PNG validation";
-    return await validateCutout(Buffer.concat(chunks, size), autoOrient.width, autoOrient.height, {
-      original: input,
+    const validateStart = performance.now();
+    const validated = await validateCutout(Buffer.concat(chunks, size), autoOrient.width, autoOrient.height, {
+      original: bytes,
     });
+    const validateMs = Math.round(performance.now() - validateStart);
+    const totalMs = Math.round(performance.now() - startedAt);
+    console.info(
+      `[canva] timing total=${totalMs}ms token=${tokenMs}ms capPrep=${capAndPrepMs}ms upload=${uploadMs}ms transform=${transformMs}ms download=${downloadMs}ms validate=${validateMs}ms uploadBytes=${input.byteLength}`,
+    );
+    return validated;
   } catch (error) {
     requestSignal.throwIfAborted();
     const detail = redactCanvaText(error instanceof Error ? error.message : "Unknown error");

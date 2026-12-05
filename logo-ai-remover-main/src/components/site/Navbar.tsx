@@ -3,17 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import {
-  Menu,
-  X,
-  Home,
-  Scissors,
-  ScanLine,
-  Mail,
-  Sparkles,
-  Clock,
-  PlusCircle,
-} from "lucide-react";
+import { Menu, X, Home, Scissors, ScanLine, Mail, Sparkles, Clock, PlusCircle } from "lucide-react";
 import { BrandLogo } from "./BrandLogo";
 
 export interface NavItem {
@@ -56,6 +46,13 @@ export const NAVBAR_NAV_ITEMS: NavItem[] = [
     desc: "Make a transparent PNG",
   },
   {
+    name: "Image tools",
+    shortName: "Tools",
+    path: "/tools",
+    icon: Scissors,
+    desc: "Browse image editing tools",
+  },
+  {
     name: "Contact",
     shortName: "Contact",
     path: "/contact",
@@ -75,9 +72,6 @@ export function Navbar() {
 
   const handleNavClick = () => {
     setOpen(false);
-    if (typeof window !== "undefined") {
-      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
-    }
   };
 
   useEffect(() => {
@@ -114,16 +108,15 @@ export function Navbar() {
                   active
                     ? "bg-[#d0f471] text-[#0b0f0d] shadow-[3px_3px_0px_#0b0f0d]"
                     : isContact
-                    ? "bg-[#a8e6cf] text-[#0b0f0d] hover:bg-[#ffe500] shadow-[2px_2px_0px_#0b0f0d] hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[1px_1px_0px_#0b0f0d]"
-                    : "bg-white text-[#0b0f0d] hover:bg-[#ffe500] shadow-[2px_2px_0px_#0b0f0d] hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[1px_1px_0px_#0b0f0d]"
+                      ? "bg-[#a8e6cf] text-[#0b0f0d] hover:bg-[#ffe500] shadow-[2px_2px_0px_#0b0f0d] hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[1px_1px_0px_#0b0f0d]"
+                      : "bg-white text-[#0b0f0d] hover:bg-[#ffe500] shadow-[2px_2px_0px_#0b0f0d] hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[1px_1px_0px_#0b0f0d]"
                 }`}
               >
-                <item.icon
-                  size={14}
-                  className="shrink-0 text-[#0b0f0d] stroke-[2.4]"
-                />
+                <item.icon size={14} className="shrink-0 text-[#0b0f0d] stroke-[2.4]" />
                 <span className="hidden 2xl:inline text-[#0b0f0d]">{item.name}</span>
-                <span className="lg:inline 2xl:hidden text-[#0b0f0d]">{item.shortName || item.name}</span>
+                <span className="lg:inline 2xl:hidden text-[#0b0f0d]">
+                  {item.shortName || item.name}
+                </span>
               </Link>
             );
           })}
@@ -158,7 +151,11 @@ export function Navbar() {
             aria-expanded={open}
             onClick={() => setOpen(!open)}
           >
-            {open ? <X size={20} className="text-[#0b0f0d] stroke-[2.5]" /> : <Menu size={20} className="text-[#0b0f0d] stroke-[2.5]" />}
+            {open ? (
+              <X size={20} className="text-[#0b0f0d] stroke-[2.5]" />
+            ) : (
+              <Menu size={20} className="text-[#0b0f0d] stroke-[2.5]" />
+            )}
           </button>
         </div>
       </nav>

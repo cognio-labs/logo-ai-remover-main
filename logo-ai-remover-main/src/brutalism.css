@@ -47,7 +47,10 @@ body,
   border: 2.5px solid #0b0f0d;
   border-radius: 10px;
   box-shadow: 5px 5px 0px #0b0f0d;
-  transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
+  transition:
+    transform 0.14s ease,
+    box-shadow 0.14s ease,
+    background-color 0.14s ease;
 }
 
 .brutal-card-interactive:hover {
@@ -64,7 +67,10 @@ body,
   border-radius: 8px;
   box-shadow: 3px 3px 0px #0b0f0d;
   font-weight: 800;
-  transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease;
+  transition:
+    transform 0.12s ease,
+    box-shadow 0.12s ease,
+    background-color 0.12s ease;
   cursor: pointer;
 }
 
@@ -90,7 +96,8 @@ body,
 }
 
 /* Form controls (inputs, textareas, selects) inside light pages */
-main input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not(.gemini-workspace input),
+main
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not(.gemini-workspace input),
 main textarea:not(.gemini-workspace textarea),
 main select:not(.gemini-workspace select) {
   background-color: #ffffff;
@@ -203,7 +210,9 @@ details {
   font-weight: 800 !important;
   min-height: 48px !important;
   padding: 0 20px !important;
-  transition: transform 0.12s ease, box-shadow 0.12s ease !important;
+  transition:
+    transform 0.12s ease,
+    box-shadow 0.12s ease !important;
 }
 
 .home-page .button:hover {
@@ -460,7 +469,10 @@ details {
   border: 2.5px solid #0b0f0d !important;
   border-radius: 10px !important;
   box-shadow: 4px 4px 0 #0b0f0d !important;
-  transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease !important;
+  transition:
+    transform 0.12s ease,
+    box-shadow 0.12s ease,
+    background-color 0.12s ease !important;
 }
 
 .home-page .tool-card:hover {
@@ -613,21 +625,182 @@ details {
   color: #0b0f0d !important;
 }
 
+/* Mobile Compact Layout Rules for Home & /tools */
+@media (max-width: 640px) {
+  .home-page .hero {
+    padding: 24px 16px 20px !important;
+  }
+
+  .home-page .hero-inner {
+    gap: 18px !important;
+  }
+
+  .home-page .hero .eyebrow,
+  .home-page .hero .eyebrow-light {
+    margin-bottom: 12px !important;
+    padding: 4px 10px !important;
+    font-size: 9px !important;
+  }
+
+  .home-page .hero h1 {
+    font-size: clamp(1.65rem, 6.4vw, 2.2rem) !important;
+    line-height: 1.12 !important;
+  }
+
+  .home-page .hero h1 em {
+    padding: 1px 8px 2px !important;
+    margin-top: 4px !important;
+  }
+
+  .home-page .hero-description {
+    margin-top: 10px !important;
+    font-size: 13px !important;
+    line-height: 1.5 !important;
+  }
+
+  .home-page .hero-actions {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+    margin-top: 14px !important;
+  }
+
+  .home-page .hero-actions .button {
+    min-height: 40px !important;
+    padding: 0 10px !important;
+    font-size: 12px !important;
+    gap: 6px !important;
+    white-space: nowrap !important;
+  }
+
+  .home-page .hero-assurances {
+    margin-top: 12px !important;
+    gap: 6px !important;
+    font-size: 10px !important;
+  }
+
+  .home-page .hero-assurances span {
+    padding: 4px 8px !important;
+  }
+
+  .home-page .hero-art {
+    height: 205px !important;
+    min-height: 205px !important;
+  }
+
+  .home-page .hero-art-caption {
+    bottom: 14px !important;
+    left: 14px !important;
+    right: 14px !important;
+  }
+
+  .home-page .hero-art-caption h2 {
+    font-size: 19px !important;
+  }
+
+  .home-page .hero-bottomline {
+    margin-top: 14px !important;
+    padding-top: 10px !important;
+    gap: 8px !important;
+  }
+
+  .home-page .final-cta {
+    padding: 28px 0 !important;
+  }
+
+  .home-page .final-cta-inner {
+    gap: 14px !important;
+  }
+
+  .home-page .cta-copy h2 {
+    font-size: clamp(1.6rem, 6.2vw, 2.15rem) !important;
+    line-height: 1.12 !important;
+  }
+
+  .home-page .cta-copy > p {
+    margin-top: 10px !important;
+    font-size: 13px !important;
+  }
+
+  .home-page .cta-stamp {
+    display: none !important;
+  }
+
+  .tools-page {
+    padding: 1.25rem 0.9rem 3rem !important;
+  }
+
+  .tools-page > header {
+    padding: 1.15rem !important;
+    margin-bottom: 1.25rem !important;
+  }
+
+  .tools-page > header h1 {
+    font-size: 1.65rem !important;
+    line-height: 1.12 !important;
+  }
+
+  .tools-page > header span {
+    font-size: 0.85rem !important;
+    line-height: 1.45 !important;
+  }
+
+  .tools-page .tool-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 0.85rem !important;
+  }
+
+  .tools-page .tool-grid > a {
+    padding: 0.9rem !important;
+    gap: 0.75rem !important;
+    border-radius: 10px !important;
+    min-height: 0 !important;
+  }
+
+  .tools-page .tool-grid > a h2 {
+    font-size: 1rem !important;
+    line-height: 1.25 !important;
+  }
+
+  .tools-page .tool-grid > a p {
+    font-size: 0.82rem !important;
+    line-height: 1.45 !important;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .tools-page .tool-cta-pill {
+    padding: 0.5rem 0.75rem !important;
+    font-size: 0.75rem !important;
+  }
+}
+
+@media (max-width: 520px) {
+  .tools-page .tool-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
 /* /tools Directory Page */
 .tools-page {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 3.5rem 1.5rem 5rem;
-  color: #0b0f0d;
+  max-width: 1200px !important;
+  margin: 0 auto !important;
+  padding: 3.25rem 1.5rem 5rem !important;
+  color: #0b0f0d !important;
+  background: transparent !important;
 }
 
 .tools-page > header {
-  background: #ffe500;
-  border: 3px solid #0b0f0d;
-  border-radius: 12px;
-  box-shadow: 6px 6px 0 #0b0f0d;
-  padding: 2rem;
-  margin-bottom: 2rem;
+  background: #ffe500 !important;
+  border: 3px solid #0b0f0d !important;
+  border-radius: 12px !important;
+  box-shadow: 6px 6px 0 #0b0f0d !important;
+  padding: 2rem !important;
+  margin: 0 0 2rem !important;
+  max-width: none !important;
+  text-align: center !important;
 }
 
 .tools-page > header p {
@@ -639,41 +812,53 @@ details {
 }
 
 .tools-page > header h1 {
-  font-size: clamp(2rem, 4vw, 3.25rem);
-  font-weight: 900;
-  color: #0b0f0d;
-  margin: 0.4rem 0 0.75rem;
+  font-size: clamp(2rem, 4vw, 3.25rem) !important;
+  font-weight: 900 !important;
+  color: #0b0f0d !important;
+  margin: 0.4rem 0 0.75rem !important;
 }
 
 .tools-page > header span {
   display: block;
   max-width: 44rem;
-  color: #26302b;
+  margin: 0 auto;
+  color: #26302b !important;
+  font-size: 0.98rem !important;
   font-weight: 500;
   line-height: 1.6;
 }
 
 .tools-page > input {
-  width: 100%;
-  max-width: 480px;
-  margin-bottom: 1.25rem;
+  display: block !important;
+  width: 100% !important;
+  max-width: 480px !important;
+  margin: 0 auto 1.25rem !important;
+  padding: 0.75rem 1rem !important;
+  font-size: 0.95rem !important;
+}
+
+.tools-page > nav {
+  text-align: center !important;
+  margin: 0 0 1.5rem !important;
 }
 
 .tools-page > nav button.active {
-  background: #d0f471;
-  color: #0b0f0d;
-  border: 2px solid #0b0f0d;
-  box-shadow: 3px 3px 0 #0b0f0d;
-  border-radius: 8px;
-  padding: 0.5rem 1rem;
-  font-weight: 800;
-  margin-bottom: 1.5rem;
+  background: #d0f471 !important;
+  color: #0b0f0d !important;
+  border: 2px solid #0b0f0d !important;
+  box-shadow: 3px 3px 0 #0b0f0d !important;
+  border-radius: 8px !important;
+  padding: 0.5rem 1rem !important;
+  font-size: 0.85rem !important;
+  font-weight: 800 !important;
+  margin: 0 !important;
+  cursor: pointer;
 }
 
 .tools-page .tool-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 1.5rem;
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)) !important;
+  gap: 1.25rem !important;
 }
 
 .tools-page .tool-grid > a {
@@ -681,33 +866,114 @@ details {
   border: 2.5px solid #0b0f0d;
   border-radius: 12px;
   box-shadow: 5px 5px 0 #0b0f0d;
-  padding: 1rem;
+  padding: 1.25rem;
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  justify-content: space-between;
+  gap: 1rem;
   color: #0b0f0d;
-  transition: transform 0.14s ease, box-shadow 0.14s ease;
+  text-decoration: none;
+  cursor: pointer;
+  min-height: 172px;
+  transition:
+    transform 0.14s ease,
+    box-shadow 0.14s ease,
+    background-color 0.14s ease;
 }
 
 .tools-page .tool-grid > a:hover {
+  background: #fffef2;
   transform: translate(-2px, -2px);
   box-shadow: 7px 7px 0 #0b0f0d;
 }
 
-.tools-page .tool-grid > a img {
-  height: 190px;
-  border: 2px solid #0b0f0d;
-  border-radius: 8px;
+.tools-page .tool-grid > a:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 #0b0f0d;
+}
+
+.tools-page .tool-grid > a:focus-visible {
+  outline: 3px solid #0b0f0d;
+  outline-offset: 2px;
+}
+
+.tools-page .tool-cta-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
 }
 
 .tools-page .tool-grid > a h2 {
-  font-size: 1.15rem;
-  font-weight: 800;
-  color: #0b0f0d;
+  font-size: 1.15rem !important;
+  font-weight: 900 !important;
+  color: #0b0f0d !important;
+  line-height: 1.25 !important;
+  letter-spacing: -0.02em !important;
+  margin: 0 !important;
 }
 
 .tools-page .tool-grid > a p {
-  font-size: 0.9rem;
-  color: #26302b;
-  line-height: 1.5;
+  font-size: 0.88rem !important;
+  color: #26302b !important;
+  line-height: 1.5 !important;
+  margin: 0 !important;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.tools-page .tool-cta-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.62rem 0.9rem;
+  background: #d0f471;
+  color: #0b0f0d;
+  border: 2px solid #0b0f0d;
+  border-radius: 8px;
+  box-shadow: 3px 3px 0 #0b0f0d;
+  font-weight: 900;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  transition:
+    background-color 0.14s ease,
+    transform 0.14s ease;
+}
+
+.tools-page .tool-cta-pill svg {
+  transition: transform 0.14s ease;
+}
+
+.tools-page .tool-grid > a:hover .tool-cta-pill,
+.tools-page .tool-cta-pill:hover {
+  background: #ffe500;
+}
+
+.tools-page .tool-grid > a:hover .tool-cta-pill svg {
+  transform: translateX(3px);
+}
+
+.tools-page .tools-empty-state {
+  background: #ffffff;
+  border: 2.5px solid #0b0f0d;
+  border-radius: 12px;
+  box-shadow: 5px 5px 0 #0b0f0d;
+  padding: 2rem;
+  text-align: center;
+  max-width: 420px;
+  margin: 1rem auto 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  font-weight: 700;
+}
+
+.tools-page .tools-empty-state .tool-cta-pill {
+  width: auto;
+  cursor: pointer;
 }

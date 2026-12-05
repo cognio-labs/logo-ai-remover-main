@@ -6,6 +6,7 @@ import { accountFetch } from "@/components/account/AccountPanel";
 import { useUserStore } from "@/lib/userStore";
 import { saveMediaBlob } from "@/lib/historyDb";
 import * as React from "react";
+import dynamic from "next/dynamic";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   Copy,
@@ -27,10 +28,17 @@ import {
   Gauge,
 } from "lucide-react";
 import { toast } from "sonner";
-import { VideoCompareSlider } from "@/components/site/VideoCompareSlider";
-import { VideoZoomLens200 } from "@/components/site/VideoZoomLens200";
 import { createProcessedFramePreview, processWithGeminiEngine } from "@/lib/geminiVideoEngine";
 import { ProcessingDots } from "@/components/ui/ProcessingDots";
+
+const VideoCompareSlider = dynamic(
+  () => import("@/components/site/VideoCompareSlider").then((m) => m.VideoCompareSlider),
+  { ssr: false },
+);
+const VideoZoomLens200 = dynamic(
+  () => import("@/components/site/VideoZoomLens200").then((m) => m.VideoZoomLens200),
+  { ssr: false },
+);
 type Point = [number, number];
 type Selection = [number, number, number, number];
 type WorkerResponse = {
@@ -746,10 +754,10 @@ export function JobVideoCleaner() {
     return (
       <div id="gemini-video-upload-card" tabIndex={-1} className="w-full">
         <div
-          className={`relative flex min-h-[440px] cursor-pointer flex-col items-center justify-center rounded-xl border-[3px] px-6 py-14 sm:py-18 text-center transition-all duration-150 ${
+          className={`relative flex min-h-[280px] sm:min-h-[440px] cursor-pointer flex-col items-center justify-center rounded-xl border-[3px] px-4 py-8 sm:px-6 sm:py-16 text-center transition-all duration-150 ${
             dragOver
               ? "border-[#0b0f0d] bg-[#d0f471] shadow-[8px_8px_0px_#0b0f0d] -translate-x-0.5 -translate-y-0.5"
-              : "border-[#0b0f0d] bg-white hover:bg-[#fffef5] shadow-[7px_7px_0px_#0b0f0d]"
+              : "border-[#0b0f0d] bg-white hover:bg-[#fffef5] shadow-[6px_6px_0px_#0b0f0d] sm:shadow-[7px_7px_0px_#0b0f0d]"
           }`}
           onClick={() => fileInputRef.current?.click()}
           onDragOver={(e) => {
@@ -764,27 +772,27 @@ export function JobVideoCleaner() {
             if (dropped) loadFile(dropped);
           }}
         >
-          <div className="relative mb-2">
-            <span className="flex size-22 items-center justify-center rounded-xl bg-[#d0f471] border-[2.5px] border-[#0b0f0d] text-[#0b0f0d] shadow-[4px_4px_0px_#0b0f0d] transition-transform duration-200 hover:scale-105">
-              <UploadCloud className="size-10 stroke-[2.3]" />
+          <div className="relative mb-1 sm:mb-2">
+            <span className="flex size-16 sm:size-22 items-center justify-center rounded-xl bg-[#d0f471] border-[2.5px] border-[#0b0f0d] text-[#0b0f0d] shadow-[4px_4px_0px_#0b0f0d] transition-transform duration-200 hover:scale-105">
+              <UploadCloud className="size-8 sm:size-10 stroke-[2.3]" />
             </span>
-            <span className="absolute -bottom-2 -right-2 flex size-9 items-center justify-center rounded-md bg-[#ffe500] border-2 border-[#0b0f0d] text-[#0b0f0d] shadow-[2px_2px_0px_#0b0f0d]">
-              <Film className="size-4 stroke-[2.4]" />
+            <span className="absolute -bottom-2 -right-2 flex size-7 sm:size-9 items-center justify-center rounded-md bg-[#ffe500] border-2 border-[#0b0f0d] text-[#0b0f0d] shadow-[2px_2px_0px_#0b0f0d]">
+              <Film className="size-3.5 sm:size-4 stroke-[2.4]" />
             </span>
           </div>
 
-          <h3 className="mt-5 text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-[#0b0f0d]">
+          <h3 className="mt-4 sm:mt-5 text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight text-[#0b0f0d]">
             Drop a Gemini or Veo video
           </h3>
 
-          <p className="mt-3 text-sm sm:text-base text-[#26302b] font-semibold max-w-lg">
+          <p className="mt-2 sm:mt-3 text-xs sm:text-base text-[#26302b] font-semibold max-w-lg">
             Start with MP4, MOV, WebM or MKV. Formats and large files depend on the browser or worker.
           </p>
 
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+          <div className="mt-4 sm:mt-6 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
             <button
               type="button"
-              className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#d0f471] hover:bg-[#ffe500] border-2 border-[#0b0f0d] text-[#0b0f0d] px-7 py-3.5 text-base font-black shadow-[4px_4px_0px_#0b0f0d] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0px_#0b0f0d] active:translate-x-[4px] active:translate-y-[4px] active:shadow-none transition-all cursor-pointer"
+              className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#d0f471] hover:bg-[#ffe500] border-2 border-[#0b0f0d] text-[#0b0f0d] px-5 py-2.5 sm:px-7 sm:py-3.5 text-sm sm:text-base font-black shadow-[4px_4px_0px_#0b0f0d] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0px_#0b0f0d] active:translate-x-[4px] active:translate-y-[4px] active:shadow-none transition-all cursor-pointer"
               onClick={(e) => {
                 e.stopPropagation();
                 fileInputRef.current?.click();

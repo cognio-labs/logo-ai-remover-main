@@ -153,18 +153,18 @@ export function BackgroundRemoverShowcaseSections({
       {/* 1. ONE TOOL. MANY WAYS TO CREATE. */}
       <section
         aria-labelledby="one-tool-heading"
-        className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20"
+        className="mx-auto max-w-6xl px-3.5 py-10 sm:px-6 sm:py-20"
       >
         <div className="text-center">
           <h2
             id="one-tool-heading"
-            className="text-3xl sm:text-4xl font-bold tracking-tight text-[#0b0f0d]"
+            className="text-2xl sm:text-4xl font-bold tracking-tight text-[#0b0f0d] leading-[1.15] text-balance"
           >
             One tool. Many ways to create.
           </h2>
 
           {/* Floating Category Pill Tabs */}
-          <div className="mt-7 flex justify-center">
+          <div className="mt-4 sm:mt-7 flex justify-center">
             <div
               role="tablist"
               aria-label="Background removal subject examples"
@@ -256,7 +256,7 @@ export function BackgroundRemoverShowcaseSections({
       {/* 2. FOUR ALTERNATING FEATURE SHOWCASE BLOCKS */}
       <section
         aria-label="Background remover capabilities"
-        className="mx-auto max-w-6xl px-4 py-10 sm:px-6 space-y-16 sm:space-y-24"
+        className="mx-auto max-w-6xl px-3.5 py-6 sm:px-6 sm:py-10 space-y-10 sm:space-y-24"
       >
         {/* Block 1: Precision */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">

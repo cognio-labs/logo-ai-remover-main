@@ -237,16 +237,17 @@ export function PdfDocumentStudio() {
 
   return (
     <main className="min-h-screen bg-[#f7f5ee] text-[#0b0f0d]">
-      <section className="px-4 pb-20 pt-12 sm:pt-16">
+      <section className="px-3.5 pb-12 pt-6 sm:px-4 sm:pb-20 sm:pt-16">
         <div className="mx-auto max-w-6xl">
-          <header className="mx-auto mb-10 max-w-3xl text-center">
-            <div className="mb-4 inline-flex items-center gap-2 rounded-md border-2 border-[#0b0f0d] bg-[#ffe500] px-4 py-1.5 text-xs font-black uppercase tracking-wider text-[#0b0f0d] shadow-[3px_3px_0px_#0b0f0d]">
+          <header className="mx-auto mb-6 sm:mb-10 max-w-3xl text-center">
+            <div className="mb-3 sm:mb-4 inline-flex items-center gap-2 rounded-md border-2 border-[#0b0f0d] bg-[#ffe500] px-3 py-1 sm:px-4 sm:py-1.5 text-[11px] sm:text-xs font-black uppercase tracking-wider text-[#0b0f0d] shadow-[3px_3px_0px_#0b0f0d]">
               <FileText className="size-3.5" /> Bellix PDF Watermark Remover
             </div>
-            <h1 className="text-4xl font-black tracking-[-0.04em] sm:text-6xl text-[#0b0f0d]">
-              A clean PDF, without rebuilding the page.
+            <h1 className="text-[26px] font-black tracking-[-0.03em] sm:text-6xl leading-[1.1] text-balance text-[#0b0f0d]">
+              Clean PDF Watermarks{" "}
+              <span className="inline sm:block">Without Rebuilding</span>
             </h1>
-            <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-[#1f2924] font-medium sm:text-lg">
+            <p className="mx-auto mt-3 sm:mt-5 max-w-2xl text-sm leading-6 text-[#1f2924] font-medium sm:text-lg sm:leading-7">
               Bellix inspects each page, removes supported watermark objects automatically, and lets
               you verify the real processed PDF before downloading it.
             </p>
@@ -280,30 +281,30 @@ export function PdfDocumentStudio() {
                   const file = event.dataTransfer.files[0];
                   if (file) void upload(file);
                 }}
-                className={`m-5 flex min-h-[420px] w-[calc(100%-2.5rem)] cursor-pointer flex-col items-center justify-center rounded-xl border-[3px] border-dashed p-8 transition sm:m-8 sm:w-[calc(100%-4rem)] ${
+                className={`m-3 sm:m-8 flex min-h-[260px] sm:min-h-[420px] w-[calc(100%-1.5rem)] sm:w-[calc(100%-4rem)] cursor-pointer flex-col items-center justify-center rounded-xl border-[3px] border-dashed p-5 sm:p-8 transition ${
                   dragging
                     ? "border-[#0b0f0d] bg-[#d0f471]"
                     : "border-[#0b0f0d] bg-[#f7f5ee] hover:bg-[#eef7d7]"
                 }`}
               >
-                <span className="grid size-20 place-items-center rounded-xl bg-[#d0f471] text-[#0b0f0d] border-[2.5px] border-[#0b0f0d] shadow-[4px_4px_0px_#0b0f0d]">
-                  <Upload className="size-9" />
+                <span className="grid size-14 sm:size-20 place-items-center rounded-xl bg-[#d0f471] text-[#0b0f0d] border-[2.5px] border-[#0b0f0d] shadow-[4px_4px_0px_#0b0f0d]">
+                  <Upload className="size-7 sm:size-9" />
                 </span>
-                <span className="mt-6 text-2xl font-black sm:text-3xl text-[#0b0f0d]">Drop your PDF here</span>
-                <span className="mt-2 text-sm text-[#1f2924] font-medium">
+                <span className="mt-4 sm:mt-6 text-xl font-black sm:text-3xl text-[#0b0f0d]">Drop your PDF here</span>
+                <span className="mt-1.5 sm:mt-2 text-xs sm:text-sm text-[#1f2924] font-medium">
                   or choose a file from your device
                 </span>
-                <span className="mt-6 rounded-lg bg-[#d0f471] border-[2.5px] border-[#0b0f0d] shadow-[4px_4px_0px_#0b0f0d] px-7 py-3.5 text-sm font-black uppercase tracking-wide text-[#0b0f0d]">
+                <span className="mt-4 sm:mt-6 rounded-lg bg-[#d0f471] border-[2.5px] border-[#0b0f0d] shadow-[4px_4px_0px_#0b0f0d] px-6 py-3 sm:px-7 sm:py-3.5 text-xs sm:text-sm font-black uppercase tracking-wide text-[#0b0f0d]">
                   Upload PDF
                 </span>
-                <span className="mt-5 text-xs text-[#37433d] font-bold">
+                <span className="mt-3.5 sm:mt-5 text-[11px] sm:text-xs text-[#37433d] font-bold">
                   PDF only · up to 50 MB · up to 25 pages
                 </span>
               </button>
             )}
 
             {state !== "EMPTY" && !job && (
-              <div className="grid min-h-[420px] place-items-center p-8">
+              <div className="grid min-h-[260px] sm:min-h-[420px] place-items-center p-5 sm:p-8">
                 {state === "ERROR" ? (
                   <div className="max-w-md text-center" role="alert">
                     <X className="mx-auto size-10 text-[#ff5c5c]" />

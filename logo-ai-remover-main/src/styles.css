@@ -409,7 +409,7 @@ button.gemini-remove-button svg {
     color: inherit;
   }
 
-  h2 {
+  h2:not(.tool-cta-title) {
     font-family: var(--font-sans) !important;
     font-size: clamp(28px, 3.4vw, 44px) !important;
     font-weight: 700 !important;

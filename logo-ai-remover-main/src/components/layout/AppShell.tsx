@@ -8,6 +8,7 @@ import { Footer } from "@/components/site/Footer";
 import { Toaster } from "@/components/ui/sonner";
 import { AuthSessionSync } from "@/components/account/AuthSessionSync";
 import { AttributionTracker } from "@/components/analytics/AttributionTracker";
+import { RoutePrefetcher } from "@/components/analytics/RoutePrefetcher";
 
 function ScrollToTop() {
   const pathname = usePathname();
@@ -40,6 +41,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <ScrollToTop />
       <AuthSessionSync />
       <AttributionTracker />
+      <RoutePrefetcher />
       <div className="flex min-h-screen flex-col bg-[#f7f5ee] text-[#0b0f0d] relative overflow-x-hidden w-full max-w-full">
         <Navbar />
         <main className="flex-1 w-full overflow-x-hidden bg-[#f7f5ee] text-[#0b0f0d]">{children}</main>

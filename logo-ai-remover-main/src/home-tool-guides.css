@@ -101,12 +101,57 @@
 }
 
 @media (max-width: 720px) {
+  .home-tool-guides {
+    padding: 2.25rem 0.9rem;
+  }
+
+  .home-tool-guides h2 {
+    margin-bottom: 1.25rem;
+    font-size: clamp(1.55rem, 6.2vw, 2.05rem);
+    line-height: 1.1;
+  }
+
   .home-tool-guide,
   .home-tool-guide:nth-of-type(even) {
     grid-template-columns: minmax(0, 1fr);
+    padding: 0.65rem;
+    margin-bottom: 1rem;
+    border-width: 2.5px;
+    box-shadow: 4px 4px 0 #0b0f0d;
   }
 
   .home-tool-guide:nth-of-type(even) .home-tool-guide-image {
     order: 0;
+  }
+
+  .home-tool-guide-image img {
+    aspect-ratio: 16 / 9;
+  }
+
+  .home-tool-guide-copy {
+    padding: 0.85rem 0.45rem 0.4rem;
+  }
+
+  .home-tool-guide-copy h3 {
+    font-size: 1.2rem;
+    margin-bottom: 0.35rem;
+  }
+
+  .home-tool-guide-copy p {
+    font-size: 0.84rem;
+    line-height: 1.45;
+  }
+
+  .home-tool-guide-copy ol {
+    margin: 0.65rem 0 0.9rem;
+    font-size: 0.82rem;
+    line-height: 1.45;
+  }
+
+  .home-tool-guide-link {
+    width: 100%;
+    justify-content: center;
+    min-height: 2.5rem;
+    font-size: 0.85rem;
   }
 }

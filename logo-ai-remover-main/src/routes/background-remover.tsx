@@ -1,6 +1,7 @@
 "use client";
 
 import { createFileRoute, Link } from "@tanstack/react-router";
+import dynamic from "next/dynamic";
 import { useState, useRef, useEffect, ChangeEvent, PointerEvent } from "react";
 import {
   Sparkles,
@@ -36,8 +37,7 @@ import {
   AlertTriangle,
   Play,
 } from "lucide-react";
-import { BackgroundProcessing } from "@/components/studio/BackgroundProcessing";
-import { SelectionStudio, type EditingMode } from "@/components/studio/SelectionStudio";
+import type { EditingMode } from "@/components/studio/SelectionStudio";
 import { PinkScanLoader } from "@/components/site/PinkScanLoader";
 import { ProcessingDots } from "@/components/ui/ProcessingDots";
 import { BackgroundRemoverTrustVideos } from "@/components/site/BackgroundRemoverTrustVideos";
@@ -58,8 +58,20 @@ import { emitToolEvent } from "@/lib/tool-events";
 import { useUserStore } from "@/lib/userStore";
 import { createThumbnailDataUrl, saveMediaBlob } from "@/lib/historyDb";
 import { toast } from "sonner";
-import confetti from "canvas-confetti";
-import { RemoveBgStudioEditor } from "@/components/studio/editor/RemoveBgStudioEditor";
+
+const BackgroundProcessing = dynamic(
+  () => import("@/components/studio/BackgroundProcessing").then((m) => m.BackgroundProcessing),
+  { ssr: false },
+);
+const SelectionStudio = dynamic(
+  () => import("@/components/studio/SelectionStudio").then((m) => m.SelectionStudio),
+  { ssr: false },
+);
+const RemoveBgStudioEditor = dynamic(
+  () =>
+    import("@/components/studio/editor/RemoveBgStudioEditor").then((m) => m.RemoveBgStudioEditor),
+  { ssr: false },
+);
 
 export const Route = createFileRoute("/background-remover")({
   head: () => ({
@@ -1743,9 +1755,9 @@ export default function BackgroundRemoverPage() {
       {/* 1. HERO SECTION */}
       <section
         id="upload-studio-section"
-        className="relative pt-12 pb-20 sm:pt-16 sm:pb-24 overflow-hidden bg-white text-[#0b0f0d] border-b-[3px] border-[#0b0f0d]"
+        className="relative pt-6 pb-10 sm:pt-14 sm:pb-20 overflow-hidden bg-white text-[#0b0f0d] border-b-[3px] border-[#0b0f0d]"
       >
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 z-10">
+        <div className="relative max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 z-10">
           <input
             ref={fileInputRef}
             type="file"
@@ -1761,7 +1773,7 @@ export default function BackgroundRemoverPage() {
           {/* STATE 1: IDLE HERO (2-COLUMN: Left Heading Copy, Right Upload)  */}
           {/* ============================================================== */}
           {status === "idle" && (
-            <div className="flex flex-wrap justify-center gap-2.5 mb-6" aria-label="Editing mode">
+            <div className="grid grid-cols-2 sm:flex sm:flex-wrap justify-center gap-2 mb-4 sm:mb-6" aria-label="Editing mode">
               {(
                 [
                   ["background", "Background Remover"],
@@ -1775,7 +1787,7 @@ export default function BackgroundRemoverPage() {
                   type="button"
                   aria-pressed={editingMode === mode}
                   onClick={() => setEditingMode(mode)}
-                  className={`rounded-md border-2 border-[#0b0f0d] px-4 py-2 text-xs sm:text-sm font-black transition-all cursor-pointer ${
+                  className={`rounded-md border-2 border-[#0b0f0d] px-2.5 py-1.5 sm:px-4 sm:py-2 text-[11px] sm:text-sm font-black transition-all cursor-pointer truncate ${
                     editingMode === mode
                       ? "bg-[#d0f471] text-[#0b0f0d] shadow-[3px_3px_0px_#0b0f0d]"
                       : "bg-white text-[#0b0f0d] hover:bg-[#ffe500] shadow-[2px_2px_0px_#0b0f0d]"
@@ -1787,85 +1799,85 @@ export default function BackgroundRemoverPage() {
             </div>
           )}
           {status === "idle" && editingMode === "background" && (
-            <label className="flex justify-center items-center gap-2 text-xs font-bold text-[#26302b] mb-6 cursor-pointer">
+            <label className="flex justify-center items-center gap-2 text-[11px] sm:text-xs font-bold text-[#26302b] mb-4 sm:mb-6 cursor-pointer px-2 text-center">
               <input
                 type="checkbox"
                 checked={preserveExistingAlpha}
                 onChange={(e) => setPreserveExistingAlpha(e.target.checked)}
-                className="accent-[#0b0f0d] size-4"
+                className="accent-[#0b0f0d] size-4 shrink-0"
               />
               Preserve existing PNG transparency. Uncheck to compute a new selection.
             </label>
           )}
           {status === "idle" && (
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-12 items-center">
               {/* Left Copy (lg:col-span-6) */}
-              <div className="lg:col-span-6 space-y-5 text-left">
-                <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-md bg-[#ffe500] border-2 border-[#0b0f0d] text-[#0b0f0d] shadow-[3px_3px_0px_#0b0f0d]">
-                  <Sparkles className="size-4 text-[#0b0f0d] stroke-[2.5]" />
-                  <span className="text-xs sm:text-sm font-black text-[#0b0f0d] tracking-wider uppercase font-mono">
+              <div className="lg:col-span-6 space-y-3.5 sm:space-y-5 text-left">
+                <div className="inline-flex items-center gap-2 px-3 py-1 sm:px-4 sm:py-1.5 rounded-md bg-[#ffe500] border-2 border-[#0b0f0d] text-[#0b0f0d] shadow-[3px_3px_0px_#0b0f0d]">
+                  <Sparkles className="size-3.5 sm:size-4 text-[#0b0f0d] stroke-[2.5]" />
+                  <span className="text-[10px] sm:text-sm font-black text-[#0b0f0d] tracking-wider uppercase font-mono">
                     Bellix Image Editing Studio
                   </span>
                 </div>
 
-                <h1 className="text-3xl sm:text-[42px] lg:text-[44px] xl:text-[50px] font-black tracking-tight text-[#0b0f0d] leading-[1.08]">
+                <h1 className="text-[26px] sm:text-[42px] lg:text-[44px] xl:text-[50px] font-black tracking-tight text-[#0b0f0d] leading-[1.1] text-balance">
                   {editingMode === "background" ? (
                     <>
-                      Remove an Image
-                      <br className="hidden sm:inline" /> Background Online
+                      Remove Image{" "}
+                      <span className="inline sm:block">Background Online</span>
                     </>
                   ) : editingMode === "text" ? (
                     <>
-                      Remove exactly the
-                      <br className="hidden sm:inline" /> text you select.
+                      Remove Exactly{" "}
+                      <span className="inline sm:block">Selected Text</span>
                     </>
                   ) : editingMode === "object" ? (
                     <>
-                      Select an object.
-                      <br className="hidden sm:inline" /> Repair its background.
+                      Select an Object{" "}
+                      <span className="inline sm:block">&amp; Repair Area</span>
                     </>
                   ) : (
                     <>
-                      Describe your edit.
-                      <br className="hidden sm:inline" /> Confirm the selection.
+                      Describe Your Edit{" "}
+                      <span className="inline sm:block">&amp; Preview Result</span>
                     </>
                   )}
                 </h1>
 
-                <p className="text-base sm:text-lg text-[#26302b] font-semibold leading-relaxed max-w-xl">
+                <p className="text-sm sm:text-lg text-[#26302b] font-semibold leading-relaxed max-w-xl">
                   Upload your image, inspect the real result, and refine exactly what you want to
                   keep.
                 </p>
 
                 {/* 3 Value Points */}
-                <div className="flex flex-wrap items-center gap-2.5 pt-1">
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-[#d0f471] border-2 border-[#0b0f0d] text-xs font-black text-[#0b0f0d] shadow-[3px_3px_0px_#0b0f0d] whitespace-nowrap">
+                <div className="flex flex-wrap items-center gap-2 pt-0.5 sm:pt-1">
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-md bg-[#d0f471] border-2 border-[#0b0f0d] text-[11px] sm:text-xs font-black text-[#0b0f0d] shadow-[2px_2px_0px_#0b0f0d] whitespace-nowrap">
                     <CheckCircle2 className="size-3.5 text-[#0b0f0d] stroke-[2.5]" /> No sign-up required
                   </span>
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-[#a8e6cf] border-2 border-[#0b0f0d] text-xs font-black text-[#0b0f0d] shadow-[3px_3px_0px_#0b0f0d] whitespace-nowrap">
-                    <Zap className="size-3.5 text-[#0b0f0d] stroke-[2.5]" /> Transparent PNG export
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-md bg-[#a8e6cf] border-2 border-[#0b0f0d] text-[11px] sm:text-xs font-black text-[#0b0f0d] shadow-[2px_2px_0px_#0b0f0d] whitespace-nowrap">
+                    <Zap className="size-3.5 text-[#0b0f0d] stroke-[2.5]" /> Transparent PNG
                   </span>
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-white border-2 border-[#0b0f0d] text-xs font-black text-[#0b0f0d] shadow-[3px_3px_0px_#0b0f0d] whitespace-nowrap">
-                    <ShieldCheck className="size-3.5 text-[#0b0f0d] stroke-[2.5]" /> Original image retained for editing
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-md bg-white border-2 border-[#0b0f0d] text-[11px] sm:text-xs font-black text-[#0b0f0d] shadow-[2px_2px_0px_#0b0f0d] whitespace-nowrap">
+                    <ShieldCheck className="size-3.5 text-[#0b0f0d] stroke-[2.5]" /> Original retained
                   </span>
                 </div>
 
                 {/* Action Buttons */}
-                <div className="flex flex-wrap items-center gap-3 pt-1">
+                <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3 pt-1">
                   <Link
                     href="/image"
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-[#f7f5ee] hover:bg-[#ffe500] text-[#0b0f0d] text-xs sm:text-sm font-black border-2 border-[#0b0f0d] shadow-[3px_3px_0px_#0b0f0d] transition-all cursor-pointer whitespace-nowrap"
+                    className="inline-flex items-center justify-center gap-1.5 px-3 py-2 sm:px-4 sm:py-2 rounded-md bg-[#f7f5ee] hover:bg-[#ffe500] text-[#0b0f0d] text-xs sm:text-sm font-black border-2 border-[#0b0f0d] shadow-[3px_3px_0px_#0b0f0d] transition-all cursor-pointer whitespace-nowrap"
                   >
-                    <Play className="size-3.5 text-[#0b0f0d] fill-[#0b0f0d]" />
-                    <span>Open the image cleaner</span>
-                    <ArrowRight className="size-3.5 text-[#0b0f0d]" />
+                    <Play className="size-3 text-[#0b0f0d] fill-[#0b0f0d] shrink-0" />
+                    <span>Image cleaner</span>
+                    <ArrowRight className="size-3.5 text-[#0b0f0d] shrink-0 hidden sm:inline" />
                   </Link>
                   <a
                     href="#how-it-works"
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-white hover:bg-[#d0f471] border-2 border-[#0b0f0d] text-xs sm:text-sm font-black text-[#0b0f0d] shadow-[3px_3px_0px_#0b0f0d] transition-all whitespace-nowrap"
+                    className="inline-flex items-center justify-center gap-1.5 px-3 py-2 sm:px-4 sm:py-2 rounded-md bg-white hover:bg-[#d0f471] border-2 border-[#0b0f0d] text-xs sm:text-sm font-black text-[#0b0f0d] shadow-[3px_3px_0px_#0b0f0d] transition-all whitespace-nowrap"
                   >
-                    <span>See how it works</span>
-                    <ArrowRight className="size-4 stroke-[2.5]" />
+                    <span>How it works</span>
+                    <ArrowRight className="size-3.5 stroke-[2.5] shrink-0" />
                   </a>
                 </div>
               </div>
@@ -1889,18 +1901,18 @@ export default function BackgroundRemoverPage() {
                   }}
                   onDrop={handleDropArea}
                   onClick={() => fileInputRef.current?.click()}
-                  className={`relative min-h-[440px] sm:min-h-[500px] lg:min-h-[540px] rounded-xl border-[3px] border-[#0b0f0d] p-6 sm:p-8 flex flex-col items-center justify-center text-center transition-all duration-150 group cursor-pointer ${
+                  className={`relative min-h-[290px] sm:min-h-[480px] lg:min-h-[540px] rounded-xl border-[3px] border-[#0b0f0d] p-4 sm:p-8 flex flex-col items-center justify-center text-center transition-all duration-150 group cursor-pointer ${
                     isDragging
                       ? "bg-[#d0f471] shadow-[9px_9px_0px_#0b0f0d] -translate-x-0.5 -translate-y-0.5"
-                      : "bg-white hover:bg-[#fffef5] shadow-[7px_7px_0px_#0b0f0d]"
+                      : "bg-white hover:bg-[#fffef5] shadow-[6px_6px_0px_#0b0f0d] sm:shadow-[7px_7px_0px_#0b0f0d]"
                   }`}
                 >
                   {/* Viewfinder brackets */}
-                  <div className="absolute inset-4 pointer-events-none">
-                    <div className="absolute top-0 left-0 size-6 border-t-[3px] border-l-[3px] border-[#0b0f0d]" />
-                    <div className="absolute top-0 right-0 size-6 border-t-[3px] border-r-[3px] border-[#0b0f0d]" />
-                    <div className="absolute bottom-0 left-0 size-6 border-b-[3px] border-l-[3px] border-[#0b0f0d]" />
-                    <div className="absolute bottom-0 right-0 size-6 border-b-[3px] border-r-[3px] border-[#0b0f0d]" />
+                  <div className="absolute inset-3 sm:inset-4 pointer-events-none">
+                    <div className="absolute top-0 left-0 size-4 sm:size-6 border-t-[3px] border-l-[3px] border-[#0b0f0d]" />
+                    <div className="absolute top-0 right-0 size-4 sm:size-6 border-t-[3px] border-r-[3px] border-[#0b0f0d]" />
+                    <div className="absolute bottom-0 left-0 size-4 sm:size-6 border-b-[3px] border-l-[3px] border-[#0b0f0d]" />
+                    <div className="absolute bottom-0 right-0 size-4 sm:size-6 border-b-[3px] border-r-[3px] border-[#0b0f0d]" />
                   </div>
 
                   {/* Inline Error Alert if any */}
@@ -1926,20 +1938,20 @@ export default function BackgroundRemoverPage() {
                     </div>
                   )}
 
-                  <span className="size-20 rounded-xl bg-[#d0f471] text-[#0b0f0d] border-[2.5px] border-[#0b0f0d] flex items-center justify-center shadow-[4px_4px_0px_#0b0f0d] mb-5 group-hover:scale-105 transition-transform">
-                    <Upload className="size-9 text-[#0b0f0d] stroke-[2.4]" />
+                  <span className="size-14 sm:size-20 rounded-xl bg-[#d0f471] text-[#0b0f0d] border-[2.5px] border-[#0b0f0d] flex items-center justify-center shadow-[4px_4px_0px_#0b0f0d] mb-3 sm:mb-5 group-hover:scale-105 transition-transform">
+                    <Upload className="size-6 sm:size-9 text-[#0b0f0d] stroke-[2.4]" />
                   </span>
 
-                  <h3 className="text-2xl sm:text-3xl font-black text-[#0b0f0d] tracking-tight">
+                  <h3 className="text-xl sm:text-3xl font-black text-[#0b0f0d] tracking-tight">
                     Drop image here
                   </h3>
 
-                  <p className="text-base text-[#26302b] font-semibold mt-2 max-w-sm leading-relaxed">
-                    <kbd className="px-2 py-0.5 rounded bg-[#ffe500] border-2 border-[#0b0f0d] font-mono text-xs font-black text-[#0b0f0d]">
+                  <p className="text-xs sm:text-base text-[#26302b] font-semibold mt-1 sm:mt-2 max-w-sm leading-relaxed">
+                    <kbd className="px-1.5 py-0.5 rounded bg-[#ffe500] border-2 border-[#0b0f0d] font-mono text-[11px] sm:text-xs font-black text-[#0b0f0d]">
                       Ctrl+V
                     </kbd>{" "}
                     /{" "}
-                    <kbd className="px-2 py-0.5 rounded bg-[#ffe500] border-2 border-[#0b0f0d] font-mono text-xs font-black text-[#0b0f0d]">
+                    <kbd className="px-1.5 py-0.5 rounded bg-[#ffe500] border-2 border-[#0b0f0d] font-mono text-[11px] sm:text-xs font-black text-[#0b0f0d]">
                       Cmd+V
                     </kbd>
                   </p>
@@ -1950,19 +1962,19 @@ export default function BackgroundRemoverPage() {
                       e.stopPropagation();
                       fileInputRef.current?.click();
                     }}
-                    className="mt-5 px-7 py-3 rounded-lg bg-[#d0f471] hover:bg-[#ffe500] text-[#0b0f0d] font-black text-sm sm:text-base border-2 border-[#0b0f0d] shadow-[4px_4px_0px_#0b0f0d] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0px_#0b0f0d] transition-all cursor-pointer inline-flex items-center gap-2"
+                    className="mt-3.5 sm:mt-5 px-5 py-2.5 sm:px-7 sm:py-3 rounded-lg bg-[#d0f471] hover:bg-[#ffe500] text-[#0b0f0d] font-black text-xs sm:text-base border-2 border-[#0b0f0d] shadow-[4px_4px_0px_#0b0f0d] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0px_#0b0f0d] transition-all cursor-pointer inline-flex items-center gap-2"
                   >
                     <Upload className="size-4 text-[#0b0f0d] stroke-[2.5]" />
                     <span>Choose image</span>
                   </button>
 
-                  <span className="mt-5 px-3 py-1 rounded bg-[#f7f5ee] border-2 border-[#0b0f0d] text-xs font-mono font-bold text-[#0b0f0d]">
+                  <span className="mt-3.5 sm:mt-5 px-2.5 py-1 rounded bg-[#f7f5ee] border-2 border-[#0b0f0d] text-[10px] sm:text-xs font-mono font-bold text-[#0b0f0d]">
                     PNG, JPG, WebP and AVIF supported
                   </span>
 
                   {/* Sample images */}
-                  <div className="mt-6 pt-5 border-t-2 border-[#0b0f0d] w-full max-w-sm">
-                    <p className="text-xs text-[#0b0f0d] font-black uppercase tracking-wider mb-3 font-mono">
+                  <div className="mt-4 sm:mt-6 pt-3.5 sm:pt-5 border-t-2 border-[#0b0f0d] w-full max-w-sm">
+                    <p className="text-[10px] sm:text-xs text-[#0b0f0d] font-black uppercase tracking-wider mb-2.5 sm:mb-3 font-mono">
                       No image? Try one of these:
                     </p>
                     <div className="flex items-center justify-center gap-3">
@@ -2133,7 +2145,7 @@ export default function BackgroundRemoverPage() {
           {/* STATE 4: ERROR SCREEN                                           */}
           {/* ============================================================== */}
           {status === "error" && (
-            <div className="relative rounded-xl overflow-hidden border-[3px] border-[#0b0f0d] shadow-[7px_7px_0px_#0b0f0d] bg-white flex items-center justify-center min-h-[400px] sm:min-h-[480px] max-w-4xl mx-auto w-full select-none p-6">
+            <div className="relative rounded-xl overflow-hidden border-[3px] border-[#0b0f0d] shadow-[7px_7px_0px_#0b0f0d] bg-white flex items-center justify-center min-h-[280px] sm:min-h-[480px] max-w-4xl mx-auto w-full select-none p-4 sm:p-6">
               <div className="max-w-md w-full rounded-xl p-6 sm:p-8 text-center bg-[#f7f5ee] border-2 border-[#0b0f0d] shadow-[4px_4px_0px_#0b0f0d]">
                 <span className="size-14 rounded-lg flex items-center justify-center mx-auto mb-4 bg-[#ff5c5c] border-2 border-[#0b0f0d] text-white shadow-[2px_2px_0px_#0b0f0d]">
                   <AlertTriangle className="size-7 text-white" />

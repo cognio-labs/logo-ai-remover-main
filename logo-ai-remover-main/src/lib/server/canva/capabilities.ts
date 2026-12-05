@@ -1,3 +1,5 @@
+import { createHash } from "node:crypto";
+
 /**
  * Canva capability checker — verifies the connected account has
  * background_removal access (requires Canva Pro / Teams / Enterprise).
@@ -5,6 +7,12 @@
  */
 
 const CAPABILITIES_URL = "https://api.canva.com/rest/v1/users/me/capabilities";
+const CAPABILITIES_CACHE_TTL_MS = 5 * 60_000;
+const capabilityCache = new Map<string, { value: CanvaCapabilities; expiresAt: number }>();
+
+function tokenCacheKey(token: string): string {
+  return createHash("sha256").update(token).digest("hex");
+}
 
 function logCapabilitiesResponse(status: number, body: string, token: string) {
   const safeBody = body
@@ -25,6 +33,13 @@ export async function checkCapabilities(
   accessToken: string,
   signal?: AbortSignal,
 ): Promise<CanvaCapabilities> {
+  const key = tokenCacheKey(accessToken);
+  const now = Date.now();
+  const cached = capabilityCache.get(key);
+  if (cached && cached.expiresAt > now) {
+    return cached.value;
+  }
+
   const res = await fetch(CAPABILITIES_URL, {
     headers: {
       Authorization: `Bearer ${accessToken}`,
@@ -41,11 +56,19 @@ export async function checkCapabilities(
 
   const data = JSON.parse(responseBody) as { capabilities?: string[] };
   const capabilities: string[] = data.capabilities ?? [];
-
-  return {
+  const result: CanvaCapabilities = {
     capabilities,
     hasBackgroundRemoval: capabilities.includes("background_removal"),
   };
+
+  if (result.hasBackgroundRemoval) {
+    if (capabilityCache.size >= 32) {
+      capabilityCache.clear();
+    }
+    capabilityCache.set(key, { value: result, expiresAt: now + CAPABILITIES_CACHE_TTL_MS });
+  }
+
+  return result;
 }
 
 export async function verifyBackgroundRemovalCapability(

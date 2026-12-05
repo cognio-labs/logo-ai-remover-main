@@ -104,15 +104,15 @@ export function SeoLandingPage({
   };
 
   return (
-    <div className="bg-[#f7f5ee] text-[#0b0f0d] min-h-screen py-10 sm:py-16 px-4 sm:px-6 lg:px-8">
+    <div className="bg-[#f7f5ee] text-[#0b0f0d] min-h-screen py-6 sm:py-16 px-3.5 sm:px-6 lg:px-8">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(schemaGraph) }}
       />
 
-      <div className="max-w-5xl mx-auto space-y-12">
+      <div className="max-w-5xl mx-auto space-y-8 sm:space-y-12">
         {/* Breadcrumb */}
-        <nav aria-label="Breadcrumb" className="text-xs font-bold uppercase tracking-wider text-[#26302b]">
+        <nav aria-label="Breadcrumb" className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#26302b]">
           <ol className="flex flex-wrap items-center gap-2">
             <li>
               <Link href="/" className="hover:underline">
@@ -131,26 +131,26 @@ export function SeoLandingPage({
         </nav>
 
         {/* Hero */}
-        <header className="rounded-2xl border-[3px] border-[#0b0f0d] bg-white p-7 sm:p-10 shadow-[7px_7px_0px_#0b0f0d] space-y-6">
-          <div className="inline-flex items-center gap-2 rounded-full border-2 border-[#0b0f0d] bg-[#ffe500] px-4 py-1.5 text-xs font-black uppercase tracking-wider shadow-[3px_3px_0px_#0b0f0d]">
+        <header className="rounded-2xl border-[3px] border-[#0b0f0d] bg-white p-5 sm:p-10 shadow-[6px_6px_0px_#0b0f0d] sm:shadow-[7px_7px_0px_#0b0f0d] space-y-4 sm:space-y-6">
+          <div className="inline-flex items-center gap-2 rounded-full border-2 border-[#0b0f0d] bg-[#ffe500] px-3 py-1 sm:px-4 sm:py-1.5 text-[11px] sm:text-xs font-black uppercase tracking-wider shadow-[3px_3px_0px_#0b0f0d]">
             <Sparkles className="size-3.5" />
             <span>{badge}</span>
           </div>
 
-          <div className="space-y-4">
-            <h1 className="text-3xl sm:text-5xl font-black tracking-tight leading-[1.08] text-[#0b0f0d]">
+          <div className="space-y-3 sm:space-y-4">
+            <h1 className="text-[24px] sm:text-5xl font-black tracking-tight leading-[1.12] text-balance text-[#0b0f0d]">
               {title}
             </h1>
-            <p className="text-base sm:text-lg font-medium text-[#26302b] max-w-3xl leading-relaxed">
+            <p className="text-sm sm:text-lg font-medium text-[#26302b] max-w-3xl leading-relaxed">
               {subtitle}
             </p>
           </div>
 
-          <div className="flex flex-wrap gap-2.5">
+          <div className="flex flex-wrap gap-2">
             {highlights.map((item) => (
               <span
                 key={item}
-                className="inline-flex items-center gap-1.5 rounded-lg border-2 border-[#0b0f0d] bg-[#d0f471] px-3 py-1.5 text-xs font-black text-[#0b0f0d] shadow-[2px_2px_0px_#0b0f0d]"
+                className="inline-flex items-center gap-1.5 rounded-lg border-2 border-[#0b0f0d] bg-[#d0f471] px-2.5 py-1 sm:px-3 sm:py-1.5 text-[11px] sm:text-xs font-black text-[#0b0f0d] shadow-[2px_2px_0px_#0b0f0d]"
               >
                 <CheckCircle2 className="size-3.5 shrink-0" />
                 {item}
@@ -158,18 +158,18 @@ export function SeoLandingPage({
             ))}
           </div>
 
-          <div className="flex flex-wrap items-center gap-4 pt-2">
+          <div className="grid grid-cols-1 min-[360px]:grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-4 pt-1 sm:pt-2">
             <Link
               href={primaryCta.href}
-              className="inline-flex items-center gap-2 rounded-xl border-2 border-[#0b0f0d] bg-[#ffe500] px-6 py-3.5 text-sm font-black text-[#0b0f0d] shadow-[4px_4px_0px_#0b0f0d] hover:bg-[#d0f471] transition-colors"
+              className="inline-flex items-center justify-center text-center gap-1.5 sm:gap-2 rounded-xl border-2 border-[#0b0f0d] bg-[#ffe500] px-3.5 py-2.5 sm:px-6 sm:py-3.5 text-xs sm:text-sm font-black text-[#0b0f0d] shadow-[3px_3px_0px_#0b0f0d] sm:shadow-[4px_4px_0px_#0b0f0d] hover:bg-[#d0f471] transition-colors"
             >
               <span>{primaryCta.label}</span>
-              <ArrowRight className="size-4" />
+              <ArrowRight className="size-3.5 sm:size-4 shrink-0" />
             </Link>
             {secondaryCta ? (
               <Link
                 href={secondaryCta.href}
-                className="inline-flex items-center gap-2 rounded-xl border-2 border-[#0b0f0d] bg-white px-5 py-3.5 text-sm font-black text-[#0b0f0d] shadow-[4px_4px_0px_#0b0f0d] hover:bg-[#f7f5ee] transition-colors"
+                className="inline-flex items-center justify-center text-center gap-1.5 sm:gap-2 rounded-xl border-2 border-[#0b0f0d] bg-white px-3.5 py-2.5 sm:px-5 sm:py-3.5 text-xs sm:text-sm font-black text-[#0b0f0d] shadow-[3px_3px_0px_#0b0f0d] sm:shadow-[4px_4px_0px_#0b0f0d] hover:bg-[#f7f5ee] transition-colors"
               >
                 <span>{secondaryCta.label}</span>
               </Link>

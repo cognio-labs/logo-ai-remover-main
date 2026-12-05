@@ -102,7 +102,7 @@ export const metadata: Metadata = {
   },
   manifest: "/site.webmanifest",
   verification: {
-    google: "bikuobkAr5CwX5mR65nkqvX7yUyQLeI6j2MBY58NHJ8",
+    google: "KSXj3dzW7av4X81_tDYQxtjOXmEmJM0XVLYXpqdAGAE",
   },
 };
 
@@ -114,6 +114,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: "window.dataLayer = window.dataLayer || []; window.dataLayer.push({ event: 'gtm.js', 'gtm.start': Date.now() });" }} />
+        <script
+          defer
+          data-website-id="dfid_pGdC3bDrY2YwsvCNsARs5"
+          data-domain="www.bellix.us"
+          src="https://datafa.st/js/script.cookieless.js"
+        />
       </head>
       <body className="antialiased min-h-screen bg-[#f3f4ee] text-[#10241e]">
         {/* Google Tag Manager (noscript) */}
@@ -125,9 +131,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             style={{ display: "none", visibility: "hidden" }}
           />
         </noscript>
-        <Script id="datafast-queue" strategy="beforeInteractive">
-          {`window.datafast = window.datafast || function () { window.datafast.q = window.datafast.q || []; window.datafast.q.push(arguments); };`}
-        </Script>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -170,13 +173,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Script id="bellix-support" strategy="lazyOnload">
           {`(function(){var loaded=false;function loadCrisp(){if(loaded)return;loaded=true;window.$crisp=[];window.CRISP_WEBSITE_ID="39649944-fdcc-4448-816d-815d7d342b41";var s=document.createElement("script");s.src="https://client.crisp.chat/l.js";s.async=true;document.head.appendChild(s);["pointerdown","keydown","scroll","touchstart"].forEach(function(e){window.removeEventListener(e,loadCrisp);});}["pointerdown","keydown","scroll","touchstart"].forEach(function(e){window.addEventListener(e,loadCrisp,{once:true,passive:true});});})();`}
         </Script>
-        <Script
-          id="datafast-analytics"
-          strategy="afterInteractive"
-          data-website-id="dfid_V7j5JzvHOdmUgfGYd8ynv"
-          data-domain="www.bellix.us"
-          src="https://datafa.st/js/script.js"
-        />
       </body>
     </html>
   );
