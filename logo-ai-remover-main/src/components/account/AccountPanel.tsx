@@ -2,6 +2,7 @@
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { isSupabaseConfigured, supabase } from "@/lib/supabase";
+import { sendDataFastGoal } from "@/lib/attribution";
 import { RecurringBilling } from "./RecurringBilling";
 
 export async function accountFetch(path: string, init: RequestInit = {}) {
@@ -95,6 +96,7 @@ export function AccountPanel({ section = "" }: { section?: string }) {
         ? await supabase.auth.signUp({ email, password })
         : await supabase.auth.signInWithPassword({ email, password });
       if (authError) throw authError;
+      sendDataFastGoal(signup ? "signup" : "login", { method: "email" });
       if (data.session) {
         await accountApi("session", { access_token: data.session.access_token });
         location.assign("/account");
@@ -109,8 +111,13 @@ export function AccountPanel({ section = "" }: { section?: string }) {
     return (
       <section className="mx-auto max-w-6xl space-y-4 px-5 py-12">
         <h1 className="text-3xl">Your Bellix account</h1>
-        <p>Account access is currently unavailable. You can still open the editing tools and use private History in this tab.</p>
-        <Link href="/tools" className="font-bold underline">Browse editing tools</Link>
+        <p>
+          Account access is currently unavailable. You can still open the editing tools and use
+          private History in this tab.
+        </p>
+        <Link href="/tools" className="font-bold underline">
+          Browse editing tools
+        </Link>
       </section>
     );
   }

@@ -112,7 +112,19 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       className={`${inter.variable} ${dmSans.variable} ${dmMono.variable} ${dmSerif.variable}`}
     >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: "window.dataLayer = window.dataLayer || []; window.dataLayer.push({ event: 'gtm.js', 'gtm.start': Date.now() });" }} />
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "window.dataLayer = window.dataLayer || []; window.dataLayer.push({ event: 'gtm.js', 'gtm.start': Date.now() });",
+          }}
+        />
+        <script
+          id="datafast-queue"
+          dangerouslySetInnerHTML={{
+            __html:
+              "window.datafast = window.datafast || function() { window.datafast.q = window.datafast.q || []; window.datafast.q.push(arguments); };",
+          }}
+        />
         <script
           defer
           data-website-id="dfid_pGdC3bDrY2YwsvCNsARs5"
@@ -168,7 +180,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           }}
         />
         <AppShell>{children}</AppShell>
-        <Script src="https://www.googletagmanager.com/gtm.js?id=GTM-PRJFH83L" strategy="lazyOnload" />
+        <Script
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-PRJFH83L"
+          strategy="lazyOnload"
+        />
         <Script id="bellix-support" strategy="lazyOnload">
           {`(function(){var loaded=false;function loadCrisp(){if(loaded)return;loaded=true;window.$crisp=[];window.CRISP_WEBSITE_ID="39649944-fdcc-4448-816d-815d7d342b41";var s=document.createElement("script");s.src="https://client.crisp.chat/l.js";s.async=true;document.head.appendChild(s);["pointerdown","keydown","scroll","touchstart"].forEach(function(e){window.removeEventListener(e,loadCrisp);});}["pointerdown","keydown","scroll","touchstart"].forEach(function(e){window.addEventListener(e,loadCrisp,{once:true,passive:true});});})();`}
         </Script>

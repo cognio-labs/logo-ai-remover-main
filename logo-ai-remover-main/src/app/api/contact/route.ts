@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { trackDataFastServerGoal } from "@/lib/server/datafast";
 
 interface ContactRequestBody {
   firstName?: string;
@@ -178,6 +179,12 @@ export async function POST(request: Request) {
         console.error("Resend Fallback fetch error:", fallbackErr);
       }
     }
+
+    void trackDataFastServerGoal(request, {
+      name: "contact_submitted",
+      description: "Contact form submitted",
+      metadata: { subject: cleanSubject },
+    });
 
     return NextResponse.json(
       {

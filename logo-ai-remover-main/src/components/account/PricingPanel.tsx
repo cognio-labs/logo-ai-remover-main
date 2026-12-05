@@ -25,7 +25,8 @@ export function PricingPanel() {
     <section className="mx-auto max-w-6xl px-5 py-12 space-y-6">
       <h1 className="text-4xl">Bellix plans and credits</h1>
       <p>
-        Paid plans and tool allowances appear here when checkout is configured. See each tool for current availability and file limits.
+        Paid plans and tool allowances appear here when checkout is configured. See each tool for
+        current availability and file limits.
       </p>
       <p>
         Manual renewal is available for published plans. Automatic weekly/monthly billing is offered
@@ -35,9 +36,7 @@ export function PricingPanel() {
       </p>
       {loading && <p role="status">Loading published prices…</p>}
       {error && <p role="alert">{error}</p>}
-      {!loading && !plans.length && !error && (
-        <p>No paid plans are currently published.</p>
-      )}
+      {!loading && !plans.length && !error && <p>No paid plans are currently published.</p>}
       <div className="grid md:grid-cols-2 gap-6">
         {plans.map((p) => (
           <article key={p.id} className="border bg-white rounded-2xl p-6 space-y-4">
@@ -59,6 +58,11 @@ export function PricingPanel() {
             </pre>
             <button
               className="bg-[#10241e] text-white rounded-xl p-3"
+              data-fast-goal="initiate_checkout"
+              data-fast-goal-plan-id={p.id}
+              data-fast-goal-plan-name={p.name}
+              data-fast-goal-currency={p.plan_prices.currency}
+              data-fast-goal-price={String((p.plan_prices.amount / 100).toFixed(2))}
               onClick={() => location.assign(`/checkout?plan=${p.id}`)}
             >
               Review plan & checkout

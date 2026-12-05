@@ -34,13 +34,28 @@ function sanitizeValue(raw: string | null): string | undefined {
   return cleaned.length > 0 ? cleaned : undefined;
 }
 
+const RESERVED_GOAL_NAMES = new Set([
+  "identify",
+  "payment",
+  "free_trial",
+  "trial_started",
+  "trial_converted",
+  "subscription_started",
+  "subscription_upgraded",
+  "subscription_downgraded",
+  "subscription_renewed",
+  "subscription_cancel_scheduled",
+  "subscription_reactivated",
+  "subscription_ended",
+]);
+
 function sanitizeGoalName(name: string): string {
   const cleaned = name
     .toLowerCase()
     .replace(/[^a-z0-9_:-]/g, "_")
     .replace(/^_+|_+$/g, "")
     .slice(0, 64);
-  if (!cleaned || cleaned === "identify") {
+  if (!cleaned || RESERVED_GOAL_NAMES.has(cleaned)) {
     return "custom_event";
   }
   return cleaned;
@@ -170,8 +185,9 @@ export function sendDataFastGoal(
   const stub = (window.datafast =
     window.datafast ||
     Object.assign(
-      function (...args: unknown[]) {
-        (stub.q = stub.q || []).push(args);
+      function (_goalName: string, _params?: Record<string, string>) {
+        // eslint-disable-next-line prefer-rest-params
+        (stub.q = stub.q || []).push(arguments);
       },
       { q: [] as unknown[] },
     ));

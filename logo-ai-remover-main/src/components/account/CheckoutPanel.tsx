@@ -1,5 +1,6 @@
 "use client";
 import { queueMeasurementEvent } from "@/lib/tool-events";
+import { sendDataFastGoal } from "@/lib/attribution";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import Script from "next/script";
@@ -37,6 +38,13 @@ export function CheckoutPanel({ planId }: { planId?: string }) {
     setError("");
     try {
       if (!plan) throw new Error("Choose a published plan first.");
+      sendDataFastGoal("initiate_checkout", {
+        plan_id: plan.id,
+        plan_name: plan.name,
+        billing_mode: automatic ? "subscription" : "one_time",
+        currency: plan.plan_prices.currency,
+        price: String((plan.plan_prices.amount / 100).toFixed(2)),
+      });
       await accountApi("me");
       if (automatic) {
         const key = `bellix-recurring-${plan.id}`;

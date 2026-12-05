@@ -19,6 +19,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import confetti from "canvas-confetti";
+import { sendDataFastGoal } from "@/lib/attribution";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
@@ -105,6 +106,7 @@ export default function ContactPage() {
       }
 
       setIsSubmitted(true);
+      sendDataFastGoal("contact_submitted", { subject: formData.subject });
       toast.success("Message Sent Successfully! We'll be in touch soon.");
 
       try {
@@ -129,7 +131,9 @@ export default function ContactPage() {
         honeypot: "",
       });
     } catch (err: any) {
-      toast.error(err?.message || "Failed to send message. Please email bellixus062@gmail.com directly.");
+      toast.error(
+        err?.message || "Failed to send message. Please email bellixus062@gmail.com directly.",
+      );
     } finally {
       setIsSubmitting(false);
     }
@@ -203,9 +207,7 @@ export default function ContactPage() {
               {/* Trust statement */}
               <div className="p-4 rounded-lg bg-[#d0f471] border-2 border-[#0b0f0d] text-[#0b0f0d] text-xs flex items-center gap-2.5 shadow-[3px_3px_0px_#0b0f0d]">
                 <ShieldCheck className="size-5 text-[#0b0f0d] shrink-0 stroke-[2.4]" />
-                <span>
-                  Keep private media and passwords out of support messages.
-                </span>
+                <span>Keep private media and passwords out of support messages.</span>
               </div>
             </div>
           </div>
@@ -233,7 +235,9 @@ export default function ContactPage() {
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-5">
                   <div className="border-b-2 border-[#0b0f0d] pb-4 mb-3">
-                    <h2 className="text-2xl sm:text-3xl font-black text-[#0b0f0d]">Send us a Message</h2>
+                    <h2 className="text-2xl sm:text-3xl font-black text-[#0b0f0d]">
+                      Send us a Message
+                    </h2>
                     <p className="text-sm sm:text-base font-medium text-[#26302b]">
                       Fill out the form below and we'll reply right away.
                     </p>
@@ -313,7 +317,9 @@ export default function ContactPage() {
 
                   {/* Subject selector */}
                   <div className="space-y-1.5">
-                    <label className="text-xs font-black text-[#0b0f0d] uppercase font-mono">Subject</label>
+                    <label className="text-xs font-black text-[#0b0f0d] uppercase font-mono">
+                      Subject
+                    </label>
                     <select
                       name="subject"
                       value={formData.subject}
@@ -322,7 +328,9 @@ export default function ContactPage() {
                     >
                       <option value="General Inquiry">General Inquiry</option>
                       <option value="Video Watermark Remover">Video Watermark Remover</option>
-                      <option value="API & Business Enterprise">API &amp; Business Enterprise</option>
+                      <option value="API & Business Enterprise">
+                        API &amp; Business Enterprise
+                      </option>
                       <option value="Bug Report or Feedback">Bug Report or Feedback</option>
                     </select>
                   </div>

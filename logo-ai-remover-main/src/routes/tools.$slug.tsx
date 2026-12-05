@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { getImageTool, IMAGE_TOOLS } from "@/lib/imageTools/catalog";
 import { processImageTool, styleScreenshot } from "@/lib/imageTools/process";
+import { emitToolEvent } from "@/lib/tool-events";
 
 export const Route = createFileRoute("/tools/$slug")({
   head: ({ params }: { params: { slug: string } }) => {
@@ -47,6 +48,7 @@ export function ImageToolPage() {
   const { slug } = useParams() as { slug: string };
   const tool = getImageTool(slug);
   const fileInput = useRef<HTMLInputElement>(null);
+  const trackedSlugRef = useRef<string | null>(null);
   const [file, setFile] = useState<File | null>(null);
   const [bgFile, setBgFile] = useState<File | null>(null);
   const [result, setResult] = useState<string>("");
@@ -78,6 +80,13 @@ export function ImageToolPage() {
     [preview],
   );
 
+  useEffect(() => {
+    if (tool && trackedSlugRef.current !== tool.slug) {
+      trackedSlugRef.current = tool.slug;
+      emitToolEvent("tool_opened", tool.slug);
+    }
+  }, [tool]);
+
   if (!tool)
     return (
       <main className="mx-auto max-w-4xl px-5 py-24 text-center">
@@ -103,6 +112,7 @@ export function ImageToolPage() {
       return;
     }
     setFile(next);
+    emitToolEvent("upload_started", tool.slug);
   };
   const onDrop = (event: DragEvent<HTMLDivElement>) => {
     event.preventDefault();
@@ -120,6 +130,7 @@ export function ImageToolPage() {
     setError("");
     setProgress(3);
     setStage("Starting");
+    emitToolEvent("tool_started", tool.slug);
     const backgroundUrl = bgFile ? URL.createObjectURL(bgFile) : undefined;
     try {
       const blob =
@@ -137,7 +148,9 @@ export function ImageToolPage() {
       setResult(URL.createObjectURL(blob));
       setProgress(100);
       setStage("Ready to download");
+      emitToolEvent("processing_completed", tool.slug);
     } catch (reason) {
+      emitToolEvent("processing_failed", tool.slug);
       setError(
         reason instanceof Error
           ? reason.message
@@ -151,23 +164,29 @@ export function ImageToolPage() {
   const processBatch = async (files: FileList | null) => {
     if (!files?.length) return;
     const selected = Array.from(files).slice(0, 20);
+    emitToolEvent("upload_started", tool.slug);
+    emitToolEvent("tool_started", tool.slug);
     const rows: Array<{ file: File; state: string; url?: string }> = selected.map((file) => ({
       file,
       state: "Waiting",
     }));
     setQueue(rows);
+    let completed = 0;
     for (let i = 0; i < rows.length; i++) {
       try {
         const blob = await processImageTool(rows[i].file, "remove");
         rows[i] = { ...rows[i], state: "Done", url: URL.createObjectURL(blob) };
+        completed += 1;
       } catch (reason) {
         rows[i] = { ...rows[i], state: reason instanceof Error ? reason.message : "Failed" };
       }
       setQueue([...rows]);
     }
+    emitToolEvent(completed > 0 ? "processing_completed" : "processing_failed", tool.slug);
   };
   const download = async () => {
     if (!result) return;
+    emitToolEvent("download_requested", tool.slug);
     const transparent = tool.mode === "remove" || tool.mode.startsWith("key-");
     const type = transparent ? "image/png" : `image/${format}`;
     let bitmap: ImageBitmap;
@@ -433,6 +452,7 @@ export function ImageToolPage() {
                           a.href = URL.createObjectURL(blob);
                           a.download = "bellix-background-cutouts.zip";
                           a.click();
+                          emitToolEvent("download_requested", tool.slug);
                         }}
                       >
                         Download all as ZIP
