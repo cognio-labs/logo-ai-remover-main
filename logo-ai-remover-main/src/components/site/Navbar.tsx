@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Menu, X, Home, Scissors, ScanLine, Mail, Sparkles, Clock, PlusCircle } from "lucide-react";
+import { Menu, X, Home, ScanLine, Mail, Sparkles, Clock, PlusCircle } from "lucide-react";
 import { BrandLogo } from "./BrandLogo";
 
 export interface NavItem {
@@ -37,13 +37,6 @@ export const NAVBAR_NAV_ITEMS: NavItem[] = [
     path: "/video",
     icon: ScanLine,
     desc: "Clean a supported visible video mark",
-  },
-  {
-    name: "Background remover",
-    shortName: "Background",
-    path: "/background-remover",
-    icon: Scissors,
-    desc: "Make a transparent PNG",
   },
   {
     name: "Contact",

@@ -123,15 +123,6 @@ export function Footer() {
                   <span>Image Watermark Cleaner</span>
                 </Link>
               </li>
-              <li>
-                <Link
-                  to="/background-remover"
-                  className="hover:text-[#d0f471] transition-colors flex items-center gap-2"
-                >
-                  <Scissors className="size-3.5 text-[#d0f471]" />
-                  <span>Background Remover</span>
-                </Link>
-              </li>
             </ul>
           </div>
 
