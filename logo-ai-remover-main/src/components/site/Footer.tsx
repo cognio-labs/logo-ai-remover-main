@@ -132,42 +132,6 @@ export function Footer() {
                   <span>Background Remover</span>
                 </Link>
               </li>
-              <li>
-                <Link
-                  to="/pdf-watermark-remover"
-                  className="hover:text-[#d0f471] transition-colors flex items-center gap-2"
-                >
-                  <Sparkles className="size-3.5 text-[#d0f471]" />
-                  <span>PDF Watermark Remover</span>
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/ai-watermark-remover"
-                  className="hover:text-[#d0f471] transition-colors flex items-center gap-2"
-                >
-                  <Sparkles className="size-3.5 text-[#d0f471]" />
-                  <span>AI Watermark Hub</span>
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/transparent-background-maker"
-                  className="hover:text-[#d0f471] transition-colors flex items-center gap-2"
-                >
-                  <Scissors className="size-3.5 text-[#d0f471]" />
-                  <span>Transparent PNG Maker</span>
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/remove-text-from-image"
-                  className="hover:text-[#d0f471] transition-colors flex items-center gap-2"
-                >
-                  <Sparkles className="size-3.5 text-[#d0f471]" />
-                  <span>Remove Text From Image</span>
-                </Link>
-              </li>
             </ul>
           </div>
 
