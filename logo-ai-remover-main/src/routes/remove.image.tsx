@@ -1,6 +1,7 @@
 "use client";
 
 import { createFileRoute } from "@tanstack/react-router";
+import { ShareToolBlock } from "@/components/site/ShareToolBlock";
 import { useEffect, useRef, useState } from "react";
 import {
   Brush,
@@ -477,6 +478,10 @@ export default function ImageCleaner() {
                     </PinkButton>
                   </div>
                 </div>
+                <ShareToolBlock
+                  path="/image"
+                  text="Remove watermarks and unwanted marks from images with Bellix"
+                />
               </div>
             )}
 

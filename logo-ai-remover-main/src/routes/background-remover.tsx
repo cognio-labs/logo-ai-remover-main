@@ -52,6 +52,7 @@ import {
   type BackgroundType,
   type CutoutResult,
 } from "@/lib/backgroundRemoverEngine";
+import { ShareToolBlock } from "@/components/site/ShareToolBlock";
 import { getDownloadUrl, type QualityMode, type ExportFormat } from "@/lib/backgroundApi";
 import { handleEditInCanva, CANVA_TERMS_URL } from "@/lib/canvaIntegration";
 import { emitToolEvent } from "@/lib/tool-events";
@@ -2188,6 +2189,10 @@ export default function BackgroundRemoverPage() {
                 onSelectHistoryItem={handleSelectHistoryItem}
                 onDeleteHistoryItem={handleDeleteHistoryItem}
                 onUploadMore={() => fileInputRef.current?.click()}
+              />
+              <ShareToolBlock
+                path="/background-remover"
+                text="Remove image backgrounds in the browser with Bellix"
               />
             </div>
           )}

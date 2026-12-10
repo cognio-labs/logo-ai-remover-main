@@ -1,5 +1,6 @@
 "use client";
 
+import { ShareToolBlock } from "@/components/site/ShareToolBlock";
 import { emitToolEvent } from "@/lib/tool-events";
 import { saveMediaBlob } from "@/lib/historyDb";
 import { useUserStore } from "@/lib/userStore";
@@ -1761,6 +1762,12 @@ export default function GeminiImageWatermarkRemoverPage() {
                             <Download className="size-3.5 text-[#0b0f0d]" style={{ color: "#0b0f0d" }} />
                             <span>Download All ({items.filter((item) => item.afterURL).length}) Clean Images</span>
                           </button>
+                        )}
+                        {currentItem.afterURL && (
+                          <ShareToolBlock
+                            path="/gemini-image-watermark-remover"
+                            text="Remove the Gemini watermark from images with Bellix"
+                          />
                         )}
                       </div>
                     </div>
