@@ -102,6 +102,9 @@ export const metadata: Metadata = {
   manifest: "/site.webmanifest",
   verification: {
     google: "KSXj3dzW7av4X81_tDYQxtjOXmEmJM0XVLYXpqdAGAE",
+    other: {
+      "msvalidate.01": "A707408E2E77533BEA6A299CBA2D3EA2",
+    },
   },
 };
 
