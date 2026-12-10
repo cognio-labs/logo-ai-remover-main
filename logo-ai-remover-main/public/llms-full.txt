@@ -33,8 +33,6 @@ Bellix provides focused, browser-accessible utilities for cleaning visible water
 ---
 
 ## 3. Provenance, Licensing & Responsible Use
-- Privacy Policy: https://www.bellix.us/privacy-policy
-- Terms & Conditions: https://www.bellix.us/terms-and-conditions
 - Important facts:
   - Bellix tools are intended strictly for media you created, own, or are licensed to edit.
   - Invisible watermarking / digital provenance standards (like SynthID or embedded cryptographic metadata) are not bypassed or stripped by visible corner/overlay cleanup.

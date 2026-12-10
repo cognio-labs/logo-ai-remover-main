@@ -153,11 +153,6 @@ export function Footer() {
 
         {/* Bottom Bar */}
         <div className="mt-12 pt-8 border-t-2 border-zinc-800 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-200">
-          <div className="flex items-center gap-2">
-            <ShieldCheck className="size-4 text-[#d0f471]" />
-            <span><Link to="/privacy-policy" className="underline">Privacy policy</Link></span>
-          </div>
-
           <p className="text-zinc-300">&copy; {new Date().getFullYear()} Bellix.us</p>
         </div>
       </div>

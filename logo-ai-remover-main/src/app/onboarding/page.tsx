@@ -97,11 +97,7 @@ export default function OnboardingPage() {
             className="mt-1 size-4 accent-[#0b0f0d]"
           />
           <span>
-            I agree to Bellix storing this information as described in the{" "}
-            <a className="font-bold underline" href="/privacy-policy">
-              Privacy Policy
-            </a>
-            .
+            I agree to Bellix storing this information.
           </span>
         </label>
         {error && (

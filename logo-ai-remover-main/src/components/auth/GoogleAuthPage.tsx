@@ -93,17 +93,6 @@ export function GoogleAuthPage({ mode = "login" }: { mode?: "login" | "signup" }
               information.
             </p>
           </div>
-          <p className="mt-8 text-center text-xs leading-relaxed text-[#69746d]">
-            By continuing, you agree to our{" "}
-            <Link className="font-bold underline" href="/terms-and-conditions">
-              Terms
-            </Link>{" "}
-            and{" "}
-            <Link className="font-bold underline" href="/privacy-policy">
-              Privacy Policy
-            </Link>
-            .
-          </p>
           <p className="mt-5 text-center text-sm">
             {mode === "signup" ? "Already have an account?" : "New to Bellix?"}{" "}
             <Link

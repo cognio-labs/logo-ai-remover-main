@@ -192,9 +192,6 @@ export function CheckoutPanel({ planId }: { planId?: string }) {
         {[
           ["/pricing", "Pricing"],
           ["/account", "Sign in"],
-          ["/terms-and-conditions", "Terms"],
-          ["/refund-policy", "Refund policy"],
-          ["/delivery-policy", "Delivery policy"],
         ].map(([href, label]) => (
           <Link key={href} href={href}>
             {label}
