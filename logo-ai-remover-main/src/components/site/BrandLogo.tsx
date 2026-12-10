@@ -7,6 +7,8 @@ export interface BrandLogoProps {
   variant?: "light" | "dark";
   href?: string;
   showIconOnly?: boolean;
+  logoAlt?: string;
+  label?: string;
 }
 
 export function BrandLogo({
@@ -15,6 +17,8 @@ export function BrandLogo({
   variant = "light",
   href = "/",
   showIconOnly = false,
+  logoAlt = "Bellix logo",
+  label = "Bellix.us Home",
 }: BrandLogoProps) {
   const wordSizeClasses = { sm: "text-lg", md: "text-2xl", lg: "text-3xl", xl: "text-4xl" };
 
@@ -31,7 +35,7 @@ export function BrandLogo({
     >
       <img
         src="/brand/bellix-ribbon-120.webp"
-        alt="Bellix logo"
+        alt={logoAlt}
         width={100}
         height={120}
         className={`${iconSizeClasses[size]} object-contain drop-shadow-[0_2px_12px_rgba(236,72,153,0.25)]`}
@@ -48,7 +52,7 @@ export function BrandLogo({
 
   if (href) {
     return (
-      <Link href={href} className="inline-block shrink-0 select-none" aria-label="Bellix.us Home">
+      <Link href={href} className="inline-block shrink-0 select-none" aria-label={label}>
         {content}
       </Link>
     );

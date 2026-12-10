@@ -73,7 +73,7 @@ export function Footer() {
           {/* Brand Column */}
           <div className="lg:col-span-2 space-y-4">
             <div className="mb-2">
-              <BrandLogo href="/" size="lg" variant="light" />
+              <BrandLogo href="/" logoAlt="Bellix footer logo" label="Bellix.us, back to home from the footer" size="lg" variant="light" />
             </div>
 
             <p className="max-w-md text-sm text-zinc-200 leading-relaxed font-medium">
