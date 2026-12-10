@@ -12,10 +12,6 @@ export default function FaqPage() {
       <p className="mt-4 max-w-2xl text-lg leading-relaxed">Find the right file format, check how exports work and learn where your History is stored.</p>
       <div className="mt-8 grid gap-4">
         <section className="rounded-xl border-2 border-[#0b0f0d] bg-white p-5 sm:p-6 shadow-[3px_3px_0_#0b0f0d]">
-          <h2 className="text-xl font-black">How can I make a transparent PNG?</h2>
-          <p className="mt-2 leading-relaxed">Open the background remover, import a PNG, JPEG or WebP up to 35 MB and review the edge of the subject. Choose a transparent background and download the PNG.</p>
-        </section>
-        <section className="rounded-xl border-2 border-[#0b0f0d] bg-white p-5 sm:p-6 shadow-[3px_3px_0_#0b0f0d]">
           <h2 className="text-xl font-black">What files can I use for image and video cleanup?</h2>
           <p className="mt-2 leading-relaxed">For still photos, start with an original PNG, JPEG or WebP. The video cleaner supports MP4, MOV, WebM and MKV up to 500 MB. Browser playback and processing depend on the codec.</p>
         </section>
@@ -33,9 +29,6 @@ export default function FaqPage() {
         </section>
       </div>
       <nav aria-label="Related pages" className="mt-8 flex flex-wrap gap-3">
-        <Link href="/background-remover" className="rounded-md border-2 border-[#0b0f0d] bg-[#d0f471] px-4 py-2 font-bold hover:bg-[#ffe500]">
-          Background remover
-        </Link>
         <Link href="/image" className="rounded-md border-2 border-[#0b0f0d] bg-[#d0f471] px-4 py-2 font-bold hover:bg-[#ffe500]">
           Image cleaner
         </Link>

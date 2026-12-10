@@ -12,10 +12,6 @@ export default function FeaturesPage() {
       <p className="mt-4 max-w-2xl text-lg leading-relaxed">Choose by the file you have and the result you need.</p>
       <div className="mt-8 grid gap-4">
         <section className="rounded-xl border-2 border-[#0b0f0d] bg-white p-5 sm:p-6 shadow-[3px_3px_0_#0b0f0d]">
-          <h2 className="text-xl font-black">Image background removal</h2>
-          <p className="mt-2 leading-relaxed">Isolate a subject, review hair and other fine edges, and export a transparent PNG. Choose a solid background if you need a JPEG.</p>
-        </section>
-        <section className="rounded-xl border-2 border-[#0b0f0d] bg-white p-5 sm:p-6 shadow-[3px_3px_0_#0b0f0d]">
           <h2 className="text-xl font-black">Image watermark cleanup</h2>
           <p className="mt-2 leading-relaxed">Preview the original and edited corner before exporting. Browser decoding and the mark in the source image affect the result.</p>
         </section>
@@ -29,9 +25,6 @@ export default function FeaturesPage() {
         </section>
       </div>
       <nav aria-label="Related pages" className="mt-8 flex flex-wrap gap-3">
-        <Link href="/background-remover" className="rounded-md border-2 border-[#0b0f0d] bg-[#d0f471] px-4 py-2 font-bold hover:bg-[#ffe500]">
-          Background remover
-        </Link>
         <Link href="/image" className="rounded-md border-2 border-[#0b0f0d] bg-[#d0f471] px-4 py-2 font-bold hover:bg-[#ffe500]">
           Image cleaner
         </Link>

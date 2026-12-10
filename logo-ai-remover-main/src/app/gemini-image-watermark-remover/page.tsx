@@ -89,11 +89,6 @@ export default function GeminiImageWatermarkRemoverPage() {
             "Yes. Drop a batch of supported PNG, JPEG, or WebP images into /image and export them together.",
         },
         {
-          question: "Does this work if I need to remove text or objects across the center of a photo?",
-          answer:
-            "For unwanted text, timestamps, captions, or objects inside the scene itself, use Text Removal or Object Removal inside /background-remover.",
-        },
-        {
           question: "Does it remove Google SynthID?",
           answer:
             "No. Visible pixel cleanup leaves imperceptible provenance signals like SynthID untouched.",
@@ -105,12 +100,6 @@ export default function GeminiImageWatermarkRemoverPage() {
           description: "Start cleaning single or batch images immediately in your browser.",
           href: "/image",
           tag: "Interactive Tool",
-        },
-        {
-          title: "Remove Text From Image",
-          description: "Clean labels, captions, or distracting objects inside photos with our editor.",
-          href: "/remove-text-from-image",
-          tag: "Guide",
         },
       ]}
     />

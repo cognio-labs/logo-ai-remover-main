@@ -4,15 +4,14 @@ import Tools from "@/routes/tools";
 
 export const metadata = pageMetadata(
   "/tools",
-  "All Online Editing Tools — Watermark, Background, Text & PDF",
-  "Browse online editing tools for background removal, transparent PNG cutouts, corner watermark cleanup, video watermark removal, text removal, and PDF cleanup.",
+  "All Online Editing Tools — Watermark Cleaners & PDF",
+  "Browse online editing tools for corner watermark cleanup on images, video watermark removal, PDF watermark cleanup, photo blur, pixelate, and screenshot styling.",
   true,
   {
     keywords: [
       "online media editing tools",
-      "watermark and background tools directory",
+      "watermark tools directory",
       "ai image video pdf cleanup tools",
-      "transparent png and text eraser tools",
     ],
   },
 );
@@ -38,11 +37,6 @@ const toolsListSchema = {
         description: "Clean visible corner marks on MP4/MOV/WebM/MKV clips up to 500 MB.",
       },
       {
-        name: "Background Remover & Text Studio",
-        path: "/background-remover",
-        description: "Cut out subjects into transparent PNGs or run Text & Object removal.",
-      },
-      {
         name: "PDF Watermark Cleanup",
         path: "/pdf-watermark-remover",
         description: "Remove removable watermark layers up to 50 MB / 25 pages.",
@@ -51,16 +45,6 @@ const toolsListSchema = {
         name: "AI Watermark Remover Hub",
         path: "/ai-watermark-remover",
         description: "Compare image, video, text, and PDF cleanup options.",
-      },
-      {
-        name: "Transparent Background Maker",
-        path: "/transparent-background-maker",
-        description: "Make product, portrait, and pet PNGs transparent.",
-      },
-      {
-        name: "Remove Text From Image Guide",
-        path: "/remove-text-from-image",
-        description: "Erase captions, timestamps, and objects from photos.",
       },
       {
         name: "Gemini Image Watermark Guide",

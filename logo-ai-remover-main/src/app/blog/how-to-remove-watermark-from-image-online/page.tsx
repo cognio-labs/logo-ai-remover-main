@@ -46,7 +46,7 @@ export default function Page() {
         {
           heading: "Other kinds of watermark",
           paragraphs: [
-            "A large logo across a photo, a text overlay or an unwanted object needs a different approach. The Bellix Background Remover studio includes Text Removal and Object Removal modes for those cases. For PDFs, a separate tool removes watermark layers from compatible documents up to 50 MB and 25 pages.",
+            "A large logo across a photo, a text overlay or an unwanted object is a different job and is not what the Bellix image tool is built for. For PDFs, a separate Bellix tool removes watermark layers from compatible documents up to 50 MB and 25 pages.",
           ],
         },
         {
@@ -58,9 +58,9 @@ export default function Page() {
       ]}
       cta={{ label: "Open the Bellix Image Watermark Remover", href: "/image" }}
       related={[
-        { label: "How to remove a background from an image", href: "/blog/how-to-remove-background-from-image-free" },
+        { label: "PDF watermark remover", href: "/pdf-watermark-remover" },
         { label: "Gemini image watermark remover guide", href: "/gemini-image-watermark-remover" },
-        { label: "Remove text from an image", href: "/remove-text-from-image" },
+        { label: "Video watermark remover", href: "/gemini-video-watermark-remover" },
       ]}
     />
   );

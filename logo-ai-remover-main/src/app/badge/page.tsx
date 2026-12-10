@@ -4,7 +4,7 @@ import { CopyButton } from "@/components/site/CopyButton";
 export const metadata = pageMetadata(
   "/badge",
   "Powered by Bellix Badge — Embed Code for Your Site",
-  "Used Bellix to clean a background or watermark? Add a small Powered by Bellix badge to your site or portfolio with this copy-paste HTML snippet.",
+  "Used Bellix to clean a watermark? Add a small Powered by Bellix badge to your site or portfolio with this copy-paste HTML snippet.",
   true,
   { keywords: ["powered by bellix", "bellix badge", "bellix embed"] },
 );
@@ -15,7 +15,7 @@ const variants = [
 ] as const;
 
 function snippet(file: string) {
-  return `<a href="https://www.bellix.us" title="Bellix — background and watermark remover">\n  <img src="https://www.bellix.us/badge/${file}" alt="Powered by Bellix" width="160" height="40" />\n</a>`;
+  return `<a href="https://www.bellix.us" title="Bellix — watermark remover">\n  <img src="https://www.bellix.us/badge/${file}" alt="Powered by Bellix" width="160" height="40" />\n</a>`;
 }
 
 export default function BadgePage() {
@@ -32,7 +32,7 @@ export default function BadgePage() {
           <section key={v.id} className="rounded-xl border-2 border-[#0b0f0d] bg-white p-5 shadow-[3px_3px_0_#0b0f0d]">
             <h2 className="text-xl font-black">{v.label}</h2>
             <div className={`mt-3 inline-block rounded-lg p-4 ${v.bg}`}>
-              <a href="https://www.bellix.us" title="Bellix — background and watermark remover">
+              <a href="https://www.bellix.us" title="Bellix — watermark remover">
                 <img src={`/badge/${v.file}`} alt="Powered by Bellix" width={160} height={40} />
               </a>
             </div>

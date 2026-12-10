@@ -56,13 +56,6 @@ export function Footer() {
               <span>Image Cleaner</span>
             </Link>
 
-            <Link
-              to="/background-remover"
-              className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg text-sm font-black text-white bg-[#0b0f0d] hover:bg-[#1f2924] border-[2.5px] border-[#0b0f0d] shadow-[4px_4px_0px_#ffffff] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0px_#ffffff] transition-all"
-            >
-              <Scissors className="size-4 text-[#d0f471]" />
-              <span>Background Cutout</span>
-            </Link>
           </div>
         </div>
       </div>

@@ -33,7 +33,7 @@ const sharedFaq = (name: string) => [
   {
     question: "Are my images uploaded to Bellix?",
     answer:
-      "Most edits happen in your browser. Background cutout tools send the selected image to Bellix's configured background-removal service to create the subject mask.",
+      "Most edits happen in your browser.",
   },
   {
     question: "Can I preview before downloading?",
@@ -52,119 +52,6 @@ const sharedFaq = (name: string) => [
 ];
 
 const entries: Array<Omit<ImageTool, "faqs"> & { faq?: ImageTool["faqs"] }> = [
-  {
-    slug: "bulk-background-remover",
-    title: "Bulk Background Remover",
-    description:
-      "Remove backgrounds from a batch of product photos and download transparent cutouts together.",
-    mode: "bulk",
-    image: "/creative-suite/workflow_banner_master.webp",
-    intro:
-      "Prepare a consistent batch of clean cutouts with a single queue. Add images, track each result, and collect the finished PNGs in one download.",
-    useCases: ["Product catalogues", "Marketplace listings", "Creator asset libraries"],
-    benefits: [
-      "Batch queue with individual progress",
-      "Transparent PNG output",
-      "Retry failed images",
-      "ZIP download for completed cutouts",
-    ],
-  },
-  {
-    slug: "remove-background-from-logo",
-    title: "Logo Background Remover",
-    description: "Create a transparent PNG logo for presentations, storefronts, and brand kits.",
-    mode: "remove",
-    image: "/creative-suite/logo_icon.webp",
-    intro:
-      "Turn a logo image into a reusable transparent asset. Preview the cutout on a checkerboard before exporting it as a PNG.",
-    useCases: ["Brand kits", "Slide decks", "Storefronts and packaging"],
-    benefits: [
-      "Transparent PNG export",
-      "Preview edges on a checkerboard",
-      "Works with JPG and PNG logos",
-      "No design software required",
-    ],
-  },
-  {
-    slug: "photo-background-changer",
-    title: "Photo Background Changer",
-    description: "Cut out a subject and place it on a background color or image.",
-    mode: "change-bg",
-    image: "/creative-suite/fashion_ecommerce_model.webp",
-    intro:
-      "Separate the main subject, then set a fresh solid backdrop or upload a background image. Review the composite before you save it.",
-    useCases: ["Profile portraits", "Product scenes", "Campaign creative"],
-    benefits: [
-      "Automatic subject cutout",
-      "Solid color presets and picker",
-      "Choose a background photo",
-      "PNG or JPG download",
-    ],
-  },
-  {
-    slug: "blur-backgrounds",
-    title: "Background Blur Tool",
-    description: "Keep the subject crisp while softening the scene behind it.",
-    mode: "blur-bg",
-    image: "/creative-suite/hero_portrait_luxury.webp",
-    intro:
-      "Bring attention to your subject with an adjustable background blur. Bellix creates a subject cutout and composites it over the softened original.",
-    useCases: ["Portraits", "Product photography", "Social posts"],
-    benefits: [
-      "Adjustable blur strength",
-      "Subject stays in the foreground",
-      "Before and after preview",
-      "Export PNG or JPG",
-    ],
-  },
-  {
-    slug: "remove-white-background",
-    title: "Remove White Background",
-    description: "Make a white backdrop transparent with adjustable color tolerance.",
-    mode: "key-white",
-    image: "/creative-suite/gallery_product_emerald.webp",
-    intro:
-      "Remove a white or near-white backdrop using a color key. Tune the tolerance and softness to protect light details around your subject.",
-    useCases: ["White-background products", "Scanned graphics", "Simple icons"],
-    benefits: [
-      "Adjustable tolerance",
-      "Soft edge control",
-      "Transparent PNG output",
-      "Instant browser preview",
-    ],
-  },
-  {
-    slug: "change-background-color-of-image",
-    title: "Change Image Background Color",
-    description: "Replace the scene behind a subject with a solid color or your own image.",
-    mode: "change-bg",
-    image: "/creative-suite/gallery_portrait_luxury.webp",
-    intro:
-      "Pick a clean color, choose a preset, or bring your own background image. Bellix separates the subject and builds a new composite for export.",
-    useCases: ["Product listings", "Portraits", "Promotional graphics"],
-    benefits: [
-      "Color picker and presets",
-      "Upload a background image",
-      "Transparent or solid export",
-      "Compare the source and result",
-    ],
-  },
-  {
-    slug: "remove-black-background",
-    title: "Remove Black Background",
-    description: "Key out dark backgrounds and export a transparent image.",
-    mode: "key-black",
-    image: "/creative-suite/hero_ai_cyber_city.webp",
-    intro:
-      "Create transparency from a black or dark backdrop with controls for tolerance and soft edges. Check the preview closely around shadows and dark objects.",
-    useCases: ["Dark product backdrops", "Simple logos", "Overlays and graphics"],
-    benefits: [
-      "Dark color keying",
-      "Adjustable tolerance",
-      "Soft edge control",
-      "Transparent PNG export",
-    ],
-  },
   {
     slug: "photo-blur",
     title: "Photo Blur Tool",

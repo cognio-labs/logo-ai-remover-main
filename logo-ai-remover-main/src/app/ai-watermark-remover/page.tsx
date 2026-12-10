@@ -39,7 +39,6 @@ export default function AiWatermarkRemoverHubPage() {
         "Batch image queue with ZIP download and preserved resolution",
         "Video Restore & Crop modes with side-by-side 2x zoom preview",
         "PDF watermark layer and annotation removal preserving selectable text",
-        "Photo Background Remover with Erase/Restore, Text Removal, and Object Removal",
       ]}
       howToTitle="How Online Visible Watermark Cleanup Works"
       steps={[
@@ -56,7 +55,7 @@ export default function AiWatermarkRemoverHubPage() {
         {
           title: "Download Clean Media",
           description:
-            "Export clean PNG/JPEG/WebP images, standard MP4 video, transparent PNGs, or watermark-free PDFs directly to your device.",
+            "Export clean PNG/JPEG/WebP images, standard MP4 video, or watermark-free PDFs directly to your device.",
         },
       ]}
       specsTitle="Supported Media & Tool Routing"
@@ -73,10 +72,6 @@ export default function AiWatermarkRemoverHubPage() {
           label: "PDF Documents",
           value: "Up to 50 MB / 25 pages — strips removable watermark layers while keeping selectable text (/pdf-watermark-remover)",
         },
-        {
-          label: "Text, Objects & Backgrounds",
-          value: "Text Removal, Object Removal, Background Cutout & Erase/Restore brush (/background-remover)",
-        },
       ]}
       limitationsNote="Only clean media you created, own, or are authorized to edit. Bellix removes visible corner marks, text overlays, and compatible PDF layers; it does not bypass or remove imperceptible cryptographic provenance such as SynthID."
       faqs={[
@@ -89,11 +84,6 @@ export default function AiWatermarkRemoverHubPage() {
           question: "Can I remove a watermark from an AI video without installing desktop software?",
           answer:
             "Yes. Upload MP4, MOV, WebM, or MKV videos up to 500 MB on /video, choose Restore or Crop mode, inspect frames in the dual 2x comparison player, and download an MP4.",
-        },
-        {
-          question: "How do I erase text or unwanted objects from the middle of a photo?",
-          answer:
-            "Open /background-remover and switch to Text Removal or Object Removal mode inside the studio, or use manual Erase and Restore brushes for cutout refinement.",
         },
         {
           question: "Does this remove invisible SynthID watermarks?",

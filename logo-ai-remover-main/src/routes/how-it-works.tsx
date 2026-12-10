@@ -13,7 +13,7 @@ export default function HowItWorksPage() {
       <div className="mt-8 grid gap-4">
         <section className="rounded-xl border-2 border-[#0b0f0d] bg-white p-5 sm:p-6 shadow-[3px_3px_0_#0b0f0d]">
           <h2 className="text-xl font-black">1. Choose the tool and file</h2>
-          <p className="mt-2 leading-relaxed">Choose the background remover for a photo cutout or a cleaner for a supported visible mark. Check the tool’s listed formats before importing your file.</p>
+          <p className="mt-2 leading-relaxed">Choose the cleaner for a supported visible mark. Check the tool’s listed formats before importing your file.</p>
         </section>
         <section className="rounded-xl border-2 border-[#0b0f0d] bg-white p-5 sm:p-6 shadow-[3px_3px_0_#0b0f0d]">
           <h2 className="text-xl font-black">2. Process and inspect</h2>

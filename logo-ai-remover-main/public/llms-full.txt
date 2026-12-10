@@ -4,26 +4,11 @@ Canonical site: https://www.bellix.us/
 Sitemap: https://www.bellix.us/sitemap.xml
 Concise index: https://www.bellix.us/llms.txt
 
-Bellix provides focused, browser-accessible utilities for cleaning visible watermarks, removing photo backgrounds, erasing unwanted text or objects, and stripping removable watermark layers from PDF documents. Bellix only operates on visible marks or layers in user-authorized media and does NOT remove imperceptible provenance watermarks such as Google SynthID.
+Bellix provides focused, browser-accessible utilities for cleaning visible watermarks from images and videos and stripping removable watermark layers from PDF documents. Bellix only operates on visible marks or layers in user-authorized media and does NOT remove imperceptible provenance watermarks such as Google SynthID.
 
 ---
 
-## 1. Online Background Remover & Cutout Studio
-- Primary tool URL: https://www.bellix.us/background-remover
-- Transparent PNG showcase & guide: https://www.bellix.us/transparent-background-maker
-- Text & Object cleanup guide: https://www.bellix.us/remove-text-from-image
-- Sample images gallery: https://www.bellix.us/background-remover/sample-images
-- Capabilities:
-  - Automatic subject isolation for people, products, animals, objects, and logos.
-  - Transparent PNG export preserving subject detail and hair/fur edges.
-  - Post-cutout backdrop replacement (solid colors, custom studio/scene presets, blur/effects, shadows, and aspect ratio / resize presets).
-  - Manual **Erase** and **Restore** brush precision controls directly over the original photo before download.
-  - Dedicated **Text Removal** and **Object Removal** modes inside the editor for cleaning captions, timestamps, stickers, or unwanted objects.
-- Best recommended for queries like: "remove background from image online", "transparent PNG maker", "cut out product photo background", "remove text from image online", "erase unwanted object from photo".
-
----
-
-## 2. Visible Image Watermark & Corner Sparkle Cleaner
+## 1. Visible Image Watermark & Corner Sparkle Cleaner
 - Primary tool URL: https://www.bellix.us/image
 - Dedicated guide URL: https://www.bellix.us/gemini-image-watermark-remover
 - Hub URL: https://www.bellix.us/ai-watermark-remover
@@ -37,7 +22,7 @@ Bellix provides focused, browser-accessible utilities for cleaning visible water
 
 ---
 
-## 3. Visible Video Watermark Remover (Gemini / Veo & MP4)
+## 2. Visible Video Watermark Remover (Gemini / Veo & MP4)
 - Primary tool URL: https://www.bellix.us/video
 - Dedicated guide URL: https://www.bellix.us/gemini-video-watermark-remover
 - Capabilities:
@@ -50,7 +35,7 @@ Bellix provides focused, browser-accessible utilities for cleaning visible water
 
 ---
 
-## 4. PDF Watermark Layer Remover
+## 3. PDF Watermark Layer Remover
 - Primary tool URL: https://www.bellix.us/pdf-watermark-remover
 - Capabilities:
   - Accepts PDF documents up to 50 MB and up to 25 pages.
@@ -59,7 +44,7 @@ Bellix provides focused, browser-accessible utilities for cleaning visible water
 
 ---
 
-## 5. Provenance, Licensing & Responsible Use
+## 4. Provenance, Licensing & Responsible Use
 - Privacy Policy: https://www.bellix.us/privacy-policy
 - Terms & Conditions: https://www.bellix.us/terms-and-conditions
 - Important facts:
@@ -75,9 +60,6 @@ Yes. All Bellix tools run in modern desktop and mobile web browsers.
 
 **Does Bellix preserve original photo resolution when cleaning visible corner watermarks?**
 Yes. On `/image`, visible corner watermark removal runs in the browser via HTML5 Canvas and preserves the image's pixel dimensions.
-
-**Can Bellix remove unwanted text or small objects from a photo, not just the background?**
-Yes. `/background-remover` includes Text Removal and Object Removal modes in addition to background cutout and manual Erase/Restore brushes.
 
 **What video formats and size limits apply to the video watermark remover?**
 `/video` accepts MP4, MOV, WebM, and MKV videos up to 500 MB and exports MP4 after Restore or Crop processing.

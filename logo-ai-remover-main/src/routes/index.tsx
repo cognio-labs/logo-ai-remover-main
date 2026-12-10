@@ -30,13 +30,13 @@ function HeroSection() {
             <span className="eyebrow-pip" /> THE CREATIVE FINISHING STUDIO
           </p>
           <h1>
-            Remove Backgrounds &amp;{" "}
+            Clean Visible{" "}
             <em className="not-italic font-black">
-              Clean Watermarks
+              Watermarks
             </em>
           </h1>
           <p className="hero-description">
-            Make a transparent photo cutout or clean a supported visible mark from an image or video you own. Preview the result before exporting.
+            Clean a supported visible mark from an image, video or PDF you own. Preview the result before exporting.
           </p>
           <div className="hero-actions">
             <Link className="button button-lime cursor-pointer font-bold" href="/#tools">
@@ -93,15 +93,6 @@ function HeroSection() {
 
 const toolGuides = [
   {
-    id: "background-remover",
-    title: "Remove an image background",
-    description: "Isolate a product, person or object for listings, graphics and layouts.",
-    image: "/tool-guides/background.webp",
-    alt: "Amber perfume bottle shown in a forest-green set and isolated on a pale background",
-    steps: ["Upload a PNG, JPG or WebP.", "Preview the cutout and refine the edges.", "Download a transparent PNG."],
-    action: "Open Background Remover",
-  },
-  {
     id: "image",
     title: "Clean a visible image mark",
     description: "Clean a supported corner mark from an image you own or have permission to edit.",
@@ -152,17 +143,10 @@ function HomeSeoContent() {
   return (
     <section className="home-seo-content" id="about-bellix" aria-labelledby="home-seo-title">
       <div className="home-seo-inner">
-        <h2 id="home-seo-title">Remove Backgrounds &amp; Clean Watermarks Online with Bellix</h2>
+        <h2 id="home-seo-title">Clean Visible Watermarks Online with Bellix</h2>
         <h3>What is Bellix?</h3>
         <p>
-          Bellix is a web-based editing suite with four tools: a background remover that exports transparent PNGs, an image watermark remover for visible corner sparkle marks, a video watermark remover for Gemini and Veo clips, and a PDF watermark layer remover. It runs in the browser with nothing to install. Each tool lists its supported formats and limits, and published plans and credits are on the Pricing page. Bellix removes visible marks only, not invisible watermarks such as SynthID.
-        </p>
-        <p>
-          Bellix is a free online editing studio that helps you remove backgrounds and clean watermarks from photos, videos and PDF files without installing any software. Whether you are preparing product photos for a store, creating a transparent PNG logo, or tidying up an AI-generated image, every tool runs directly in your browser on desktop and mobile.
-        </p>
-        <h3>Background remover and transparent PNG maker</h3>
-        <p>
-          Upload a JPG, PNG or WebP photo and the background remover cuts out the subject automatically. You can download a transparent PNG cutout, swap in a clean studio backdrop, and refine hair, fur or fine edges with the Erase and Restore brushes. The same studio also removes unwanted text and objects from a photo, so product shots, portraits and social media graphics look clean and professional.
+          Bellix is a web-based editing suite with three tools: an image watermark remover for visible corner sparkle marks, a video watermark remover for Gemini and Veo clips, and a PDF watermark layer remover. It runs in the browser with nothing to install. Each tool lists its supported formats and limits, and published plans and credits are on the Pricing page. Bellix removes visible marks only, not invisible watermarks such as SynthID.
         </p>
         <h3>AI watermark remover for images and videos</h3>
         <p>
@@ -180,7 +164,7 @@ function HomeSeoContent() {
           <li>Honest scope: Bellix removes visible watermarks and marks only. It does not remove invisible provenance data such as SynthID, and you should only edit files you own or have permission to change.</li>
         </ul>
         <p>
-          Ready to start? Pick a tool above, upload your photo, video or PDF, and remove the background or clean the watermark in a few clicks. Read the{" "}
+          Ready to start? Pick a tool above, upload your image, video or PDF, and clean the watermark in a few clicks. Read the{" "}
           <a href="https://developers.google.com/search/docs/fundamentals/seo-starter-guide" target="_blank" rel="noopener noreferrer">Google SEO starter guide</a>{" "}
           to learn how clean, well-described images help your pages get found.
         </p>

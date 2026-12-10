@@ -5,7 +5,6 @@ import { useEffect } from "react";
 
 const CORE_ROUTES = [
   "/",
-  "/background-remover",
   "/image",
   "/video",
   "/pdf-watermark-remover",
@@ -13,7 +12,6 @@ const CORE_ROUTES = [
   "/contact",
   "/pricing",
   "/ai-watermark-remover",
-  "/transparent-background-maker",
 ] as const;
 
 export function RoutePrefetcher() {

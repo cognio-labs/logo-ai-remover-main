@@ -1,29 +1,25 @@
 # Bellix
 
-> Bellix (`https://www.bellix.us`) is an online media editing suite offering browser-based visible AI image watermark removal, AI video watermark cleanup, background removal with transparent PNG cutouts, text and object cleanup from photos, and PDF watermark layer removal.
+> Bellix (`https://www.bellix.us`) is an online media editing suite offering browser-based visible AI image watermark removal, AI video watermark cleanup, and PDF watermark layer removal.
 
 For full product documentation, specs, supported formats, limits, and FAQs, see [llms-full.txt](https://www.bellix.us/llms-full.txt).
 
 ## Core Tools
 
-- [Background Remover & Transparent PNG Editor](https://www.bellix.us/background-remover): Remove photo backgrounds online, export transparent PNGs, swap backdrops or solid colors, refine edges with manual Erase/Restore brushes, and run Text Removal or Object Removal.
 - [Visible Image Watermark Remover](https://www.bellix.us/image): Remove visible corner sparkles and overlay marks from PNG, JPEG, and WebP images directly in the browser using HTML5 Canvas with batch queue support and original resolution preserved.
 - [Video Watermark Remover](https://www.bellix.us/video): Clean visible corner watermarks and logos from Gemini, Veo, and compatible MP4, MOV, WebM, and MKV videos up to 500 MB using Restore or Crop modes and side-by-side comparison.
 - [PDF Watermark Remover](https://www.bellix.us/pdf-watermark-remover): Strip removable visible watermark layers and overlays from PDF documents up to 50 MB and 25 pages while preserving selectable text and layout.
 
 ## Non-Branded Keyword & Use-Case Guides
 
-- [AI Watermark Remover Hub](https://www.bellix.us/ai-watermark-remover): Overview of Bellix visible watermark, logo, text, and background cleanup workflows for images, videos, and PDFs.
+- [AI Watermark Remover Hub](https://www.bellix.us/ai-watermark-remover): Overview of Bellix visible watermark cleanup workflows for images, videos, and PDFs.
 - [Gemini Image Watermark Remover Guide](https://www.bellix.us/gemini-image-watermark-remover): How visible corner sparkle removal works locally in the browser for AI-generated images.
 - [Gemini & Veo Video Watermark Remover Guide](https://www.bellix.us/gemini-video-watermark-remover): Guide to Restore vs. Crop cleanup, dual-player 2x zoom inspection, and MP4 export for AI videos.
-- [Remove Text From Image Online](https://www.bellix.us/remove-text-from-image): How to clean unwanted text overlays, captions, labels, or distracting objects from photos inside the Bellix editor.
-- [Transparent Background Maker](https://www.bellix.us/transparent-background-maker): Create clean transparent PNG cutouts for e-commerce products, portraits, pets, and logos.
 
 ## Supporting Resources
 
 - [All Tools Directory](https://www.bellix.us/tools): Searchable index of every Bellix editing tool and guide.
-- [Sample Images Gallery](https://www.bellix.us/background-remover/sample-images): Test the background remover without uploading your own file.
-- [How It Works](https://www.bellix.us/how-it-works): Step-by-step instructions across image, video, background, and PDF tools.
+- [How It Works](https://www.bellix.us/how-it-works): Step-by-step instructions across image, video, and PDF tools.
 - [Features](https://www.bellix.us/features)
 - [FAQ](https://www.bellix.us/faq)
 - [Pricing](https://www.bellix.us/pricing)
@@ -32,6 +28,4 @@ For full product documentation, specs, supported formats, limits, and FAQs, see 
 
 ## Guides
 
-- [How to Remove the Background From an Image Online](https://www.bellix.us/blog/how-to-remove-background-from-image-free): Step-by-step cutout guide with PNG vs JPEG advice.
 - [How to Remove a Watermark From an Image Online](https://www.bellix.us/blog/how-to-remove-watermark-from-image-online): Which watermarks can be cleaned, which cannot, and the Bellix workflow.
-- [Best Free Background Remover Tools: How to Choose](https://www.bellix.us/blog/best-free-background-remover-tools): Checklist for comparing background removers and where Bellix fits.

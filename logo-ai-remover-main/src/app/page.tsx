@@ -7,18 +7,15 @@ import HomePage from "@/routes/index";
 
 export const metadata = pageMetadata(
   "/",
-  "Background & AI Watermark Remover Online",
-  "Remove photo backgrounds, clean AI corner watermarks from images and videos, erase text from photos, and strip PDF watermark layers online.",
+  "Watermark Remover Online — Image, Video & PDF",
+  "Clean visible AI corner watermarks from images and videos and strip removable PDF watermark layers online, with a preview before you download.",
   true,
   {
     keywords: [
       "ai watermark remover",
-      "online background remover",
       "remove watermark from image",
       "video watermark remover",
       "pdf watermark remover",
-      "remove text from image online",
-      "transparent png maker",
     ],
   },
 );
@@ -29,11 +26,6 @@ const homeSchema = {
     buildItemListSchema({
       name: "Online Image, Video & PDF Editing Tools",
       items: [
-        {
-          name: "Online Background Remover & Text Eraser",
-          path: "/background-remover",
-          description: "Remove photo backgrounds into transparent PNGs, swap backdrops, refine with Erase/Restore brushes, and run Text/Object removal.",
-        },
         {
           name: "Visible Image Watermark Cleaner",
           path: "/image",

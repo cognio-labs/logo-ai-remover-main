@@ -42,6 +42,20 @@ const nextConfig = {
   },
   async redirects() {
     return [
+      { source: "/background-remover", destination: "/", permanent: true },
+      { source: "/background-remover/sample-images", destination: "/", permanent: true },
+      { source: "/transparent-background-maker", destination: "/", permanent: true },
+      { source: "/remove-text-from-image", destination: "/", permanent: true },
+      { source: "/watch/product-photo-cutout", destination: "/", permanent: true },
+      { source: "/blog/how-to-remove-background-from-image-free", destination: "/", permanent: true },
+      { source: "/blog/best-free-background-remover-tools", destination: "/", permanent: true },
+      { source: "/tools/bulk-background-remover", destination: "/", permanent: true },
+      { source: "/tools/remove-background-from-logo", destination: "/", permanent: true },
+      { source: "/tools/photo-background-changer", destination: "/", permanent: true },
+      { source: "/tools/blur-backgrounds", destination: "/", permanent: true },
+      { source: "/tools/remove-white-background", destination: "/", permanent: true },
+      { source: "/tools/change-background-color-of-image", destination: "/", permanent: true },
+      { source: "/tools/remove-black-background", destination: "/", permanent: true },
       {
         source: "/:path*",
         has: [{ type: "host", value: "bellix.us" }],

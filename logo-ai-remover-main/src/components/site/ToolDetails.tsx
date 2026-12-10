@@ -2,18 +2,6 @@ import Link from "next/link";
 import { buildFaqSchema, serializeJsonLd } from "@/lib/seo";
 
 const details = {
-  "background-remover": {
-    path: "/background-remover",
-    guidePath: "/transparent-background-maker",
-    guideName: "Transparent Background Maker Guide",
-    cost: "Use the workspace to try a cutout. See Plans and Tool Credits for published account options.",
-    name: "Image background removal",
-    navName: "Image background remover",
-    limits:
-      "The uploader enforces a 35 MB image limit. Use PNG, JPEG, or WebP for broad browser compatibility. Export PNG to retain transparency; JPEG needs a background.",
-    use: "Product photos, portraits, text/object cleanup, and design cutouts",
-    caution: "Hair, glass, shadows, and low-contrast edges may need manual review.",
-  },
   "gemini-image-watermark-remover": {
     path: "/image",
     guidePath: "/gemini-image-watermark-remover",
@@ -59,30 +47,6 @@ type ToolKey = keyof typeof details;
 
 // Short factual copy for readers and AI answer engines. Every statement mirrors the limits/behaviour above.
 const extras: Record<ToolKey, { title: string; whatIs: string; privacy?: string; faqs: Array<{ question: string; answer: string }> }> = {
-  "background-remover": {
-    title: "Bellix Background Remover",
-    whatIs:
-      "Bellix Background Remover is a web tool that cuts the subject out of a photo and exports it as a transparent PNG. It runs in the browser with nothing to install, accepts images up to 35 MB, and uploads the image to Bellix's processing service to do the cutout. You can try a cutout in the workspace; published plans and credits are listed on the Pricing page.",
-    privacy:
-      "Background removal runs on Bellix's processing service, so your image is uploaded for processing. Review the Privacy Policy before using confidential images.",
-    faqs: [
-      {
-        question: "Which image formats and sizes does the background remover accept?",
-        answer:
-          "The uploader accepts images up to 35 MB. PNG, JPEG, and WebP work in modern browsers. Export PNG to keep transparency; JPEG needs a background color.",
-      },
-      {
-        question: "Can I replace the background after removing it?",
-        answer:
-          "Yes. After the cutout you can keep it transparent, choose a solid color or backdrop, and refine edges with the Erase and Restore brushes before downloading.",
-      },
-      {
-        question: "Can it remove text or objects from a photo?",
-        answer:
-          "Yes. The same studio includes Text Removal and Object Removal modes for cleaning captions, labels, or unwanted objects.",
-      },
-    ],
-  },
   "gemini-image-watermark-remover": {
     title: "Bellix Image Watermark Remover",
     whatIs:

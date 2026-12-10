@@ -9,15 +9,15 @@ import { IMAGE_TOOLS } from "@/lib/imageTools/catalog";
 export const Route = createFileRoute("/tools")({
   head: () => ({
     meta: [
-      { title: "All AI Tools — Background Remover, PDF Cleaner & More | Bellix.us" },
+      { title: "All AI Tools — Watermark Cleaners, PDF Cleaner & More | Bellix.us" },
       {
         name: "description",
         content:
-          "Browse all Bellix.us AI tools: background remover, image watermark remover, PDF cleaner, and video watermark remover. All free to try.",
+          "Browse all Bellix.us tools: image watermark remover, PDF cleaner, and video watermark remover.",
       },
       { rel: "canonical", href: "https://www.bellix.us/tools" },
       { property: "og:url", content: "https://www.bellix.us/tools" },
-      { property: "og:title", content: "All AI Tools — Background Remover, PDF Cleaner & More" },
+      { property: "og:title", content: "All AI Tools — Watermark Cleaners, PDF Cleaner & More" },
       { property: "og:image", content: "https://www.bellix.us/og-image.jpg" },
       { property: "og:image:secure_url", content: "https://www.bellix.us/og-image.jpg" },
       { property: "og:image:type", content: "image/jpeg" },
@@ -45,11 +45,6 @@ const TOOLS = [
     title: "Video Watermark Cleaner",
     desc: "Clean supported visible marks from Gemini, Veo, MP4, MOV, WebM, and MKV videos up to 500 MB.",
     to: "/video",
-  },
-  {
-    title: "GIF Background Remover",
-    desc: "Remove backgrounds from GIFs, products, portraits, or pets and export transparent PNGs, plus Text & Object removal.",
-    to: "/background-remover",
   },
   {
     title: "PDF Watermark Cleanup",

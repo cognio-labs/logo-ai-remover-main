@@ -8,7 +8,6 @@ export const metadata = pageMetadata(
   {
     keywords: [
       "watermark remover plans",
-      "background remover credits",
       "image video pdf tool pricing",
     ],
   },

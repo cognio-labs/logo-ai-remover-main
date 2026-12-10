@@ -110,12 +110,6 @@ export default function GeminiVideoWatermarkRemoverPage() {
           href: "/ai-watermark-remover",
           tag: "Overview",
         },
-        {
-          title: "Background Remover & Text Cleanup",
-          description: "Clean product photos, thumbnails, or remove text overlays from still frames.",
-          href: "/background-remover",
-          tag: "Images",
-        },
       ]}
     />
   );

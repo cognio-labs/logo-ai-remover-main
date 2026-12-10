@@ -40,19 +40,16 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.bellix.us"),
   title: {
-    default: "Background & AI Watermark Remover Online | Bellix",
+    default: "Watermark Remover Online — Image, Video & PDF | Bellix",
     template: "%s | Bellix",
   },
   description:
-    "Remove photo backgrounds, make transparent PNG cutouts, clean AI corner watermarks from images and videos, erase text from photos, and clean PDFs online.",
+    "Clean visible AI corner watermarks from images and videos and strip removable PDF watermark layers online, with a preview before you download.",
   keywords: [
     "ai watermark remover",
     "remove watermark from image",
-    "background remover online",
-    "transparent png maker",
     "gemini watermark remover",
     "video watermark remover",
-    "remove text from image",
     "pdf watermark remover",
   ],
   authors: [{ name: "Bellix" }],
@@ -73,9 +70,9 @@ export const metadata: Metadata = {
     siteName: "Bellix",
     type: "website",
     url: "https://www.bellix.us/",
-    title: "Background & AI Watermark Remover Online | Bellix",
+    title: "Watermark Remover Online — Image, Video & PDF | Bellix",
     description:
-      "Remove photo backgrounds, make transparent PNG cutouts, clean corner watermarks on images and videos, erase unwanted text, and clean PDFs online.",
+      "Clean visible AI corner watermarks from images and videos and strip removable PDF watermark layers online, with a preview before you download.",
     images: [
       {
         url: "/og-image.jpg",
@@ -87,9 +84,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Background & AI Watermark Remover Online | Bellix",
+    title: "Watermark Remover Online — Image, Video & PDF | Bellix",
     description:
-      "Remove photo backgrounds, make transparent PNG cutouts, clean corner watermarks on images and videos, erase unwanted text, and clean PDFs online.",
+      "Clean visible AI corner watermarks from images and videos and strip removable PDF watermark layers online, with a preview before you download.",
     images: ["/og-image.jpg"],
   },
   icons: {
