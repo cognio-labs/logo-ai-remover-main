@@ -3,6 +3,7 @@ import { Inter, DM_Sans, DM_Mono, DM_Serif_Display } from "next/font/google";
 import Script from "next/script";
 import "@/styles.css";
 import { AppShell } from "@/components/layout/AppShell";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -183,6 +184,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           }}
         />
         <AppShell>{children}</AppShell>
+        <SpeedInsights />
         <Script
           src="https://www.googletagmanager.com/gtm.js?id=GTM-PRJFH83L"
           strategy="lazyOnload"
