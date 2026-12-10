@@ -8,7 +8,7 @@ import HomePage from "@/routes/index";
 
 export const metadata = pageMetadata(
   "/",
-  "AI Watermark Remover, Background Remover & PDF Cleaner Online",
+  "Background & AI Watermark Remover Online",
   "Remove photo backgrounds, clean AI corner watermarks from images and videos, erase text from photos, and strip PDF watermark layers online.",
   true,
   {

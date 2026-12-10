@@ -39,7 +39,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.bellix.us"),
   title: {
-    default: "AI Watermark Remover, Background Remover & PDF Cleaner | Bellix",
+    default: "Background & AI Watermark Remover Online | Bellix",
     template: "%s | Bellix",
   },
   description:
@@ -72,7 +72,7 @@ export const metadata: Metadata = {
     siteName: "Bellix",
     type: "website",
     url: "https://www.bellix.us/",
-    title: "AI Watermark Remover, Background Remover & PDF Cleaner | Bellix",
+    title: "Background & AI Watermark Remover Online | Bellix",
     description:
       "Remove photo backgrounds, make transparent PNG cutouts, clean corner watermarks on images and videos, erase unwanted text, and clean PDFs online.",
     images: [
@@ -86,7 +86,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "AI Watermark Remover, Background Remover & PDF Cleaner | Bellix",
+    title: "Background & AI Watermark Remover Online | Bellix",
     description:
       "Remove photo backgrounds, make transparent PNG cutouts, clean corner watermarks on images and videos, erase unwanted text, and clean PDFs online.",
     images: ["/og-image.jpg"],
