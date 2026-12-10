@@ -486,7 +486,7 @@ export function VideoCompareSlider({
   // Portrait clips get tall 9:16 cards (same size as the processing view) instead of tiny 16:9 letterboxes.
   const fitPortraitH = "max(320px, calc(100vh - 360px))";
   // Two stacked cards + the player bar must fit one screen.
-  const fitStackH = "max(170px, calc((100vh - 230px) / 2))";
+  const fitStackH = "max(170px, calc((100vh - 280px) / 2))";
   // Cards match the real video aspect ratio so there are no black bars around the clip.
   const frameRatio = detectedRatio > 0 ? detectedRatio : 16 / 9;
   const dualFrameStyle: React.CSSProperties =
@@ -510,6 +510,11 @@ export function VideoCompareSlider({
                 : "w-full"
             }`
       } ${controlsOutside ? "" : aspectRatio} ${className}`}
+      style={
+        largeStack && isDualGrid && !isPortraitVideo
+          ? { maxWidth: `calc(${fitStackH} * ${frameRatio} + 24px)`, marginInline: "auto" }
+          : undefined
+      }
       onPointerMove={handlePointerMove}
       onMouseLeave={() => {
         if (isPlaying && !isDraggingSlider.current) setShowControls(false);

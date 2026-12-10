@@ -4137,3 +4137,8 @@ a[class~="bg-[#E11D48]"] {
 @media (max-width: 480px) {
   .corner-scan__label { display: none; }
 }
+
+/* Once the cleaned preview is visible, keep the progress bar steady: fill still advances, no waves/bubbles */
+.liquid-steady .liquid-wave-layer,
+.liquid-steady .liquid-fill-sheen { animation-play-state: paused; }
+.liquid-steady .liquid-bubble { display: none; }

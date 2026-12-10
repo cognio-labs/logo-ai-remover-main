@@ -872,6 +872,10 @@ export function JobVideoCleaner() {
   const fitPortraitH = "max(320px, calc(100vh - 300px))";
   // Original + Processed sit left/right, each card sized to the uploaded video's real aspect ratio (no black bars).
   const cardRatio = videoRatio > 0 ? videoRatio : 16 / 9;
+  // The "scanning" overlay belongs to the detection phase only. Once the cleaned preview is on screen
+  // (logo removed) or detection is over, hide it so nothing keeps animating on the cards.
+  const showScanOverlay = isProcessing && !manual && !framePreviewUrl && progress < 16;
+  const cleanPreviewReady = Boolean(framePreviewUrl);
   // Landscape clips: Original on top, Processed below. Each card is as large as possible while BOTH
   // still fit inside one screen (the page scrolls to the card when processing starts).
   // Portrait clips: left/right cards, height-limited so they fit the screen.
@@ -976,7 +980,7 @@ export function JobVideoCleaner() {
                 onTimeUpdate={handleTimeUpdate}
                 onEnded={() => setIsPlaying(false)}
               />
-              {isProcessing && !manual && (
+              {showScanOverlay && (
                 <div className="corner-scan" aria-hidden="true">
                   <span className="corner-scan__label">Scanning all corners for watermark</span>
                 </div>
@@ -1059,7 +1063,7 @@ export function JobVideoCleaner() {
                     className="pointer-events-none absolute inset-0 size-full bg-[#091712] object-contain"
                   />
                 )}
-                {isProcessing && !manual && (
+                {showScanOverlay && (
                   <div className="corner-scan" aria-hidden="true">
                     <span className="corner-scan__label">Scanning all corners for watermark</span>
                   </div>
@@ -1125,7 +1129,7 @@ export function JobVideoCleaner() {
             aria-valuemin={0}
             aria-valuemax={100}
             aria-valuenow={progress}
-            className="liquid-fill-vessel"
+            className={`liquid-fill-vessel ${cleanPreviewReady ? "liquid-steady" : ""}`}
           >
             <div
               className="liquid-fill-stream"
@@ -1148,7 +1152,7 @@ export function JobVideoCleaner() {
             </div>
             <div className="liquid-fill-sheen" />
             <div className="liquid-fill-label-badge font-mono">
-              <span className="inline-block size-1.5 rounded-full bg-[#0b0f0d] animate-pulse" />
+              <span className={`inline-block size-1.5 rounded-full bg-[#0b0f0d] ${cleanPreviewReady ? "" : "animate-pulse"}`} />
               <span>LIQUID CLEAN • {progress}%</span>
             </div>
           </div>
@@ -1335,12 +1339,12 @@ export function JobVideoCleaner() {
         </div>
 
       {/* Action Buttons Row */}
-      <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+      <div className="flex flex-col items-stretch gap-3 pt-1 [&>*]:w-full [&>*]:justify-center [&>*]:whitespace-nowrap">
         <button
           type="button"
           disabled={isProcessing}
           onClick={() => fileInputRef.current?.click()}
-          className="inline-flex items-center gap-2 rounded-lg border-2 border-[#0b0f0d] bg-white hover:bg-[#ffe500] text-[#0b0f0d] px-5 py-2.5 text-sm font-black shadow-[3px_3px_0px_#0b0f0d] transition-all cursor-pointer disabled:opacity-50"
+          className="inline-flex items-center gap-2 rounded-lg border-2 border-[#0b0f0d] bg-white hover:bg-[#ffe500] text-[#0b0f0d] px-5 py-3 text-sm font-black shadow-[3px_3px_0px_#0b0f0d] transition-all cursor-pointer disabled:opacity-50"
         >
           <Upload className="size-4 text-[#0b0f0d]" />
           Choose Another Video
@@ -1362,7 +1366,7 @@ export function JobVideoCleaner() {
               accountRequestKey.current = crypto.randomUUID();
               void handleProcess(manual ? (selection ?? undefined) : undefined);
             }}
-            className="inline-flex items-center gap-2 rounded-lg bg-[#d0f471] hover:bg-[#ffe500] text-[#0b0f0d] border-[2.5px] border-[#0b0f0d] shadow-[4px_4px_0px_#0b0f0d] px-8 py-3 text-sm sm:text-base font-black uppercase tracking-wide transition-all cursor-pointer disabled:opacity-50"
+            className="inline-flex items-center gap-2 rounded-lg bg-[#d0f471] hover:bg-[#ffe500] text-[#0b0f0d] border-[2.5px] border-[#0b0f0d] shadow-[4px_4px_0px_#0b0f0d] px-5 py-3 text-sm font-black uppercase tracking-wide transition-all cursor-pointer disabled:opacity-50"
           >
             {isProcessing ? (
               <>
@@ -1381,7 +1385,7 @@ export function JobVideoCleaner() {
             href={cleanUrl || "#"}
             onClick={() => emitToolEvent("download_requested", "gemini-video-watermark-remover")}
             download={`cleaned-${file.name.replace(/\.[^/.]+$/, "")}.mp4`}
-            className="inline-flex items-center gap-2 rounded-lg bg-[#d0f471] hover:bg-[#ffe500] text-[#0b0f0d] border-[2.5px] border-[#0b0f0d] shadow-[4px_4px_0px_#0b0f0d] px-8 py-3 text-sm sm:text-base font-black uppercase tracking-wide transition-all cursor-pointer"
+            className="inline-flex items-center gap-2 rounded-lg bg-[#d0f471] hover:bg-[#ffe500] text-[#0b0f0d] border-[2.5px] border-[#0b0f0d] shadow-[4px_4px_0px_#0b0f0d] px-5 py-3 text-sm font-black uppercase tracking-wide transition-all cursor-pointer"
           >
             <Download className="size-4" />
             <span>Download Processed MP4</span>
