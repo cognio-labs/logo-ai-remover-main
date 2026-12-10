@@ -9,7 +9,7 @@ import HomePage from "@/routes/index";
 export const metadata = pageMetadata(
   "/",
   "AI Watermark Remover, Background Remover & PDF Cleaner Online",
-  "Remove photo backgrounds into transparent PNGs, clean visible corner sparkles from AI images and Gemini/Veo videos, erase unwanted text, and strip PDF watermark layers online.",
+  "Remove photo backgrounds, clean AI corner watermarks from images and videos, erase text from photos, and strip PDF watermark layers online.",
   true,
   {
     keywords: [

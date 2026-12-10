@@ -43,7 +43,7 @@ export const metadata: Metadata = {
     template: "%s | Bellix",
   },
   description:
-    "Remove photo backgrounds, create transparent PNG cutouts, clean visible AI corner watermarks from images and videos, erase unwanted text from photos, and strip PDF watermark layers online.",
+    "Remove photo backgrounds, make transparent PNG cutouts, clean AI corner watermarks from images and videos, erase text from photos, and clean PDFs online.",
   keywords: [
     "ai watermark remover",
     "remove watermark from image",
@@ -74,7 +74,7 @@ export const metadata: Metadata = {
     url: "https://www.bellix.us/",
     title: "AI Watermark Remover, Background Remover & PDF Cleaner | Bellix",
     description:
-      "Remove photo backgrounds, create transparent PNG cutouts, clean visible corner watermarks on images and videos, erase unwanted text, and clean PDFs online.",
+      "Remove photo backgrounds, make transparent PNG cutouts, clean corner watermarks on images and videos, erase unwanted text, and clean PDFs online.",
     images: [
       {
         url: "/og-image.jpg",
@@ -88,7 +88,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "AI Watermark Remover, Background Remover & PDF Cleaner | Bellix",
     description:
-      "Remove photo backgrounds, create transparent PNG cutouts, clean visible corner watermarks on images and videos, erase unwanted text, and clean PDFs online.",
+      "Remove photo backgrounds, make transparent PNG cutouts, clean corner watermarks on images and videos, erase unwanted text, and clean PDFs online.",
     images: ["/og-image.jpg"],
   },
   icons: {

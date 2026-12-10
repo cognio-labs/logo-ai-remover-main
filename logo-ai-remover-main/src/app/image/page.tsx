@@ -6,7 +6,7 @@ import GeminiImageWatermarkRemoverPage from "@/routes/gemini-image-watermark-rem
 export const metadata = pageMetadata(
   "/image",
   "Image Watermark Remover — Remove Visible Corner Marks Online",
-  "Clean visible corner sparkles and overlay marks from PNG, JPEG, and WebP photos in your browser via HTML5 Canvas. Batch queue support with original dimensions preserved.",
+  "Clean visible corner sparkles and overlay marks from PNG, JPEG, and WebP photos in your browser. Batch queue support, original dimensions preserved.",
   true,
   {
     keywords: [

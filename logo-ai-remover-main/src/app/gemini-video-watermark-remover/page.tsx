@@ -4,7 +4,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata(
   "/gemini-video-watermark-remover",
   "Gemini & Veo Video Watermark Remover Online (MP4, MOV, WebM)",
-  "Remove visible corner watermarks and logos from Gemini, Veo, and MP4/MOV/WebM/MKV videos up to 500 MB with Restore or Crop modes and a 2x dual comparison player.",
+  "Remove visible corner watermarks from Gemini, Veo, and MP4/MOV/WebM/MKV videos up to 500 MB using Restore or Crop modes and a side-by-side player.",
   true,
   {
     keywords: [

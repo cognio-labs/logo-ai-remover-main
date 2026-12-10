@@ -4,7 +4,7 @@ import FeaturesPage from "@/routes/features";
 export const metadata = pageMetadata(
   "/features",
   "Editor Capabilities — Cutouts, HTML5 Canvas Cleanup & MP4 Export",
-  "Explore image background cutouts, manual Erase/Restore brushes, Text and Object removal, browser HTML5 Canvas corner cleanup, dual 2x video inspection, and PDF watermark removal.",
+  "Explore background cutouts, Erase/Restore brushes, text and object removal, browser-based corner cleanup, video comparison, and PDF watermark removal.",
   true,
   {
     keywords: [

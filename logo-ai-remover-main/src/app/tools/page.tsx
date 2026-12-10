@@ -5,7 +5,7 @@ import Tools from "@/routes/tools";
 export const metadata = pageMetadata(
   "/tools",
   "All Online Editing Tools — Watermark, Background, Text & PDF",
-  "Search and open online editing tools for image background removal, transparent PNG cutouts, visible corner sparkle cleanup, video watermark removal, text removal, and PDF cleanup.",
+  "Browse online editing tools for background removal, transparent PNG cutouts, corner watermark cleanup, video watermark removal, text removal, and PDF cleanup.",
   true,
   {
     keywords: [

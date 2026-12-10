@@ -5,7 +5,7 @@ import BackgroundRemoverPage from "@/routes/background-remover";
 export const metadata = pageMetadata(
   "/background-remover",
   "Background Remover Online — Cutout, Transparent PNG & Text Eraser",
-  "Remove photo backgrounds automatically online, download transparent RGBA PNG cutouts, swap studio backdrops, erase or restore fine edges, and clean unwanted text or objects.",
+  "Remove photo backgrounds online, download transparent PNG cutouts, swap backdrops, refine edges with Erase/Restore brushes, and clean unwanted text or objects.",
   true,
   {
     keywords: [
