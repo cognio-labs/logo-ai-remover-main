@@ -55,16 +55,93 @@ const details = {
   },
 };
 
+type ToolKey = keyof typeof details;
+
+// Short factual copy for readers and AI answer engines. Every statement mirrors the limits/behaviour above.
+const extras: Record<ToolKey, { title: string; whatIs: string; privacy?: string; faqs: Array<{ question: string; answer: string }> }> = {
+  "background-remover": {
+    title: "Bellix Background Remover",
+    whatIs:
+      "Bellix Background Remover is a web tool that cuts the subject out of a photo and exports it as a transparent PNG. It runs in the browser with nothing to install, accepts images up to 35 MB, and uploads the image to Bellix's processing service to do the cutout. You can try a cutout in the workspace; published plans and credits are listed on the Pricing page.",
+    privacy:
+      "Background removal runs on Bellix's processing service, so your image is uploaded for processing. Review the Privacy Policy before using confidential images.",
+    faqs: [
+      {
+        question: "Which image formats and sizes does the background remover accept?",
+        answer:
+          "The uploader accepts images up to 35 MB. PNG, JPEG, and WebP work in modern browsers. Export PNG to keep transparency; JPEG needs a background color.",
+      },
+      {
+        question: "Can I replace the background after removing it?",
+        answer:
+          "Yes. After the cutout you can keep it transparent, choose a solid color or backdrop, and refine edges with the Erase and Restore brushes before downloading.",
+      },
+      {
+        question: "Can it remove text or objects from a photo?",
+        answer:
+          "Yes. The same studio includes Text Removal and Object Removal modes for cleaning captions, labels, or unwanted objects.",
+      },
+    ],
+  },
+  "gemini-image-watermark-remover": {
+    title: "Bellix Image Watermark Remover",
+    whatIs:
+      "Bellix Image Watermark Remover cleans the visible Gemini corner sparkle mark from PNG, JPEG, and WebP images. The cleanup engine runs in your browser, keeps the original pixel dimensions, and the image workspace can be used without signing in. It does not remove invisible watermarks such as SynthID.",
+    faqs: [
+      {
+        question: "Which watermarks can the image watermark remover clean?",
+        answer:
+          "It targets the visible Gemini corner sparkle mark on supported originals. It does not remove invisible watermarks such as SynthID.",
+      },
+      {
+        question: "Which image formats are supported?",
+        answer:
+          "Use an original PNG, JPEG, or WebP file. You can clean one image or a batch queue and export PNG or JPEG.",
+      },
+      {
+        question: "Does cleaning change the size of my image?",
+        answer: "No. The cleanup keeps the original pixel dimensions of your image.",
+      },
+    ],
+  },
+  "gemini-video-watermark-remover": {
+    title: "Bellix Video Watermark Remover",
+    whatIs:
+      "Bellix Video Watermark Remover cleans visible Gemini and Veo corner sparkle marks from MP4, MOV, WebM, and MKV videos up to 500 MB, then exports a re-encoded MP4. Processing can run in your browser, and some modes and formats send the file to Bellix's video worker. It does not remove invisible SynthID.",
+    faqs: [
+      {
+        question: "Which video formats and sizes are supported?",
+        answer:
+          "MP4, MOV, WebM, and MKV up to 500 MB. Codec support depends on your browser or the video worker, and the output is a re-encoded MP4.",
+      },
+    ],
+  },
+  "pdf-watermark-remover": {
+    title: "Bellix PDF Watermark Remover",
+    whatIs:
+      "Bellix PDF Watermark Remover removes separate visible watermark layers from PDF documents up to 50 MB and 25 pages. It needs the document service to be available. Marks that are flattened into the page image may not be removable.",
+    faqs: [
+      {
+        question: "What PDF limits apply?",
+        answer: "PDFs are limited to 50 MB and 25 pages, and processing requires the document service to be available.",
+      },
+    ],
+  },
+};
+
 export function ToolDetails({ tool }: { tool: keyof typeof details }) {
   const d = details[tool];
   const url = `https://www.bellix.us${d.path}`;
+  const x = extras[tool];
   const privacyText =
-    tool === "gemini-video-watermark-remover"
+    x.privacy ??
+    (tool === "gemini-video-watermark-remover"
       ? "The tool can process video in your browser. Some modes and formats send the file to the video worker. Download your result before leaving the tab."
       : tool === "gemini-image-watermark-remover"
         ? "The image cleanup engine runs in your browser."
-        : "Review the selected workflow before using confidential media.";
+        : "Review the selected workflow before using confidential media.");
   const faqs = [
+    ...x.faqs,
     {
       question: "Will every file produce a usable result?",
       answer:
@@ -111,6 +188,11 @@ export function ToolDetails({ tool }: { tool: keyof typeof details }) {
           <span>{d.name}</span>
         </nav>
 
+        <div className="space-y-2">
+          <h2 className="text-2xl font-black text-[#0b0f0d]">What is {x.title}?</h2>
+          <p className="text-sm sm:text-base text-[#26302b] font-medium leading-relaxed">{x.whatIs}</p>
+        </div>
+
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div className="p-5 rounded-lg border-2 border-[#0b0f0d] bg-[#f7f5ee] space-y-2">
             <h2 className="text-lg font-black text-[#0b0f0d]">Supported files and requirements</h2>
@@ -139,29 +221,13 @@ export function ToolDetails({ tool }: { tool: keyof typeof details }) {
 
         <div className="space-y-4 pt-2 border-t-2 border-[#0b0f0d]">
           <h2 className="text-2xl font-black text-[#0b0f0d]">Common questions</h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div className="p-4 rounded-lg border-2 border-[#0b0f0d] bg-white">
-              <h3 className="text-sm font-black text-[#0b0f0d] mb-1.5">Will every file produce a usable result?</h3>
-              <p className="text-xs text-[#26302b] leading-relaxed font-medium">
-                No. Source quality, unsupported marks, browser resources, and service availability can affect processing. Keep your original.
-              </p>
-            </div>
-            <div className="p-4 rounded-lg border-2 border-[#0b0f0d] bg-white">
-              <h3 className="text-sm font-black text-[#0b0f0d] mb-1.5">What does it cost?</h3>
-              <p className="text-xs text-[#26302b] leading-relaxed font-medium">
-                {d.cost} <Link href="/pricing" className="underline">Plans and credits</Link>.
-              </p>
-            </div>
-            <div className="p-4 rounded-lg border-2 border-[#0b0f0d] bg-white">
-              <h3 className="text-sm font-black text-[#0b0f0d] mb-1.5">How is my file handled?</h3>
-              <p className="text-xs text-[#26302b] leading-relaxed font-medium">
-                {tool === "gemini-video-watermark-remover"
-                  ? "The tool can process video in your browser. Some modes and formats send the file to the video worker. Download your result before leaving the tab."
-                  : tool === "gemini-image-watermark-remover"
-                    ? "The image cleanup engine runs in your browser."
-                    : "Review the selected workflow before using confidential media."}
-              </p>
-            </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {faqs.map((faq) => (
+              <div key={faq.question} className="p-4 rounded-lg border-2 border-[#0b0f0d] bg-white">
+                <h3 className="text-sm font-black text-[#0b0f0d] mb-1.5">{faq.question}</h3>
+                <p className="text-xs text-[#26302b] leading-relaxed font-medium">{faq.answer}</p>
+              </div>
+            ))}
           </div>
         </div>
 

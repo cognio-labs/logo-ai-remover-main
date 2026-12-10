@@ -153,6 +153,10 @@ function HomeSeoContent() {
     <section className="home-seo-content" id="about-bellix" aria-labelledby="home-seo-title">
       <div className="home-seo-inner">
         <h2 id="home-seo-title">Remove Backgrounds &amp; Clean Watermarks Online with Bellix</h2>
+        <h3>What is Bellix?</h3>
+        <p>
+          Bellix is a web-based editing suite with four tools: a background remover that exports transparent PNGs, an image watermark remover for visible corner sparkle marks, a video watermark remover for Gemini and Veo clips, and a PDF watermark layer remover. It runs in the browser with nothing to install. Each tool lists its supported formats and limits, and published plans and credits are on the Pricing page. Bellix removes visible marks only, not invisible watermarks such as SynthID.
+        </p>
         <p>
           Bellix is a free online editing studio that helps you remove backgrounds and clean watermarks from photos, videos and PDF files without installing any software. Whether you are preparing product photos for a store, creating a transparent PNG logo, or tidying up an AI-generated image, every tool runs directly in your browser on desktop and mobile.
         </p>
