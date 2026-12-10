@@ -1,4 +1,5 @@
 import type { BackgroundType, ManualStroke } from "./backgroundApi";
+import { processBackgroundInBrowser } from "./background-worker-client";
 
 export type { BackgroundType, ManualStroke };
 
@@ -106,35 +107,51 @@ export async function removeImageBackground(
     throw new Error("Choose a non-empty image under 35 MB.");
   }
   onProgress?.("Preparing image…", 25);
-  const form = new FormData();
-  form.append("image", image, sourceFile?.name || "image.png");
-  form.append("image_type", "auto");
-  form.append("text_mode", "auto");
-  const response = await fetch("/api/remove-bg", {
-    method: "POST",
-    headers: { "X-Bellix-Use-Canva": "true", Accept: "image/png" },
-    body: form,
-    signal: signal
-      ? AbortSignal.any([signal, AbortSignal.timeout(90_000)])
-      : AbortSignal.timeout(90_000),
-  });
-  if (!response.ok) {
-    const details = await response.json().catch(() => null);
-    throw new Error(details?.error || `Canva background removal failed (HTTP ${response.status}).`);
-  }
-  const engine = response.headers.get("X-Bellix-Model");
-  if (!engine)
-    throw new Error("The background service returned an unidentified result. Try again.");
-  onProgress?.("Finishing up…", 80);
-  const resultBlob = await response.blob();
-  if ((resultBlob.type && !resultBlob.type.startsWith("image/png")) || !resultBlob.size) {
-    throw new Error("Canva did not return a transparent PNG.");
+  let resultBlob: Blob;
+  let engine: string;
+  let provider: "server" | "browser" = "server";
+  try {
+    const form = new FormData();
+    form.append("image", image, sourceFile?.name || "image.png");
+    form.append("image_type", "auto");
+    form.append("text_mode", "auto");
+    const response = await fetch("/api/remove-bg", {
+      method: "POST",
+      headers: { "X-Bellix-Use-Canva": "true", Accept: "image/png" },
+      body: form,
+      signal: signal
+        ? AbortSignal.any([signal, AbortSignal.timeout(45_000)])
+        : AbortSignal.timeout(45_000),
+    });
+    if (!response.ok) {
+      const details = await response.json().catch(() => null);
+      throw new Error(details?.error || `Background removal failed (HTTP ${response.status}).`);
+    }
+    const serverEngine = response.headers.get("X-Bellix-Model");
+    if (!serverEngine)
+      throw new Error("The background service returned an unidentified result. Try again.");
+    onProgress?.("Finishing up…", 80);
+    resultBlob = await response.blob();
+    if ((resultBlob.type && !resultBlob.type.startsWith("image/png")) || !resultBlob.size) {
+      throw new Error("The background service did not return a transparent PNG.");
+    }
+    engine = serverEngine;
+  } catch (error) {
+    // The caller cancelled: do not fall back.
+    if (signal?.aborted) throw error;
+    console.warn("[background-remover] Server removal unavailable, using on-device engine:", error);
+    onProgress?.("Running on your device…", 35);
+    const local = await processBackgroundInBrowser(image, preserveAlpha, onProgress, signal);
+    resultBlob = local.blob;
+    engine = "Bellix on-device";
+    provider = "browser";
+    onProgress?.("Finishing up…", 80);
   }
   const result = await createImageBitmap(resultBlob);
   const { width, height } = result;
   result.close();
   const resultBlobUrl = URL.createObjectURL(resultBlob);
-  const jobId = `canva_${crypto.randomUUID()}`;
+  const jobId = `${provider === "browser" ? "local" : "server"}_${crypto.randomUUID()}`;
   let compositeBlobUrl = resultBlobUrl;
   try {
     if (bgType !== "transparent") {
@@ -152,7 +169,7 @@ export async function removeImageBackground(
   performance.measure("bellix:background-removal", {
     start,
     duration: processingTimeMs,
-    detail: { provider: "canva", width, height, totalMs: processingTimeMs },
+    detail: { provider, width, height, totalMs: processingTimeMs },
   });
   onProgress?.("Completing result", 100);
   return {
