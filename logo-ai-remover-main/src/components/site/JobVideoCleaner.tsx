@@ -855,16 +855,19 @@ export function JobVideoCleaner() {
   /* -------------------------------------------------------------------------- */
   const isPortrait = videoRatio > 0 && videoRatio < 0.95;
   // Cap card height to the viewport so both cards and the action buttons stay visible without scrolling.
-  const fitH = "max(180px, calc((100vh - 300px) / 2))";
   const fitPortraitH = "max(320px, calc(100vh - 300px))";
-  const cardStyle: React.CSSProperties = isPortrait
-    ? { aspectRatio: "9/16", maxHeight: fitPortraitH, maxWidth: `calc(${fitPortraitH} * 9 / 16)` }
-    : { aspectRatio: "16/9", maxHeight: fitH, maxWidth: `calc(${fitH} * 16 / 9)` };
+  // Original + Processed always sit left/right as portrait-shaped cards (9:16 for portrait clips, 3:4 otherwise).
+  const cardRatio = isPortrait ? 9 / 16 : 3 / 4;
+  const cardStyle: React.CSSProperties = {
+    aspectRatio: isPortrait ? "9/16" : "3/4",
+    maxHeight: fitPortraitH,
+    maxWidth: `calc(${fitPortraitH} * ${cardRatio})`,
+  };
 
   return (
     <div
       id="gemini-video-upload-card"
-      className="mx-auto w-full max-w-6xl rounded-2xl border-[3px] border-[#0b0f0d] bg-white p-4 sm:p-6 shadow-[7px_7px_0px_#0b0f0d] text-left transition-all duration-200 grid gap-5 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] lg:gap-6 lg:items-start"
+      className="mx-auto w-full max-w-6xl rounded-2xl border-[3px] border-[#0b0f0d] bg-white p-4 sm:p-6 shadow-[7px_7px_0px_#0b0f0d] text-left transition-all duration-200 grid gap-5 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] lg:gap-6 lg:items-start"
     >
       {/* LEFT: both video cards */}
       <div className="min-w-0 space-y-5">
@@ -890,7 +893,7 @@ export function JobVideoCleaner() {
           autoPlay
           loop
           controlsOutside
-          stackLandscape
+          portraitCards
           className="border-[#10241e]/15 shadow-none"
         />
       ) : (
@@ -901,9 +904,7 @@ export function JobVideoCleaner() {
                 ? "grid-cols-1 max-w-2xl mx-auto"
                 : previewLayout === "up-down"
                   ? "grid-cols-1 max-w-2xl mx-auto"
-                  : isPortrait
-                    ? "grid-cols-2"
-                    : "grid-cols-1"
+                  : "grid-cols-2"
             }`}
           >
             {/* CARD FRAME 1: ORIGINAL VIDEO (watermark stays visible for comparison) */}
@@ -1168,10 +1169,10 @@ export function JobVideoCleaner() {
                 className={`px-2 py-1 rounded-md border-2 border-[#0b0f0d] text-[11px] font-black cursor-pointer inline-flex items-center gap-1 ${
                   previewLayout === "side-by-side" ? "bg-[#ffe500]" : "bg-[#f7f5ee] hover:bg-[#ffe500]"
                 }`}
-                title={isPortrait ? "Side by Side View" : "Stacked View"}
+                title="Side by Side View"
               >
                 <Columns2 className="size-3.5" />
-                <span>{isPortrait ? "Side by Side" : "Stacked"}</span>
+                <span>Side by Side</span>
               </button>
               <button
                 type="button"

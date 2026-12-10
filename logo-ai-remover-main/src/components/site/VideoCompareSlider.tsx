@@ -67,8 +67,8 @@ export type VideoCompareSliderProps = {
   controlsOutside?: boolean;
   /** Initial aspect ratio if known beforehand (e.g. from parent component) */
   initialRatio?: number;
-  /** In a narrow column, stack landscape Original/Processed cards vertically so each stays large */
-  stackLandscape?: boolean;
+  /** Show Original/Processed as left/right portrait-shaped (3:4) cards even for landscape clips */
+  portraitCards?: boolean;
 };
 
 function formatTime(seconds: number): string {
@@ -106,7 +106,7 @@ export function VideoCompareSlider({
   onPositionChange,
   controlsOutside = false,
   initialRatio = 0,
-  stackLandscape = false,
+  portraitCards = false,
 }: VideoCompareSliderProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const pictureRef = useRef<HTMLDivElement>(null);
@@ -484,13 +484,12 @@ export function VideoCompareSlider({
   const isDualGrid = viewMode === "side-by-side" || viewMode === "up-down";
   const isPortraitVideo = detectedRatio > 0 && detectedRatio < 0.95;
   // Portrait clips get tall 9:16 cards (same size as the processing view) instead of tiny 16:9 letterboxes.
-  const fitH = "max(180px, calc((100vh - 360px) / 2))";
   const fitPortraitH = "max(320px, calc(100vh - 360px))";
   const dualFrameStyle: React.CSSProperties =
     isPortraitVideo && viewMode === "side-by-side"
       ? { aspectRatio: "9/16", maxHeight: fitPortraitH, maxWidth: `calc(${fitPortraitH} * 9 / 16)`, marginInline: "auto" }
-      : stackLandscape && viewMode === "side-by-side"
-        ? { aspectRatio: "16/9", maxHeight: fitH, maxWidth: `calc(${fitH} * 16 / 9)`, marginInline: "auto" }
+      : portraitCards && viewMode === "side-by-side"
+        ? { aspectRatio: "3/4", maxHeight: fitPortraitH, maxWidth: `calc(${fitPortraitH} * 3 / 4)`, marginInline: "auto" }
         : { aspectRatio: "16/9" };
 
   return (
@@ -519,8 +518,8 @@ export function VideoCompareSlider({
               ? "grid-cols-1 max-w-3xl mx-auto"
               : isPortraitVideo
                 ? "grid-cols-2"
-                : stackLandscape
-                  ? "grid-cols-1"
+                : portraitCards
+                  ? "grid-cols-2"
                   : "grid-cols-1 md:grid-cols-2"
           }`}
         >
