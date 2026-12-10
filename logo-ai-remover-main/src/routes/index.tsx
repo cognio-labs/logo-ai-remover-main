@@ -62,7 +62,7 @@ function HeroSection() {
           <div className="hero-art">
             <img
               src="/hero-trusted-studio.webp" fetchPriority="high" decoding="async"
-              alt=""
+              alt="Bellix editor showing a photo with its background removed and a transparent cutout preview"
             />
             <div className="hero-art-topline">
               <span>

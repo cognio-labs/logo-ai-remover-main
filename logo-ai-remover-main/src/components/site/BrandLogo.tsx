@@ -31,7 +31,7 @@ export function BrandLogo({
     >
       <img
         src="/brand/bellix-ribbon-120.webp"
-        alt={showIconOnly && !href ? "Bellix" : ""}
+        alt="Bellix logo"
         width={100}
         height={120}
         className={`${iconSizeClasses[size]} object-contain drop-shadow-[0_2px_12px_rgba(236,72,153,0.25)]`}
