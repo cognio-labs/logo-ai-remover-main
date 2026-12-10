@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Menu, X, Home, ScanLine, Mail, Sparkles, Clock, PlusCircle } from "lucide-react";
+import { Menu, X, Home, ScanLine, Mail, Sparkles } from "lucide-react";
 import { BrandLogo } from "./BrandLogo";
 
 export interface NavItem {
@@ -110,25 +110,6 @@ export function Navbar() {
 
         {/* 3. RIGHT SIDE: ACTIONS */}
         <div className="flex items-center gap-2 shrink-0 z-10">
-          <Link
-            href="/history"
-            onClick={handleNavClick}
-            className="hidden xl:inline-flex items-center gap-1.5 px-2.5 py-1.5 2xl:px-3.5 2xl:py-2 rounded-md bg-white hover:bg-[#ffe500] border-2 border-[#0b0f0d] text-[#0b0f0d] text-xs 2xl:text-sm font-extrabold shadow-[2px_2px_0px_#0b0f0d] hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[1px_1px_0px_#0b0f0d] transition-all cursor-pointer shrink-0 whitespace-nowrap"
-            title="View recent history"
-          >
-            <Clock size={14} className="text-[#0b0f0d] stroke-[2.4]" />
-            <span className="text-[#0b0f0d]">History</span>
-          </Link>
-
-          <Link
-            href="/background-remover"
-            onClick={handleNavClick}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 sm:px-3.5 sm:py-2 2xl:px-5 rounded-md bg-[#ffe500] hover:bg-[#d0f471] border-2 border-[#0b0f0d] text-[#0b0f0d] text-xs 2xl:text-sm font-black shadow-[3px_3px_0px_#0b0f0d] hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[2px_2px_0px_#0b0f0d] active:translate-x-[3px] active:translate-y-[3px] active:shadow-none transition-all cursor-pointer select-none shrink-0 whitespace-nowrap"
-          >
-            <PlusCircle size={16} className="shrink-0 text-[#0b0f0d] stroke-[2.5]" />
-            <span className="text-[#0b0f0d]">Open editor</span>
-          </Link>
-
           {/* Mobile hamburger menu toggle */}
           <button
             type="button"
@@ -167,15 +148,6 @@ export function Navbar() {
               </Link>
             );
           })}
-
-          <Link
-            href="/history"
-            onClick={handleNavClick}
-            className="flex items-center gap-3 px-4 py-3 rounded-lg border-2 border-[#0b0f0d] bg-[#a8e6cf] text-sm font-extrabold text-[#0b0f0d] shadow-[3px_3px_0px_#0b0f0d]"
-          >
-            <Clock size={18} className="text-[#0b0f0d] stroke-[2.4] shrink-0" />
-            <span className="text-[#0b0f0d]">History</span>
-          </Link>
         </div>
       )}
     </header>
