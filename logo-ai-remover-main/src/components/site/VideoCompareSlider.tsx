@@ -485,12 +485,12 @@ export function VideoCompareSlider({
   const isPortraitVideo = detectedRatio > 0 && detectedRatio < 0.95;
   // Portrait clips get tall 9:16 cards (same size as the processing view) instead of tiny 16:9 letterboxes.
   const fitPortraitH = "max(320px, calc(100vh - 360px))";
+  // Cards match the real video aspect ratio so there are no black bars around the clip.
+  const frameRatio = detectedRatio > 0 ? detectedRatio : 16 / 9;
   const dualFrameStyle: React.CSSProperties =
-    isPortraitVideo && viewMode === "side-by-side"
-      ? { aspectRatio: "9/16", maxHeight: fitPortraitH, maxWidth: `calc(${fitPortraitH} * 9 / 16)`, marginInline: "auto" }
-      : portraitCards && viewMode === "side-by-side"
-        ? { aspectRatio: "3/4", maxHeight: fitPortraitH, maxWidth: `calc(${fitPortraitH} * 3 / 4)`, marginInline: "auto" }
-        : { aspectRatio: "16/9" };
+    (isPortraitVideo || portraitCards) && viewMode === "side-by-side"
+      ? { aspectRatio: String(frameRatio), maxHeight: fitPortraitH, maxWidth: `calc(${fitPortraitH} * ${frameRatio})`, marginInline: "auto" }
+      : { aspectRatio: "16/9" };
 
   return (
     <div

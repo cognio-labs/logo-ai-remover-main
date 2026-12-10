@@ -856,10 +856,10 @@ export function JobVideoCleaner() {
   const isPortrait = videoRatio > 0 && videoRatio < 0.95;
   // Cap card height to the viewport so both cards and the action buttons stay visible without scrolling.
   const fitPortraitH = "max(320px, calc(100vh - 300px))";
-  // Original + Processed always sit left/right as portrait-shaped cards (9:16 for portrait clips, 3:4 otherwise).
-  const cardRatio = isPortrait ? 9 / 16 : 3 / 4;
+  // Original + Processed sit left/right, each card sized to the uploaded video's real aspect ratio (no black bars).
+  const cardRatio = videoRatio > 0 ? videoRatio : 16 / 9;
   const cardStyle: React.CSSProperties = {
-    aspectRatio: isPortrait ? "9/16" : "3/4",
+    aspectRatio: String(cardRatio),
     maxHeight: fitPortraitH,
     maxWidth: `calc(${fitPortraitH} * ${cardRatio})`,
   };
@@ -867,7 +867,9 @@ export function JobVideoCleaner() {
   return (
     <div
       id="gemini-video-upload-card"
-      className="mx-auto w-full max-w-6xl rounded-2xl border-[3px] border-[#0b0f0d] bg-white p-4 sm:p-6 shadow-[7px_7px_0px_#0b0f0d] text-left transition-all duration-200 grid gap-5 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] lg:gap-6 lg:items-start"
+      className={`mx-auto w-full max-w-6xl rounded-2xl border-[3px] border-[#0b0f0d] bg-white p-4 sm:p-6 shadow-[7px_7px_0px_#0b0f0d] text-left transition-all duration-200 grid gap-5 lg:gap-6 lg:items-start ${
+        isPortrait ? "lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]" : "lg:grid-cols-[minmax(0,2.4fr)_minmax(0,1fr)]"
+      }`}
     >
       {/* LEFT: both video cards */}
       <div className="min-w-0 space-y-5">
