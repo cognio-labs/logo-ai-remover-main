@@ -854,6 +854,12 @@ export function JobVideoCleaner() {
   /* STEP 2: SINGLE VIDEO WORKSPACE                                              */
   /* -------------------------------------------------------------------------- */
   const isPortrait = videoRatio > 0 && videoRatio < 0.95;
+  // Cap card height to the viewport so both cards and the action buttons stay visible without scrolling.
+  const fitH = "max(180px, calc((100vh - 300px) / 2))";
+  const fitPortraitH = "max(320px, calc(100vh - 300px))";
+  const cardStyle: React.CSSProperties = isPortrait
+    ? { aspectRatio: "9/16", maxHeight: fitPortraitH, maxWidth: `calc(${fitPortraitH} * 9 / 16)` }
+    : { aspectRatio: "16/9", maxHeight: fitH, maxWidth: `calc(${fitH} * 16 / 9)` };
 
   return (
     <div
@@ -903,7 +909,7 @@ export function JobVideoCleaner() {
             {/* CARD FRAME 1: ORIGINAL VIDEO (watermark stays visible for comparison) */}
             <div
               className="relative flex items-center justify-center overflow-hidden rounded-xl border-2 border-[#0b0f0d] bg-[#091712] mx-auto w-full cursor-crosshair"
-              style={{ aspectRatio: isPortrait ? "9/16" : "16/9", maxHeight: "70vh" }}
+              style={cardStyle}
               onPointerMove={(e) => {
                 if (!showPreviewLens || manual) return;
                 const rect = e.currentTarget.getBoundingClientRect();
@@ -997,7 +1003,7 @@ export function JobVideoCleaner() {
             {!manual && (
               <div
                 className="relative flex items-center justify-center overflow-hidden rounded-xl border-2 border-[#0b0f0d] bg-[#091712] mx-auto w-full cursor-crosshair"
-                style={{ aspectRatio: isPortrait ? "9/16" : "16/9", maxHeight: "70vh" }}
+                style={cardStyle}
                 onPointerMove={(e) => {
                   if (!showPreviewLens) return;
                   const rect = e.currentTarget.getBoundingClientRect();
@@ -1062,7 +1068,7 @@ export function JobVideoCleaner() {
       </div>
 
       {/* RIGHT: progress, playback and action controls */}
-      <div className="min-w-0 space-y-5">
+      <div className="min-w-0 space-y-5 lg:sticky lg:top-4">
       {isProcessing && (
         <div className="rounded-xl border-[2.5px] border-[#0b0f0d] bg-[#f7f5ee] p-4 shadow-[4px_4px_0px_#0b0f0d]">
           <div

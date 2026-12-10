@@ -484,10 +484,14 @@ export function VideoCompareSlider({
   const isDualGrid = viewMode === "side-by-side" || viewMode === "up-down";
   const isPortraitVideo = detectedRatio > 0 && detectedRatio < 0.95;
   // Portrait clips get tall 9:16 cards (same size as the processing view) instead of tiny 16:9 letterboxes.
-  const dualFrameStyle =
+  const fitH = "max(180px, calc((100vh - 360px) / 2))";
+  const fitPortraitH = "max(320px, calc(100vh - 360px))";
+  const dualFrameStyle: React.CSSProperties =
     isPortraitVideo && viewMode === "side-by-side"
-      ? { aspectRatio: "9/16", maxHeight: "70vh" }
-      : { aspectRatio: "16/9" };
+      ? { aspectRatio: "9/16", maxHeight: fitPortraitH, maxWidth: `calc(${fitPortraitH} * 9 / 16)`, marginInline: "auto" }
+      : stackLandscape && viewMode === "side-by-side"
+        ? { aspectRatio: "16/9", maxHeight: fitH, maxWidth: `calc(${fitH} * 16 / 9)`, marginInline: "auto" }
+        : { aspectRatio: "16/9" };
 
   return (
     <div
@@ -623,7 +627,7 @@ export function VideoCompareSlider({
           style={
             controlsOutside
               ? isPortraitVideo
-                ? { aspectRatio: "9/16", maxHeight: "70vh" }
+                ? { aspectRatio: "9/16", maxHeight: fitPortraitH }
                 : { aspectRatio: "16/9", maxHeight: "56vh", maxWidth: "calc(56vh * 16 / 9)" }
               : {}
           }
