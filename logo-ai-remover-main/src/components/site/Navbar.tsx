@@ -80,7 +80,7 @@ export function Navbar() {
         </div>
 
         {/* 2. DESKTOP NAV LINKS (Neo-Brutalism tabs — crisp #0b0f0d text, fits cleanly inside 1280px) */}
-        <div className="hidden lg:flex flex-1 items-center justify-center gap-1.5 2xl:gap-2 min-w-0 px-2 overflow-x-auto no-scrollbar">
+        <div className="hidden lg:flex flex-1 items-center justify-end gap-1.5 2xl:gap-2 min-w-0 px-2 overflow-x-auto no-scrollbar">
           {NAVBAR_NAV_ITEMS.map((item) => {
             const active = isItemActive(item.path, item.exact);
             const isContact = item.name === "Contact";
