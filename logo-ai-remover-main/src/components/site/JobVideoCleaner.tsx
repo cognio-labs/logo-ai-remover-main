@@ -858,10 +858,10 @@ export function JobVideoCleaner() {
   return (
     <div
       id="gemini-video-upload-card"
-      className={`w-full rounded-2xl border-[3px] border-[#0b0f0d] bg-white p-4 sm:p-6 shadow-[7px_7px_0px_#0b0f0d] space-y-5 text-left transition-all duration-200 ${
-        isPortrait ? "max-w-2xl mx-auto" : "max-w-6xl mx-auto"
-      }`}
+      className="mx-auto w-full max-w-6xl rounded-2xl border-[3px] border-[#0b0f0d] bg-white p-4 sm:p-6 shadow-[7px_7px_0px_#0b0f0d] text-left transition-all duration-200 grid gap-5 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] lg:gap-6 lg:items-start"
     >
+      {/* LEFT: both video cards */}
+      <div className="min-w-0 space-y-5">
       {isDone && cleanUrl && !manual && resultNote && (
         <p className="text-sm font-semibold text-[#0b0f0d]">{resultNote}</p>
       )}
@@ -894,13 +894,13 @@ export function JobVideoCleaner() {
                 ? "grid-cols-1 max-w-2xl mx-auto"
                 : previewLayout === "up-down"
                   ? "grid-cols-1 max-w-2xl mx-auto"
-                  : "grid-cols-1 md:grid-cols-2"
+                  : "grid-cols-1 sm:grid-cols-2"
             }`}
           >
             {/* CARD FRAME 1: ORIGINAL VIDEO (watermark stays visible for comparison) */}
             <div
               className="relative flex items-center justify-center overflow-hidden rounded-xl border-2 border-[#0b0f0d] bg-[#091712] mx-auto w-full cursor-crosshair"
-              style={{ aspectRatio: "16/9" }}
+              style={{ aspectRatio: isPortrait ? "9/16" : "16/9", maxHeight: "70vh" }}
               onPointerMove={(e) => {
                 if (!showPreviewLens || manual) return;
                 const rect = e.currentTarget.getBoundingClientRect();
@@ -948,7 +948,6 @@ export function JobVideoCleaner() {
               />
               {isProcessing && !manual && (
                 <div className="corner-scan" aria-hidden="true">
-                  <div className="corner-scan__box" />
                   <span className="corner-scan__label">Scanning all corners for watermark</span>
                 </div>
               )}
@@ -995,7 +994,7 @@ export function JobVideoCleaner() {
             {!manual && (
               <div
                 className="relative flex items-center justify-center overflow-hidden rounded-xl border-2 border-[#0b0f0d] bg-[#091712] mx-auto w-full cursor-crosshair"
-                style={{ aspectRatio: "16/9" }}
+                style={{ aspectRatio: isPortrait ? "9/16" : "16/9", maxHeight: "70vh" }}
                 onPointerMove={(e) => {
                   if (!showPreviewLens) return;
                   const rect = e.currentTarget.getBoundingClientRect();
@@ -1032,7 +1031,6 @@ export function JobVideoCleaner() {
                 )}
                 {isProcessing && !manual && (
                   <div className="corner-scan" aria-hidden="true">
-                    <div className="corner-scan__box" />
                     <span className="corner-scan__label">Scanning all corners for watermark</span>
                   </div>
                 )}
@@ -1058,6 +1056,10 @@ export function JobVideoCleaner() {
           )}
         </div>
       )}
+      </div>
+
+      {/* RIGHT: progress, playback and action controls */}
+      <div className="min-w-0 space-y-5">
       {isProcessing && (
         <div className="rounded-xl border-[2.5px] border-[#0b0f0d] bg-[#f7f5ee] p-4 shadow-[4px_4px_0px_#0b0f0d]">
           <div
@@ -1254,7 +1256,7 @@ export function JobVideoCleaner() {
       )}
 
       {/* Removal mode */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 p-3.5 rounded-xl bg-[#f7f5ee] border-[2.5px] border-[#0b0f0d] shadow-[4px_4px_0px_#0b0f0d] text-left">
+      <div className="flex flex-col items-stretch justify-between gap-3 p-3.5 rounded-xl bg-[#f7f5ee] border-[2.5px] border-[#0b0f0d] shadow-[4px_4px_0px_#0b0f0d] text-left">
           <div className="space-y-0.5">
             <div className="flex items-center gap-2">
               <span className="text-xs font-black text-[#0b0f0d] uppercase tracking-wider">Removal Mode</span>
@@ -1271,7 +1273,7 @@ export function JobVideoCleaner() {
             </p>
           </div>
 
-          <div className="flex items-center gap-1.5 p-1 rounded-lg bg-white border-2 border-[#0b0f0d] shrink-0 self-stretch sm:self-auto justify-center">
+          <div className="flex items-center gap-1.5 p-1 rounded-lg bg-white border-2 border-[#0b0f0d] min-w-0 flex-wrap self-stretch justify-center">
             <button
               type="button"
               onClick={() => setCleanMode("clean")}
@@ -1368,6 +1370,8 @@ export function JobVideoCleaner() {
           recognizes the watermark.
         </p>
       )}
+
+      </div>
 
       <input
         ref={fileInputRef}
