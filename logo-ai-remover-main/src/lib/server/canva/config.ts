@@ -48,10 +48,10 @@ export function getCanvaConfig(): CanvaConfig {
     );
   }
 
-  const clientId = process.env.CANVA_CLIENT_ID;
-  const clientSecret = process.env.CANVA_CLIENT_SECRET;
-  const redirectUri = process.env.CANVA_REDIRECT_URI;
-  const encryptionKey = process.env.CANVA_TOKEN_ENCRYPTION_KEY;
+  const clientId = process.env.CANVA_CLIENT_ID?.trim();
+  const clientSecret = process.env.CANVA_CLIENT_SECRET?.trim();
+  const redirectUri = process.env.CANVA_REDIRECT_URI?.trim();
+  const encryptionKey = process.env.CANVA_TOKEN_ENCRYPTION_KEY?.trim();
 
   const missing: string[] = [];
   if (!clientId) missing.push("CANVA_CLIENT_ID");
