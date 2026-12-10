@@ -894,7 +894,9 @@ export function JobVideoCleaner() {
                 ? "grid-cols-1 max-w-2xl mx-auto"
                 : previewLayout === "up-down"
                   ? "grid-cols-1 max-w-2xl mx-auto"
-                  : "grid-cols-1 sm:grid-cols-2"
+                  : isPortrait
+                    ? "grid-cols-2"
+                    : "grid-cols-1 sm:grid-cols-2"
             }`}
           >
             {/* CARD FRAME 1: ORIGINAL VIDEO (watermark stays visible for comparison) */}

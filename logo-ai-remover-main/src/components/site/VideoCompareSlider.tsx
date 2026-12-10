@@ -479,6 +479,12 @@ export function VideoCompareSlider({
   };
 
   const isDualGrid = viewMode === "side-by-side" || viewMode === "up-down";
+  const isPortraitVideo = detectedRatio > 0 && detectedRatio < 0.95;
+  // Portrait clips get tall 9:16 cards (same size as the processing view) instead of tiny 16:9 letterboxes.
+  const dualFrameStyle =
+    isPortraitVideo && viewMode === "side-by-side"
+      ? { aspectRatio: "9/16", maxHeight: "70vh" }
+      : { aspectRatio: "16/9" };
 
   return (
     <div
@@ -502,13 +508,17 @@ export function VideoCompareSlider({
       {isDualGrid ? (
         <div
           className={`grid gap-3 p-3 bg-white ${
-            viewMode === "up-down" ? "grid-cols-1 max-w-3xl mx-auto" : "grid-cols-1 md:grid-cols-2"
+            viewMode === "up-down"
+              ? "grid-cols-1 max-w-3xl mx-auto"
+              : isPortraitVideo
+                ? "grid-cols-2"
+                : "grid-cols-1 md:grid-cols-2"
           }`}
         >
           {/* FRAME 1: ORIGINAL VIDEO */}
           <div
             className="relative overflow-hidden rounded-xl border-2 border-[#0b0f0d] bg-[#0b0f0d] cursor-crosshair"
-            style={{ aspectRatio: "16/9" }}
+            style={dualFrameStyle}
             onPointerMove={updateLensFromPointer}
             onClick={(e) => {
               if (showLens) updateLensFromPointer(e);
@@ -552,7 +562,7 @@ export function VideoCompareSlider({
           {/* FRAME 2: PROCESSED VIDEO */}
           <div
             className="relative overflow-hidden rounded-xl border-2 border-[#0b0f0d] bg-[#0b0f0d] cursor-crosshair"
-            style={{ aspectRatio: "16/9" }}
+            style={dualFrameStyle}
             onPointerMove={updateLensFromPointer}
             onClick={(e) => {
               if (showLens) updateLensFromPointer(e);
@@ -607,7 +617,9 @@ export function VideoCompareSlider({
           onPointerMove={updateLensFromPointer}
           style={
             controlsOutside
-              ? { aspectRatio: "16/9", maxHeight: "56vh", maxWidth: "calc(56vh * 16 / 9)" }
+              ? isPortraitVideo
+                ? { aspectRatio: "9/16", maxHeight: "70vh" }
+                : { aspectRatio: "16/9", maxHeight: "56vh", maxWidth: "calc(56vh * 16 / 9)" }
               : {}
           }
         >

@@ -4112,7 +4112,10 @@ a[class~="bg-[#E11D48]"] {
   font-size: 10px;
   font-weight: 800;
   letter-spacing: 0.04em;
-  white-space: nowrap;
+  max-width: 92%;
+  text-align: center;
+  white-space: normal;
+  line-height: 1.25;
 }
 @keyframes corner-scan-visit {
   0%, 18% { left: 2%; top: 2%; }
@@ -4128,4 +4131,9 @@ a[class~="bg-[#E11D48]"] {
 @media (prefers-reduced-motion: reduce) {
   .corner-scan__box,
   .corner-scan__box::after { animation: none; }
+}
+
+/* Phone cards are narrow: the progress bar already shows the status, so hide the overlay label */
+@media (max-width: 480px) {
+  .corner-scan__label { display: none; }
 }
