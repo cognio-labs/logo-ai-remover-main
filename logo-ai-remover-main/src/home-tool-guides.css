@@ -155,3 +155,35 @@
     font-size: 0.85rem;
   }
 }
+
+.home-seo-content {
+  padding: 56px 20px;
+  background: #eef2e7;
+  color: #10241e;
+}
+
+.home-seo-inner {
+  max-width: 860px;
+  margin: 0 auto;
+  line-height: 1.7;
+}
+
+.home-seo-inner h2 {
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  line-height: 1.2;
+  margin-bottom: 16px;
+}
+
+.home-seo-inner h3 {
+  font-size: 1.25rem;
+  margin: 28px 0 8px;
+}
+
+.home-seo-inner ul {
+  margin: 12px 0 16px 20px;
+  list-style: disc;
+}
+
+.home-seo-inner a {
+  text-decoration: underline;
+}

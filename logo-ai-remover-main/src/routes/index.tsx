@@ -148,6 +148,43 @@ function HomeToolGuides() {
   );
 }
 
+function HomeSeoContent() {
+  return (
+    <section className="home-seo-content" id="about-bellix" aria-labelledby="home-seo-title">
+      <div className="home-seo-inner">
+        <h2 id="home-seo-title">Remove Backgrounds &amp; Clean Watermarks Online with Bellix</h2>
+        <p>
+          Bellix is a free online editing studio that helps you remove backgrounds and clean watermarks from photos, videos and PDF files without installing any software. Whether you are preparing product photos for a store, creating a transparent PNG logo, or tidying up an AI-generated image, every tool runs directly in your browser on desktop and mobile.
+        </p>
+        <h3>Background remover and transparent PNG maker</h3>
+        <p>
+          Upload a JPG, PNG or WebP photo and the background remover cuts out the subject automatically. You can download a transparent PNG cutout, swap in a clean studio backdrop, and refine hair, fur or fine edges with the Erase and Restore brushes. The same studio also removes unwanted text and objects from a photo, so product shots, portraits and social media graphics look clean and professional.
+        </p>
+        <h3>AI watermark remover for images and videos</h3>
+        <p>
+          Bellix cleans the visible corner watermark and sparkle marks left on AI-generated images and on Gemini and Veo videos. The image cleaner works locally in your browser, keeps the original dimensions and supports batch queues. The video watermark remover accepts MP4, MOV, WebM and MKV clips up to 500 MB and gives you Restore and Crop modes, plus a side-by-side player to compare the result before you export.
+        </p>
+        <h3>PDF watermark remover</h3>
+        <p>
+          Some PDF files carry a separate watermark layer on top of the page content. Bellix can strip compatible watermark layers from PDF documents up to 50 MB and 25 pages, leaving the text and images of your document untouched. Preview the cleaned file first, then download it when you are happy with the result.
+        </p>
+        <h3>Why creators choose Bellix</h3>
+        <ul>
+          <li>No software to install: open a tool, add your file and preview the edit online.</li>
+          <li>Fast results: most images are ready in seconds, and cleaning runs privately in your browser where possible.</li>
+          <li>Clear limits: every tool shows its supported file types and size limits before you start.</li>
+          <li>Honest scope: Bellix removes visible watermarks and marks only. It does not remove invisible provenance data such as SynthID, and you should only edit files you own or have permission to change.</li>
+        </ul>
+        <p>
+          Ready to start? Pick a tool above, upload your photo, video or PDF, and remove the background or clean the watermark in a few clicks. Read the{" "}
+          <a href="https://developers.google.com/search/docs/fundamentals/seo-starter-guide" target="_blank" rel="noopener noreferrer">Google SEO starter guide</a>{" "}
+          to learn how clean, well-described images help your pages get found.
+        </p>
+      </div>
+    </section>
+  );
+}
+
 function FinalCTASection() {
   return (
     <section className="final-cta" id="final-cta">
@@ -191,6 +228,7 @@ export default function HomePage() {
     <div className="home-page">
       <HeroSection />
       <HomeToolGuides />
+      <HomeSeoContent />
       <FinalCTASection />
     </div>
   );
