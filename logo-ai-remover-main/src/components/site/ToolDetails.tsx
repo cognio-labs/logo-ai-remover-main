@@ -83,20 +83,6 @@ export function ToolDetails({ tool }: { tool: keyof typeof details }) {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "WebApplication",
-        name: d.name,
-        url,
-        applicationCategory: "MultimediaApplication",
-        operatingSystem: "Any (Web Browser)",
-        browserRequirements: "Requires modern HTML5 web browser",
-        offers: {
-          "@type": "Offer",
-          price: "0",
-          priceCurrency: "USD",
-        },
-        description: d.limits,
-      },
-      {
         "@type": "BreadcrumbList",
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "Home", item: "https://www.bellix.us/" },

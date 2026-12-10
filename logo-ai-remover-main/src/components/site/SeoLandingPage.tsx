@@ -4,7 +4,6 @@ import {
   buildBreadcrumbSchema,
   buildFaqSchema,
   buildHowToSchema,
-  buildSoftwareAppSchema,
   serializeJsonLd,
 } from "@/lib/seo";
 
@@ -88,12 +87,6 @@ export function SeoLandingPage({
         { name: "Tools", path: "/tools" },
         { name: badge, path },
       ]),
-      buildSoftwareAppSchema({
-        path,
-        name: appName,
-        description: appDescription,
-        featureList,
-      }),
       buildHowToSchema({
         name: howToTitle,
         description: appDescription,

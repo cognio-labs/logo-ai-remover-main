@@ -1,5 +1,4 @@
 import {
-  buildFaqSchema,
   buildItemListSchema,
   pageMetadata,
   serializeJsonLd,
@@ -52,23 +51,6 @@ const homeSchema = {
         },
       ],
     }),
-    buildFaqSchema([
-      {
-        question: "What online tools does Bellix offer?",
-        answer:
-          "Bellix provides a photo Background Remover with Text/Object removal (/background-remover), a browser HTML5 Canvas corner Image Watermark Cleaner (/image), a Video Watermark Remover supporting MP4/MOV/WebM/MKV up to 500 MB (/video), and a PDF Watermark Layer Remover up to 50 MB and 25 pages (/pdf-watermark-remover).",
-      },
-      {
-        question: "Do I need to install software to remove backgrounds or visible marks?",
-        answer:
-          "No. Every Bellix tool runs directly in modern web browsers on desktop and mobile devices.",
-      },
-      {
-        question: "Does Bellix remove invisible SynthID watermarks?",
-        answer:
-          "No. Bellix cleans visible overlays and compatible PDF layers only; imperceptible cryptographic provenance such as SynthID is not removed.",
-      },
-    ]),
   ],
 };
 
