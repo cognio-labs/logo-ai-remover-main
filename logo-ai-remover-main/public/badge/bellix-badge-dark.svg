@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="160" height="40" viewBox="0 0 160 40" role="img" aria-label="Powered by Bellix">
-  <title>Powered by Bellix</title>
-  <rect x="1" y="1" width="158" height="38" rx="8" fill="#0b0f0d" stroke="#d0f471" stroke-width="2"/>
-  <rect x="8" y="8" width="24" height="24" rx="6" fill="#d0f471"/>
-  <text x="20" y="25" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="900" fill="#0b0f0d">B</text>
-  <text x="40" y="17" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#d4d8d0">Powered by</text>
-  <text x="40" y="31" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="900" fill="#ffffff">Bellix</text>
-</svg>

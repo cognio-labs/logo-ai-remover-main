@@ -4,8 +4,6 @@ import { buildFaqSchema, serializeJsonLd } from "@/lib/seo";
 const details = {
   "gemini-image-watermark-remover": {
     path: "/image",
-    guidePath: "/gemini-image-watermark-remover",
-    guideName: "Gemini Image Watermark Guide",
     cost: "The current image cleanup workspace can be used without signing in.",
     name: "Gemini image watermark cleanup",
     navName: "Image watermark cleaner",
@@ -17,8 +15,6 @@ const details = {
   },
   "gemini-video-watermark-remover": {
     path: "/video",
-    guidePath: "/gemini-video-watermark-remover",
-    guideName: "Gemini Video Watermark Guide",
     cost: "Check the workspace for processing availability and the Plans and Tool Credits page for published plans.",
     name: "Gemini and Veo video cleanup",
     navName: "Video watermark cleaner",
@@ -27,19 +23,6 @@ const details = {
     use: "Cleaning supported visible sparkle marks from original Gemini or Veo exports you own or have permission to edit",
     caution:
       "Review the entire clip, including motion and audio. Re-encoding can change pixels outside the mark. This does not remove invisible SynthID.",
-  },
-  "pdf-watermark-remover": {
-    path: "/pdf-watermark-remover",
-    guidePath: "/ai-watermark-remover",
-    guideName: "AI Watermark Remover Hub",
-    cost: "Check workspace availability before editing and see Plans and Tool Credits for published options.",
-    name: "PDF watermark cleanup",
-    navName: "PDF watermark cleaner",
-    limits:
-      "The document studio limits PDFs to 50 MB and 25 pages. PDF processing requires the document service to be available.",
-    use: "Removing supported watermark layers from documents you own or are permitted to edit",
-    caution:
-      "Flattened or scanned marks may be part of the page image. Review text, layout, and every output page.",
   },
 };
 
@@ -80,17 +63,6 @@ const extras: Record<ToolKey, { title: string; whatIs: string; privacy?: string;
       },
     ],
   },
-  "pdf-watermark-remover": {
-    title: "Bellix PDF Watermark Remover",
-    whatIs:
-      "Bellix PDF Watermark Remover removes separate visible watermark layers from PDF documents up to 50 MB and 25 pages. It needs the document service to be available. Marks that are flattened into the page image may not be removable.",
-    faqs: [
-      {
-        question: "What PDF limits apply?",
-        answer: "PDFs are limited to 50 MB and 25 pages, and processing requires the document service to be available.",
-      },
-    ],
-  },
 };
 
 export function ToolDetails({ tool }: { tool: keyof typeof details }) {
@@ -127,8 +99,7 @@ export function ToolDetails({ tool }: { tool: keyof typeof details }) {
         "@type": "BreadcrumbList",
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "Home", item: "https://www.bellix.us/" },
-          { "@type": "ListItem", position: 2, name: "Tools", item: "https://www.bellix.us/tools" },
-          { "@type": "ListItem", position: 3, name: d.name, item: url },
+          { "@type": "ListItem", position: 2, name: d.name, item: url },
         ],
       },
       buildFaqSchema(faqs),
@@ -146,8 +117,6 @@ export function ToolDetails({ tool }: { tool: keyof typeof details }) {
       <div className="rounded-xl border-[2.5px] border-[#0b0f0d] bg-white p-6 sm:p-10 shadow-[6px_6px_0px_#0b0f0d] space-y-6 text-[#0b0f0d]">
         <nav aria-label="Breadcrumb" className="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-md bg-[#ffe500] border-2 border-[#0b0f0d] text-xs font-black text-[#0b0f0d] shadow-[2px_2px_0px_#0b0f0d]">
           <Link href="/" className="underline">Home</Link>
-          <span>/</span>
-          <Link href="/tools" className="underline">Tools</Link>
           <span>/</span>
           <span>{d.name}</span>
         </nav>
@@ -196,16 +165,8 @@ export function ToolDetails({ tool }: { tool: keyof typeof details }) {
         </div>
 
         <div className="pt-2 border-t-2 border-[#0b0f0d]">
-          <h2 className="text-lg font-black text-[#0b0f0d] mb-3">Related tools &amp; guides</h2>
+          <h2 className="text-lg font-black text-[#0b0f0d] mb-3">Related tool</h2>
           <ul className="flex flex-wrap gap-3">
-            <li>
-              <Link
-                href={d.guidePath}
-                className="inline-flex items-center px-4 py-2 rounded-md border-2 border-[#0b0f0d] bg-[#ffe500] hover:bg-[#d0f471] text-xs font-black text-[#0b0f0d] shadow-[3px_3px_0px_#0b0f0d] transition-all"
-              >
-                {d.guideName} →
-              </Link>
-            </li>
             {Object.entries(details)
               .filter(([key]) => key !== tool)
               .map(([key, value]) => (

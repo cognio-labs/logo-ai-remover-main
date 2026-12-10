@@ -36,14 +36,11 @@ function HeroSection() {
             </em>
           </h1>
           <p className="hero-description">
-            Clean a supported visible mark from an image, video or PDF you own. Preview the result before exporting.
+            Clean a supported visible mark from an image or video you own. Preview the result before exporting.
           </p>
           <div className="hero-actions">
             <Link className="button button-lime cursor-pointer font-bold" href="/#tools">
               Choose a Tool <ArrowRight size={15} />
-            </Link>
-            <Link className="button button-outline-light cursor-pointer font-medium" href="/tools">
-              <span className="text-[#0b0f0d] text-xs font-black">▶</span> All Tools
             </Link>
           </div>
           <div className="hero-assurances" aria-label="Editing workflow">
@@ -83,8 +80,8 @@ function HeroSection() {
       </div>
       <div className="hero-bottomline">
         <span>MAKE EVERY DETAIL FEEL INTENTIONAL</span>
-        <Link href="/tools">
-          Explore editing tools <ArrowDownRight size={15} />
+        <Link href="/image">
+          Open the image cleaner <ArrowDownRight size={15} />
         </Link>
       </div>
     </section>
@@ -146,15 +143,11 @@ function HomeSeoContent() {
         <h2 id="home-seo-title">Clean Visible Watermarks Online with Bellix</h2>
         <h3>What is Bellix?</h3>
         <p>
-          Bellix is a web-based editing suite with three tools: an image watermark remover for visible corner sparkle marks, a video watermark remover for Gemini and Veo clips, and a PDF watermark layer remover. It runs in the browser with nothing to install. Each tool lists its supported formats and limits, and published plans and credits are on the Pricing page. Bellix removes visible marks only, not invisible watermarks such as SynthID.
+          Bellix is a web-based editing suite with two tools: an image watermark remover for visible corner sparkle marks and a video watermark remover for Gemini and Veo clips. It runs in the browser with nothing to install. Each tool lists its supported formats and limits, and published plans and credits are on the Pricing page. Bellix removes visible marks only, not invisible watermarks such as SynthID.
         </p>
         <h3>AI watermark remover for images and videos</h3>
         <p>
           Bellix cleans the visible corner watermark and sparkle marks left on AI-generated images and on Gemini and Veo videos. The image cleaner works locally in your browser, keeps the original dimensions and supports batch queues. The video watermark remover accepts MP4, MOV, WebM and MKV clips up to 500 MB and gives you Restore and Crop modes, plus a side-by-side player to compare the result before you export.
-        </p>
-        <h3>PDF watermark remover</h3>
-        <p>
-          Some PDF files carry a separate watermark layer on top of the page content. Bellix can strip compatible watermark layers from PDF documents up to 50 MB and 25 pages, leaving the text and images of your document untouched. Preview the cleaned file first, then download it when you are happy with the result.
         </p>
         <h3>Why creators choose Bellix</h3>
         <ul>
@@ -164,7 +157,7 @@ function HomeSeoContent() {
           <li>Honest scope: Bellix removes visible watermarks and marks only. It does not remove invisible provenance data such as SynthID, and you should only edit files you own or have permission to change.</li>
         </ul>
         <p>
-          Ready to start? Pick a tool above, upload your image, video or PDF, and clean the watermark in a few clicks. Read the{" "}
+          Ready to start? Pick a tool above, upload your image or video, and clean the watermark in a few clicks. Read the{" "}
           <a href="https://developers.google.com/search/docs/fundamentals/seo-starter-guide" target="_blank" rel="noopener noreferrer">Google SEO starter guide</a>{" "}
           to learn how clean, well-described images help your pages get found.
         </p>

@@ -2,13 +2,13 @@ import { PricingPanel } from "@/components/account/PricingPanel";
 import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata(
   "/pricing",
-  "Tool Plans & Credits — Image, Video, Background & PDF",
-  "Compare published plans, separate image/video/background/PDF tool allowances, limits, and manual renewal terms on Bellix.",
+  "Tool Plans & Credits — Image & Video",
+  "Compare published plans, separate image and video tool allowances, limits, and manual renewal terms on Bellix.",
   true,
   {
     keywords: [
       "watermark remover plans",
-      "image video pdf tool pricing",
+      "image video watermark remover pricing",
     ],
   },
 );

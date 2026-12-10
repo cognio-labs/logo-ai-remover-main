@@ -40,17 +40,16 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.bellix.us"),
   title: {
-    default: "Watermark Remover Online — Image, Video & PDF | Bellix",
+    default: "Watermark Remover Online — Image & Video | Bellix",
     template: "%s | Bellix",
   },
   description:
-    "Clean visible AI corner watermarks from images and videos and strip removable PDF watermark layers online, with a preview before you download.",
+    "Clean visible AI corner watermarks from images and videos online, with a preview before you download.",
   keywords: [
     "ai watermark remover",
     "remove watermark from image",
     "gemini watermark remover",
     "video watermark remover",
-    "pdf watermark remover",
   ],
   authors: [{ name: "Bellix" }],
   creator: "Bellix",
@@ -70,9 +69,9 @@ export const metadata: Metadata = {
     siteName: "Bellix",
     type: "website",
     url: "https://www.bellix.us/",
-    title: "Watermark Remover Online — Image, Video & PDF | Bellix",
+    title: "Watermark Remover Online — Image & Video | Bellix",
     description:
-      "Clean visible AI corner watermarks from images and videos and strip removable PDF watermark layers online, with a preview before you download.",
+      "Clean visible AI corner watermarks from images and videos online, with a preview before you download.",
     images: [
       {
         url: "/og-image.jpg",
@@ -84,9 +83,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Watermark Remover Online — Image, Video & PDF | Bellix",
+    title: "Watermark Remover Online — Image & Video | Bellix",
     description:
-      "Clean visible AI corner watermarks from images and videos and strip removable PDF watermark layers online, with a preview before you download.",
+      "Clean visible AI corner watermarks from images and videos online, with a preview before you download.",
     images: ["/og-image.jpg"],
   },
   icons: {

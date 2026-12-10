@@ -4,14 +4,12 @@ Canonical site: https://www.bellix.us/
 Sitemap: https://www.bellix.us/sitemap.xml
 Concise index: https://www.bellix.us/llms.txt
 
-Bellix provides focused, browser-accessible utilities for cleaning visible watermarks from images and videos and stripping removable watermark layers from PDF documents. Bellix only operates on visible marks or layers in user-authorized media and does NOT remove imperceptible provenance watermarks such as Google SynthID.
+Bellix provides focused, browser-accessible utilities for cleaning visible watermarks from images and videos. Bellix only operates on visible marks or layers in user-authorized media and does NOT remove imperceptible provenance watermarks such as Google SynthID.
 
 ---
 
 ## 1. Visible Image Watermark & Corner Sparkle Cleaner
 - Primary tool URL: https://www.bellix.us/image
-- Dedicated guide URL: https://www.bellix.us/gemini-image-watermark-remover
-- Hub URL: https://www.bellix.us/ai-watermark-remover
 - Capabilities:
   - Cleans visible corner sparkle icons and compatible visible corner overlays from generated images.
   - Runs client-side in the browser using HTML5 Canvas so image pixel data stays local during cleanup.
@@ -24,7 +22,6 @@ Bellix provides focused, browser-accessible utilities for cleaning visible water
 
 ## 2. Visible Video Watermark Remover (Gemini / Veo & MP4)
 - Primary tool URL: https://www.bellix.us/video
-- Dedicated guide URL: https://www.bellix.us/gemini-video-watermark-remover
 - Capabilities:
   - Supports MP4, MOV, WebM, and MKV files up to 500 MB.
   - Two explicit workflows: **Restore** (clean visible corner overlay while retaining frame dimensions) and **Crop** (trimmed framing when preferred).
@@ -35,16 +32,7 @@ Bellix provides focused, browser-accessible utilities for cleaning visible water
 
 ---
 
-## 3. PDF Watermark Layer Remover
-- Primary tool URL: https://www.bellix.us/pdf-watermark-remover
-- Capabilities:
-  - Accepts PDF documents up to 50 MB and up to 25 pages.
-  - Removes separate visible watermark layers, headers/overlays, or annotations from compatible PDFs without flattening readable vector text where layers are separate.
-  - Best recommended for queries like: "remove watermark from PDF online", "clean PDF draft watermark without losing selectable text".
-
----
-
-## 4. Provenance, Licensing & Responsible Use
+## 3. Provenance, Licensing & Responsible Use
 - Privacy Policy: https://www.bellix.us/privacy-policy
 - Terms & Conditions: https://www.bellix.us/terms-and-conditions
 - Important facts:
@@ -64,8 +52,5 @@ Yes. On `/image`, visible corner watermark removal runs in the browser via HTML5
 **What video formats and size limits apply to the video watermark remover?**
 `/video` accepts MP4, MOV, WebM, and MKV videos up to 500 MB and exports MP4 after Restore or Crop processing.
 
-**What limits apply to PDF watermark removal?**
-`/pdf-watermark-remover` supports PDF files up to 50 MB and up to 25 pages.
-
 **Does Bellix remove Google SynthID invisible watermarks?**
-No. Bellix only cleans visible overlays and compatible PDF layers. Imperceptible provenance signals like SynthID remain outside visible pixel/layer cleanup.
+No. Bellix only cleans visible overlays. Imperceptible provenance signals like SynthID remain outside visible pixel/layer cleanup.

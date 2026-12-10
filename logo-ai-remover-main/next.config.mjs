@@ -42,6 +42,20 @@ const nextConfig = {
   },
   async redirects() {
     return [
+      { source: "/gemini-image-watermark-remover", destination: "/image", permanent: true },
+      { source: "/gemini-video-watermark-remover", destination: "/video", permanent: true },
+      { source: "/ai-watermark-remover", destination: "/", permanent: true },
+      { source: "/pdf-watermark-remover", destination: "/", permanent: true },
+      { source: "/about", destination: "/", permanent: true },
+      { source: "/badge", destination: "/", permanent: true },
+      { source: "/faq", destination: "/", permanent: true },
+      { source: "/features", destination: "/", permanent: true },
+      { source: "/how-it-works", destination: "/", permanent: true },
+      { source: "/tools", destination: "/", permanent: true },
+      { source: "/tools/:slug", destination: "/", permanent: true },
+      { source: "/blog", destination: "/", permanent: true },
+      { source: "/blog/:slug", destination: "/", permanent: true },
+      { source: "/watch/:slug", destination: "/", permanent: true },
       { source: "/background-remover", destination: "/", permanent: true },
       { source: "/background-remover/sample-images", destination: "/", permanent: true },
       { source: "/transparent-background-maker", destination: "/", permanent: true },
@@ -64,12 +78,12 @@ const nextConfig = {
       },
       {
         source: "/remove/image",
-        destination: "/gemini-image-watermark-remover",
+        destination: "/image",
         permanent: true,
       },
       {
         source: "/remove/video",
-        destination: "/gemini-video-watermark-remover",
+        destination: "/video",
         permanent: true,
       },
     ];
