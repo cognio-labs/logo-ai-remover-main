@@ -858,11 +858,11 @@ export function JobVideoCleaner() {
   const fitPortraitH = "max(320px, calc(100vh - 300px))";
   // Original + Processed sit left/right, each card sized to the uploaded video's real aspect ratio (no black bars).
   const cardRatio = videoRatio > 0 ? videoRatio : 16 / 9;
-  const cardStyle: React.CSSProperties = {
-    aspectRatio: String(cardRatio),
-    maxHeight: fitPortraitH,
-    maxWidth: `calc(${fitPortraitH} * ${cardRatio})`,
-  };
+  // Landscape clips: Original on top, Processed below, each full column width (large/HD).
+  // Portrait clips: left/right cards, height-limited so they fit the screen.
+  const cardStyle: React.CSSProperties = isPortrait
+    ? { aspectRatio: String(cardRatio), maxHeight: fitPortraitH, maxWidth: `calc(${fitPortraitH} * ${cardRatio})` }
+    : { aspectRatio: String(cardRatio) };
 
   return (
     <div
@@ -895,18 +895,20 @@ export function JobVideoCleaner() {
           autoPlay
           loop
           controlsOutside
-          portraitCards
-          className="border-[#10241e]/15 shadow-none"
+          largeStack
+          className="!border-0 !shadow-none !rounded-none"
         />
       ) : (
-        <div className="overflow-hidden rounded-2xl border-[2.5px] border-[#0b0f0d] bg-white shadow-[5px_5px_0px_#0b0f0d] transition-all duration-300">
+        <div className="overflow-hidden bg-white transition-all duration-300">
           <div
             className={`grid gap-3 p-3 bg-white ${
               manual
                 ? "grid-cols-1 max-w-2xl mx-auto"
                 : previewLayout === "up-down"
                   ? "grid-cols-1 max-w-2xl mx-auto"
-                  : "grid-cols-2"
+                  : isPortrait
+                    ? "grid-cols-2"
+                    : "grid-cols-1"
             }`}
           >
             {/* CARD FRAME 1: ORIGINAL VIDEO (watermark stays visible for comparison) */}

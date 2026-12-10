@@ -67,8 +67,8 @@ export type VideoCompareSliderProps = {
   controlsOutside?: boolean;
   /** Initial aspect ratio if known beforehand (e.g. from parent component) */
   initialRatio?: number;
-  /** Show Original/Processed as left/right portrait-shaped (3:4) cards even for landscape clips */
-  portraitCards?: boolean;
+  /** Landscape clips: stack Original above Processed at full width (large). Portrait clips stay side by side. */
+  largeStack?: boolean;
 };
 
 function formatTime(seconds: number): string {
@@ -106,7 +106,7 @@ export function VideoCompareSlider({
   onPositionChange,
   controlsOutside = false,
   initialRatio = 0,
-  portraitCards = false,
+  largeStack = false,
 }: VideoCompareSliderProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const pictureRef = useRef<HTMLDivElement>(null);
@@ -488,9 +488,11 @@ export function VideoCompareSlider({
   // Cards match the real video aspect ratio so there are no black bars around the clip.
   const frameRatio = detectedRatio > 0 ? detectedRatio : 16 / 9;
   const dualFrameStyle: React.CSSProperties =
-    (isPortraitVideo || portraitCards) && viewMode === "side-by-side"
+    isPortraitVideo && viewMode === "side-by-side"
       ? { aspectRatio: String(frameRatio), maxHeight: fitPortraitH, maxWidth: `calc(${fitPortraitH} * ${frameRatio})`, marginInline: "auto" }
-      : { aspectRatio: "16/9" };
+      : largeStack && viewMode === "side-by-side"
+        ? { aspectRatio: String(frameRatio) }
+        : { aspectRatio: "16/9" };
 
   return (
     <div
@@ -518,8 +520,8 @@ export function VideoCompareSlider({
               ? "grid-cols-1 max-w-3xl mx-auto"
               : isPortraitVideo
                 ? "grid-cols-2"
-                : portraitCards
-                  ? "grid-cols-2"
+                : largeStack
+                  ? "grid-cols-1"
                   : "grid-cols-1 md:grid-cols-2"
           }`}
         >
