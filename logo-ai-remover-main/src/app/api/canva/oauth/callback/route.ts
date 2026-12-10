@@ -28,10 +28,14 @@ export async function GET(req: NextRequest) {
   const errorParam = url.searchParams.get("error");
 
   if (errorParam) {
+    const errorDescription = url.searchParams.get("error_description") ?? "";
+    console.warn("[canva] OAuth callback error:", errorParam, errorDescription);
     return new NextResponse(
       renderHtml(
         "Canva Authorization Unsuccessful",
-        'Confirm the redirect URL and scopes in the Developer Portal, then <a href="/api/canva/oauth/start">start authorization again</a>.',
+        `Canva returned: <code>${escapeHtml(errorParam)}</code>${
+          errorDescription ? ` — ${escapeHtml(errorDescription)}` : ""
+        }<br />Confirm the redirect URL and scopes in the Developer Portal, then <a href="/api/canva/oauth/start">start authorization again</a>.`,
         false,
       ),
       { status: 400, headers: callbackHeaders },
