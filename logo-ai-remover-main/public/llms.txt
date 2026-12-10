@@ -29,3 +29,9 @@ For full product documentation, specs, supported formats, limits, and FAQs, see 
 - [Pricing](https://www.bellix.us/pricing)
 - [About](https://www.bellix.us/about)
 - [Contact](https://www.bellix.us/contact)
+
+## Guides
+
+- [How to Remove the Background From an Image Online](https://www.bellix.us/blog/how-to-remove-background-from-image-free): Step-by-step cutout guide with PNG vs JPEG advice.
+- [How to Remove a Watermark From an Image Online](https://www.bellix.us/blog/how-to-remove-watermark-from-image-online): Which watermarks can be cleaned, which cannot, and the Bellix workflow.
+- [Best Free Background Remover Tools: How to Choose](https://www.bellix.us/blog/best-free-background-remover-tools): Checklist for comparing background removers and where Bellix fits.
