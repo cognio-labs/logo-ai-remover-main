@@ -19,7 +19,7 @@ export async function POST(req: NextRequest) {
     return Response.json({ error: "Username or password is incorrect." }, { status: 401 });
   }
   const response = Response.json({ authenticated: true }, { headers: { "Cache-Control": "no-store" } });
-  try { setAdminSession(response); }
+  try { setAdminSession(response, req); }
   catch { return Response.json({ error: "Admin session secret is not configured." }, { status: 503 }); }
   return response;
 }

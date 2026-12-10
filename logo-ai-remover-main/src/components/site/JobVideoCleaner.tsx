@@ -1,5 +1,4 @@
 "use client";
-import { SynthIDLink } from "@/components/site/SynthIDLink";
 import { emitToolEvent } from "@/lib/tool-events";
 
 import { accountFetch } from "@/components/account/AccountPanel";
@@ -22,13 +21,16 @@ import {
   VolumeX,
   Sparkles,
   AlertTriangle,
-  CheckCircle2,
   Columns2,
   Search,
   Gauge,
 } from "lucide-react";
 import { toast } from "sonner";
-import { createProcessedFramePreview, processWithGeminiEngine } from "@/lib/geminiVideoEngine";
+import {
+  createProcessedFramePreview,
+  preloadGeminiVideoEngine,
+  processWithGeminiEngine,
+} from "@/lib/geminiVideoEngine";
 import { ProcessingDots } from "@/components/ui/ProcessingDots";
 
 const VideoCompareSlider = dynamic(
@@ -498,6 +500,9 @@ export function JobVideoCleaner() {
     };
 
     try {
+      // Load the browser engine in parallel with the worker probe so a fallback starts instantly.
+      preloadGeminiVideoEngine();
+
       // Eagerly compute a single-frame cleaned preview so the Processed card shows clean output immediately
       const currentVideo = origVideoRef.current;
       if (currentVideo && currentVideo.videoWidth > 0 && currentVideo.readyState >= 2) {
@@ -513,12 +518,14 @@ export function JobVideoCleaner() {
       // Priority 1: Check if fast FFmpeg Python worker is online and healthy
       let usedWorker = false;
       try {
-        const config = await fetch("/api/video-worker", { signal, cache: "no-store" }).catch(() => null);
+        // Probe quickly: an unreachable worker must not delay the in-browser engine.
+        const probeSignal = AbortSignal.any([signal, AbortSignal.timeout(1500)]);
+        const config = await fetch("/api/video-worker", { signal: probeSignal, cache: "no-store" }).catch(() => null);
         const worker = config?.ok ? await readWorkerResponse(config) : null;
         if (worker?.origin) {
           checkingConnection = true;
           const healthResponse = await accountFetch(`${worker.origin}/health`, {
-            signal,
+            signal: AbortSignal.any([signal, AbortSignal.timeout(2000)]),
             cache: "no-store",
           }).catch(() => null);
           const health = healthResponse?.ok ? await readWorkerResponse(healthResponse) : null;
@@ -667,7 +674,7 @@ export function JobVideoCleaner() {
           });
           if (isDetectionReject) {
             browserRejectionMessage =
-              "No confident Gemini sparkle was detected. Try Manual position over the visible sparkle.";
+              "No confident Gemini sparkle was detected in this video.";
           }
           throw browserErr;
         }
@@ -730,14 +737,6 @@ export function JobVideoCleaner() {
     ]);
   };
 
-  const toggleManual = () => {
-    pauseBoth();
-    setIsPlaying(false);
-    setManual(!manual);
-    setSelection(null);
-    setIsError(false);
-    setErrorDetails(null);
-  };
 
   // A new selection starts processing; progress renders do not restart the job.
   useEffect(() => {
@@ -754,7 +753,7 @@ export function JobVideoCleaner() {
     return (
       <div id="gemini-video-upload-card" tabIndex={-1} className="w-full">
         <div
-          className={`relative flex min-h-[280px] sm:min-h-[440px] cursor-pointer flex-col items-center justify-center rounded-xl border-[3px] px-4 py-8 sm:px-6 sm:py-16 text-center transition-all duration-150 ${
+          className={`relative flex min-h-[170px] sm:min-h-[200px] cursor-pointer flex-col items-center justify-center rounded-xl border-[3px] px-4 py-4 sm:px-6 sm:py-5 text-center transition-all duration-150 ${
             dragOver
               ? "border-[#0b0f0d] bg-[#d0f471] shadow-[8px_8px_0px_#0b0f0d] -translate-x-0.5 -translate-y-0.5"
               : "border-[#0b0f0d] bg-white hover:bg-[#fffef5] shadow-[6px_6px_0px_#0b0f0d] sm:shadow-[7px_7px_0px_#0b0f0d]"
@@ -773,7 +772,7 @@ export function JobVideoCleaner() {
           }}
         >
           <div className="relative mb-1 sm:mb-2">
-            <span className="flex size-16 sm:size-22 items-center justify-center rounded-xl bg-[#d0f471] border-[2.5px] border-[#0b0f0d] text-[#0b0f0d] shadow-[4px_4px_0px_#0b0f0d] transition-transform duration-200 hover:scale-105">
+            <span className="flex size-14 sm:size-16 items-center justify-center rounded-xl bg-[#d0f471] border-[2.5px] border-[#0b0f0d] text-[#0b0f0d] shadow-[4px_4px_0px_#0b0f0d] transition-transform duration-200 hover:scale-105">
               <UploadCloud className="size-8 sm:size-10 stroke-[2.3]" />
             </span>
             <span className="absolute -bottom-2 -right-2 flex size-7 sm:size-9 items-center justify-center rounded-md bg-[#ffe500] border-2 border-[#0b0f0d] text-[#0b0f0d] shadow-[2px_2px_0px_#0b0f0d]">
@@ -781,7 +780,7 @@ export function JobVideoCleaner() {
             </span>
           </div>
 
-          <h3 className="mt-4 sm:mt-5 text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight text-[#0b0f0d]">
+          <h3 className="mt-3 sm:mt-3 text-xl sm:text-3xl font-black tracking-tight text-[#0b0f0d]">
             Drop a Gemini or Veo video
           </h3>
 
@@ -863,21 +862,8 @@ export function JobVideoCleaner() {
         isPortrait ? "max-w-2xl mx-auto" : "max-w-6xl mx-auto"
       }`}
     >
-      {isDone && cleanUrl && !manual && (
-        <div className="rounded-lg border-2 border-[#0b0f0d] bg-[#d0f471] px-5 py-4 shadow-[3px_3px_0px_#0b0f0d]">
-          <div className="flex items-start gap-3">
-            <span className="flex size-10 shrink-0 items-center justify-center rounded-md border-2 border-[#0b0f0d] bg-white text-[#0b0f0d]">
-              <CheckCircle2 className="size-5 stroke-[2.5]" />
-            </span>
-            <div>
-              <h3 className="text-lg font-black text-[#0b0f0d]">Your processed video is ready</h3>
-              <p className="mt-1 text-sm font-semibold text-[#0b0f0d]">
-                Compare Original and Processed side by side or download MP4.
-              </p>
-              {resultNote && <p className="mt-1 text-sm text-[#0b0f0d]">{resultNote}</p>}
-            </div>
-          </div>
-        </div>
+      {isDone && cleanUrl && !manual && resultNote && (
+        <p className="text-sm font-semibold text-[#0b0f0d]">{resultNote}</p>
       )}
 
       {isDone && cleanUrl && !manual ? (
@@ -914,14 +900,7 @@ export function JobVideoCleaner() {
             {/* CARD FRAME 1: ORIGINAL VIDEO (watermark stays visible for comparison) */}
             <div
               className="relative flex items-center justify-center overflow-hidden rounded-xl border-2 border-[#0b0f0d] bg-[#091712] mx-auto w-full cursor-crosshair"
-              style={
-                videoRatio > 0
-                  ? {
-                      aspectRatio: `${videoRatio}`,
-                      maxHeight: manual ? "70vh" : previewLayout === "up-down" ? "42vh" : "58vh",
-                    }
-                  : { aspectRatio: "16/9" }
-              }
+              style={{ aspectRatio: "16/9" }}
               onPointerMove={(e) => {
                 if (!showPreviewLens || manual) return;
                 const rect = e.currentTarget.getBoundingClientRect();
@@ -967,6 +946,12 @@ export function JobVideoCleaner() {
                 onTimeUpdate={handleTimeUpdate}
                 onEnded={() => setIsPlaying(false)}
               />
+              {isProcessing && !manual && (
+                <div className="corner-scan" aria-hidden="true">
+                  <div className="corner-scan__box" />
+                  <span className="corner-scan__label">Scanning all corners for watermark</span>
+                </div>
+              )}
               {previewError && !framePreviewUrl && (
                 <p className="absolute px-5 text-center text-sm text-white">
                   This browser cannot preview the original format. The worker can still process it.
@@ -1010,14 +995,7 @@ export function JobVideoCleaner() {
             {!manual && (
               <div
                 className="relative flex items-center justify-center overflow-hidden rounded-xl border-2 border-[#0b0f0d] bg-[#091712] mx-auto w-full cursor-crosshair"
-                style={
-                  videoRatio > 0
-                    ? {
-                        aspectRatio: `${videoRatio}`,
-                        maxHeight: previewLayout === "up-down" ? "42vh" : "58vh",
-                      }
-                    : { aspectRatio: "16/9" }
-                }
+                style={{ aspectRatio: "16/9" }}
                 onPointerMove={(e) => {
                   if (!showPreviewLens) return;
                   const rect = e.currentTarget.getBoundingClientRect();
@@ -1051,6 +1029,12 @@ export function JobVideoCleaner() {
                     alt="Live watermark-removed preview"
                     className="pointer-events-none absolute inset-0 size-full bg-[#091712] object-contain"
                   />
+                )}
+                {isProcessing && !manual && (
+                  <div className="corner-scan" aria-hidden="true">
+                    <div className="corner-scan__box" />
+                    <span className="corner-scan__label">Scanning all corners for watermark</span>
+                  </div>
                 )}
               </div>
             )}
@@ -1178,7 +1162,6 @@ export function JobVideoCleaner() {
                 <Columns2 className="size-3.5" />
                 <span>Side by Side</span>
               </button>
-              <SynthIDLink compact />
               <button
                 type="button"
                 onClick={() =>
@@ -1329,27 +1312,6 @@ export function JobVideoCleaner() {
         >
           <Upload className="size-4 text-[#0b0f0d]" />
           Choose Another Video
-        </button>
-
-        <button
-          type="button"
-          onClick={resetState}
-          className="inline-flex items-center gap-2 rounded-lg border-2 border-[#0b0f0d] bg-white hover:bg-[#ffe500] text-[#0b0f0d] px-5 py-2.5 text-sm font-black shadow-[3px_3px_0px_#0b0f0d] transition-all cursor-pointer"
-        >
-          <RotateCcw className="size-4" />
-          Reset
-        </button>
-
-        <button
-          type="button"
-          onClick={toggleManual}
-          disabled={isProcessing}
-          aria-pressed={manual}
-          className={`inline-flex items-center gap-2 rounded-lg border-2 border-[#0b0f0d] px-5 py-2.5 text-sm font-black text-[#0b0f0d] shadow-[3px_3px_0px_#0b0f0d] disabled:opacity-50 cursor-pointer transition-all ${
-            manual ? "bg-[#a8e6cf]" : "bg-white hover:bg-[#a8e6cf]"
-          }`}
-        >
-          {manual ? "Close manual position" : "Manual position"}
         </button>
 
         {!isDone || manual ? (

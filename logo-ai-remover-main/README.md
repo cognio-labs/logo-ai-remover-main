@@ -1,5 +1,26 @@
 # Bellix.us
 
+## Google sign-in, profiles and team access
+
+### Configure Supabase and Google OAuth
+
+1. In Google Cloud Console, create or select a project, configure the OAuth consent screen, and create an OAuth client ID with application type **Web application**.
+2. Add the Supabase callback to the OAuth client's **Authorized redirect URIs**: `https://<project-ref>.supabase.co/auth/v1/callback`.
+3. In Supabase, open **Auth → Providers → Google**, enable Google, and enter the Google client ID and secret.
+4. In Supabase **Auth → URL Configuration**, set Site URL to `https://bellix.us` and add Redirect URLs `https://bellix.us`, `https://bellix.us/auth/callback`, `http://localhost:3000`, and `http://localhost:3000/auth/callback`.
+5. Copy the project URL and anon key into `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY`. Set `SUPABASE_SERVICE_ROLE_KEY` only in server-side deployment/local environment variables.
+6. Apply `supabase/migrations/202612080001_auth_team.sql` after reviewing it against the intended schema. This checkout did not contain the separately described prepared auth/team SQL, so this migration was assembled from the requested table and RLS behavior.
+
+Sign-up and login use Google OAuth. On first sign-in, onboarding asks for a phone number and country code and consent to store it; Bellix does not verify the number. User items and files use the private `user-items` bucket and rows scoped to the signed-in user. The owner account is bootstrapped from `ADMIN_NOTIFY_EMAIL` on sign-in. Team invites are email-based and take effect when that email signs in with Google.
+
+### Owner email notifications
+
+Set `RESEND_API_KEY`, `ADMIN_NOTIFY_EMAIL`, and `NOTIFY_FROM`. Resend's test sender can deliver only to the account owner's own email, which is suitable for testing with the owner's Gmail. Verify the `bellix.us` sending domain in Resend before sending to other recipients, then change `NOTIFY_FROM` to that verified domain. The admin Team & settings panel can turn signup, login, and item alerts on or off. Login alerts are capped at one per user per hour.
+
+`DAILY_LIMIT_TZ` controls the timezone used for admin daily activity summaries; credit reset policies remain defined by the existing daily-credit database functions.
+
+Run the owner-isolation SQL assertions in `supabase/tests/auth_rls.sql` in a disposable Supabase project after applying the migration. Google OAuth, live notifications, and the deployed project's RLS need configured credentials to exercise end to end.
+
 ## Image tools
 
 `/tools` lists the image editors. Open a card and upload a JPG, PNG, or WebP file up to 35 MB to start an automatic preview with visible processing progress. Adjust the available controls and update the preview as needed, then download PNG, JPG, or WebP where transparency is not required. Bulk background removal accepts up to 20 images per batch and exports completed cutouts in a ZIP.

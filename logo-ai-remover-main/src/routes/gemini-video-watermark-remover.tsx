@@ -1,5 +1,4 @@
 "use client";
-import { SynthIDLink } from "@/components/site/SynthIDLink";
 
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
@@ -295,10 +294,10 @@ export default function GeminiVideoRemoverPage() {
   return (
     <div className="min-h-screen bg-[#f7f5ee] text-[#0b0f0d] font-sans pb-24">
       {/* 1. HERO & UPLOAD SECTION (Landscape Header + Wide Dual-View Card Below) */}
-      <section className="relative pt-6 pb-10 sm:pt-14 sm:pb-20 px-3.5 sm:px-6 lg:px-8 bg-white text-[#0b0f0d] border-b-[3px] border-[#0b0f0d] overflow-hidden">
-        <div className="relative mx-auto max-w-6xl z-10 space-y-6 sm:space-y-10">
+      <section className="relative pt-3 pb-8 sm:pt-4 sm:pb-10 px-3.5 sm:px-6 lg:px-8 bg-white text-[#0b0f0d] border-b-[3px] border-[#0b0f0d] overflow-hidden">
+        <div className="relative mx-auto max-w-6xl z-10 space-y-3 sm:space-y-4">
           {/* Top Landscape Hero Copy & CTAs */}
-          <div className="max-w-4xl mx-auto text-center space-y-3.5 sm:space-y-5">
+          <div className="max-w-4xl mx-auto text-center space-y-1.5 sm:space-y-2">
             {/* Badge */}
             <div className="inline-flex items-center gap-2 px-3 py-1 sm:px-4 sm:py-1.5 rounded-md bg-[#ffe500] border-2 border-[#0b0f0d] shadow-[3px_3px_0px_#0b0f0d]">
               <img src="/gemini-logo.png" alt="Gemini" className="size-3.5 sm:size-4 object-contain" />
@@ -308,61 +307,14 @@ export default function GeminiVideoRemoverPage() {
             </div>
 
             {/* Landscape Main Heading */}
-            <h1 className="text-[26px] sm:text-5xl lg:text-6xl font-black text-[#0b0f0d] tracking-tight leading-[1.08] text-balance">
-              Remove Gemini &amp; Veo{" "}
-              <span className="inline sm:block">Video Watermarks</span>
+            <h1 className="text-[22px] sm:text-3xl lg:text-[34px] font-black text-[#0b0f0d] tracking-tight leading-[1.1] text-balance">
+              Remove Gemini &amp; Veo Video Watermarks
             </h1>
 
             {/* Subheading */}
-            <p className="text-sm sm:text-xl text-[#26302b] font-semibold leading-relaxed max-w-2xl mx-auto">
+            <p className="text-xs sm:text-sm text-[#26302b] font-semibold leading-snug max-w-2xl mx-auto">
               Clean supported visible marks from a Gemini or Veo clip you own or have permission to edit. Compare the full clip before exporting.
             </p>
-
-            {/* Value Points */}
-            <div className="flex flex-wrap items-center justify-center gap-2 pt-0.5 sm:pt-1">
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3.5 sm:py-2 rounded-md bg-[#d0f471] border-2 border-[#0b0f0d] text-[11px] sm:text-sm font-black text-[#0b0f0d] shadow-[2px_2px_0px_#0b0f0d]">
-                <CheckCircle2 className="size-3.5 sm:size-4 text-[#0b0f0d] shrink-0 stroke-[2.5]" />
-                <span>Restore or crop</span>
-              </span>
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3.5 sm:py-2 rounded-md bg-white border-2 border-[#0b0f0d] text-[11px] sm:text-sm font-black text-[#0b0f0d] shadow-[2px_2px_0px_#0b0f0d]">
-                <ShieldCheck className="size-3.5 sm:size-4 text-[#0b0f0d] shrink-0 stroke-[2.5]" />
-                <span>Browser or worker</span>
-              </span>
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3.5 sm:py-2 rounded-md bg-[#a8e6cf] border-2 border-[#0b0f0d] text-[11px] sm:text-sm font-black text-[#0b0f0d] shadow-[2px_2px_0px_#0b0f0d]">
-                <Zap className="size-3.5 sm:size-4 text-[#0b0f0d] shrink-0 stroke-[2.5]" />
-                <span>Side-by-side preview</span>
-              </span>
-            </div>
-
-            {/* Hero CTA Buttons */}
-            <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center justify-center gap-2.5 sm:gap-3 pt-1 sm:pt-2 max-w-md sm:max-w-none mx-auto">
-              <button
-                type="button"
-                onClick={() => {
-                  const card = document.getElementById("gemini-video-upload-card");
-                  const input = card?.querySelector('input[type="file"]') as HTMLInputElement | null;
-                  if (input) {
-                    input.click();
-                  } else {
-                    card?.scrollIntoView({ behavior: "smooth", block: "center" });
-                  }
-                }}
-                className="inline-flex items-center justify-center gap-1.5 px-3 py-2 sm:px-6 sm:py-3 rounded-lg bg-[#d0f471] hover:bg-[#ffe500] border-2 border-[#0b0f0d] text-xs sm:text-base font-black text-[#0b0f0d] shadow-[3px_3px_0px_#0b0f0d] sm:shadow-[4px_4px_0px_#0b0f0d] transition-all cursor-pointer whitespace-nowrap"
-              >
-                <Upload className="size-3.5 sm:size-4 stroke-[2.5]" />
-                <span>Upload Video</span>
-              </button>
-              <a
-                href="#how-it-works"
-                className="inline-flex items-center justify-center gap-1.5 px-3 py-2 sm:px-5 sm:py-3 rounded-lg bg-white hover:bg-[#ffe500] border-2 border-[#0b0f0d] text-xs sm:text-base font-black text-[#0b0f0d] shadow-[3px_3px_0px_#0b0f0d] sm:shadow-[4px_4px_0px_#0b0f0d] transition-all whitespace-nowrap"
-              >
-                <span>How it works</span>
-                <ArrowRight className="size-3.5 sm:size-4 stroke-[2.5]" />
-              </a>
-              <div className="col-span-2 flex justify-center sm:col-span-1">
-                <SynthIDLink />
-              </div>
-            </div>
           </div>
 
           {/* Wide Landscape Upload & Dual Comparison Card Below Header */}
@@ -478,8 +430,7 @@ export default function GeminiVideoRemoverPage() {
               </span>
               <h3 className="text-lg sm:text-2xl font-black text-[#0b0f0d] mb-1.5 sm:mb-2">Mark and clean the logo</h3>
               <p className="text-xs sm:text-base text-[#0b0f0d] leading-relaxed font-semibold">
-                The worker detects the sparkle automatically. Use Manual position to point it at the
-                sparkle if automatic detection misses.
+                The sparkle is detected and cleaned automatically as soon as your video loads.
               </p>
             </div>
 

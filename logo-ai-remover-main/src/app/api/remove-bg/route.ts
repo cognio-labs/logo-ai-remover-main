@@ -31,7 +31,8 @@ async function removeWithWorker(
     const value = form.get(field);
     if (typeof value === "string" && value) outbound.append(field, value);
   }
-  if (process.env.NODE_ENV === "production" && /localhost|127\.0\.0\.1/u.test(workerUrl)) {
+  const isHostedProd = Boolean(process.env.VERCEL || process.env.VERCEL_ENV);
+  if (isHostedProd && /localhost|127\.0\.0\.1/u.test(workerUrl)) {
     throw new Error(
       "The background processing service is not configured for production. Set VIDEO_WORKER_URL to your deployed worker URL.",
     );
@@ -187,21 +188,12 @@ export async function POST(req: NextRequest) {
 
   const workerRequested = process.env.BELLIX_IMAGE_TOOLS_ENGINE === "worker";
   const canvaRequested = req.headers.get("X-Bellix-Use-Canva") === "true" && !workerRequested;
-  if (canvaRequested && !isCanvaBackgroundRemovalAuthorized(req)) {
-    const canvaEnabled =
-      isCanvaIntegrationEnabled() && process.env.CANVA_BG_REMOVAL_TRANSFORM_ENABLED !== "false";
-    return Response.json(
-      {
-        error: canvaEnabled
-          ? "Canva request is not authorized for this origin."
-          : "Canva background removal is not enabled on this server.",
-      },
-      { status: canvaEnabled ? 403 : 503 },
-    );
-  }
+  const canvaAuthorized = canvaRequested && isCanvaBackgroundRemovalAuthorized(req);
+
   if (!req.headers.get("accept")?.includes("application/x-ndjson")) {
+    let canvaFailure: string | undefined;
     try {
-      if (canvaRequested) {
+      if (canvaAuthorized) {
         const canvaResult = await tryCanvaBackgroundRemoval(bytes, metadata, req.signal, () => {});
         if ("png" in canvaResult) {
           req.signal.throwIfAborted();
@@ -214,21 +206,30 @@ export async function POST(req: NextRequest) {
           if (canvaResult.warning) headers.set("X-Bellix-Quality-Warning", canvaResult.warning);
           return new Response(canvaResult.png, { status: 200, headers });
         }
-        return Response.json({ error: canvaResult.warning }, { status: 502 });
+        canvaFailure = canvaResult.warning;
+        console.warn("[remove-bg] Canva failed, falling back to worker:", canvaFailure);
+      } else if (canvaRequested && !isCanvaIntegrationEnabled()) {
+        canvaFailure = "Canva background removal is not enabled on this server.";
       }
+
       const result = await removeWithWorker(form, image, req.signal).catch((error: unknown) => {
         req.signal.throwIfAborted();
         console.error("Background worker unavailable", error);
         return Response.json(
-          { error: "The Bellix image worker could not process the image." },
+          { error: canvaFailure || (error instanceof Error ? error.message : "The Bellix image worker could not process the image.") },
           { status: 502 },
         );
       });
-      if (!result.ok) return result;
+      if (!result.ok) {
+        if (canvaFailure) {
+          return Response.json({ error: canvaFailure }, { status: 502 });
+        }
+        return result;
+      }
       const validation = await validateWorker(result).catch(() => null);
       if (!validation) {
         return Response.json(
-          { error: "The image worker returned an unusable cutout." },
+          { error: canvaFailure || "The image worker returned an unusable cutout." },
           { status: 502 },
         );
       }
@@ -242,7 +243,7 @@ export async function POST(req: NextRequest) {
     } catch (error) {
       console.error("Background removal request failed", error);
       return Response.json(
-        { error: error instanceof Error ? error.message : "Background processing failed." },
+        { error: canvaFailure || (error instanceof Error ? error.message : "Background processing failed.") },
         { status: 503 },
       );
     }
@@ -256,8 +257,9 @@ export async function POST(req: NextRequest) {
       const send = (event: object) => {
         if (!signal.aborted) controller.enqueue(encoder.encode(JSON.stringify(event) + "\n"));
       };
+      let canvaFailure: string | undefined;
       try {
-        if (canvaRequested) {
+        if (canvaAuthorized) {
           const result = await tryCanvaBackgroundRemoval(
             bytes,
             metadata,
@@ -274,12 +276,12 @@ export async function POST(req: NextRequest) {
             });
             return;
           }
-          send({ engine: "canva", error: result.warning || "Canva background removal failed." });
-          return;
+          canvaFailure = result.warning || "Canva background removal failed.";
+          console.warn("[remove-bg] Canva stream failed, falling back to worker:", canvaFailure);
         }
         send({ stage: "Sending image to the processor" });
         const fallback = await removeWithWorker(form, image, signal, (stage) => send({ stage }));
-        if (!fallback.ok) throw new Error("Worker failed");
+        if (!fallback.ok) throw new Error(canvaFailure || "Worker failed");
         send({ stage: "Checking the transparent cutout" });
         const validated = await validateWorker(fallback);
         signal.throwIfAborted();
@@ -292,9 +294,10 @@ export async function POST(req: NextRequest) {
       } catch (error) {
         send({
           error:
-            error instanceof Error
+            canvaFailure ||
+            (error instanceof Error
               ? error.message
-              : "The Bellix image worker could not process the image.",
+              : "The Bellix image worker could not process the image."),
         });
       } finally {
         if (!cancellation.signal.aborted) controller.close();

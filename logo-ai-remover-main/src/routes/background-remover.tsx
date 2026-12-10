@@ -1608,10 +1608,9 @@ export default function BackgroundRemoverPage() {
     }
   };
 
-  // Dedicated Canva integration handler (pre-opens window to bypass popup blockers)
+  // Dedicated Canva integration handler
   const onEditInCanva = async () => {
     if (!cutoutResult) return;
-    const canvaWindow = typeof window !== "undefined" ? window.open("https://www.canva.com/", "_blank", "noopener,noreferrer") : null;
     setIsCanvaLoading(true);
     try {
       let blobToShare: Blob | null = cutoutResult.transparentBlob || null;
@@ -1621,7 +1620,7 @@ export default function BackgroundRemoverPage() {
       }
 
       const fileName = formatCutoutFilename(uploadedFile?.name || "cutout", "png");
-      const result = await handleEditInCanva(blobToShare, fileName, undefined, canvaWindow);
+      const result = await handleEditInCanva(blobToShare, fileName);
 
       if (result.success) {
         toast.success(result.message, { duration: 6000 });
@@ -1827,7 +1826,7 @@ export default function BackgroundRemoverPage() {
             </label>
           )}
           {status === "idle" && (
-            <div className="mx-auto grid max-w-[1010px] grid-cols-1 items-stretch gap-5 lg:grid-cols-2">
+            <div className="mx-auto grid max-w-[1010px] grid-cols-1 items-stretch overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_18px_50px_rgba(35,60,110,.10)] lg:grid-cols-2">
               {/* Left Copy (lg:col-span-6) */}
               <div className="hidden" aria-hidden="true">
                 <div className="inline-flex items-center gap-2 px-3 py-1 sm:px-4 sm:py-1.5 rounded-md bg-[#ffe500] border-2 border-[#0b0f0d] text-[#0b0f0d] shadow-[3px_3px_0px_#0b0f0d]">
@@ -1901,7 +1900,7 @@ export default function BackgroundRemoverPage() {
 
               {/* Single transparent-cutout sample */}
               <div
-                className="relative aspect-[16/9] min-h-[250px] overflow-hidden rounded-2xl border border-slate-200 shadow-[0_18px_50px_rgba(35,60,110,.10)] sm:min-h-[280px]"
+                className="relative aspect-square w-full overflow-hidden"
                 style={{
                   backgroundColor: "#fff",
                   backgroundImage:
@@ -1910,12 +1909,28 @@ export default function BackgroundRemoverPage() {
                   backgroundSize: "20px 20px",
                 }}
               >
+                {/* Left half: original photo with its background (same framing as cutout) */}
+                <div className="absolute inset-0" style={{ clipPath: "inset(0 50% 0 0)" }}>
+                  <img
+                    src={heroComparison.originalImage}
+                    alt="Original photo with background"
+                    className="absolute inset-0 size-full object-cover"
+                    loading="eager"
+                  />
+                </div>
+                {/* Right half: transparent cutout shows the checkerboard */}
                 <img
                   src={heroComparison.cutoutImage}
                   alt="Woman with background removed"
-                  className="absolute inset-0 size-full object-contain p-3 sm:p-5"
+                  className="absolute inset-0 size-full object-cover"
                   loading="eager"
                 />
+                <span className="pointer-events-none absolute left-3 top-3 rounded-full bg-slate-900/70 px-2.5 py-1 text-[11px] font-semibold text-white">
+                  Original
+                </span>
+                <span className="pointer-events-none absolute right-3 top-3 rounded-full bg-violet-600 px-2.5 py-1 text-[11px] font-semibold text-white">
+                  Background removed
+                </span>
               </div>
 
               {/* Right: Upload Dropzone Card */}
@@ -1937,10 +1952,10 @@ export default function BackgroundRemoverPage() {
                   }}
                   onDrop={handleDropArea}
                   onClick={() => fileInputRef.current?.click()}
-                  className={`group relative flex min-h-[250px] cursor-pointer flex-col items-center justify-center rounded-2xl border border-dashed p-4 text-center transition-all duration-200 sm:min-h-[280px] sm:p-6 ${
+                  className={`group relative flex min-h-[250px] cursor-pointer flex-col items-center justify-center border-t border-dashed p-4 lg:border-l lg:border-t-0 text-center transition-all duration-200 sm:min-h-[280px] sm:p-6 ${
                     isDragging
-                      ? "border-violet-500 bg-violet-50 shadow-[0_16px_40px_rgba(133,61,245,.14)]"
-                      : "border-[#d1d9e8] bg-white/85 shadow-[0_18px_50px_rgba(35,60,110,.08)] hover:border-violet-300 hover:bg-white"
+                      ? "border-violet-500 bg-violet-50"
+                      : "border-[#d1d9e8] bg-white/85 hover:border-violet-300 hover:bg-white"
                   }`}
                 >
                   {/* Inline Error Alert if any */}
@@ -2233,9 +2248,9 @@ export default function BackgroundRemoverPage() {
         </div>
       </section>
 
-      <BackgroundRemoverShowcaseSections onTriggerUpload={triggerUploadFromShowcase} />
-
       <HowItWorksGuide guide={howItWorksGuides.en.background} />
+
+      <BackgroundRemoverShowcaseSections onTriggerUpload={triggerUploadFromShowcase} />
     </div>
   );
 }

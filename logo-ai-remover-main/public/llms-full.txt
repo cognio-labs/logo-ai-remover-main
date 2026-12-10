@@ -60,7 +60,6 @@ Bellix provides focused, browser-accessible utilities for cleaning visible water
 ---
 
 ## 5. Provenance, Licensing & Responsible Use
-- Provenance page: https://www.bellix.us/synthid-verification
 - Privacy Policy: https://www.bellix.us/privacy-policy
 - Terms & Conditions: https://www.bellix.us/terms-and-conditions
 - Important facts:

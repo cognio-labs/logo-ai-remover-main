@@ -134,7 +134,7 @@ export const howItWorksGuides = {
         },
         {
           title: "Wait a moment, then download",
-          text: "A progress bar shows how far processing has reached. When it is done, compare before and after and download your cleaned MP4. If the detector misses the mark, use Manual position to draw a small box around it and try again.",
+          text: "A progress bar shows how far processing has reached. When it is done, compare before and after and download your cleaned MP4.",
           visual: "video-result",
           imageOverride: "",
           imageAlt: "Illustration of video processing progress and a cleaned before-and-after result",
@@ -144,7 +144,6 @@ export const howItWorksGuides = {
         "Use the original export from Gemini or Veo",
         "Keep the tab open until processing finishes",
         "Longer or larger videos can take more time",
-        "Use Manual position if automatic detection misses the mark",
       ],
       note: "This tool removes the visible corner sparkle only.",
     },

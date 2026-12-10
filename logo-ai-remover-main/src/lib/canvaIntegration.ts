@@ -33,14 +33,37 @@ export async function handleEditInCanva(
   config?: CanvaExportConfig,
   targetWindow?: Window | null
 ): Promise<CanvaExportResult> {
-  // Ensure a window reference is created immediately while user gesture is active
-  // to avoid browser popup blockers (Chrome, Safari, Edge block window.open after async awaits!)
+  // Copy the 32-bit alpha PNG to clipboard BEFORE opening Canva so the current tab still has focus.
+  let copiedToClipboard = false;
+  try {
+    if (
+      typeof window !== "undefined" &&
+      document.hasFocus() &&
+      navigator?.clipboard?.write
+    ) {
+      await Promise.race([
+        navigator.clipboard
+          .write([
+            new ClipboardItem({
+              "image/png": imageBlob,
+            }),
+          ])
+          .then(() => {
+            copiedToClipboard = true;
+          }),
+        new Promise((resolve) => setTimeout(resolve, 250)),
+      ]);
+    }
+  } catch (clipErr) {
+    console.warn("Could not copy directly to clipboard:", clipErr);
+  }
+
   let canvaWin = targetWindow;
   if (!canvaWin && typeof window !== "undefined") {
     try {
       canvaWin = window.open("https://www.canva.com/", "_blank", "noopener,noreferrer");
     } catch (popupErr) {
-      console.warn("Could not pre-open Canva window:", popupErr);
+      console.warn("Could not open Canva window:", popupErr);
     }
   }
 
@@ -83,23 +106,7 @@ export async function handleEditInCanva(
     }
   }
 
-  // 2. High-speed Direct Clipboard + Auto Download + Canva Photo Editor launch
-  // Copies the genuine 32-bit alpha PNG to system clipboard so the user can paste (Ctrl+V) directly
-  let copiedToClipboard = false;
-  try {
-    if (typeof window !== "undefined" && navigator?.clipboard?.write) {
-      await navigator.clipboard.write([
-        new ClipboardItem({
-          "image/png": imageBlob,
-        }),
-      ]);
-      copiedToClipboard = true;
-    }
-  } catch (clipErr) {
-    console.warn("Could not copy directly to clipboard:", clipErr);
-  }
-
-  // Automatically download the transparent PNG so the user has the file ready to drag & drop into Canva
+  // 2. Automatically download the transparent PNG so the user has the file ready to drag & drop into Canva
   try {
     const dlUrl = URL.createObjectURL(imageBlob);
     const link = document.createElement("a");
@@ -113,11 +120,7 @@ export async function handleEditInCanva(
     console.warn("Auto-download for Canva failed:", dlErr);
   }
 
-  // Open official Canva studio homepage if not already opened
   const canvaUrl = "https://www.canva.com/";
-  if (!canvaWin && typeof window !== "undefined") {
-    window.open(canvaUrl, "_blank", "noopener,noreferrer");
-  }
 
   return {
     success: true,

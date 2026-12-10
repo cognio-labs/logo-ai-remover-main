@@ -7,6 +7,16 @@
  * eliminating the previous hidden iframe requirement and cross-realm File/Blob issues.
  */
 
+/** Frames sampled to locate the watermark. A fixed-position mark is found in a few frames. */
+const FAST_SAMPLE_COUNT = 4;
+
+/** Warm the heavy engine modules while the user's upload is still being set up. */
+export function preloadGeminiVideoEngine(): void {
+  if (typeof window === "undefined") return;
+  void import("@/lib/gwr-engine/video/videoExport.js").catch(() => {});
+  void import("./gwrFdncnnRuntime").catch(() => {});
+}
+
 export type GeminiVideoPhase =
   | "loading-model"
   | "analyzing"
@@ -379,11 +389,11 @@ export async function processWithGeminiEngine(
     message: "Scanning video for watermark...",
   });
 
-  const yieldToMainThread = createThrottledYieldToMainThread(12);
+  const yieldToMainThread = createThrottledYieldToMainThread(40);
   const detected = await detectGeminiVideoWatermark(file, {
     signal,
     fastDetection: true,
-    sampleCount: 8,
+    sampleCount: FAST_SAMPLE_COUNT,
     yieldToMainThread,
     onProgress: (info: { progress?: number }) => {
       signal?.throwIfAborted();
@@ -413,7 +423,7 @@ export async function processWithGeminiEngine(
     signal,
     detection: detected,
     fastDetection: true,
-    sampleCount: 8,
+    sampleCount: FAST_SAMPLE_COUNT,
     highQualityCleanup: true,
     denoiseBackend: cleanupPlan.denoiseBackend,
     edgeDenoiseStrength: cleanupPlan.edgeDenoiseStrength,

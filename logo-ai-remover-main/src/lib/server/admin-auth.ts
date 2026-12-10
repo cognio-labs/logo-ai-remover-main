@@ -6,7 +6,6 @@ import type { NextRequest } from "next/server";
 const COOKIE = "bellix_admin_session";
 const MAX_AGE = 60 * 60 * 8;
 const pbkdf2Async = promisify(pbkdf2);
-const secret = () => process.env.ADMIN_SESSION_SECRET;
 const argon2Hash = /^\$argon2id\$v=19\$m=65536,t=3,p=1\$([A-Za-z0-9+/]{22})\$([A-Za-z0-9+/]{43})$/u;
 type Argon2 = (
   algorithm: "argon2id",
@@ -14,12 +13,30 @@ type Argon2 = (
   callback: (error: Error | null, hash: Buffer) => void,
 ) => void;
 
+function secret() {
+  if (process.env.ADMIN_SESSION_SECRET) return process.env.ADMIN_SESSION_SECRET;
+  const user = process.env.ADMIN_USERNAME;
+  const pass = process.env.ADMIN_PASSWORD || process.env.ADMIN_PASSWORD_HASH;
+  if (user && pass) {
+    return createHmac("sha256", "bellix-admin-session").update(`${user}:${pass}`).digest("hex");
+  }
+  return undefined;
+}
+
 function signature(value: string) {
   const key = secret();
   if (!key) throw new Error("ADMIN_SESSION_SECRET is not configured");
+  const credentialMarker = process.env.ADMIN_PASSWORD || process.env.ADMIN_PASSWORD_HASH;
   return createHmac("sha256", key)
-    .update(JSON.stringify([value, process.env.ADMIN_USERNAME, process.env.ADMIN_PASSWORD_HASH]))
+    .update(JSON.stringify([value, process.env.ADMIN_USERNAME?.trim(), credentialMarker]))
     .digest("base64url");
+}
+
+function constantTimeMatch(signingKey: string, actual: string, expected: string) {
+  return timingSafeEqual(
+    createHmac("sha256", signingKey).update(actual).digest(),
+    createHmac("sha256", signingKey).update(expected).digest(),
+  );
 }
 
 export function isAdminAuthenticated(req: NextRequest) {
@@ -37,14 +54,18 @@ export function isAdminAuthenticated(req: NextRequest) {
 }
 
 export async function adminLoginMatches(username: string, password: string) {
-  const expectedUser = process.env.ADMIN_USERNAME;
+  const expectedUser = process.env.ADMIN_USERNAME?.trim();
+  const expectedPassword = process.env.ADMIN_PASSWORD;
   const passwordHash = process.env.ADMIN_PASSWORD_HASH;
   const signingKey = secret();
-  if (!expectedUser || !passwordHash || !signingKey || username.length > 256 || password.length > 1024) return false;
-  const userOk = timingSafeEqual(
-    createHmac("sha256", signingKey).update(username).digest(),
-    createHmac("sha256", signingKey).update(expectedUser).digest(),
-  );
+  if (!expectedUser || (!expectedPassword && !passwordHash) || !signingKey || username.length > 256 || password.length > 1024) {
+    return false;
+  }
+  const userOk = constantTimeMatch(signingKey, username.trim(), expectedUser);
+  if (expectedPassword) {
+    return userOk && constantTimeMatch(signingKey, password, expectedPassword);
+  }
+  if (!passwordHash) return false;
   const argonMatch = argon2Hash.exec(passwordHash);
   if (argonMatch) {
     // The installed Node 22 type definitions predate this Node 24 API.
@@ -68,18 +89,25 @@ export async function adminLoginMatches(username: string, password: string) {
   const iterations = Number(iterationText);
   if (scheme !== "pbkdf2" || algorithm !== "sha256" || !Number.isInteger(iterations) || iterations < 100_000 || iterations > 1_000_000 || !salt || !expected) return false;
   const actualPassword = await pbkdf2Async(password, Buffer.from(salt, "base64url"), iterations, 32, "sha256") as Buffer;
-  let expectedPassword: Buffer;
-  try { expectedPassword = Buffer.from(expected, "base64url"); } catch { return false; }
-  return userOk && expectedPassword.length === actualPassword.length && timingSafeEqual(actualPassword, expectedPassword);
+  let expectedPasswordBuf: Buffer;
+  try { expectedPasswordBuf = Buffer.from(expected, "base64url"); } catch { return false; }
+  return userOk && expectedPasswordBuf.length === actualPassword.length && timingSafeEqual(actualPassword, expectedPasswordBuf);
 }
 
-export function setAdminSession(response: Response) {
+function shouldUseSecureCookie(req?: NextRequest) {
+  if (!req) return process.env.NODE_ENV === "production";
+  const forwardedProto = req.headers.get("x-forwarded-proto")?.split(",")[0]?.trim();
+  if (forwardedProto) return forwardedProto === "https";
+  return req.nextUrl.protocol === "https:";
+}
+
+export function setAdminSession(response: Response, req?: NextRequest) {
   const expires = String(Date.now() + MAX_AGE * 1000);
-  const secure = process.env.NODE_ENV === "production" ? "; Secure" : "";
+  const secure = shouldUseSecureCookie(req) ? "; Secure" : "";
   response.headers.append("Set-Cookie", `${COOKIE}=${expires}.${signature(expires)}; Path=/; Max-Age=${MAX_AGE}; HttpOnly; SameSite=Strict${secure}`);
 }
 
-export function clearAdminSession(response: Response) {
-  const secure = process.env.NODE_ENV === "production" ? "; Secure" : "";
+export function clearAdminSession(response: Response, req?: NextRequest) {
+  const secure = shouldUseSecureCookie(req) ? "; Secure" : "";
   response.headers.append("Set-Cookie", `${COOKIE}=; Path=/; Max-Age=0; HttpOnly; SameSite=Strict${secure}`);
 }

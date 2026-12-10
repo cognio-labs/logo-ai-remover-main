@@ -1,5 +1,8 @@
 begin;
 
+create schema if not exists bellix;
+grant usage on schema bellix to service_role;
+
 create table if not exists bellix.canva_oauth_tokens (
   id text primary key check (id = 'shared'),
   encrypted_payload jsonb not null,

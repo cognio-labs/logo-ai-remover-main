@@ -132,7 +132,7 @@ export async function GET(req: NextRequest) {
         }</p>
         <p><strong>Scopes Granted:</strong> ${escapeHtml(tokens.scope || "Unavailable")}</p>
       </div>
-      <p style="margin-top: 16px; color: #666;">You can close this window now. Bellix development backend is ready.</p>
+      <p style="margin-top: 16px; color: #666;">You can close this window now or return to the <a href="/admin">Admin Dashboard</a>.</p>
       `,
       true,
     );

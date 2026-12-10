@@ -112,12 +112,6 @@ export default function GeminiImageWatermarkRemoverPage() {
           href: "/remove-text-from-image",
           tag: "Guide",
         },
-        {
-          title: "Media Provenance & SynthID",
-          description: "Learn the difference between visible marks and imperceptible SynthID provenance.",
-          href: "/synthid-verification",
-          tag: "Transparency",
-        },
       ]}
     />
   );

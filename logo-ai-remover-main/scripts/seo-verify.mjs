@@ -71,8 +71,6 @@ for (const path of ["/history", "/account", "/checkout", "/payment/status"]) {
   if (!/noindex, nofollow/.test(row?.robots || "") || !/noindex, nofollow/.test(row?.robotsHeader || "") || !/no-store/.test(row?.cacheControl || ""))
     errors.push(`${path}: private indexing/cache directives missing`);
 }
-if (!/noindex/.test(rows.get("/synthid-verification")?.robots || ""))
-  errors.push("SynthID helper must be excluded from indexing");
 
 for (const asset of [...imageUrls, ...videoUrls]) {
   const url = new URL(asset);

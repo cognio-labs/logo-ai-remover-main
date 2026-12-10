@@ -168,15 +168,6 @@ export function Footer() {
                   <span>Remove Text From Image</span>
                 </Link>
               </li>
-              <li>
-                <Link
-                  to="/tools"
-                  className="hover:text-[#d0f471] transition-colors flex items-center gap-2"
-                >
-                  <ArrowRight className="size-3.5 text-[#d0f471]" />
-                  <span>All Tools &amp; Guides</span>
-                </Link>
-              </li>
             </ul>
           </div>
 

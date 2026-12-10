@@ -23,7 +23,6 @@ For full product documentation, specs, supported formats, limits, and FAQs, see 
 
 - [All Tools Directory](https://www.bellix.us/tools): Searchable index of every Bellix editing tool and guide.
 - [Sample Images Gallery](https://www.bellix.us/background-remover/sample-images): Test the background remover without uploading your own file.
-- [Media Provenance & SynthID Guide](https://www.bellix.us/synthid-verification): Clear distinction between visible overlay cleanup and imperceptible SynthID/C2PA provenance watermarks (Bellix does not remove SynthID).
 - [How It Works](https://www.bellix.us/how-it-works): Step-by-step instructions across image, video, background, and PDF tools.
 - [Features](https://www.bellix.us/features)
 - [FAQ](https://www.bellix.us/faq)

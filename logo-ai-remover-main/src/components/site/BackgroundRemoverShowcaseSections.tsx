@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useState } from "react";
 import { ChevronDown, Image as ImageIcon, RotateCcw, Upload } from "lucide-react";
 import "./background-remover-showcase.css";
@@ -93,22 +92,6 @@ const HOW_TO_STEPS = [
     title: "Download or keep editing",
     text: "Select Download PNG for a crisp transparent asset, or stay in the studio editor to refine edges with Erase and Restore, swap colors, or add backdrops.",
   },
-];
-
-const PHOTO_EDITOR_PILLS: Array<{ label: string; href?: string }> = [
-  { label: "Bulk Background Remover" },
-  { label: "Video Watermark Remover", href: "/video" },
-  { label: "Image Cutout" },
-  { label: "Remove Background from Logo" },
-  { label: "Photo Background Change" },
-  { label: "Blur Background" },
-  { label: "Remove White Background" },
-  { label: "Image Watermark Remover", href: "/image" },
-  { label: "Change Background Color of an Image" },
-  { label: "PDF Watermark Remover", href: "/pdf-watermark-remover" },
-  { label: "Remove Black Background" },
-  { label: "Sample Cutouts", href: "/background-remover/sample-images" },
-  { label: "All Editing Tools", href: "/tools" },
 ];
 
 function UploadImageCta({
@@ -586,50 +569,6 @@ export function BackgroundRemoverShowcaseSections({
               </button>
             ))}
           </div>
-        </div>
-      </section>
-
-      {/* 5. EXPLORE MORE PHOTO EDITOR FEATURES + BOTTOM UPLOAD CTA */}
-      <section
-        aria-labelledby="more-features-heading"
-        className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-16"
-      >
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <div className="lg:col-span-4">
-            <h2
-              id="more-features-heading"
-              className="text-2xl sm:text-3xl font-bold tracking-tight text-[#0b0f0d]"
-            >
-              Explore more Photo Editor features
-            </h2>
-          </div>
-
-          <div className="lg:col-span-8 flex flex-wrap gap-2.5">
-            {PHOTO_EDITOR_PILLS.map((pill) =>
-              pill.href ? (
-                <Link
-                  key={pill.label}
-                  href={pill.href}
-                  className="inline-flex items-center rounded-full border border-slate-200 bg-white px-4 py-2 text-xs sm:text-sm font-medium text-slate-800 shadow-2xs transition-colors hover:border-indigo-300 hover:bg-indigo-50/50 hover:text-indigo-800"
-                >
-                  {pill.label}
-                </Link>
-              ) : (
-                <button
-                  key={pill.label}
-                  type="button"
-                  onClick={onTriggerUpload}
-                  className="inline-flex items-center rounded-full border border-slate-200 bg-white px-4 py-2 text-xs sm:text-sm font-medium text-slate-800 shadow-2xs transition-colors hover:border-indigo-300 hover:bg-indigo-50/50 hover:text-indigo-800 cursor-pointer"
-                >
-                  {pill.label}
-                </button>
-              ),
-            )}
-          </div>
-        </div>
-
-        <div className="mt-12 flex justify-center">
-          <UploadImageCta onClick={onTriggerUpload} />
         </div>
       </section>
     </div>

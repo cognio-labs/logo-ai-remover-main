@@ -105,7 +105,7 @@ export async function removeImageBackground(
   if (!image.size || image.size > 35 * 1024 * 1024) {
     throw new Error("Choose a non-empty image under 35 MB.");
   }
-  onProgress?.("Connecting to Canva…", 25);
+  onProgress?.("Preparing image…", 25);
   const form = new FormData();
   form.append("image", image, sourceFile?.name || "image.png");
   form.append("image_type", "auto");
@@ -125,9 +125,9 @@ export async function removeImageBackground(
   const engine = response.headers.get("X-Bellix-Model");
   if (!engine)
     throw new Error("The background service returned an unidentified result. Try again.");
-  onProgress?.("Downloading Canva result…", 80);
+  onProgress?.("Finishing up…", 80);
   const resultBlob = await response.blob();
-  if (resultBlob.type !== "image/png" || !resultBlob.size) {
+  if ((resultBlob.type && !resultBlob.type.startsWith("image/png")) || !resultBlob.size) {
     throw new Error("Canva did not return a transparent PNG.");
   }
   const result = await createImageBitmap(resultBlob);

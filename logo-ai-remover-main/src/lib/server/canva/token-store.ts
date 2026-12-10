@@ -32,9 +32,17 @@ function persistentStore() {
   if (process.env.NODE_ENV !== "production") {
     return null;
   }
+  const isHosted = Boolean(process.env.VERCEL || process.env.VERCEL_ENV);
+  const explicitSupabase = process.env.CANVA_USE_SUPABASE_TOKEN_STORE === "true";
+  if (!isHosted && !explicitSupabase) {
+    return null;
+  }
   const url = process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL;
   const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
   if (!url || !serviceKey) {
+    if (canUseLocalDevFallback()) {
+      return null;
+    }
     throw new Error(
       "Canva token storage is not configured. Set SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY.",
     );
@@ -45,15 +53,12 @@ function persistentStore() {
   });
 }
 
-function isMissingPersistentSchemaOrTable(error: { code?: string }): boolean {
-  return error.code === "PGRST106" || error.code === "PGRST205";
-}
-
 function canUseLocalDevFallback(): boolean {
   return (
     !process.env.VERCEL &&
     !process.env.VERCEL_ENV &&
-    process.env.CANVA_BG_REMOVAL_DEV_ENABLED === "true"
+    (process.env.CANVA_BG_REMOVAL_DEV_ENABLED === "true" ||
+      process.env.CANVA_BG_REMOVAL_ENABLED === "true")
   );
 }
 
@@ -63,7 +68,7 @@ function persistentStoreError(message: string, error: { code?: string; message?:
     error.code ?? "UNKNOWN",
     error.message ?? "",
   );
-  if (isMissingPersistentSchemaOrTable(error)) {
+  if (error.code === "PGRST106" || error.code === "PGRST205") {
     return new Error(
       `${message} Ensure the bellix.canva_oauth_tokens migration is applied and the bellix schema is exposed in Supabase.`,
     );
@@ -80,9 +85,9 @@ function handlePersistentStoreError(
   message: string,
   error: { code?: string; message?: string },
 ): boolean {
-  if (isMissingPersistentSchemaOrTable(error) && canUseLocalDevFallback()) {
+  if (canUseLocalDevFallback()) {
     console.warn(
-      `[canva] Persistent token store unavailable (${error.code}); using local dev token file.`,
+      `[canva] Persistent token store unavailable (${error.code ?? "ERROR"}); using local dev token file.`,
     );
     return true;
   }

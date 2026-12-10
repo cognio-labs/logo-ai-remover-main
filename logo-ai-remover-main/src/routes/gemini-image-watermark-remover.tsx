@@ -1,5 +1,4 @@
 "use client";
-import { SynthIDLink } from "@/components/site/SynthIDLink";
 
 import { emitToolEvent } from "@/lib/tool-events";
 import { saveMediaBlob } from "@/lib/historyDb";
@@ -44,15 +43,25 @@ import { PulsingLoader } from "@/components/site/PulsingLoader";
 export const Route = createFileRoute("/gemini-image-watermark-remover")({
   head: () => ({
     meta: [
+      { title: "Gemini Watermark Remover — Remove Gemini Sparkle from Images Free | Bellix" },
+      { name: "description", content: "Remove the Gemini sparkle watermark from AI images free. Private in-browser cleanup, batch support, no sign-up, and your original resolution is preserved. Compare before and after." },
       {
-        title: "ClearCorner — Gemini Image Sparkle & Watermark Remover | Bellix.us",
-      },
-      {
-        name: "description",
+        name: "keywords",
         content:
-          "Take the sparkle logo off your Gemini images. 100% private in-browser canvas processing. Free, batch support, original 4K/8K resolution preserved.",
+          "gemini watermark remover, remove gemini watermark, gemini sparkle remover, remove gemini logo from image, ai image watermark remover, nano banana watermark remover, remove watermark from gemini image free",
       },
       { rel: "canonical", href: "https://www.bellix.us/image" },
+      { property: "og:type", content: "website" },
+      { property: "og:url", content: "https://www.bellix.us/image" },
+      { property: "og:title", content: "Gemini Watermark Remover — Remove Gemini Sparkle from Images Free" },
+      { property: "og:description", content: "Remove the Gemini sparkle watermark from AI images free. Private in-browser cleanup, batch support, no sign-up, and your original resolution is preserved. Compare before and after." },
+      { property: "og:image", content: "https://www.bellix.us/og-image.jpg" },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "Gemini Watermark Remover — Remove Gemini Sparkle from Images Free" },
+      { name: "twitter:description", content: "Remove the Gemini sparkle watermark from AI images free. Private in-browser cleanup, batch support, no sign-up, and your original resolution is preserved. Compare before and after." },
+      { name: "twitter:image", content: "https://www.bellix.us/og-image.jpg" },
     ],
   }),
   component: GeminiImageWatermarkRemoverPage,
@@ -411,16 +420,88 @@ export const REAL_SAMPLES: RealSampleItem[] = [
   },
 ];
 
-export const INITIAL_GALLERY_SAMPLES: GallerySample[] = REAL_SAMPLES.map((s) => ({
-  id: s.id,
-  title: s.title,
-  width: s.w,
-  height: s.h,
-  beforeURL: s.beforeURL,
-  afterURL: s.afterURL,
-  loupe: [s.loupeBeforeURL, s.loupeAfterURL],
-  boxSize: s.boxSize,
-}));
+export const INITIAL_GALLERY_SAMPLES: GallerySample[] = [
+  {
+    id: "gallery_9",
+    title: "Sunglasses Pup Portrait",
+    width: 1170,
+    height: 1280,
+    beforeURL: "/gemini-samples/gallery_9_before.webp",
+    afterURL: "/gemini-samples/gallery_9_after.webp",
+    loupe: ["/gemini-samples/gallery_9_loupe_before.webp", "/gemini-samples/gallery_9_loupe_after.webp"],
+    boxSize: 96,
+  },
+  {
+    id: "gallery_10",
+    title: "Home Run Swing",
+    width: 958,
+    height: 1280,
+    beforeURL: "/gemini-samples/gallery_10_before.webp",
+    afterURL: "/gemini-samples/gallery_10_after.webp",
+    loupe: ["/gemini-samples/gallery_10_loupe_before.webp", "/gemini-samples/gallery_10_loupe_after.webp"],
+    boxSize: 96,
+  },
+  {
+    id: "gallery_11",
+    title: "Blue Sky Bouquet",
+    width: 960,
+    height: 1280,
+    beforeURL: "/gemini-samples/gallery_11_before.webp",
+    afterURL: "/gemini-samples/gallery_11_after.webp",
+    loupe: ["/gemini-samples/gallery_11_loupe_before.webp", "/gemini-samples/gallery_11_loupe_after.webp"],
+    boxSize: 96,
+  },
+  {
+    id: "gallery_12",
+    title: "Monochrome Studio Portrait",
+    width: 959,
+    height: 1280,
+    beforeURL: "/gemini-samples/gallery_12_before.webp",
+    afterURL: "/gemini-samples/gallery_12_after.webp",
+    loupe: ["/gemini-samples/gallery_12_loupe_before.webp", "/gemini-samples/gallery_12_loupe_after.webp"],
+    boxSize: 96,
+  },
+  {
+    id: "gallery_13",
+    title: "Heart-Shades Duckling",
+    width: 958,
+    height: 1280,
+    beforeURL: "/gemini-samples/gallery_13_before.webp",
+    afterURL: "/gemini-samples/gallery_13_after.webp",
+    loupe: ["/gemini-samples/gallery_13_loupe_before.webp", "/gemini-samples/gallery_13_loupe_after.webp"],
+    boxSize: 96,
+  },
+  {
+    id: "gallery_14",
+    title: "Bokeh Neon Portrait",
+    width: 958,
+    height: 1280,
+    beforeURL: "/gemini-samples/gallery_14_before.webp",
+    afterURL: "/gemini-samples/gallery_14_after.webp",
+    loupe: ["/gemini-samples/gallery_14_loupe_before.webp", "/gemini-samples/gallery_14_loupe_after.webp"],
+    boxSize: 96,
+  },
+  {
+    id: "gallery_15",
+    title: "Sunny Lamb Lily",
+    width: 958,
+    height: 1280,
+    beforeURL: "/gemini-samples/gallery_15_before.webp",
+    afterURL: "/gemini-samples/gallery_15_after.webp",
+    loupe: ["/gemini-samples/gallery_15_loupe_before.webp", "/gemini-samples/gallery_15_loupe_after.webp"],
+    boxSize: 96,
+  },
+  {
+    id: "gallery_16",
+    title: "Golden Hour Black Cat",
+    width: 853,
+    height: 1280,
+    beforeURL: "/gemini-samples/gallery_16_before.webp",
+    afterURL: "/gemini-samples/gallery_16_after.webp",
+    loupe: ["/gemini-samples/gallery_16_loupe_before.webp", "/gemini-samples/gallery_16_loupe_after.webp"],
+    boxSize: 96,
+  },
+];
 
 
 
@@ -466,7 +547,7 @@ function GallerySampleCard({ sample, index }: { sample: GallerySample; index: nu
     >
       <div>
         <div className="flex items-center justify-between text-[11px] sm:text-xs font-mono font-black text-[#0b0f0d] pb-2 border-b-2 border-[#0b0f0d] mb-2.5 sm:mb-3">
-          <span>FRAME 0{index + 1}</span>
+          <span className="inline-flex items-center gap-1.5"><span className="size-2 rounded-full bg-[#d0f471] border border-[#0b0f0d]" />Watermark removed</span>
           <span className="px-1.5 py-0.5 rounded bg-[#f7f5ee] border border-[#0b0f0d] font-bold">
             {sample.width}×{sample.height} px
           </span>
@@ -1085,11 +1166,11 @@ export default function GeminiImageWatermarkRemoverPage() {
     <div className="gemini-page min-h-screen bg-[#f7f5ee] text-[#0b0f0d] font-sans pb-24">
       <div className="gemini-scroll-progress" style={{ width: `${scrollProgress}%` }} aria-hidden="true" />
       {/* ── 1. HERO SECTION & SINGLE WORKSPACE CONTAINER ── */}
-      <section className="relative pt-6 pb-10 sm:pt-20 sm:pb-24 px-3.5 sm:px-6 lg:px-8 bg-white text-[#0b0f0d] border-b-[3px] border-[#0b0f0d] overflow-hidden">
+      <section className="relative pt-5 pb-8 sm:pt-8 sm:pb-12 px-3.5 sm:px-6 lg:px-8 bg-white text-[#0b0f0d] border-b-[3px] border-[#0b0f0d] overflow-hidden">
         <div className="relative mx-auto max-w-7xl z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-10 lg:gap-14 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-12 items-start">
             {/* Left Copy (Constant across all states — never changes or sprouts extra cards) */}
-            <div className="lg:col-span-5 space-y-3.5 sm:space-y-6">
+            <div className="lg:col-span-5 min-w-0 space-y-3 sm:space-y-4 lg:pt-4">
               <div className="inline-flex items-center gap-2 px-3 py-1 sm:px-4 sm:py-1.5 rounded-md bg-[#ffe500] border-2 border-[#0b0f0d] shadow-[3px_3px_0px_#0b0f0d]">
                 <Sparkles className="size-3.5 sm:size-4 text-[#0b0f0d] stroke-[2.5]" />
                 <span className="text-[10px] sm:text-sm font-black text-[#0b0f0d] tracking-wider uppercase font-mono">
@@ -1097,39 +1178,36 @@ export default function GeminiImageWatermarkRemoverPage() {
                 </span>
               </div>
 
-              <h1 className="text-[26px] sm:text-6xl lg:text-7xl font-black tracking-tight text-[#0b0f0d] leading-[1.08] text-balance">
-                Remove Gemini{" "}
-                <span className="inline sm:block">Image Watermarks</span>
+              <h1 className="text-[26px] sm:text-4xl lg:text-[clamp(22px,2.3vw,36px)] lg:pr-4 font-black tracking-tight text-[#0b0f0d] leading-[1.1]">
+                <span className="block">Remove Gemini</span>
+                <span className="block">Image Watermarks</span>
               </h1>
 
-              <p className="text-sm sm:text-xl text-[#26302b] font-semibold leading-relaxed max-w-xl">
+              <p className="text-sm sm:text-base text-[#26302b] font-semibold leading-relaxed max-w-md">
                 Drop in a picture, aim the box at the corner mark, and get a clean copy at the exact same resolution.
               </p>
 
               {/* 3 Value Points */}
-              <div className="flex flex-wrap items-center gap-2 pt-0.5 sm:pt-2">
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3.5 sm:py-2 rounded-md bg-[#d0f471] border-2 border-[#0b0f0d] text-[11px] sm:text-sm font-black text-[#0b0f0d] shadow-[2px_2px_0px_#0b0f0d]">
+              <div className="grid grid-cols-2 gap-2 pt-0.5 sm:pt-2 max-w-md">
+                <span className="inline-flex items-center justify-center whitespace-nowrap gap-1.5 px-2.5 py-1 sm:px-3 sm:py-2 rounded-md bg-[#d0f471] border-2 border-[#0b0f0d] text-[11px] sm:text-sm font-black text-[#0b0f0d] shadow-[2px_2px_0px_#0b0f0d]">
                   <CheckCircle2 className="size-3.5 sm:size-4 text-[#0b0f0d] shrink-0 stroke-[2.5]" />
                   <span>No sign-up required</span>
                 </span>
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3.5 sm:py-2 rounded-md bg-white border-2 border-[#0b0f0d] text-[11px] sm:text-sm font-black text-[#0b0f0d] shadow-[2px_2px_0px_#0b0f0d]">
+                <span className="inline-flex items-center justify-center whitespace-nowrap gap-1.5 px-2.5 py-1 sm:px-3 sm:py-2 rounded-md bg-white border-2 border-[#0b0f0d] text-[11px] sm:text-sm font-black text-[#0b0f0d] shadow-[2px_2px_0px_#0b0f0d]">
                   <Layers className="size-3.5 sm:size-4 text-[#0b0f0d] shrink-0 stroke-[2.5]" />
                   <span>Batch process</span>
                 </span>
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3.5 sm:py-2 rounded-md bg-[#a8e6cf] border-2 border-[#0b0f0d] text-[11px] sm:text-sm font-black text-[#0b0f0d] shadow-[2px_2px_0px_#0b0f0d]">
+                <span className="inline-flex items-center justify-center whitespace-nowrap gap-1.5 px-2.5 py-1 sm:px-3 sm:py-2 rounded-md bg-[#a8e6cf] border-2 border-[#0b0f0d] text-[11px] sm:text-sm font-black text-[#0b0f0d] shadow-[2px_2px_0px_#0b0f0d]">
                   <ShieldCheck className="size-3.5 sm:size-4 text-[#0b0f0d] shrink-0 stroke-[2.5]" />
                   <span>Original resolution</span>
                 </span>
-              </div>
-              <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5">
                 <a
                   href="#how-it-works"
-                  className="inline-flex items-center justify-center gap-1.5 px-3 py-2 sm:px-4 sm:py-2 rounded-md bg-white hover:bg-[#ffe500] border-2 border-[#0b0f0d] text-xs sm:text-sm font-black text-[#0b0f0d] shadow-[3px_3px_0px_#0b0f0d] transition-all whitespace-nowrap"
+                  className="inline-flex items-center justify-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-2 rounded-md bg-white hover:bg-[#ffe500] border-2 border-[#0b0f0d] text-[11px] sm:text-sm font-black text-[#0b0f0d] shadow-[2px_2px_0px_#0b0f0d] transition-all whitespace-nowrap"
                 >
                   <span>How it works</span>
                   <ArrowRight className="size-3.5 sm:size-4 stroke-[2.5]" />
                 </a>
-                <SynthIDLink />
               </div>
             </div>
 
@@ -1174,7 +1252,7 @@ export default function GeminiImageWatermarkRemoverPage() {
                     }
                   }}
                   onClick={() => fileInputRef.current?.click()}
-                  className={`relative min-h-[280px] sm:min-h-[520px] lg:min-h-[580px] rounded-xl border-[3px] border-[#0b0f0d] p-4 sm:p-8 flex flex-col items-center justify-center text-center transition-all duration-150 group cursor-pointer ${isDraggingOver
+                  className={`relative min-h-[280px] sm:min-h-[380px] lg:min-h-[420px] rounded-xl border-[3px] border-[#0b0f0d] p-4 sm:p-8 flex flex-col items-center justify-center text-center transition-all duration-150 group cursor-pointer ${isDraggingOver
                       ? "bg-[#d0f471] shadow-[9px_9px_0px_#0b0f0d] -translate-x-0.5 -translate-y-0.5"
                       : "bg-white hover:bg-[#fffef5] shadow-[6px_6px_0px_#0b0f0d] sm:shadow-[7px_7px_0px_#0b0f0d]"
                     }`}
@@ -1322,11 +1400,11 @@ export default function GeminiImageWatermarkRemoverPage() {
                   {/* STATE 2: UPLOADED (Before Scan) */}
                   {!isProcessing && !currentItem.afterURL && (
                     <div className="pt-3.5 space-y-3.5">
-                      <div className="relative mx-auto w-full min-h-[290px] sm:min-h-[540px] lg:min-h-[600px] max-h-[75vh] overflow-hidden rounded-2xl bg-white border border-[#0b0f0d]/15 flex items-center justify-center shadow-inner">
+                      <div className="relative mx-auto overflow-hidden rounded-2xl bg-white border border-[#0b0f0d]/15 flex items-center justify-center shadow-inner" style={{ aspectRatio: `${currentItem.width} / ${currentItem.height}`, width: `min(100%, calc(55vh * ${currentItem.width / currentItem.height}))` }}>
                         <img
                           src={currentItem.beforeURL}
                           alt="Uploaded preview"
-                          className="size-full object-contain max-h-[72vh]"
+                          className="size-full object-contain"
                         />
                         <div className="absolute bottom-4 right-4 z-10 flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-black/85 border border-white/30 text-xs font-mono font-bold text-white shadow-lg backdrop-blur">
                           <Sparkles className="size-3.5 text-[#d0f471]" />
@@ -1380,11 +1458,11 @@ export default function GeminiImageWatermarkRemoverPage() {
                   {/* STATE 3: PROCESSING */}
                   {isProcessing && (
                     <div className="pt-3.5">
-                      <div className="gemini-scan-stage relative mx-auto w-full min-h-[290px] sm:min-h-[540px] lg:min-h-[600px] max-h-[75vh] flex items-center justify-center overflow-hidden rounded-2xl border border-[#0b0f0d]/15 bg-white">
+                      <div className="gemini-scan-stage relative mx-auto flex items-center justify-center overflow-hidden rounded-2xl border border-[#0b0f0d]/15 bg-white" style={{ aspectRatio: `${currentItem.width} / ${currentItem.height}`, width: `min(100%, calc(55vh * ${currentItem.width / currentItem.height}))` }}>
                         <img
                           src={currentItem.beforeURL}
                           alt="Original image being processed"
-                          className="absolute inset-0 size-full object-contain opacity-30 max-h-[72vh]"
+                          className="absolute inset-0 size-full object-contain opacity-30"
                         />
                         <PulsingLoader
                           progress={scanProgress}
@@ -1406,7 +1484,11 @@ export default function GeminiImageWatermarkRemoverPage() {
                     <div className="pt-3.5 space-y-3.5">
                       <div
                         ref={inlineSliderRef}
-                        className="gemini-compare relative mx-auto w-full min-h-[320px] sm:min-h-[540px] lg:min-h-[600px] max-h-[75vh] overflow-hidden rounded-2xl bg-white select-none shadow-inner border border-[#0b0f0d]/15 flex items-center justify-center touch-none cursor-ew-resize"
+                        className="gemini-compare relative mx-auto overflow-hidden rounded-2xl bg-white select-none shadow-inner border border-[#0b0f0d]/15 touch-none cursor-ew-resize"
+                        style={{
+                          aspectRatio: `${currentItem.width} / ${currentItem.height}`,
+                          width: `min(100%, calc(55vh * ${currentItem.width / currentItem.height}))`,
+                        }}
                         onPointerDown={handleSliderPointerDown}
                         onPointerMove={handleSliderPointerMove}
                         onPointerUp={(event) => stopSliderDrag(event.currentTarget, event.pointerId)}
@@ -1602,39 +1684,6 @@ export default function GeminiImageWatermarkRemoverPage() {
                             <RotateCcw className="size-3.5 text-[#0b0f0d]" style={{ color: "#0b0f0d" }} />
                           </button>
 
-                          {/* 4x / 8x Corner Zoom Loupe Toggle */}
-                          <div className="flex items-center gap-1 bg-[#f7f5ee] border border-[#0b0f0d]/25 rounded-lg p-0.5 ml-1">
-                            <button
-                              type="button"
-                              onClick={() => setLoupeZoom((prev) => (prev === "4x" ? "off" : "4x"))}
-                              className={`px-2 py-1 rounded text-xs font-mono font-bold transition-all cursor-pointer ${loupeZoom === "4x"
-                                  ? "bg-[#d0f471] text-black shadow-xs"
-                                  : "text-[#26302b] hover:text-[#0b0f0d] hover:bg-white"
-                                }`}
-                              style={{
-                                backgroundColor: loupeZoom === "4x" ? "#d0f471" : "transparent",
-                                color: loupeZoom === "4x" ? "#000000" : "#26302b",
-                              }}
-                              title="4x Corner Magnification Loupe"
-                            >
-                              🔍 4x Loupe
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() => setLoupeZoom((prev) => (prev === "8x" ? "off" : "8x"))}
-                              className={`px-2 py-1 rounded text-xs font-mono font-bold transition-all cursor-pointer ${loupeZoom === "8x"
-                                  ? "bg-[#d0f471] text-black shadow-xs"
-                                  : "text-[#26302b] hover:text-[#0b0f0d] hover:bg-white"
-                                }`}
-                              style={{
-                                backgroundColor: loupeZoom === "8x" ? "#d0f471" : "transparent",
-                                color: loupeZoom === "8x" ? "#000000" : "#26302b",
-                              }}
-                              title="8x Corner Magnification Loupe"
-                            >
-                              🔍 8x Loupe
-                            </button>
-                          </div>
                         </div>
 
                         <button
@@ -1812,10 +1861,10 @@ export default function GeminiImageWatermarkRemoverPage() {
               Contact Sheet
             </span>
             <h2 className="text-2xl sm:text-5xl lg:text-6xl font-black text-[#0b0f0d] tracking-tight leading-[1.12] text-balance">
-              Before and after, frame by frame.
+              See every watermark disappear.
             </h2>
             <p className="text-sm sm:text-lg text-[#26302b] font-medium max-w-2xl mx-auto">
-              Real interactive test frames. Inspect the before/after comparison on any card below.
+              Drag the slider on any card to compare the original with the clean result.
             </p>
           </div>
 

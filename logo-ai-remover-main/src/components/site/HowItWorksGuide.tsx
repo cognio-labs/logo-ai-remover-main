@@ -51,6 +51,26 @@ function GuideArtwork({ visual }: { visual: GuideVisual }) {
   // Interactive slider position for before/after comparison
   const [sliderPos, setSliderPos] = useState(50);
   const frameRef = useRef<HTMLDivElement>(null);
+  const [isHovering, setIsHovering] = useState(false);
+
+  // Auto-sweep the before/after divider so the watermark removal plays by itself.
+  useEffect(() => {
+    if (!isResult || !isSparkle || isHovering) return;
+    if (typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+    let raf = 0;
+    let start: number | null = null;
+    const PERIOD = 6000;
+    const tick = (t: number) => {
+      if (start === null) start = t;
+      const phase = ((t - start) % PERIOD) / PERIOD;
+      const tri = phase < 0.5 ? phase * 2 : (1 - phase) * 2;
+      const eased = tri * tri * (3 - 2 * tri);
+      setSliderPos(Math.round(4 + eased * 92));
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [isResult, isSparkle, isHovering]);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     if (!frameRef.current) return;
@@ -183,6 +203,10 @@ function GuideArtwork({ visual }: { visual: GuideVisual }) {
           className="guide-result-frame is-interactive"
           onMouseMove={handleMouseMove}
           onTouchMove={handleTouchMove}
+          onMouseEnter={() => setIsHovering(true)}
+          onMouseLeave={() => setIsHovering(false)}
+          onTouchStart={() => setIsHovering(true)}
+          onTouchEnd={() => setIsHovering(false)}
           title="Drag to compare before and after"
         >
           {/* Base Layer: After Scene (Cutout over Checkerboard OR Clean AI Art) */}
@@ -198,10 +222,10 @@ function GuideArtwork({ visual }: { visual: GuideVisual }) {
               />
             ) : isSparkle ? (
               <img
-                src="/guide/gemini_sparkle_after.webp"
+                src="/gemini-samples/sample_1_after.webp"
                 alt="Clean artwork without Gemini watermark"
-                width={692}
-                height={464}
+                width={960}
+                height={540}
                 className="guide-scene-img"
                 loading="lazy"
                 decoding="async"
@@ -233,10 +257,10 @@ function GuideArtwork({ visual }: { visual: GuideVisual }) {
               />
             ) : isSparkle ? (
               <img
-                src="/guide/gemini_sparkle_before.webp"
+                src="/gemini-samples/sample_1_before.webp"
                 alt="Original artwork with Gemini watermark"
-                width={692}
-                height={464}
+                width={960}
+                height={540}
                 className="guide-scene-img"
                 loading="lazy"
                 decoding="async"
@@ -249,14 +273,6 @@ function GuideArtwork({ visual }: { visual: GuideVisual }) {
                 loading="lazy"
                 decoding="async"
               />
-            )}
-            {isSparkle && (
-              <div className="guide-target-box" aria-hidden="true">
-                <div className="guide-target-tag">
-                  <Sparkles className="size-2.5" />
-                  <span>Watermark Target</span>
-                </div>
-              </div>
             )}
           </div>
 

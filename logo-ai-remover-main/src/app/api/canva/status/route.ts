@@ -80,7 +80,10 @@ export async function GET() {
   // Verify connection by obtaining a valid token and checking capabilities
   try {
     const validAccessToken = await getValidToken(config);
-    const { capabilities, hasBackgroundRemoval } = await checkCapabilities(validAccessToken);
+    const [{ capabilities, hasBackgroundRemoval }, latestTokens] = await Promise.all([
+      checkCapabilities(validAccessToken),
+      readTokens(config.encryptionKey).catch(() => tokens),
+    ]);
 
     return NextResponse.json({
       devEnabled: true,
@@ -88,8 +91,8 @@ export async function GET() {
       connected: true,
       hasBackgroundRemovalCapability: hasBackgroundRemoval,
       capabilities,
-      scope: tokens.scope,
-      expiresAt: tokens.expiresAt,
+      scope: latestTokens?.scope ?? tokens.scope,
+      expiresAt: latestTokens?.expiresAt ?? tokens.expiresAt,
     });
   } catch (err) {
     return NextResponse.json({

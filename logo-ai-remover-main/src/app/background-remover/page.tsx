@@ -1,5 +1,3 @@
-import { ToolDetails } from "@/components/site/ToolDetails";
-import { BackgroundCutoutExamples } from "@/components/site/BackgroundCutoutExamples";
 import { ToolMeasurement } from "@/components/site/ToolMeasurement";
 import { pageMetadata } from "@/lib/seo";
 import BackgroundRemoverPage from "@/routes/background-remover";
@@ -25,8 +23,6 @@ export default function Page() {
     <>
       <ToolMeasurement tool="background-remover" />
       <BackgroundRemoverPage />
-      <BackgroundCutoutExamples />
-      <ToolDetails tool="background-remover" />
     </>
   );
 }

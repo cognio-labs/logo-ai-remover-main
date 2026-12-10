@@ -7,7 +7,7 @@ export async function validateCutout(
   height: number,
   options: { preserveExisting?: boolean; original?: Buffer } = {},
 ) {
-  const decoded = sharp(png, { limitInputPixels: 32_000_000, failOn: "warning" });
+  const decoded = sharp(png, { limitInputPixels: 32_000_000, failOn: "error" });
   const metadata = await decoded.metadata();
   if (metadata.format !== "png" || !metadata.hasAlpha ||
       metadata.width !== width || metadata.height !== height || (metadata.pages ?? 1) !== 1) {

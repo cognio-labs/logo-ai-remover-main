@@ -31,17 +31,6 @@ try {
   const overflow = await phone.evaluate(() => document.documentElement.scrollWidth - innerWidth);
   assert.equal(overflow, 0);
   results.checks.push("Mobile navigation order and viewport width passed at 390 × 844");
-  for (const path of ["/image", "/video"]) {
-    await page.goto(base + path, { waitUntil: "domcontentloaded" });
-    const cta = page.getByRole("link", { name: "Check SynthID (opens in a new tab)", exact: true }).first();
-    const popupPromise = page.waitForEvent("popup");
-    await cta.click();
-    const popup = await popupPromise;
-    await popup.waitForURL("**/synthid-verification");
-    assert.equal(new URL(page.url()).pathname, path);
-    await popup.close();
-  }
-  results.checks.push("Image and video SynthID links open separately and retain the editing tab");
 
   await page.goto(base + "/image", { waitUntil: "domcontentloaded" });
   await page.locator('input[type="file"]').first().setInputFiles("../samples/input/family.png");
@@ -62,7 +51,7 @@ try {
   await page.getByText("No files in project history").waitFor();
   results.checks.push("Image result saved and downloaded in its tab, hidden in a second tab, cleared on reload");
 
-  for (const path of ["/", "/tools", "/background-remover", "/background-remover/sample-images", "/image", "/video", "/faq", "/features", "/how-it-works", "/about", "/contact", "/pricing", "/pdf-watermark-remover", "/clear-corner", "/api-reference", "/affiliate", "/synthid-verification"]) {
+  for (const path of ["/", "/tools", "/background-remover", "/background-remover/sample-images", "/image", "/video", "/faq", "/features", "/how-it-works", "/about", "/contact", "/pricing", "/pdf-watermark-remover", "/clear-corner", "/api-reference", "/affiliate"]) {
     await page.goto(base + path, { waitUntil: "domcontentloaded" });
     const copy = await page.locator("body").innerText();
     const matches = copy.split("\n").filter((line) =>

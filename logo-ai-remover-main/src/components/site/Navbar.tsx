@@ -46,13 +46,6 @@ export const NAVBAR_NAV_ITEMS: NavItem[] = [
     desc: "Make a transparent PNG",
   },
   {
-    name: "Image tools",
-    shortName: "Tools",
-    path: "/tools",
-    icon: Scissors,
-    desc: "Browse image editing tools",
-  },
-  {
     name: "Contact",
     shortName: "Contact",
     path: "/contact",

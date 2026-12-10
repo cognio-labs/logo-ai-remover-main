@@ -1,4 +1,3 @@
-import { SynthIDLink } from "@/components/site/SynthIDLink";
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import "./VideoCompareSlider.css";
 import { VideoZoomLens200 } from "./VideoZoomLens200";
@@ -503,17 +502,13 @@ export function VideoCompareSlider({
       {isDualGrid ? (
         <div
           className={`grid gap-3 p-3 bg-white ${
-            viewMode === "up-down" ? "grid-cols-1 max-w-2xl mx-auto" : "grid-cols-1 md:grid-cols-2"
+            viewMode === "up-down" ? "grid-cols-1 max-w-3xl mx-auto" : "grid-cols-1 md:grid-cols-2"
           }`}
         >
           {/* FRAME 1: ORIGINAL VIDEO */}
           <div
             className="relative overflow-hidden rounded-xl border-2 border-[#0b0f0d] bg-[#0b0f0d] cursor-crosshair"
-            style={
-              detectedRatio > 0
-                ? { aspectRatio: `${detectedRatio}`, maxHeight: viewMode === "up-down" ? "44vh" : "60vh" }
-                : { aspectRatio: "16/9" }
-            }
+            style={{ aspectRatio: "16/9" }}
             onPointerMove={updateLensFromPointer}
             onClick={(e) => {
               if (showLens) updateLensFromPointer(e);
@@ -557,11 +552,7 @@ export function VideoCompareSlider({
           {/* FRAME 2: PROCESSED VIDEO */}
           <div
             className="relative overflow-hidden rounded-xl border-2 border-[#0b0f0d] bg-[#0b0f0d] cursor-crosshair"
-            style={
-              detectedRatio > 0
-                ? { aspectRatio: `${detectedRatio}`, maxHeight: viewMode === "up-down" ? "44vh" : "60vh" }
-                : { aspectRatio: "16/9" }
-            }
+            style={{ aspectRatio: "16/9" }}
             onPointerMove={updateLensFromPointer}
             onClick={(e) => {
               if (showLens) updateLensFromPointer(e);
@@ -615,15 +606,9 @@ export function VideoCompareSlider({
           className={`relative w-full overflow-hidden mx-auto ${controlsOutside ? "" : "size-full"}`}
           onPointerMove={updateLensFromPointer}
           style={
-            controlsOutside && detectedRatio > 0
-              ? {
-                  aspectRatio: `${detectedRatio}`,
-                  maxHeight: "80vh",
-                  maxWidth: `calc(80vh * ${detectedRatio})`,
-                }
-              : controlsOutside
-                ? { aspectRatio: "16/9" }
-                : {}
+            controlsOutside
+              ? { aspectRatio: "16/9", maxHeight: "56vh", maxWidth: "calc(56vh * 16 / 9)" }
+              : {}
           }
         >
           {/* 1. BOTTOM LAYER: BEFORE (WATERMARKED) VIDEO */}
@@ -889,22 +874,20 @@ export function VideoCompareSlider({
               <span>Side by Side</span>
             </button>
 
-            <SynthIDLink compact />
-
             <button
               type="button"
               aria-pressed={viewMode === "original"}
               onClick={() => {
-                setViewMode("original");
-                setSliderPos(100);
-                onPositionChange?.(100);
+                setViewMode("clean");
+                setSliderPos(0);
+                onPositionChange?.(0);
               }}
               className={`px-2 sm:px-2.5 py-1 rounded-md text-[10px] sm:text-[11px] font-black transition-all cursor-pointer whitespace-nowrap ${
                 viewMode === "original"
                   ? "bg-[#ff5c5c] text-white border border-black"
                   : "text-gray-200 hover:text-white"
               }`}
-              title="Show Original Watermarked Video"
+              title="Show result video"
             >
               Original
             </button>

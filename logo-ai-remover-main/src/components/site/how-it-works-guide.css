@@ -18,7 +18,7 @@
 .guide-heading h2 { font-size: clamp(2.1rem, 5vw, 4rem); font-weight: 900; letter-spacing: -.045em; line-height: 1.02; margin: 0; color: var(--guide-ink); }
 .guide-heading > span { color: var(--guide-muted); display: block; font-size: clamp(1rem, 1.5vw, 1.15rem); font-weight: 500; line-height: 1.65; margin: 1.1rem auto 0; max-width: 40rem; }
 .guide-steps { counter-reset: guide-steps; list-style: none; margin: 0; padding: 0; position: relative; }
-.guide-steps::before { background: repeating-linear-gradient(to bottom, #0b0f0d 0 6px, transparent 6px 14px); content: ""; height: calc(100% - 13rem); left: 50%; opacity: .35; position: absolute; top: 6.5rem; width: 2px; }
+.guide-steps::before { display: none; }
 .guide-step { align-items: center; display: grid; gap: clamp(2rem, 6vw, 5rem); grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); margin: 0 0 clamp(3rem, 7vw, 5.5rem); position: relative; }
 .guide-step:nth-child(even) { grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); }
 .guide-step:nth-child(even) .guide-step-copy { grid-column: 2; grid-row: 1; }

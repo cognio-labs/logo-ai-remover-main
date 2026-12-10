@@ -71,7 +71,8 @@ export function isCanvaBackgroundRemovalAuthorized(req: Request): boolean {
   }
 
   const origin = req.headers.get("origin");
-  const host = req.headers.get("x-forwarded-host") || req.headers.get("host");
+  const rawHost = req.headers.get("x-forwarded-host") || req.headers.get("host");
+  const host = rawHost?.split(",")[0]?.trim();
   if (origin && host) {
     try {
       if (new URL(origin).host !== host) return false;
@@ -103,7 +104,7 @@ export async function tryCanvaBackgroundRemoval(
   const startedAt = performance.now();
   let failureStage = "authorization";
   try {
-    progress("Connecting to Canva", 30);
+    progress("Preparing image", 30);
     const tokenStart = performance.now();
     const token = await getValidToken(getCanvaConfig(), signal);
     const tokenMs = Math.round(performance.now() - tokenStart);
@@ -197,7 +198,7 @@ export async function tryCanvaBackgroundRemoval(
     const uploadPath = "/asset-uploads";
     const jobKey = randomUUID();
     failureStage = "asset upload";
-    progress("Uploading image to Canva", 40);
+    progress("Uploading image", 40);
     const uploadStart = performance.now();
     const upload = await poll(
       uploadPath,
@@ -220,7 +221,7 @@ export async function tryCanvaBackgroundRemoval(
     const transformPath = "/image-transformations";
     signal.throwIfAborted();
     failureStage = "background transformation";
-    progress("Removing background with Canva", 60);
+    progress("Removing background", 60);
     const transformStart = performance.now();
     const transformation = await poll(
       transformPath,
