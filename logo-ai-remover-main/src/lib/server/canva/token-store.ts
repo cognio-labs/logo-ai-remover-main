@@ -48,7 +48,7 @@ function persistentStore() {
     );
   }
   return createClient(url, serviceKey, {
-    db: { schema: "bellix" },
+    db: { schema: "public" },
     auth: { persistSession: false, autoRefreshToken: false },
   });
 }
@@ -70,7 +70,7 @@ function persistentStoreError(message: string, error: { code?: string; message?:
   );
   if (error.code === "PGRST106" || error.code === "PGRST205") {
     return new Error(
-      `${message} Ensure the bellix.canva_oauth_tokens migration is applied and the bellix schema is exposed in Supabase.`,
+      `${message} Ensure the public.canva_oauth_tokens table exists in Supabase.`,
     );
   }
   return new Error(message);
