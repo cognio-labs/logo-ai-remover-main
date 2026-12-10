@@ -442,6 +442,19 @@ export function JobVideoCleaner() {
     toast.info("Video processing cancelled.");
   };
 
+  // When a video is loaded, bring the preview cards fully into view so Original and Processed are both visible.
+  // Runs again once the clip's real aspect ratio is known, because that changes the card heights.
+  const hasVideoRatio = videoRatio > 0;
+  useEffect(() => {
+    if (!origUrl) return;
+    const timer = window.setTimeout(() => {
+      const card = document.getElementById("gemini-video-upload-card");
+      // scrollTo (not scrollIntoView) so the site-wide 84px scroll-padding does not push the cards off screen.
+      if (card) window.scrollTo({ top: card.getBoundingClientRect().top + window.scrollY - 8, behavior: "smooth" });
+    }, 350);
+    return () => window.clearTimeout(timer);
+  }, [origUrl, hasVideoRatio]);
+
   const handleProcess = async (position?: Selection) => {
     if (!file || !origUrl || processingControllerRef.current) return;
     const controller = new AbortController();
@@ -463,6 +476,7 @@ export function JobVideoCleaner() {
     setIsError(false);
     setErrorDetails(null);
     setProgress(2);
+
     setStatusMsg("Preparing video...");
     emitToolEvent("tool_started", "gemini-video-watermark-remover");
     let workerOrigin: string | null = null;
@@ -858,11 +872,13 @@ export function JobVideoCleaner() {
   const fitPortraitH = "max(320px, calc(100vh - 300px))";
   // Original + Processed sit left/right, each card sized to the uploaded video's real aspect ratio (no black bars).
   const cardRatio = videoRatio > 0 ? videoRatio : 16 / 9;
-  // Landscape clips: Original on top, Processed below, each full column width (large/HD).
+  // Landscape clips: Original on top, Processed below. Each card is as large as possible while BOTH
+  // still fit inside one screen (the page scrolls to the card when processing starts).
   // Portrait clips: left/right cards, height-limited so they fit the screen.
+  const fitStackH = "max(170px, calc((100vh - 90px) / 2))";
   const cardStyle: React.CSSProperties = isPortrait
     ? { aspectRatio: String(cardRatio), maxHeight: fitPortraitH, maxWidth: `calc(${fitPortraitH} * ${cardRatio})` }
-    : { aspectRatio: String(cardRatio) };
+    : { aspectRatio: String(cardRatio), maxHeight: fitStackH, maxWidth: `calc(${fitStackH} * ${cardRatio})` };
 
   return (
     <div
