@@ -884,6 +884,7 @@ export function JobVideoCleaner() {
           autoPlay
           loop
           controlsOutside
+          stackLandscape
           className="border-[#10241e]/15 shadow-none"
         />
       ) : (
@@ -896,7 +897,7 @@ export function JobVideoCleaner() {
                   ? "grid-cols-1 max-w-2xl mx-auto"
                   : isPortrait
                     ? "grid-cols-2"
-                    : "grid-cols-1 sm:grid-cols-2"
+                    : "grid-cols-1"
             }`}
           >
             {/* CARD FRAME 1: ORIGINAL VIDEO (watermark stays visible for comparison) */}
@@ -1161,10 +1162,10 @@ export function JobVideoCleaner() {
                 className={`px-2 py-1 rounded-md border-2 border-[#0b0f0d] text-[11px] font-black cursor-pointer inline-flex items-center gap-1 ${
                   previewLayout === "side-by-side" ? "bg-[#ffe500]" : "bg-[#f7f5ee] hover:bg-[#ffe500]"
                 }`}
-                title="Side by Side View"
+                title={isPortrait ? "Side by Side View" : "Stacked View"}
               >
                 <Columns2 className="size-3.5" />
-                <span>Side by Side</span>
+                <span>{isPortrait ? "Side by Side" : "Stacked"}</span>
               </button>
               <button
                 type="button"

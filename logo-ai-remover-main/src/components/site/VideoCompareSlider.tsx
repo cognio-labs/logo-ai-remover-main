@@ -67,6 +67,8 @@ export type VideoCompareSliderProps = {
   controlsOutside?: boolean;
   /** Initial aspect ratio if known beforehand (e.g. from parent component) */
   initialRatio?: number;
+  /** In a narrow column, stack landscape Original/Processed cards vertically so each stays large */
+  stackLandscape?: boolean;
 };
 
 function formatTime(seconds: number): string {
@@ -104,6 +106,7 @@ export function VideoCompareSlider({
   onPositionChange,
   controlsOutside = false,
   initialRatio = 0,
+  stackLandscape = false,
 }: VideoCompareSliderProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const pictureRef = useRef<HTMLDivElement>(null);
@@ -512,7 +515,9 @@ export function VideoCompareSlider({
               ? "grid-cols-1 max-w-3xl mx-auto"
               : isPortraitVideo
                 ? "grid-cols-2"
-                : "grid-cols-1 md:grid-cols-2"
+                : stackLandscape
+                  ? "grid-cols-1"
+                  : "grid-cols-1 md:grid-cols-2"
           }`}
         >
           {/* FRAME 1: ORIGINAL VIDEO */}
