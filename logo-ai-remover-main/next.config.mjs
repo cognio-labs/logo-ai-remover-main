@@ -89,6 +89,14 @@ const nextConfig = {
         ],
       },
       {
+        // Cross-origin isolation (COOP above + COEP) lets the in-browser ONNX video
+        // cleaner use multi-threaded WASM (SharedArrayBuffer). "credentialless" keeps
+        // no-cors third-party scripts/images working. Scoped to the video tool pages only
+        // so checkout (Razorpay iframe) and the rest of the site are unaffected.
+        source: "/:path(video|gemini-video-watermark-remover)",
+        headers: [{ key: "Cross-Origin-Embedder-Policy", value: "credentialless" }],
+      },
+      {
         source: "/:section(checkout|account)/:path*",
         headers: [
           { key: "Cross-Origin-Opener-Policy", value: "same-origin-allow-popups" },
