@@ -22,10 +22,20 @@ import {
   Sparkles,
   AlertTriangle,
   Columns2,
-  Search,
-  Gauge,
+  Minimize2,
 } from "lucide-react";
 import { toast } from "sonner";
+import {
+  COMPRESS_PRESET_LABELS,
+  formatFileSize,
+  formatSavingsPercent,
+  type CompressPreset,
+} from "@/lib/mediaCompression";
+import {
+  VIDEO_PRESET_DETAILS,
+  compressProcessedVideo,
+  type WorkerCompressionContext,
+} from "@/lib/videoCompression";
 import {
   createProcessedFramePreview,
   preloadGeminiVideoEngine,
@@ -35,10 +45,6 @@ import { ProcessingDots } from "@/components/ui/ProcessingDots";
 
 const VideoCompareSlider = dynamic(
   () => import("@/components/site/VideoCompareSlider").then((m) => m.VideoCompareSlider),
-  { ssr: false },
-);
-const VideoZoomLens200 = dynamic(
-  () => import("@/components/site/VideoZoomLens200").then((m) => m.VideoZoomLens200),
   { ssr: false },
 );
 type Point = [number, number];
@@ -94,6 +100,15 @@ export function JobVideoCleaner() {
 
   const [origUrl, setOrigUrl] = useState<string | null>(null);
   const [cleanUrl, setCleanUrl] = useState<string | null>(null);
+  const [cleanBlob, setCleanBlob] = useState<Blob | null>(null);
+  const [workerJobContext, setWorkerJobContext] = useState<WorkerCompressionContext | null>(null);
+  const [compressPreset, setCompressPreset] = useState<CompressPreset>("balanced");
+  const [isCompressingVideo, setIsCompressingVideo] = useState(false);
+  const [compressProgress, setCompressProgress] = useState(0);
+  const [compressStage, setCompressStage] = useState("");
+  const [compressedVideos, setCompressedVideos] = useState<
+    Partial<Record<CompressPreset, { blob: Blob; url: string; size: number }>>
+  >({});
   const [framePreviewUrl, setFramePreviewUrl] = useState<string | null>(null);
   const [resultNote, setResultNote] = useState<string | null>(null);
   const [watermarkRegion, setWatermarkRegion] = useState<{
@@ -103,18 +118,15 @@ export function JobVideoCleaner() {
     height: number;
   } | undefined>(undefined);
   const [previewLayout] = useState<"side-by-side" | "up-down">("side-by-side");
-  const [playbackRate, setPlaybackRate] = useState<0.25 | 0.5 | 1>(0.5);
-  const [showPreviewLens, setShowPreviewLens] = useState<boolean>(false);
-  const [previewLensZoom, setPreviewLensZoom] = useState<4 | 8>(8);
-  const [previewLensFocus, setPreviewLensFocus] = useState<{ x: number; y: number }>({
-    x: 0.9,
-    y: 0.9,
-  });
 
   const processingControllerRef = useRef<AbortController | null>(null);
+  const compressControllerRef = useRef<AbortController | null>(null);
   const origUrlRef = useRef<string | null>(null);
   const cleanUrlRef = useRef<string | null>(null);
   const framePreviewRef = useRef<string | null>(null);
+  const compressedVideosRef = useRef<
+    Partial<Record<CompressPreset, { blob: Blob; url: string; size: number }>>
+  >({});
   const syncLockRef = useRef<boolean>(false);
 
   const [manual, setManual] = useState(false);
@@ -143,9 +155,24 @@ export function JobVideoCleaner() {
   const origVideoRef = useRef<HTMLVideoElement>(null);
   const secondVideoRef = useRef<HTMLVideoElement>(null);
 
+  const clearCompressedVideos = useCallback(() => {
+    compressControllerRef.current?.abort();
+    compressControllerRef.current = null;
+    const prev = compressedVideosRef.current;
+    Object.values(prev).forEach((entry) => {
+      if (entry?.url) URL.revokeObjectURL(entry.url);
+    });
+    compressedVideosRef.current = {};
+    setCompressedVideos({});
+    setIsCompressingVideo(false);
+    setCompressProgress(0);
+    setCompressStage("");
+  }, []);
+
   useEffect(() => {
     return () => {
       processingControllerRef.current?.abort();
+      compressControllerRef.current?.abort();
       if (origUrlRef.current) {
         URL.revokeObjectURL(origUrlRef.current);
         origUrlRef.current = null;
@@ -154,6 +181,9 @@ export function JobVideoCleaner() {
         URL.revokeObjectURL(cleanUrlRef.current);
         cleanUrlRef.current = null;
       }
+      Object.values(compressedVideosRef.current).forEach((entry) => {
+        if (entry?.url) URL.revokeObjectURL(entry.url);
+      });
       if (framePreviewRef.current) URL.revokeObjectURL(framePreviewRef.current);
     };
   }, []);
@@ -202,6 +232,7 @@ export function JobVideoCleaner() {
       processingControllerRef.current?.abort();
       processingControllerRef.current = null;
       clearFramePreview();
+      clearCompressedVideos();
       selectionStart.current = null;
 
       if (origUrlRef.current) URL.revokeObjectURL(origUrlRef.current);
@@ -214,6 +245,8 @@ export function JobVideoCleaner() {
       accountRequestKey.current = crypto.randomUUID();
       setOrigUrl(url);
       setCleanUrl(null);
+      setCleanBlob(null);
+      setWorkerJobContext(null);
       setManual(false);
       setSelection(null);
       setVideoRatio(0);
@@ -229,7 +262,7 @@ export function JobVideoCleaner() {
       setIsPlaying(false);
       setStatusMsg("Preparing video upload");
     },
-    [clearFramePreview],
+    [clearFramePreview, clearCompressedVideos],
   );
 
   // Clipboard Paste Handler (Ctrl+V)
@@ -257,15 +290,6 @@ export function JobVideoCleaner() {
     return () => window.removeEventListener("paste", handlePaste);
   }, [loadFile]);
 
-  // Reset lens closed when a new file loads so user opens it when ready to inspect
-  // Keep slow-motion playback rate & both upload/processing frames synced together
-  useEffect(() => {
-    const v1 = origVideoRef.current;
-    const v2 = secondVideoRef.current;
-    if (v1) v1.playbackRate = playbackRate;
-    if (v2) v2.playbackRate = playbackRate;
-  }, [playbackRate, origUrl, previewLayout]);
-
   useEffect(() => {
     if (!origUrl || manual || isDone) return;
     const v1 = origVideoRef.current;
@@ -276,8 +300,6 @@ export function JobVideoCleaner() {
     const startBothSynced = () => {
       if (cancelled) return;
       if (v1.readyState < 2 || v2.readyState < 2) return;
-      v1.playbackRate = playbackRate;
-      v2.playbackRate = playbackRate;
       if (Math.abs(v1.currentTime - v2.currentTime) > 0.02) {
         const minT = Math.min(v1.currentTime, v2.currentTime);
         v1.currentTime = minT;
@@ -308,7 +330,7 @@ export function JobVideoCleaner() {
       v1.removeEventListener("canplay", startBothSynced);
       v2.removeEventListener("canplay", startBothSynced);
     };
-  }, [origUrl, previewLayout, manual, isDone, playbackRate]);
+  }, [origUrl, previewLayout, manual, isDone]);
 
   // Continuous 60fps requestAnimationFrame lockstep sync while upload/processing frames play
   useEffect(() => {
@@ -341,11 +363,9 @@ export function JobVideoCleaner() {
     const v1 = origVideoRef.current;
     const v2 = secondVideoRef.current;
     if (v1) {
-      v1.playbackRate = playbackRate;
       v1.play().catch(() => {});
     }
     if (v2) {
-      v2.playbackRate = playbackRate;
       v2.play().catch(() => {});
     }
     setIsPlaying(true);
@@ -409,6 +429,7 @@ export function JobVideoCleaner() {
   const resetState = () => {
     pauseBoth();
     clearFramePreview();
+    clearCompressedVideos();
     processingControllerRef.current?.abort();
     processingControllerRef.current = null;
     if (origUrlRef.current) URL.revokeObjectURL(origUrlRef.current);
@@ -418,6 +439,8 @@ export function JobVideoCleaner() {
     setFile(null);
     setOrigUrl(null);
     setCleanUrl(null);
+    setCleanBlob(null);
+    setWorkerJobContext(null);
     setManual(false);
     setSelection(null);
     setVideoRatio(0);
@@ -466,9 +489,12 @@ export function JobVideoCleaner() {
       pauseBoth();
     }
     clearFramePreview();
+    clearCompressedVideos();
     if (cleanUrlRef.current) URL.revokeObjectURL(cleanUrlRef.current);
     cleanUrlRef.current = null;
     setCleanUrl(null);
+    setCleanBlob(null);
+    setWorkerJobContext(null);
     setWatermarkRegion(undefined);
     setResultNote(null);
     setIsDone(false);
@@ -483,11 +509,17 @@ export function JobVideoCleaner() {
     let checkingConnection = false;
     let browserRejectionMessage: string | null = null;
 
-    const finalizeCleanBlob = (blob: Blob, qualityLabel: string) => {
+    const finalizeCleanBlob = (
+      blob: Blob,
+      qualityLabel: string,
+      workerCtx: WorkerCompressionContext | null = null,
+    ) => {
       const cleanBlobUrl = URL.createObjectURL(blob);
       if (cleanUrlRef.current) URL.revokeObjectURL(cleanUrlRef.current);
       cleanUrlRef.current = cleanBlobUrl;
       setCleanUrl(cleanBlobUrl);
+      setCleanBlob(blob);
+      setWorkerJobContext(workerCtx);
       setManual(false);
       setIsDone(true);
       setProgress(100);
@@ -597,10 +629,6 @@ export function JobVideoCleaner() {
                     height: bh / quality.height,
                   };
                   setWatermarkRegion(region);
-                  setPreviewLensFocus({
-                    x: Math.max(0.05, Math.min(0.95, region.x + region.width / 2)),
-                    y: Math.max(0.05, Math.min(0.95, region.y + region.height / 2)),
-                  });
                 }
                 if (quality.method === "calibrated-opaque-inpainting" || quality.method === "manual-box-inpainting") {
                   setResultNote("The worker estimated covered pixels from nearby detail. Review the restored texture and edges.");
@@ -625,7 +653,11 @@ export function JobVideoCleaner() {
             signal.throwIfAborted();
             if (!blob.size) throw new Error("The worker returned an empty MP4.");
             if (blob.type !== "video/mp4") throw new Error("The worker returned an unexpected file type.");
-            finalizeCleanBlob(blob, "Original resolution MP4");
+            finalizeCleanBlob(blob, "Original resolution MP4", {
+              origin: workerOrigin,
+              jobId: job.job_id,
+              jobToken: job.job_token,
+            });
             usedWorker = true;
             return;
           }
@@ -666,10 +698,6 @@ export function JobVideoCleaner() {
           signal.throwIfAborted();
           if (browserResult.watermarkRegion) {
             setWatermarkRegion(browserResult.watermarkRegion);
-            setPreviewLensFocus({
-              x: Math.max(0.05, Math.min(0.95, browserResult.watermarkRegion.x + browserResult.watermarkRegion.width / 2)),
-              y: Math.max(0.05, Math.min(0.95, browserResult.watermarkRegion.y + browserResult.watermarkRegion.height / 2)),
-            });
           }
           finalizeCleanBlob(browserResult.blob, "Browser-processed MP4");
           return;
@@ -751,6 +779,75 @@ export function JobVideoCleaner() {
     ]);
   };
 
+
+  const triggerVideoDownload = (url: string, filename: string) => {
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+  };
+
+  const handleCompressVideoDownload = async () => {
+    if (!file || !cleanBlob) return;
+    const baseName = file.name.replace(/\.[^/.]+$/, "");
+    const existing = compressedVideos[compressPreset];
+    if (existing) {
+      emitToolEvent("download_requested", "gemini-video-watermark-remover");
+      triggerVideoDownload(existing.url, `cleaned-${baseName}-compressed-${compressPreset}.mp4`);
+      const pct = formatSavingsPercent(cleanBlob.size, existing.size);
+      toast.success(
+        pct !== null && pct > 0
+          ? `Downloaded compressed MP4 (${formatFileSize(existing.size)} · ${pct}% smaller).`
+          : `Downloaded compressed MP4 (${formatFileSize(existing.size)}).`
+      );
+      return;
+    }
+    if (isCompressingVideo) return;
+
+    const controller = new AbortController();
+    compressControllerRef.current = controller;
+    setIsCompressingVideo(true);
+    setCompressProgress(5);
+    setCompressStage(`Preparing ${VIDEO_PRESET_DETAILS[compressPreset].label} compression...`);
+
+    try {
+      const result = await compressProcessedVideo(cleanBlob, compressPreset, {
+        workerJob: workerJobContext ? { ...workerJobContext, fetcher: accountFetch } : null,
+        onProgress: (pct, stage) => {
+          setCompressProgress(pct);
+          setCompressStage(stage);
+        },
+        signal: controller.signal,
+      });
+      if (controller.signal.aborted) return;
+
+      const compressedUrl = URL.createObjectURL(result.blob);
+      const entry = { blob: result.blob, url: compressedUrl, size: result.blob.size };
+      compressedVideosRef.current = { ...compressedVideosRef.current, [compressPreset]: entry };
+      setCompressedVideos((prev) => ({ ...prev, [compressPreset]: entry }));
+
+      const outName = `cleaned-${baseName}-compressed-${compressPreset}.mp4`;
+      emitToolEvent("download_requested", "gemini-video-watermark-remover");
+      triggerVideoDownload(compressedUrl, outName);
+
+      const pct = formatSavingsPercent(cleanBlob.size, entry.size);
+      toast.success(
+        pct !== null && pct > 0
+          ? `Downloaded ${outName} (${formatFileSize(entry.size)} · ${pct}% smaller).`
+          : `Downloaded ${outName} (${formatFileSize(entry.size)}).`
+      );
+    } catch (err) {
+      if (controller.signal.aborted) return;
+      toast.error(err instanceof Error ? err.message : "Could not compress video.");
+    } finally {
+      if (compressControllerRef.current === controller) {
+        compressControllerRef.current = null;
+        setIsCompressingVideo(false);
+      }
+    }
+  };
 
   // A new selection starts processing; progress renders do not restart the job.
   useEffect(() => {
@@ -905,11 +1002,6 @@ export function JobVideoCleaner() {
           afterLabel="Processed"
           initialRatio={videoRatio}
           defaultViewMode={previewLayout}
-          defaultPlaybackRate={playbackRate}
-          defaultShowLens={false}
-          controlledShowLens={showPreviewLens}
-          onToggleLens={() => setShowPreviewLens((v) => !v)}
-          enableInspectionTools
           watermarkRegion={watermarkRegion}
           defaultFit="contain"
           autoPlay
@@ -933,17 +1025,8 @@ export function JobVideoCleaner() {
           >
             {/* CARD FRAME 1: ORIGINAL VIDEO (watermark stays visible for comparison) */}
             <div
-              className="relative flex items-center justify-center overflow-hidden rounded-xl border-2 border-[#0b0f0d] bg-[#091712] mx-auto w-full cursor-crosshair"
+              className="relative flex items-center justify-center overflow-hidden rounded-xl border-2 border-[#0b0f0d] bg-[#091712] mx-auto w-full"
               style={cardStyle}
-              onPointerMove={(e) => {
-                if (!showPreviewLens || manual) return;
-                const rect = e.currentTarget.getBoundingClientRect();
-                if (!rect.width || !rect.height) return;
-                setPreviewLensFocus({
-                  x: Math.max(0.02, Math.min(0.98, (e.clientX - rect.left) / rect.width)),
-                  y: Math.max(0.02, Math.min(0.98, (e.clientY - rect.top) / rect.height)),
-                });
-              }}
             >
               <span className="pointer-events-none absolute left-3 top-3 z-10 rounded-md bg-[#0b0f0d]/85 px-2.5 py-1 text-[11px] font-bold text-white shadow-sm">
                 Original
@@ -963,7 +1046,6 @@ export function JobVideoCleaner() {
                 onClick={togglePlay}
                 onLoadedMetadata={(event) => {
                   const video = event.currentTarget;
-                  video.playbackRate = playbackRate;
                   setDuration(video.duration);
                   if (video.videoWidth && video.videoHeight) {
                     setVideoRatio(video.videoWidth / video.videoHeight);
@@ -972,7 +1054,6 @@ export function JobVideoCleaner() {
                 }}
                 onLoadedData={(event) => {
                   const video = event.currentTarget;
-                  video.playbackRate = playbackRate;
                   if (video.videoWidth && video.videoHeight && videoRatio === 0) {
                     setVideoRatio(video.videoWidth / video.videoHeight);
                   }
@@ -1027,17 +1108,8 @@ export function JobVideoCleaner() {
             {/* CARD FRAME 2: MIRRORED / LIVE PROCESSED PREVIEW VIDEO */}
             {!manual && (
               <div
-                className="relative flex items-center justify-center overflow-hidden rounded-xl border-2 border-[#0b0f0d] bg-[#091712] mx-auto w-full cursor-crosshair"
+                className="relative flex items-center justify-center overflow-hidden rounded-xl border-2 border-[#0b0f0d] bg-[#091712] mx-auto w-full"
                 style={cardStyle}
-                onPointerMove={(e) => {
-                  if (!showPreviewLens) return;
-                  const rect = e.currentTarget.getBoundingClientRect();
-                  if (!rect.width || !rect.height) return;
-                  setPreviewLensFocus({
-                    x: Math.max(0.02, Math.min(0.98, (e.clientX - rect.left) / rect.width)),
-                    y: Math.max(0.02, Math.min(0.98, (e.clientY - rect.top) / rect.height)),
-                  });
-                }}
               >
                 <span className="pointer-events-none absolute left-3 top-3 z-10 rounded-md bg-[#0b0f0d]/85 px-2.5 py-1 text-[11px] font-bold text-white shadow-sm">
                   Processed
@@ -1050,9 +1122,6 @@ export function JobVideoCleaner() {
                   muted
                   autoPlay={!manual}
                   preload="auto"
-                  onLoadedMetadata={(event) => {
-                    event.currentTarget.playbackRate = playbackRate;
-                  }}
                   className="h-full w-full cursor-pointer object-contain"
                   onClick={togglePlay}
                 />
@@ -1071,23 +1140,6 @@ export function JobVideoCleaner() {
               </div>
             )}
           </div>
-
-          {!manual && showPreviewLens && (
-            <div className="border-t-2 border-[#0b0f0d] bg-[#f7f5ee] px-3 py-3 flex justify-center">
-              <VideoZoomLens200
-                beforeVideoRef={origVideoRef}
-                afterVideoRef={secondVideoRef}
-                afterImageUrl={framePreviewUrl}
-                focusPoint={previewLensFocus}
-                zoomFactor={previewLensZoom}
-                onChangeZoom={setPreviewLensZoom}
-                onResetCorner={() => setPreviewLensFocus({ x: 0.9, y: 0.9 })}
-                onClose={() => setShowPreviewLens(false)}
-                beforeLabel="Original"
-                afterLabel={framePreviewUrl ? "Cleaned" : "Mirror"}
-              />
-            </div>
-          )}
         </div>
       )}
       </div>
@@ -1197,30 +1249,6 @@ export function JobVideoCleaner() {
               >
                 <Columns2 className="size-3.5" />
                 <span>Side by Side</span>
-              </button>
-              <button
-                type="button"
-                onClick={() =>
-                  setPlaybackRate((prev) => (prev === 0.5 ? 0.25 : prev === 0.25 ? 1 : 0.5))
-                }
-                className={`px-2 py-1 rounded-md border-2 border-[#0b0f0d] text-[11px] font-black cursor-pointer inline-flex items-center gap-1 ${
-                  playbackRate < 1 ? "bg-[#d0f471]" : "bg-[#f7f5ee] hover:bg-[#ffe500]"
-                }`}
-                title="Cycle Slow-Motion speed"
-              >
-                <Gauge className="size-3.5" />
-                <span>{playbackRate}x{playbackRate < 1 ? " Slow" : ""}</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setShowPreviewLens((prev) => !prev)}
-                className={`px-2 py-1 rounded-md border-2 border-[#0b0f0d] text-[11px] font-black cursor-pointer inline-flex items-center gap-1 ${
-                  showPreviewLens ? "bg-[#ffe500]" : "bg-[#f7f5ee] hover:bg-[#ffe500]"
-                }`}
-                title="Toggle 200px 8x Zoom Lens"
-              >
-                <Search className="size-3.5" />
-                <span>{previewLensZoom}x • 200px Lens</span>
               </button>
             </div>
           )}
@@ -1339,12 +1367,12 @@ export function JobVideoCleaner() {
         </div>
 
       {/* Action Buttons Row */}
-      <div className="flex flex-col items-stretch gap-3 pt-1 [&>*]:w-full [&>*]:justify-center [&>*]:whitespace-nowrap">
+      <div className="flex flex-col items-stretch gap-3 pt-1">
         <button
           type="button"
-          disabled={isProcessing}
+          disabled={isProcessing || isCompressingVideo}
           onClick={() => fileInputRef.current?.click()}
-          className="inline-flex items-center gap-2 rounded-lg border-2 border-[#0b0f0d] bg-white hover:bg-[#ffe500] text-[#0b0f0d] px-5 py-3 text-sm font-black shadow-[3px_3px_0px_#0b0f0d] transition-all cursor-pointer disabled:opacity-50"
+          className="inline-flex w-full items-center justify-center whitespace-nowrap gap-2 rounded-lg border-2 border-[#0b0f0d] bg-white hover:bg-[#ffe500] text-[#0b0f0d] px-5 py-3 text-sm font-black shadow-[3px_3px_0px_#0b0f0d] transition-all cursor-pointer disabled:opacity-50"
         >
           <Upload className="size-4 text-[#0b0f0d]" />
           Choose Another Video
@@ -1366,7 +1394,7 @@ export function JobVideoCleaner() {
               accountRequestKey.current = crypto.randomUUID();
               void handleProcess(manual ? (selection ?? undefined) : undefined);
             }}
-            className="inline-flex items-center gap-2 rounded-lg bg-[#d0f471] hover:bg-[#ffe500] text-[#0b0f0d] border-[2.5px] border-[#0b0f0d] shadow-[4px_4px_0px_#0b0f0d] px-5 py-3 text-sm font-black uppercase tracking-wide transition-all cursor-pointer disabled:opacity-50"
+            className="inline-flex w-full items-center justify-center whitespace-nowrap gap-2 rounded-lg bg-[#d0f471] hover:bg-[#ffe500] text-[#0b0f0d] border-[2.5px] border-[#0b0f0d] shadow-[4px_4px_0px_#0b0f0d] px-5 py-3 text-sm font-black uppercase tracking-wide transition-all cursor-pointer disabled:opacity-50"
           >
             {isProcessing ? (
               <>
@@ -1380,17 +1408,132 @@ export function JobVideoCleaner() {
               </>
             )}
           </button>
-        ) : (
-          <a
-            href={cleanUrl || "#"}
-            onClick={() => emitToolEvent("download_requested", "gemini-video-watermark-remover")}
-            download={`cleaned-${file.name.replace(/\.[^/.]+$/, "")}.mp4`}
-            className="inline-flex items-center gap-2 rounded-lg bg-[#d0f471] hover:bg-[#ffe500] text-[#0b0f0d] border-[2.5px] border-[#0b0f0d] shadow-[4px_4px_0px_#0b0f0d] px-5 py-3 text-sm font-black uppercase tracking-wide transition-all cursor-pointer"
-          >
-            <Download className="size-4" />
-            <span>Download Processed MP4</span>
-          </a>
-        )}
+        ) : (() => {
+          const originalBytes = cleanBlob?.size ?? 0;
+          const cachedCompressed = compressedVideos[compressPreset];
+          const savingsPct =
+            cachedCompressed && originalBytes > 0
+              ? formatSavingsPercent(originalBytes, cachedCompressed.size)
+              : null;
+
+          return (
+            <div className="space-y-2.5">
+              {/* Export & Compression Controls */}
+              <div className="rounded-xl border-[2.5px] border-[#0b0f0d] bg-[#f7f5ee] p-3.5 shadow-[4px_4px_0px_#0b0f0d] space-y-2.5 text-left">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="text-xs font-black uppercase tracking-wider text-[#0b0f0d]">
+                    Export &amp; Compress
+                  </span>
+                  <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-mono font-bold">
+                    <span className="px-2 py-0.5 rounded border border-[#0b0f0d]/25 bg-white text-[#0b0f0d]">
+                      Original: {formatFileSize(originalBytes)}
+                    </span>
+                    {cachedCompressed && (
+                      <span className="px-2 py-0.5 rounded border border-[#0b0f0d] bg-[#d0f471] text-[#0b0f0d] font-black">
+                        {formatFileSize(cachedCompressed.size)}
+                        {savingsPct !== null && savingsPct > 0 ? ` (-${savingsPct}%)` : ""}
+                      </span>
+                    )}
+                  </div>
+                </div>
+
+                {/* Preset Pills */}
+                <div className="space-y-1.5">
+                  <div className="grid grid-cols-3 gap-1.5" role="group" aria-label="Video compression preset">
+                    {(["high", "balanced", "compact"] as CompressPreset[]).map((preset) => {
+                      const active = compressPreset === preset;
+                      return (
+                        <button
+                          key={preset}
+                          type="button"
+                          disabled={isCompressingVideo}
+                          onClick={() => setCompressPreset(preset)}
+                          aria-pressed={active}
+                          className={`px-2 py-1.5 rounded-lg border-2 text-xs font-black transition-all cursor-pointer disabled:opacity-60 ${
+                            active
+                              ? "bg-[#ffe500] border-[#0b0f0d] text-[#0b0f0d] shadow-[2px_2px_0px_#0b0f0d]"
+                              : "bg-white border-[#0b0f0d]/30 text-[#0b0f0d] hover:bg-[#fff8cc]"
+                          }`}
+                        >
+                          {COMPRESS_PRESET_LABELS[preset]}
+                        </button>
+                      );
+                    })}
+                  </div>
+                  <p className="text-[11px] font-medium text-[#26302b]">
+                    {VIDEO_PRESET_DETAILS[compressPreset].shortHint}
+                  </p>
+                </div>
+
+                {isCompressingVideo && (
+                  <div className="space-y-1.5 pt-1">
+                    <div className="flex items-center justify-between text-[11px] font-mono font-bold text-[#0b0f0d]">
+                      <span className="truncate">{compressStage || "Compressing MP4..."}</span>
+                      <div className="flex items-center gap-2 shrink-0">
+                        <span>{compressProgress}%</span>
+                        <button
+                          type="button"
+                          onClick={() => compressControllerRef.current?.abort()}
+                          className="underline font-black text-red-700 cursor-pointer"
+                        >
+                          Cancel
+                        </button>
+                      </div>
+                    </div>
+                    <div className="h-2 w-full rounded-full bg-white border border-[#0b0f0d] overflow-hidden">
+                      <div
+                        className="h-full bg-[#ffe500] transition-all duration-200"
+                        style={{ width: `${Math.max(4, Math.min(100, compressProgress))}%` }}
+                      />
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              {/* 1. Original Processed MP4 */}
+              <a
+                href={cleanUrl || "#"}
+                onClick={() => emitToolEvent("download_requested", "gemini-video-watermark-remover")}
+                download={`cleaned-${file.name.replace(/\.[^/.]+$/, "")}.mp4`}
+                className="inline-flex w-full flex-wrap items-center justify-between gap-1.5 rounded-lg bg-[#d0f471] hover:bg-[#dbff83] text-[#0b0f0d] border-[2.5px] border-[#0b0f0d] shadow-[4px_4px_0px_#0b0f0d] px-3 py-2.5 text-xs sm:text-[13px] font-black transition-all cursor-pointer"
+              >
+                <span className="inline-flex items-center gap-1.5">
+                  <Download className="size-4 shrink-0" />
+                  <span>Download Processed MP4</span>
+                </span>
+                <span className="px-1.5 py-0.5 rounded bg-black/10 font-mono text-[10px] font-black shrink-0">
+                  Original · {formatFileSize(originalBytes)}
+                </span>
+              </a>
+
+              {/* 2. Compressed MP4 */}
+              <button
+                type="button"
+                disabled={isCompressingVideo}
+                onClick={() => void handleCompressVideoDownload()}
+                className="inline-flex w-full flex-wrap items-center justify-between gap-1.5 rounded-lg bg-[#ffe500] hover:bg-[#ffec3d] text-[#0b0f0d] border-[2.5px] border-[#0b0f0d] shadow-[4px_4px_0px_#0b0f0d] px-3 py-2.5 text-xs sm:text-[13px] font-black transition-all cursor-pointer disabled:opacity-70"
+              >
+                <span className="inline-flex items-center gap-1.5">
+                  <Minimize2 className="size-4 shrink-0" />
+                  <span>
+                    {isCompressingVideo
+                      ? `Compressing (${compressProgress}%)...`
+                      : cachedCompressed
+                        ? "Download Compressed MP4"
+                        : "Compress & Download"}
+                  </span>
+                </span>
+                <span className="px-1.5 py-0.5 rounded bg-black/10 font-mono text-[10px] font-black shrink-0">
+                  {cachedCompressed
+                    ? `${formatFileSize(cachedCompressed.size)}${
+                        savingsPct !== null && savingsPct > 0 ? ` · -${savingsPct}%` : ""
+                      }`
+                    : VIDEO_PRESET_DETAILS[compressPreset].label}
+                </span>
+              </button>
+            </div>
+          );
+        })()}
       </div>
 
       {manual && !isProcessing && (

@@ -729,6 +729,150 @@ async def api_video_download(job_id: str):
     )
 
 
+_COMPRESS_PRESET_CONFIG = {
+    "high": {"crf": "23", "audio_bitrate": "128k", "max_short_side": None},
+    "balanced": {"crf": "28", "audio_bitrate": "128k", "max_short_side": None},
+    "compact": {"crf": "32", "audio_bitrate": "96k", "max_short_side": 720},
+}
+
+
+def _compress_mp4_sync(src_path: Path, dst_path: Path, preset: str, width: int, height: int) -> tuple[int, int]:
+    cfg = _COMPRESS_PRESET_CONFIG[preset]
+    target_w = width if width % 2 == 0 else max(2, width - 1)
+    target_h = height if height % 2 == 0 else max(2, height - 1)
+
+    vf_args: list[str] = []
+    max_short = cfg["max_short_side"]
+    if max_short and min(width, height) > max_short:
+        scale = max_short / float(min(width, height))
+        target_w = max(2, int(round((width * scale) / 2.0) * 2))
+        target_h = max(2, int(round((height * scale) / 2.0) * 2))
+        vf_args = ["-vf", f"scale={target_w}:{target_h}:flags=lanczos"]
+    elif target_w != width or target_h != height:
+        vf_args = ["-vf", f"scale={target_w}:{target_h}:flags=lanczos"]
+
+    tmp_path = dst_path.with_name(f"{dst_path.stem}.tmp.mp4")
+    if tmp_path.exists():
+        tmp_path.unlink(missing_ok=True)
+
+    cmd = [
+        "ffmpeg",
+        "-nostdin",
+        "-y",
+        "-v",
+        "error",
+        "-i",
+        str(src_path),
+        "-map",
+        "0:v:0",
+        "-map",
+        "0:a?",
+        "-map_metadata",
+        "0",
+        *vf_args,
+        "-c:v",
+        "libx264",
+        "-crf",
+        cfg["crf"],
+        "-preset",
+        "fast",
+        "-pix_fmt",
+        "yuv420p",
+        "-c:a",
+        "aac",
+        "-b:a",
+        cfg["audio_bitrate"],
+        "-movflags",
+        "+faststart+use_metadata_tags",
+        str(tmp_path),
+    ]
+    res = subprocess.run(cmd, capture_output=True, text=True)
+    if res.returncode != 0 or not tmp_path.is_file() or tmp_path.stat().st_size == 0:
+        tmp_path.unlink(missing_ok=True)
+        err_msg = (res.stderr or "").strip() or "FFmpeg compression failed."
+        raise RuntimeError(err_msg)
+
+    os.replace(tmp_path, dst_path)
+    return target_w, target_h
+
+
+@app.post("/api/video/compress/{job_id}")
+async def api_video_compress(job_id: str, preset: str = "balanced"):
+    """Compress the processed clean MP4 for a completed job using the requested preset."""
+    preset = (preset or "balanced").lower()
+    if preset not in _COMPRESS_PRESET_CONFIG:
+        raise HTTPException(status_code=400, detail="Unsupported compression preset.")
+
+    job = video_jobs.get(job_id)
+    if not job:
+        raise HTTPException(status_code=404, detail="Job not found.")
+    if job["state"] != "done":
+        raise HTTPException(status_code=400, detail=f"Job is not yet complete (state: {job['state']}).")
+
+    src_file = Path(job["output_path"])
+    if not src_file.is_file():
+        raise HTTPException(status_code=404, detail="Output video file not found.")
+
+    compressed_path = Path(job["job_dir"]) / f"compressed_{preset}.mp4"
+    width = int(job.get("width") or 0)
+    height = int(job.get("height") or 0)
+
+    if not compressed_path.is_file() or compressed_path.stat().st_size == 0:
+        async with video_semaphore:
+            if not compressed_path.is_file() or compressed_path.stat().st_size == 0:
+                try:
+                    width, height = await asyncio.to_thread(
+                        _compress_mp4_sync, src_file, compressed_path, preset, width or 1280, height or 720
+                    )
+                except Exception as exc:
+                    logger.exception("[Job %s] Video compression failed.", job_id)
+                    raise HTTPException(status_code=500, detail=f"Video compression failed: {exc}")
+
+    job["finished_at"] = time.time()
+    return JSONResponse(
+        content={
+            "ok": True,
+            "preset": preset,
+            "size": compressed_path.stat().st_size,
+            "original_size": src_file.stat().st_size,
+            "width": width,
+            "height": height,
+        }
+    )
+
+
+@app.get("/api/video/download-compressed/{job_id}")
+async def api_video_download_compressed(job_id: str, preset: str = "balanced"):
+    """Stream the compressed clean MP4 for a completed job."""
+    preset = (preset or "balanced").lower()
+    if preset not in _COMPRESS_PRESET_CONFIG:
+        raise HTTPException(status_code=400, detail="Unsupported compression preset.")
+
+    job = video_jobs.get(job_id)
+    if not job:
+        raise HTTPException(status_code=404, detail="Job not found.")
+    if job["state"] != "done":
+        raise HTTPException(status_code=400, detail=f"Job is not yet complete (state: {job['state']}).")
+
+    compressed_path = Path(job["job_dir"]) / f"compressed_{preset}.mp4"
+    if not compressed_path.is_file():
+        raise HTTPException(status_code=404, detail="Compressed video file not found.")
+
+    job["finished_at"] = time.time()
+    orig_stem = Path(job.get("original_name") or "video.mp4").stem
+    download_filename = f"{orig_stem}-clean-compressed-{preset}.mp4"
+
+    return FileResponse(
+        path=str(compressed_path),
+        media_type="video/mp4",
+        filename=download_filename,
+        headers={
+            "Content-Disposition": f'attachment; filename="{download_filename}"',
+            "X-Content-Type-Options": "nosniff",
+        },
+    )
+
+
 @app.delete("/api/video/{job_id}")
 async def api_video_delete(job_id: str):
     """DELETE /api/video/{job_id} removes the job files and clears memory record."""

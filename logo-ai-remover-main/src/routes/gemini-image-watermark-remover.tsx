@@ -7,6 +7,7 @@ import { useUserStore } from "@/lib/userStore";
 
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState, useCallback, useId } from "react";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import {
   Sparkles,
@@ -34,12 +35,31 @@ import {
   X,
   FileCheck2,
   AlertCircle,
+  Minimize2,
 } from "lucide-react";
 import { toast } from "sonner";
 import type { DetectionDiagnosticStatus } from "@/lib/geminiPrecisionEngine";
+import {
+  COMPRESS_PRESET_LABELS,
+  IMAGE_FORMAT_LABELS,
+  compressCanvasImage,
+  formatFileSize,
+  formatSavingsPercent,
+  urlToCanvas,
+  type CompressPreset,
+  type ImageCompressFormat,
+} from "@/lib/mediaCompression";
 import { HowItWorksGuide } from "@/components/site/HowItWorksGuide";
 import { howItWorksGuides } from "@/data/howItWorksGuides";
 import { PulsingLoader } from "@/components/site/PulsingLoader";
+
+const ParticleGlobeLoader = dynamic(
+  () => import("@/components/site/ParticleGlobeLoader"),
+  {
+    ssr: false,
+    loading: () => <PulsingLoader progress={12} label="Initializing 3D view" sublabel="3D particle restoration" />,
+  }
+);
 
 export const Route = createFileRoute("/gemini-image-watermark-remover")({
   head: () => ({
@@ -283,8 +303,10 @@ interface ImageItem {
   name: string;
   sourceFile: File;
   canvas: HTMLCanvasElement;
+  afterCanvas?: HTMLCanvasElement;
   beforeURL: string;
   afterURL?: string;
+  cleanOriginalBytes?: number;
   rect?: CornerRect;
   loupe?: [string, string];
   key?: string;
@@ -665,25 +687,32 @@ export default function GeminiImageWatermarkRemoverPage() {
 
   const runWithLiveScanProgress = useCallback(async <T,>(task: Promise<T>): Promise<T> => {
     const start = performance.now();
+    const minShowcaseMs = 3100;
     const stages = [
       { at: 18, labelIdx: 0 },
-      { at: 42, labelIdx: 1 },
-      { at: 68, labelIdx: 2 },
-      { at: 86, labelIdx: 3 },
+      { at: 40, labelIdx: 1 },
+      { at: 66, labelIdx: 2 },
+      { at: 84, labelIdx: 3 },
     ];
     setScanStage(0);
-    setScanProgress(12);
+    setScanProgress(6);
     const timer = setInterval(() => {
       const elapsed = performance.now() - start;
-      const eased = Math.min(96, Math.round(12 + 84 * (1 - Math.exp(-elapsed / 420))));
+      const linear = Math.min(1, elapsed / minShowcaseMs);
+      const eased = Math.min(96, Math.round(6 + 90 * linear));
       setScanProgress(eased);
       const st = stages.findIndex((s) => eased < s.at);
       setScanStage(st === -1 ? 3 : st);
-    }, 45);
+    }, 90);
     try {
       const done = await task;
+      const remaining = Math.max(0, minShowcaseMs - (performance.now() - start));
+      if (remaining > 0) {
+        await new Promise((resolve) => setTimeout(resolve, remaining));
+      }
       setScanStage(4);
       setScanProgress(100);
+      await new Promise((resolve) => setTimeout(resolve, 450));
       return done;
     } finally {
       clearInterval(timer);
@@ -694,6 +723,13 @@ export default function GeminiImageWatermarkRemoverPage() {
   const [loupeZoom, setLoupeZoom] = useState<"off" | "4x" | "8x">("off");
   const [scrollProgress, setScrollProgress] = useState(0);
   const [validationError, setValidationError] = useState<string | null>(null);
+  const [compressFormat, setCompressFormat] = useState<ImageCompressFormat>("webp");
+  const [compressPreset, setCompressPreset] = useState<CompressPreset>("balanced");
+  const [isCalculatingCompression, setIsCalculatingCompression] = useState<boolean>(false);
+  const [isDownloadingCompressed, setIsDownloadingCompressed] = useState<boolean>(false);
+  const [compressedCache, setCompressedCache] = useState<
+    Record<string, { blob: Blob; extension: string; mimeType: string; size: number }>
+  >({});
 
   const fileInputRef = useRef<HTMLInputElement>(null);
   const inlineSliderRef = useRef<HTMLDivElement>(null);
@@ -702,6 +738,11 @@ export default function GeminiImageWatermarkRemoverPage() {
   const activePointerId = useRef<number | null>(null);
 
   const currentItem = items[currentIndex] || null;
+
+  useEffect(() => {
+    // Preload the 3D particle loader bundle on page mount so processing starts on frame 1
+    void import("@/components/site/ParticleGlobeLoader");
+  }, []);
 
   useEffect(() => {
     const updateProgress = () => {
@@ -788,6 +829,7 @@ export default function GeminiImageWatermarkRemoverPage() {
 
       // Preserve exact original bytes/URL untouched whenever watermark removal did not apply!
       let afterURL = item.beforeURL;
+      let cleanOriginalBytes = item.sourceFile.size;
       if (watermarkCleaned) {
         const blob =
           directBlob ??
@@ -796,6 +838,8 @@ export default function GeminiImageWatermarkRemoverPage() {
           return {
             ...item,
             afterURL: item.beforeURL,
+            afterCanvas: item.canvas,
+            cleanOriginalBytes: item.sourceFile.size,
             rect: R,
             loupe: generateLoupes(item.canvas, item.canvas, R),
             key: `${sPct}|${mPct}`,
@@ -807,6 +851,7 @@ export default function GeminiImageWatermarkRemoverPage() {
           };
         }
         afterURL = URL.createObjectURL(blob);
+        cleanOriginalBytes = blob.size;
         const job = useUserStore.getState().addJob({
           file_name: item.name,
           file_type: "image",
@@ -822,7 +867,9 @@ export default function GeminiImageWatermarkRemoverPage() {
 
       return {
         ...item,
+        afterCanvas: watermarkCleaned ? afterCanvas : item.canvas,
         afterURL,
+        cleanOriginalBytes,
         rect: R,
         loupe: loupes,
         key: `${sPct}|${mPct}`,
@@ -1097,7 +1144,60 @@ export default function GeminiImageWatermarkRemoverPage() {
     }
   };
 
-  // Download single image (preserving untouched original file bytes if detection did not apply)
+  const currentCompressKey = currentItem?.afterURL
+    ? `${currentItem.id}|${currentItem.key || ""}|${compressFormat}|${compressPreset}`
+    : null;
+  const currentCompressedEntry = currentCompressKey ? compressedCache[currentCompressKey] : undefined;
+
+  useEffect(() => {
+    if (!currentItem || !currentItem.afterURL || !currentCompressKey) {
+      setIsCalculatingCompression(false);
+      return;
+    }
+    if (compressedCache[currentCompressKey]) {
+      setIsCalculatingCompression(false);
+      return;
+    }
+
+    let cancelled = false;
+    setIsCalculatingCompression(true);
+
+    (async () => {
+      try {
+        const sourceCanvas =
+          currentItem.cleaned && currentItem.afterCanvas
+            ? currentItem.afterCanvas
+            : currentItem.cleaned && currentItem.afterURL
+              ? await urlToCanvas(currentItem.afterURL, currentItem.width, currentItem.height)
+              : currentItem.canvas;
+        const result = await compressCanvasImage(sourceCanvas, compressFormat, compressPreset);
+        if (cancelled) return;
+        setCompressedCache((prev) => ({
+          ...prev,
+          [currentCompressKey]: {
+            blob: result.blob,
+            extension: result.extension,
+            mimeType: result.mimeType,
+            size: result.blob.size,
+          },
+        }));
+      } catch (err) {
+        if (!cancelled) {
+          console.error("[GWR-UI] Compression preview failed:", err);
+        }
+      } finally {
+        if (!cancelled) {
+          setIsCalculatingCompression(false);
+        }
+      }
+    })();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [currentItem, currentCompressKey, compressFormat, compressPreset, compressedCache]);
+
+  // Download single original/uncompressed image (preserving untouched original file bytes if detection did not apply)
   const downloadCleanImage = async (item: ImageItem, format: "png" | "jpeg" = "png") => {
     if (!item.afterURL) return;
     if (!item.cleaned) {
@@ -1107,7 +1207,7 @@ export default function GeminiImageWatermarkRemoverPage() {
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
-      toast.info(`Downloaded original untouched ${item.name} (${item.width} × ${item.height}).`);
+      toast.info(`Downloaded original untouched ${item.name} (${formatFileSize(item.sourceFile.size)}).`);
       return;
     }
     let downloadUrl = item.afterURL;
@@ -1134,7 +1234,7 @@ export default function GeminiImageWatermarkRemoverPage() {
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
-    toast.success(`Downloaded ${baseName}_clean.${format} at ${item.width} × ${item.height}.`);
+    toast.success(`Downloaded ${baseName}_clean.${format} (${formatFileSize(item.cleanOriginalBytes ?? item.sourceFile.size)}).`);
     if (downloadUrl !== item.afterURL) URL.revokeObjectURL(downloadUrl);
     try {
       useUserStore.getState().addJob({
@@ -1151,16 +1251,91 @@ export default function GeminiImageWatermarkRemoverPage() {
     }
   };
 
-  // Download all images
-  const downloadAllImages = () => {
+  // Download compressed image in the chosen format & quality preset
+  const downloadCompressedImage = async (item: ImageItem) => {
+    if (!item.afterURL) return;
+    const key = `${item.id}|${item.key || ""}|${compressFormat}|${compressPreset}`;
+    let entry = compressedCache[key];
+
+    if (!entry) {
+      setIsDownloadingCompressed(true);
+      try {
+        const sourceCanvas =
+          item.cleaned && item.afterCanvas
+            ? item.afterCanvas
+            : item.cleaned && item.afterURL
+              ? await urlToCanvas(item.afterURL, item.width, item.height)
+              : item.canvas;
+        const result = await compressCanvasImage(sourceCanvas, compressFormat, compressPreset);
+        entry = {
+          blob: result.blob,
+          extension: result.extension,
+          mimeType: result.mimeType,
+          size: result.blob.size,
+        };
+        setCompressedCache((prev) => ({ ...prev, [key]: entry! }));
+      } catch (err) {
+        toast.error(err instanceof Error ? err.message : "Could not compress image.");
+        setIsDownloadingCompressed(false);
+        return;
+      } finally {
+        setIsDownloadingCompressed(false);
+      }
+    }
+
+    const url = URL.createObjectURL(entry.blob);
+    const a = document.createElement("a");
+    const baseName = item.name.replace(/\.[^/.]+$/, "");
+    const suffix = item.cleaned ? "_clean_compressed" : "_compressed";
+    const filename = `${baseName}${suffix}.${entry.extension}`;
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    window.setTimeout(() => URL.revokeObjectURL(url), 1500);
+
+    const origBytes = item.cleaned ? (item.cleanOriginalBytes ?? item.sourceFile.size) : item.sourceFile.size;
+    const pct = formatSavingsPercent(origBytes, entry.size);
+    toast.success(
+      pct !== null && pct > 0
+        ? `Downloaded ${filename} (${formatFileSize(entry.size)} · ${pct}% smaller).`
+        : `Downloaded ${filename} (${formatFileSize(entry.size)}).`
+    );
+
+    try {
+      useUserStore.getState().addJob({
+        file_name: filename,
+        file_type: "image",
+        status: "completed",
+        quality: `${item.width}x${item.height} Compressed (${entry.extension.toUpperCase()})`,
+        credits_used: 0,
+        file_url: item.beforeURL,
+        result_url: item.afterURL,
+      });
+    } catch (e) {
+      console.error("Failed to save to history:", e);
+    }
+  };
+
+  // Download all images (original or compressed)
+  const downloadAllImages = (mode: "original" | "compressed" = "original") => {
     const ready = items.filter((item) => item.afterURL);
     if (!ready.length) return;
     ready.forEach((item, idx) => {
       setTimeout(() => {
-        downloadCleanImage(item);
+        if (mode === "compressed") {
+          void downloadCompressedImage(item);
+        } else {
+          void downloadCleanImage(item, "png");
+        }
       }, idx * 250);
     });
-    toast.success(`Started download for ${ready.length} images.`);
+    toast.success(
+      mode === "compressed"
+        ? `Started compressed download for ${ready.length} images.`
+        : `Started original download for ${ready.length} images.`
+    );
   };
 
   return (
@@ -1456,16 +1631,21 @@ export default function GeminiImageWatermarkRemoverPage() {
                     </div>
                   )}
 
-                  {/* STATE 3: PROCESSING */}
+                  {/* STATE 3: PROCESSING (Transparent Ocean-Flow 3D Particle Animation) */}
                   {isProcessing && (
                     <div className="pt-3.5">
-                      <div className="gemini-scan-stage relative mx-auto flex items-center justify-center overflow-hidden rounded-2xl border border-[#0b0f0d]/15 bg-white" style={{ aspectRatio: `${currentItem.width} / ${currentItem.height}`, width: `min(100%, calc(55vh * ${currentItem.width / currentItem.height}))` }}>
-                        <img
-                          src={currentItem.beforeURL}
-                          alt="Original image being processed"
-                          className="absolute inset-0 size-full object-contain opacity-30"
-                        />
-                        <PulsingLoader
+                      <div
+                        className="gemini-scan-stage relative mx-auto flex items-center justify-center overflow-hidden rounded-2xl border border-[#0b0f0d]/15 bg-white shadow-inner"
+                        style={{
+                          aspectRatio: `${currentItem.width} / ${currentItem.height}`,
+                          width: `min(100%, calc(55vh * ${currentItem.width / currentItem.height}))`,
+                        }}
+                      >
+                        <ParticleGlobeLoader
+                          imageUrl={currentItem.beforeURL}
+                          sourceCanvas={currentItem.canvas}
+                          width={currentItem.width}
+                          height={currentItem.height}
                           progress={scanProgress}
                           label={[
                             "Loading image",
@@ -1474,7 +1654,7 @@ export default function GeminiImageWatermarkRemoverPage() {
                             "Polishing details",
                             "Finalizing preview",
                           ][scanStage] || "Processing..."}
-                          sublabel="Fast precision cleanup"
+                          sublabel="Ocean flow restoration"
                         />
                       </div>
                     </div>
@@ -1698,78 +1878,240 @@ export default function GeminiImageWatermarkRemoverPage() {
                         </button>
                       </div>
 
-                      {/* Compact CTA Row Directly Under Image */}
-                      <div className="pt-2 border-t border-[#0b0f0d]/15 space-y-2">
-                        <div className="flex flex-wrap items-center gap-2">
-                          {/* Download PNG (Primary CTA, compact & sleek) */}
-                          <button
-                            type="button"
-                            onClick={() => downloadCleanImage(currentItem, "png")}
-                            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#d0f471] hover:bg-[#dbff83] border border-[#0b0f0d] text-black font-bold text-xs sm:text-sm shadow-sm transition-all cursor-pointer"
-                            style={{ backgroundColor: "#d0f471", color: "#000000" }}
-                          >
-                            <Download className="size-4 text-black" style={{ color: "#000000" }} />
-                            <span style={{ color: "#000000", fontWeight: "700" }}>Download PNG</span>
-                          </button>
+                      {/* Export & Compress Controls + Original / Compressed CTA Row */}
+                      {(() => {
+                        const originalOutputBytes = currentItem.cleaned
+                          ? (currentItem.cleanOriginalBytes ?? currentItem.sourceFile.size)
+                          : currentItem.sourceFile.size;
+                        const savingsPct = currentCompressedEntry
+                          ? formatSavingsPercent(originalOutputBytes, currentCompressedEntry.size)
+                          : null;
+                        const readyCount = items.filter((item) => item.afterURL).length;
 
-                          {/* JPEG */}
-                          <button
-                            type="button"
-                            onClick={() => downloadCleanImage(currentItem, "jpeg")}
-                            className="inline-flex items-center justify-center px-3.5 py-2.5 rounded-xl bg-white hover:bg-[#f7f5ee] text-[#0b0f0d] font-bold text-xs sm:text-sm border border-[#0b0f0d]/30 shadow-sm transition-all cursor-pointer"
-                            style={{ backgroundColor: "#FFFFFF", color: "#0b0f0d" }}
-                          >
-                            <span style={{ color: "#0b0f0d", fontWeight: "700" }}>JPEG</span>
-                          </button>
+                        return (
+                          <div className="pt-2 border-t border-[#0b0f0d]/15 space-y-2.5">
+                            {/* File size comparison + format & quality presets */}
+                            <div
+                              className="rounded-xl border border-[#0b0f0d]/20 bg-[#f7f5ee] p-3 space-y-2.5"
+                              style={{ backgroundColor: "#f7f5ee", color: "#0b0f0d" }}
+                            >
+                              <div className="flex flex-wrap items-center justify-between gap-2">
+                                <span
+                                  className="text-[11px] font-mono font-black uppercase tracking-wider text-[#0b0f0d]"
+                                  style={{ color: "#0b0f0d" }}
+                                >
+                                  Export &amp; Compress
+                                </span>
 
-                          {/* Replace Image */}
-                          <button
-                            type="button"
-                            onClick={() => fileInputRef.current?.click()}
-                            className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-[#f7f5ee] hover:bg-[#e9ece4] border border-[#0b0f0d]/25 text-[#0b0f0d] text-xs sm:text-sm font-bold transition-all cursor-pointer shadow-sm"
-                            style={{ backgroundColor: "#f7f5ee", color: "#0b0f0d" }}
-                          >
-                            <RotateCcw className="size-3.5 text-[#0b0f0d]" style={{ color: "#0b0f0d" }} />
-                            <span style={{ color: "#0b0f0d" }}>Replace Image</span>
-                          </button>
+                                <div className="flex flex-wrap items-center gap-1.5 text-[11px] sm:text-xs font-mono font-bold">
+                                  <span
+                                    className="px-2 py-0.5 rounded-md bg-white border border-[#0b0f0d]/25 text-[#0b0f0d]"
+                                    style={{ backgroundColor: "#ffffff", color: "#0b0f0d" }}
+                                  >
+                                    Original: {formatFileSize(originalOutputBytes)}
+                                  </span>
+                                  <span aria-hidden="true" style={{ color: "#26302b" }}>→</span>
+                                  <span
+                                    className="px-2 py-0.5 rounded-md border border-[#0b0f0d]/30 font-black"
+                                    style={{
+                                      backgroundColor:
+                                        isCalculatingCompression || !currentCompressedEntry
+                                          ? "#ffffff"
+                                          : currentCompressedEntry.size < originalOutputBytes
+                                            ? "#d0f471"
+                                            : "#ffe500",
+                                      color: "#0b0f0d",
+                                    }}
+                                  >
+                                    {isCalculatingCompression || !currentCompressedEntry
+                                      ? "Compressed: calculating..."
+                                      : `Compressed (${currentCompressedEntry.extension.toUpperCase()}): ${formatFileSize(currentCompressedEntry.size)}${
+                                          savingsPct !== null && savingsPct > 0
+                                            ? ` · -${savingsPct}%`
+                                            : savingsPct !== null && savingsPct < 0
+                                              ? ` · +${Math.abs(savingsPct)}%`
+                                              : ""
+                                        }`}
+                                  </span>
+                                </div>
+                              </div>
 
-                          {/* Remove Button */}
-                          <button
-                            type="button"
-                            onClick={() => {
-                              const newItems = items.filter((item) => item.id !== currentItem.id);
-                              setItems(newItems);
-                              if (currentIndex >= newItems.length) {
-                                setCurrentIndex(Math.max(0, newItems.length - 1));
-                              }
-                            }}
-                            className="ml-auto inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-red-50 hover:bg-red-100 border border-red-300 text-red-700 text-xs sm:text-sm font-bold transition-all cursor-pointer shadow-sm"
-                            style={{ backgroundColor: "#fef2f2", color: "#b91c1c" }}
-                          >
-                            <X className="size-3.5 text-red-600" style={{ color: "#dc2626" }} />
-                            <span style={{ color: "#b91c1c" }}>Remove</span>
-                          </button>
-                        </div>
+                              <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#0b0f0d]/10">
+                                {/* Format selector */}
+                                <div className="flex items-center gap-1 flex-wrap" role="group" aria-label="Compressed file format">
+                                  <span className="text-[11px] font-mono font-bold mr-1" style={{ color: "#26302b" }}>
+                                    Format:
+                                  </span>
+                                  {(["webp", "jpeg", "png"] as ImageCompressFormat[]).map((fmt) => {
+                                    const active = compressFormat === fmt;
+                                    return (
+                                      <button
+                                        key={fmt}
+                                        type="button"
+                                        onClick={() => setCompressFormat(fmt)}
+                                        aria-pressed={active}
+                                        className="px-2.5 py-1 rounded-lg border text-[11px] font-extrabold transition-all cursor-pointer"
+                                        style={{
+                                          backgroundColor: active ? "#d0f471" : "#ffffff",
+                                          color: "#0b0f0d",
+                                          borderColor: active ? "#0b0f0d" : "rgba(11, 15, 13, 0.25)",
+                                          boxShadow: active ? "2px 2px 0px #0b0f0d" : "none",
+                                        }}
+                                      >
+                                        {IMAGE_FORMAT_LABELS[fmt]}
+                                      </button>
+                                    );
+                                  })}
+                                </div>
 
-                        {/* Download All if >1 images */}
-                        {items.filter((item) => item.afterURL).length > 1 && (
-                          <button
-                            type="button"
-                            onClick={downloadAllImages}
-                            className="w-full rounded-xl border border-[#0b0f0d]/25 bg-[#f7f5ee] hover:bg-[#e9ece4] text-[#0b0f0d] px-3.5 py-2 font-bold text-xs shadow-xs transition-colors cursor-pointer inline-flex items-center justify-center gap-2"
-                            style={{ backgroundColor: "#f7f5ee", color: "#0b0f0d" }}
-                          >
-                            <Download className="size-3.5 text-[#0b0f0d]" style={{ color: "#0b0f0d" }} />
-                            <span>Download All ({items.filter((item) => item.afterURL).length}) Clean Images</span>
-                          </button>
-                        )}
-                        {currentItem.afterURL && (
-                          <ShareToolBlock
-                            path="/gemini-image-watermark-remover"
-                            text="Remove the Gemini watermark from images with Bellix"
-                          />
-                        )}
-                      </div>
+                                {/* Quality preset selector */}
+                                <div className="flex items-center gap-1 flex-wrap" role="group" aria-label="Compression quality preset">
+                                  <span className="text-[11px] font-mono font-bold mr-1" style={{ color: "#26302b" }}>
+                                    Quality:
+                                  </span>
+                                  {(["high", "balanced", "compact"] as CompressPreset[]).map((preset) => {
+                                    const active = compressPreset === preset;
+                                    return (
+                                      <button
+                                        key={preset}
+                                        type="button"
+                                        onClick={() => setCompressPreset(preset)}
+                                        aria-pressed={active}
+                                        className="px-2.5 py-1 rounded-lg border text-[11px] font-extrabold transition-all cursor-pointer"
+                                        style={{
+                                          backgroundColor: active ? "#ffe500" : "#ffffff",
+                                          color: "#0b0f0d",
+                                          borderColor: active ? "#0b0f0d" : "rgba(11, 15, 13, 0.25)",
+                                          boxShadow: active ? "2px 2px 0px #0b0f0d" : "none",
+                                        }}
+                                      >
+                                        {COMPRESS_PRESET_LABELS[preset]}
+                                      </button>
+                                    );
+                                  })}
+                                </div>
+                              </div>
+
+                              {currentCompressedEntry &&
+                                !isCalculatingCompression &&
+                                currentCompressedEntry.size >= originalOutputBytes &&
+                                compressFormat === "png" && (
+                                  <p className="text-[11px] font-medium" style={{ color: "#26302b" }}>
+                                    This image is already smaller than an indexed PNG — pick WebP or JPEG for maximum compression.
+                                  </p>
+                                )}
+                            </div>
+
+                            {/* Download Buttons: Original File vs Compressed File */}
+                            <div className="flex flex-wrap items-center gap-2">
+                              {/* Original File Download */}
+                              <button
+                                type="button"
+                                onClick={() => void downloadCleanImage(currentItem, "png")}
+                                className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl border border-[#0b0f0d] font-bold text-xs sm:text-[13px] shadow-sm transition-all cursor-pointer whitespace-nowrap"
+                                style={{ backgroundColor: "#d0f471", color: "#000000" }}
+                              >
+                                <Download className="size-3.5 text-black shrink-0" style={{ color: "#000000" }} />
+                                <span style={{ color: "#000000", fontWeight: "700" }}>
+                                  {currentItem.cleaned ? "Original PNG" : "Original File"}
+                                </span>
+                                <span
+                                  className="px-1.5 py-0.5 rounded font-mono text-[10px] font-extrabold"
+                                  style={{ backgroundColor: "rgba(0,0,0,0.1)", color: "#000000" }}
+                                >
+                                  {formatFileSize(originalOutputBytes)}
+                                </span>
+                              </button>
+
+                              {/* Compressed File Download */}
+                              <button
+                                type="button"
+                                onClick={() => void downloadCompressedImage(currentItem)}
+                                disabled={isDownloadingCompressed}
+                                className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl border border-[#0b0f0d] font-bold text-xs sm:text-[13px] shadow-sm transition-all cursor-pointer whitespace-nowrap disabled:opacity-60"
+                                style={{ backgroundColor: "#ffe500", color: "#000000" }}
+                              >
+                                <Minimize2 className="size-3.5 text-black shrink-0" style={{ color: "#000000" }} />
+                                <span style={{ color: "#000000", fontWeight: "700" }}>
+                                  {isDownloadingCompressed
+                                    ? "Compressing..."
+                                    : isCalculatingCompression
+                                      ? `Compressed (${IMAGE_FORMAT_LABELS[compressFormat]})`
+                                      : "Compressed"}
+                                </span>
+                                {currentCompressedEntry && !isCalculatingCompression && (
+                                  <span
+                                    className="px-1.5 py-0.5 rounded font-mono text-[10px] font-extrabold"
+                                    style={{ backgroundColor: "rgba(0,0,0,0.1)", color: "#000000" }}
+                                  >
+                                    {formatFileSize(currentCompressedEntry.size)}
+                                  </span>
+                                )}
+                              </button>
+
+                              {/* Replace Image */}
+                              <button
+                                type="button"
+                                onClick={() => fileInputRef.current?.click()}
+                                className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-[#f7f5ee] hover:bg-[#e9ece4] border border-[#0b0f0d]/25 text-[#0b0f0d] text-xs sm:text-[13px] font-bold transition-all cursor-pointer shadow-sm whitespace-nowrap"
+                                style={{ backgroundColor: "#f7f5ee", color: "#0b0f0d" }}
+                              >
+                                <RotateCcw className="size-3.5 text-[#0b0f0d]" style={{ color: "#0b0f0d" }} />
+                                <span style={{ color: "#0b0f0d" }}>Replace</span>
+                              </button>
+
+                              {/* Remove Button */}
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  const newItems = items.filter((item) => item.id !== currentItem.id);
+                                  setItems(newItems);
+                                  if (currentIndex >= newItems.length) {
+                                    setCurrentIndex(Math.max(0, newItems.length - 1));
+                                  }
+                                }}
+                                className="ml-auto inline-flex items-center justify-center gap-1 px-2.5 py-2 rounded-xl bg-red-50 hover:bg-red-100 border border-red-300 text-red-700 text-xs sm:text-[13px] font-bold transition-all cursor-pointer shadow-sm whitespace-nowrap"
+                                style={{ backgroundColor: "#fef2f2", color: "#b91c1c" }}
+                              >
+                                <X className="size-3.5 text-red-600" style={{ color: "#dc2626" }} />
+                                <span style={{ color: "#b91c1c" }}>Remove</span>
+                              </button>
+                            </div>
+
+                            {/* Batch Download All if >1 images */}
+                            {readyCount > 1 && (
+                              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                <button
+                                  type="button"
+                                  onClick={() => downloadAllImages("original")}
+                                  className="w-full rounded-xl border border-[#0b0f0d]/25 bg-[#f7f5ee] hover:bg-[#e9ece4] text-[#0b0f0d] px-3.5 py-2 font-bold text-xs shadow-xs transition-colors cursor-pointer inline-flex items-center justify-center gap-2"
+                                  style={{ backgroundColor: "#f7f5ee", color: "#0b0f0d" }}
+                                >
+                                  <Download className="size-3.5 text-[#0b0f0d]" style={{ color: "#0b0f0d" }} />
+                                  <span>Download All Original ({readyCount})</span>
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() => downloadAllImages("compressed")}
+                                  className="w-full rounded-xl border border-[#0b0f0d]/25 bg-[#fff8cc] hover:bg-[#ffe500] text-[#0b0f0d] px-3.5 py-2 font-bold text-xs shadow-xs transition-colors cursor-pointer inline-flex items-center justify-center gap-2"
+                                  style={{ backgroundColor: "#fff8cc", color: "#0b0f0d" }}
+                                >
+                                  <Minimize2 className="size-3.5 text-[#0b0f0d]" style={{ color: "#0b0f0d" }} />
+                                  <span>
+                                    Download All Compressed ({readyCount} · {IMAGE_FORMAT_LABELS[compressFormat]})
+                                  </span>
+                                </button>
+                              </div>
+                            )}
+                            {currentItem.afterURL && (
+                              <ShareToolBlock
+                                path="/gemini-image-watermark-remover"
+                                text="Remove the Gemini watermark from images with Bellix"
+                              />
+                            )}
+                          </div>
+                        );
+                      })()}
                     </div>
                   )}
                 </div>
