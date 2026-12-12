@@ -53,6 +53,13 @@ For local calls set `MCP_RESOURCE_URL=http://localhost:5678/api/mcp` in `.env.lo
 
 `NEXT_PUBLIC_*` values are fixed at build time, so redeploy after adding them.
 
+## Database setup
+
+1. Supabase → SQL Editor: run `supabase/SETUP_BELLIX_MCP.sql` once.
+2. Project Settings → API (Data API) → Exposed schemas: add `bellix`.
+3. Optional, to make your account superadmin:
+   `select bellix.bootstrap_superadmin((select id from auth.users where email = 'YOUR_EMAIL'), 'Initial owner setup');`
+
 ## OAuth setup (Supabase dashboard)
 
 1. **Authentication → URL Configuration.** Site URL `https://www.bellix.us`. Add redirect URL `https://www.bellix.us/oauth/consent**`.
