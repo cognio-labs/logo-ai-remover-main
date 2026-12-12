@@ -145,6 +145,7 @@ export const ParticleGlobeLoader: React.FC<ParticleGlobeLoaderProps> = ({
 }) => {
   const stageRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const hudRef = useRef<HTMLDivElement>(null);
   const [fallbackMode, setFallbackMode] = useState(false);
   const [isHoldingGlobe, setIsHoldingGlobe] = useState(false);
   const isHoldingRef = useRef(false);
@@ -423,6 +424,15 @@ export const ParticleGlobeLoader: React.FC<ParticleGlobeLoaderProps> = ({
           activePhotoMaterial.opacity = photoOpacity;
           photoMesh.visible = photoOpacity > 0.001;
 
+          if (hudRef.current) {
+            // Hide the processing bar/HUD smoothly as soon as the assembled image appears
+            const hudOpacity = isHoldingRef.current
+              ? 1
+              : Math.max(0, 1 - Math.min(1, photoOpacity * 2.5));
+            hudRef.current.style.opacity = hudOpacity.toFixed(3);
+            hudRef.current.style.transform = `translateY(${((1 - hudOpacity) * 10).toFixed(1)}px)`;
+          }
+
           activeRenderer.render(scene, camera);
           rafId = requestAnimationFrame(tick);
         };
@@ -514,12 +524,13 @@ export const ParticleGlobeLoader: React.FC<ParticleGlobeLoaderProps> = ({
         className="relative z-10 block size-full cursor-crosshair touch-none outline-none"
       />
 
-      {/* Lightweight translucent bottom status HUD (no heavy backdrop-blur over WebGL) */}
+      {/* Lightweight translucent bottom status HUD (hides cleanly once image becomes visible) */}
       <div
+        ref={hudRef}
         role="status"
         aria-live="polite"
         className="pointer-events-none absolute inset-x-3 bottom-3 z-20 mx-auto max-w-md rounded-xl border border-[#0b0f0d]/20 px-3.5 py-2 shadow-[0_6px_20px_rgba(11,15,13,0.12)]"
-        style={{ backgroundColor: "rgba(255, 255, 255, 0.86)", color: "#0b0f0d" }}
+        style={{ backgroundColor: "rgba(255, 255, 255, 0.86)", color: "#0b0f0d", willChange: "opacity, transform" }}
       >
         <div className="flex items-center justify-between gap-2 text-xs">
           <div className="flex items-center gap-2 min-w-0">
