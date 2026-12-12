@@ -80,3 +80,9 @@ Completing this documentation setup does not complete the product backlog.
 - [x] Verify the local editor with WebGPU, WASM, cached uploads and transparent exports.
 - [ ] Measure mobile performance and collect reference mattes for hair, clear glass and complex edges.
 
+
+## Bellix MCP / ChatGPT app (branch `feature/bellix-mcp`)
+
+- [ ] Fix the hard-coded `bellix_admin_` token in `src/lib/server/bellix.ts` (superadmin bypass).
+- [ ] Enable Supabase OAuth server, set MCP and `NEXT_PUBLIC_SUPABASE_*` variables (docs/BELLIX_MCP_SETUP.md).
+- [ ] Apply database migrations for projects and billing.

@@ -42,8 +42,6 @@ const nextConfig = {
   },
   async redirects() {
     return [
-      { source: "/privacy-policy", destination: "/", permanent: true },
-      { source: "/terms-and-conditions", destination: "/", permanent: true },
       { source: "/refund-policy", destination: "/", permanent: true },
       { source: "/delivery-policy", destination: "/", permanent: true },
       { source: "/gemini-image-watermark-remover", destination: "/image", permanent: true },

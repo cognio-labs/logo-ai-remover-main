@@ -154,6 +154,14 @@ export function Footer() {
         {/* Bottom Bar */}
         <div className="mt-12 pt-8 border-t-2 border-zinc-800 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-200">
           <p className="text-zinc-300">&copy; {new Date().getFullYear()} Bellix.us</p>
+          <nav aria-label="Legal" className="flex gap-4">
+            <a href="/privacy-policy" className="hover:text-[#d0f471]">
+              Privacy Policy
+            </a>
+            <a href="/terms-and-conditions" className="hover:text-[#d0f471]">
+              Terms of Service
+            </a>
+          </nav>
         </div>
       </div>
     </footer>

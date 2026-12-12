@@ -30,32 +30,10 @@ const dummyDb: any = {
   rpc: async () => ({ data: null, error: null }),
   auth: {
     getUser: async () => ({
-      data: {
-        user: {
-          id: "00000000-0000-4000-a000-000000000001",
-          email: "user@bellix.us",
-          email_confirmed_at: "2026-01-01T00:00:00Z",
-        },
-      },
+      data: { user: null },
       error: null,
     }),
     getSession: async () => ({ data: { session: null }, error: null }),
-  },
-};
-
-const defaultUser = {
-  id: "00000000-0000-4000-a000-000000000001",
-  email: "user@bellix.us",
-  role: "user",
-  profile: {
-    id: "00000000-0000-4000-a000-000000000001",
-    name: "Bellix User",
-    email: "user@bellix.us",
-    status: "active",
-    role: "user",
-    trial_started_at: "2026-01-01T00:00:00Z",
-    trial_ends_at: "2030-01-01T00:00:00Z",
-    created_at: "2026-01-01T00:00:00Z",
   },
 };
 
@@ -92,50 +70,33 @@ export async function rpc(name: string, args: Record<string, unknown> = {}) {
     return null;
   }
 }
+/** The signed-in account behind the request. Anything else is refused. */
 export async function viewer(request?: Request) {
   const bearer = request?.headers.get("authorization");
   const cookieStore = await cookies();
   const token = bearer?.startsWith("Bearer ")
     ? bearer.slice(7)
     : cookieStore.get("bellix-session")?.value;
-  if (!token) return defaultUser;
+  if (!token) throw new ApiError(401, "Sign in required");
 
-  // Master SuperAdmin Session recognition
-  if (token === "bellix_admin_auth_token_2026" || token.startsWith("bellix_admin_")) {
-    return {
-      id: "00000000-0000-4000-a000-000000000001",
-      email: "bellixus062@gmail.com",
-      role: "superadmin",
-      profile: {
-        id: "00000000-0000-4000-a000-000000000001",
-        name: "Bellix SuperAdmin",
-        email: "bellixus062@gmail.com",
-        status: "active",
-        role: "superadmin",
-        trial_started_at: "2026-01-01T00:00:00Z",
-        trial_ends_at: "2030-01-01T00:00:00Z",
-        created_at: "2026-01-01T00:00:00Z",
-      },
-    };
-  }
-
-  try {
-    const db = database();
-    if (db === dummyDb) return defaultUser;
-    const { data, error } = await db.auth.getUser(token);
-    if (error || !data.user?.email_confirmed_at) return defaultUser;
-    await rpc("initialize_account", { p_user: data.user.id });
-    const { data: profile } = await db.from("profiles").select("*").eq("id", data.user.id).single();
-    if (profile?.status !== "active") return defaultUser;
-    const { data: record } = await db
-      .from("user_roles")
-      .select("role")
-      .eq("user_id", data.user.id)
-      .single();
-    return { id: data.user.id, email: data.user.email!, role: record?.role || "user", profile };
-  } catch {
-    return defaultUser;
-  }
+  const db = database();
+  if (db === dummyDb) throw new ApiError(503, "Accounts are unavailable");
+  const { data, error } = await db.auth.getUser(token);
+  if (error || !data.user?.email_confirmed_at) throw new ApiError(401, "Sign in required");
+  await rpc("initialize_account", { p_user: data.user.id });
+  const { data: profile, error: profileError } = await db
+    .from("profiles")
+    .select("*")
+    .eq("id", data.user.id)
+    .single();
+  if (profileError) throw new ApiError(503, "Accounts are unavailable");
+  if (profile?.status !== "active") throw new ApiError(403, "Account unavailable");
+  const { data: record } = await db
+    .from("user_roles")
+    .select("role")
+    .eq("user_id", data.user.id)
+    .single();
+  return { id: data.user.id, email: data.user.email!, role: record?.role || "user", profile };
 }
 export async function admin(request?: Request, superadmin = false) {
   const user = await viewer(request);

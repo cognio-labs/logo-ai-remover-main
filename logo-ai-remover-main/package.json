@@ -27,6 +27,7 @@
     "@ffmpeg/util": "^0.12.2",
     "@hookform/resolvers": "^5.2.2",
     "@imgly/background-removal": "^1.7.0",
+    "@modelcontextprotocol/sdk": "^1.32.2",
     "@pilio/gemini-watermark-remover": "1.0.47",
     "@radix-ui/react-accordion": "^1.2.12",
     "@radix-ui/react-alert-dialog": "^1.1.15",
