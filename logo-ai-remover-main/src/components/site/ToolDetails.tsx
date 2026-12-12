@@ -29,7 +29,15 @@ const details = {
 type ToolKey = keyof typeof details;
 
 // Short factual copy for readers and AI answer engines. Every statement mirrors the limits/behaviour above.
-const extras: Record<ToolKey, { title: string; whatIs: string; privacy?: string; faqs: Array<{ question: string; answer: string }> }> = {
+const extras: Record<
+  ToolKey,
+  {
+    title: string;
+    whatIs: string;
+    privacy?: string;
+    faqs: Array<{ question: string; answer: string }>;
+  }
+> = {
   "gemini-image-watermark-remover": {
     title: "Bellix Image Watermark Remover",
     whatIs:
@@ -106,24 +114,28 @@ export function ToolDetails({ tool }: { tool: keyof typeof details }) {
     ],
   };
   return (
-    <section
-      className="mx-auto max-w-5xl px-4 sm:px-6 py-12"
-      aria-label={`${d.name} usage guide`}
-    >
+    <section className="mx-auto max-w-5xl px-4 sm:px-6 py-12" aria-label={`${d.name} usage guide`}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(schema) }}
       />
       <div className="rounded-xl border-[2.5px] border-[#0b0f0d] bg-white p-6 sm:p-10 shadow-[6px_6px_0px_#0b0f0d] space-y-6 text-[#0b0f0d]">
-        <nav aria-label="Breadcrumb" className="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-md bg-[#ffe500] border-2 border-[#0b0f0d] text-xs font-black text-[#0b0f0d] shadow-[2px_2px_0px_#0b0f0d]">
-          <Link href="/" className="underline">Home</Link>
+        <nav
+          aria-label="Breadcrumb"
+          className="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-md bg-[#ffe500] border-2 border-[#0b0f0d] text-xs font-black text-[#0b0f0d] shadow-[2px_2px_0px_#0b0f0d]"
+        >
+          <Link href="/" className="underline">
+            Home
+          </Link>
           <span>/</span>
           <span>{d.name}</span>
         </nav>
 
         <div className="space-y-2">
           <h2 className="text-2xl font-black text-[#0b0f0d]">What is {x.title}?</h2>
-          <p className="text-sm sm:text-base text-[#26302b] font-medium leading-relaxed">{x.whatIs}</p>
+          <p className="text-sm sm:text-base text-[#26302b] font-medium leading-relaxed">
+            {x.whatIs}
+          </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">

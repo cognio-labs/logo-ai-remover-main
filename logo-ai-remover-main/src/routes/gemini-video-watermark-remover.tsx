@@ -33,7 +33,10 @@ export const Route = createFileRoute("/gemini-video-watermark-remover")({
       },
       { rel: "canonical", href: "https://www.bellix.us/video" },
       { property: "og:url", content: "https://www.bellix.us/video" },
-      { property: "og:title", content: "AI Video Watermark Remover — Remove Gemini & Veo Watermarks" },
+      {
+        property: "og:title",
+        content: "AI Video Watermark Remover — Remove Gemini & Veo Watermarks",
+      },
       {
         property: "og:description",
         content:
@@ -46,7 +49,10 @@ export const Route = createFileRoute("/gemini-video-watermark-remover")({
       { property: "og:image:height", content: "630" },
       { property: "og:image:alt", content: "Bellix.us — AI Video Watermark Remover" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "AI Video Watermark Remover — Remove Gemini & Veo Watermarks" },
+      {
+        name: "twitter:title",
+        content: "AI Video Watermark Remover — Remove Gemini & Veo Watermarks",
+      },
       {
         name: "twitter:description",
         content:
@@ -249,8 +255,7 @@ const INSPIRATION_ITEMS = [
 const VIDEO_FAQS = [
   {
     question: "Can I upload my own video?",
-    answer:
-      "Choose an MP4, MOV, WebM or MKV clip up to 500 MB.",
+    answer: "Choose an MP4, MOV, WebM or MKV clip up to 500 MB.",
   },
   {
     question: "Will the output keep the original quality?",
@@ -284,7 +289,9 @@ const CATEGORIES = [
 
 export default function GeminiVideoRemoverPage() {
   const [selectedCategory, setSelectedCategory] = useState("All");
-  const [activeModalItem, setActiveModalItem] = useState<(typeof INSPIRATION_ITEMS)[0] | null>(null);
+  const [activeModalItem, setActiveModalItem] = useState<(typeof INSPIRATION_ITEMS)[0] | null>(
+    null,
+  );
 
   const filteredInspirations =
     selectedCategory === "All"
@@ -300,7 +307,11 @@ export default function GeminiVideoRemoverPage() {
           <div className="max-w-4xl mx-auto text-center space-y-1.5 sm:space-y-2">
             {/* Badge */}
             <div className="inline-flex items-center gap-2 px-3 py-1 sm:px-4 sm:py-1.5 rounded-md bg-[#ffe500] border-2 border-[#0b0f0d] shadow-[3px_3px_0px_#0b0f0d]">
-              <img src="/gemini-logo.png" alt="Gemini" className="size-3.5 sm:size-4 object-contain" />
+              <img
+                src="/gemini-logo.png"
+                alt="Gemini"
+                className="size-3.5 sm:size-4 object-contain"
+              />
               <span className="text-[10px] sm:text-sm font-black text-[#0b0f0d] tracking-wide uppercase font-mono">
                 Gemini &amp; Veo Video Cleaner
               </span>
@@ -313,7 +324,8 @@ export default function GeminiVideoRemoverPage() {
 
             {/* Subheading */}
             <p className="text-xs sm:text-sm text-[#26302b] font-semibold leading-snug max-w-2xl mx-auto">
-              Clean supported visible marks from a Gemini or Veo clip you own or have permission to edit. Compare the full clip before exporting.
+              Clean supported visible marks from a Gemini or Veo clip you own or have permission to
+              edit. Compare the full clip before exporting.
             </p>
           </div>
 
@@ -337,7 +349,9 @@ export default function GeminiVideoRemoverPage() {
           <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-14 space-y-3 sm:space-y-4">
             <div className="inline-flex items-center gap-2 px-3 py-1 sm:px-4 sm:py-1.5 rounded-md bg-[#ffe500] border-2 border-[#0b0f0d] shadow-[3px_3px_0px_#0b0f0d]">
               <img src="/gemini-logo.png" alt="Gemini Logo" className="size-3.5" />
-              <span className="text-[11px] sm:text-xs font-black text-[#0b0f0d] uppercase font-mono">Fixed sparkle matte</span>
+              <span className="text-[11px] sm:text-xs font-black text-[#0b0f0d] uppercase font-mono">
+                Fixed sparkle matte
+              </span>
             </div>
             <h2 className="text-2xl sm:text-5xl font-black text-[#0b0f0d] tracking-tight leading-[1.12] text-balance">
               Keep the full frame and smooth motion
@@ -382,7 +396,9 @@ export default function GeminiVideoRemoverPage() {
               >
                 <div className="space-y-4">
                   <div className="flex items-start justify-between gap-4">
-                    <div className={`size-14 rounded-lg ${card.accent} border-2 border-[#0b0f0d] text-[#0b0f0d] flex items-center justify-center shadow-[3px_3px_0px_#0b0f0d]`}>
+                    <div
+                      className={`size-14 rounded-lg ${card.accent} border-2 border-[#0b0f0d] text-[#0b0f0d] flex items-center justify-center shadow-[3px_3px_0px_#0b0f0d]`}
+                    >
                       <card.icon className="size-7 stroke-[2.3]" />
                     </div>
                     <span className="px-3 py-1 rounded-md text-xs font-black bg-[#f7f5ee] text-[#0b0f0d] border-2 border-[#0b0f0d] shadow-[2px_2px_0px_#0b0f0d]">
@@ -390,7 +406,9 @@ export default function GeminiVideoRemoverPage() {
                     </span>
                   </div>
                   <h3 className="text-xl sm:text-2xl font-black text-[#0b0f0d]">{card.title}</h3>
-                  <p className="text-sm sm:text-base text-[#26302b] font-medium leading-relaxed">{card.desc}</p>
+                  <p className="text-sm sm:text-base text-[#26302b] font-medium leading-relaxed">
+                    {card.desc}
+                  </p>
                 </div>
               </div>
             ))}
@@ -414,7 +432,9 @@ export default function GeminiVideoRemoverPage() {
               <span className="px-2.5 py-0.5 rounded bg-[#0b0f0d] text-[#d0f471] text-[10px] sm:text-xs font-black uppercase tracking-widest mb-2 sm:mb-3 font-mono">
                 Step 01
               </span>
-              <h3 className="text-lg sm:text-2xl font-black text-[#0b0f0d] mb-1.5 sm:mb-2">Upload your clip</h3>
+              <h3 className="text-lg sm:text-2xl font-black text-[#0b0f0d] mb-1.5 sm:mb-2">
+                Upload your clip
+              </h3>
               <p className="text-xs sm:text-base text-[#0b0f0d] leading-relaxed font-semibold">
                 Choose an MP4, MOV, WebM or MKV file up to 500 MB.
               </p>
@@ -428,7 +448,9 @@ export default function GeminiVideoRemoverPage() {
               <span className="px-2.5 py-0.5 rounded bg-[#0b0f0d] text-[#ffe500] text-[10px] sm:text-xs font-black uppercase tracking-widest mb-2 sm:mb-3 font-mono">
                 Step 02
               </span>
-              <h3 className="text-lg sm:text-2xl font-black text-[#0b0f0d] mb-1.5 sm:mb-2">Mark and clean the logo</h3>
+              <h3 className="text-lg sm:text-2xl font-black text-[#0b0f0d] mb-1.5 sm:mb-2">
+                Mark and clean the logo
+              </h3>
               <p className="text-xs sm:text-base text-[#0b0f0d] leading-relaxed font-semibold">
                 The sparkle is detected and cleaned automatically as soon as your video loads.
               </p>
@@ -442,7 +464,9 @@ export default function GeminiVideoRemoverPage() {
               <span className="px-2.5 py-0.5 rounded bg-[#0b0f0d] text-[#a8e6cf] text-[10px] sm:text-xs font-black uppercase tracking-widest mb-2 sm:mb-3 font-mono">
                 Step 03
               </span>
-              <h3 className="text-lg sm:text-2xl font-black text-[#0b0f0d] mb-1.5 sm:mb-2">Download the result</h3>
+              <h3 className="text-lg sm:text-2xl font-black text-[#0b0f0d] mb-1.5 sm:mb-2">
+                Download the result
+              </h3>
               <p className="text-xs sm:text-base text-[#0b0f0d] leading-relaxed font-semibold">
                 When processing finishes, download the cleaned MP4 from the task result.
               </p>
@@ -475,7 +499,9 @@ export default function GeminiVideoRemoverPage() {
                     +
                   </span>
                 </summary>
-                <p className="max-w-xl pt-4 text-sm sm:text-base font-medium leading-relaxed text-[#26302b]">{faq.answer}</p>
+                <p className="max-w-xl pt-4 text-sm sm:text-base font-medium leading-relaxed text-[#26302b]">
+                  {faq.answer}
+                </p>
               </details>
             ))}
           </div>
@@ -505,10 +531,11 @@ export default function GeminiVideoRemoverPage() {
                 key={cat}
                 type="button"
                 onClick={() => setSelectedCategory(cat)}
-                className={`px-2.5 py-1.5 sm:px-4 sm:py-2 rounded-md text-[11px] sm:text-xs font-black border-2 border-[#0b0f0d] transition-all cursor-pointer ${selectedCategory === cat
+                className={`px-2.5 py-1.5 sm:px-4 sm:py-2 rounded-md text-[11px] sm:text-xs font-black border-2 border-[#0b0f0d] transition-all cursor-pointer ${
+                  selectedCategory === cat
                     ? "bg-[#d0f471] text-[#0b0f0d] shadow-[3px_3px_0px_#0b0f0d]"
                     : "bg-white text-[#0b0f0d] hover:bg-[#ffe500] shadow-[2px_2px_0px_#0b0f0d]"
-                  }`}
+                }`}
               >
                 {cat}
               </button>

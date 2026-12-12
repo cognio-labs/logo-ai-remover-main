@@ -17,10 +17,14 @@ const candidateBackendDirs = [
   path.resolve(process.cwd(), "watermark-backend"),
 ];
 
-let backendDir = candidateBackendDirs.find((d) => fs.existsSync(d) && fs.existsSync(path.join(d, "main.py")));
+let backendDir = candidateBackendDirs.find(
+  (d) => fs.existsSync(d) && fs.existsSync(path.join(d, "main.py")),
+);
 
 if (!backendDir) {
-  console.error("\x1b[31m[ERROR] Could not find 'watermark-backend' directory containing main.py.\x1b[0m");
+  console.error(
+    "\x1b[31m[ERROR] Could not find 'watermark-backend' directory containing main.py.\x1b[0m",
+  );
   console.error("Checked locations:", candidateBackendDirs);
   process.exit(1);
 }
@@ -50,7 +54,17 @@ console.log(`\x1b[32m[OK]\x1b[0m Target Address:    http://127.0.0.1:5000`);
 console.log(`\x1b[32m[OK]\x1b[0m Health Endpoint:  http://127.0.0.1:5000/health`);
 console.log("\x1b[36m%s\x1b[0m", "------------------------------------------------------------");
 
-const args = ["-m", "uvicorn", "main:app", "--app-dir", backendDir, "--host", "127.0.0.1", "--port", "5000"];
+const args = [
+  "-m",
+  "uvicorn",
+  "main:app",
+  "--app-dir",
+  backendDir,
+  "--host",
+  "127.0.0.1",
+  "--port",
+  "5000",
+];
 
 const withWeb = process.argv.includes("--with-web");
 const nextCli = withWeb ? require.resolve("next/dist/bin/next") : null;

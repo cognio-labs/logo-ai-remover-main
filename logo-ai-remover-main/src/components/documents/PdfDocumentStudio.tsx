@@ -244,8 +244,7 @@ export function PdfDocumentStudio() {
               <FileText className="size-3.5" /> Bellix PDF Watermark Remover
             </div>
             <h1 className="text-[26px] font-black tracking-[-0.03em] sm:text-6xl leading-[1.1] text-balance text-[#0b0f0d]">
-              Clean PDF Watermarks{" "}
-              <span className="inline sm:block">Without Rebuilding</span>
+              Clean PDF Watermarks <span className="inline sm:block">Without Rebuilding</span>
             </h1>
             <p className="mx-auto mt-3 sm:mt-5 max-w-2xl text-sm leading-6 text-[#1f2924] font-medium sm:text-lg sm:leading-7">
               Bellix inspects each page, removes supported watermark objects automatically, and lets
@@ -290,7 +289,9 @@ export function PdfDocumentStudio() {
                 <span className="grid size-14 sm:size-20 place-items-center rounded-xl bg-[#d0f471] text-[#0b0f0d] border-[2.5px] border-[#0b0f0d] shadow-[4px_4px_0px_#0b0f0d]">
                   <Upload className="size-7 sm:size-9" />
                 </span>
-                <span className="mt-4 sm:mt-6 text-xl font-black sm:text-3xl text-[#0b0f0d]">Drop your PDF here</span>
+                <span className="mt-4 sm:mt-6 text-xl font-black sm:text-3xl text-[#0b0f0d]">
+                  Drop your PDF here
+                </span>
                 <span className="mt-1.5 sm:mt-2 text-xs sm:text-sm text-[#1f2924] font-medium">
                   or choose a file from your device
                 </span>
@@ -308,7 +309,9 @@ export function PdfDocumentStudio() {
                 {state === "ERROR" ? (
                   <div className="max-w-md text-center" role="alert">
                     <X className="mx-auto size-10 text-[#ff5c5c]" />
-                    <h2 className="mt-4 text-xl font-black text-[#0b0f0d]">This PDF could not be opened</h2>
+                    <h2 className="mt-4 text-xl font-black text-[#0b0f0d]">
+                      This PDF could not be opened
+                    </h2>
                     <p className="mt-2 text-sm leading-6 text-[#1f2924] font-medium">{error}</p>
                     <button
                       type="button"

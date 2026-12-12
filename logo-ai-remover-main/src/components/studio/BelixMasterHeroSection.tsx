@@ -35,7 +35,8 @@ const SHOWCASE_SLIDES: ShowcaseSlide[] = [
     id: "bg-remover",
     toolName: "AI Background Remover",
     headline: "Pixel-Perfect Cutouts in Seconds",
-    tagline: "Instant sub-pixel subject isolation with automatic edge feathering and hair refinement.",
+    tagline:
+      "Instant sub-pixel subject isolation with automatic edge feathering and hair refinement.",
     image: "/showcase/shoes_transparent.png",
     targetLink: "/background-remover",
     buttonText: "Remove Background Free",
@@ -46,7 +47,8 @@ const SHOWCASE_SLIDES: ShowcaseSlide[] = [
     id: "upscaler",
     toolName: "8K AI Image Upscaler",
     headline: "Ultra-Clarity Sub-Pixel Restoration",
-    tagline: "Enlarge photos up to 800% while reviving micro-textures, reflections, and fine details.",
+    tagline:
+      "Enlarge photos up to 800% while reviving micro-textures, reflections, and fine details.",
     image: "/upscale/jewelry.png",
     targetLink: "/upscale",
     buttonText: "Upscale Image to 8K",
@@ -57,7 +59,8 @@ const SHOWCASE_SLIDES: ShowcaseSlide[] = [
     id: "fashion-studio",
     toolName: "AI Creative Studio",
     headline: "High-Fashion Editorial Lighting",
-    tagline: "Commercial-grade scene generation with realistic studio shadows and environmental lighting.",
+    tagline:
+      "Commercial-grade scene generation with realistic studio shadows and environmental lighting.",
     image: "/creative-suite/fashion_ecommerce_model.webp",
     targetLink: "/tools",
     buttonText: "Open AI Studio",
@@ -68,7 +71,8 @@ const SHOWCASE_SLIDES: ShowcaseSlide[] = [
     id: "landscape-restore",
     toolName: "Landscape & Scene AI",
     headline: "Breathtaking Dynamic Range",
-    tagline: "AI reconstruction that unmasks cinematic colors, depth gradients, and atmospheric lighting.",
+    tagline:
+      "AI reconstruction that unmasks cinematic colors, depth gradients, and atmospheric lighting.",
     image: "/upscale/mountain_lake.webp",
     targetLink: "/upscale",
     buttonText: "Enhance Scenic Photos",
@@ -79,7 +83,8 @@ const SHOWCASE_SLIDES: ShowcaseSlide[] = [
     id: "automotive",
     toolName: "Commercial Vehicle Cutout",
     headline: "Precision Multi-Object Masking",
-    tagline: "Flawless transparent isolation with curved metallic reflection and ground shadow preservation.",
+    tagline:
+      "Flawless transparent isolation with curved metallic reflection and ground shadow preservation.",
     image: "/showcase/cars_transparent.png",
     targetLink: "/background-remover",
     buttonText: "Try Precision Cutout",
@@ -90,7 +95,8 @@ const SHOWCASE_SLIDES: ShowcaseSlide[] = [
     id: "digital-art",
     toolName: "Generative Art Enhancer",
     headline: "Flawless 4K Texture Upscaling",
-    tagline: "Deep neural filtering that eliminates compression noise while amplifying vibrant brush strokes.",
+    tagline:
+      "Deep neural filtering that eliminates compression noise while amplifying vibrant brush strokes.",
     image: "/upscale/artwork.png",
     targetLink: "/upscale",
     buttonText: "Enhance Artwork",
@@ -156,7 +162,8 @@ export function BelixMasterHeroSection() {
               <Sparkles className="size-3" />
             </span>
             <span className="text-xs font-semibold text-slate-800 tracking-wide">
-              Bellix AI Creative Suite <span className="text-rose-500 font-bold">•</span> Next-Gen Visual Studio
+              Bellix AI Creative Suite <span className="text-rose-500 font-bold">•</span> Next-Gen
+              Visual Studio
             </span>
             <span className="inline-flex items-center rounded-full bg-rose-50 px-2 py-0.5 text-[10px] font-bold text-rose-600">
               PRO
@@ -173,7 +180,8 @@ export function BelixMasterHeroSection() {
 
           {/* Subtitle */}
           <p className="mt-5 max-w-2xl text-balance text-base text-slate-600 sm:text-lg sm:leading-relaxed">
-            One unified creative suite to remove backgrounds, upscale images to 8K, and clean video watermarks with instantaneous precision.
+            One unified creative suite to remove backgrounds, upscale images to 8K, and clean video
+            watermarks with instantaneous precision.
           </p>
 
           {/* CTA Buttons */}
@@ -304,7 +312,9 @@ export function BelixMasterHeroSection() {
                     >
                       <span
                         className={`size-1.5 rounded-full transition-transform ${
-                          isSelected ? "bg-rose-400 scale-125" : "bg-slate-300 group-hover:bg-slate-400"
+                          isSelected
+                            ? "bg-rose-400 scale-125"
+                            : "bg-slate-300 group-hover:bg-slate-400"
                         }`}
                       />
                       <span>{slide.toolName}</span>
@@ -341,12 +351,8 @@ export function BelixMasterHeroSection() {
               <div className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">
                 {item.value}
               </div>
-              <div className="mt-0.5 text-xs font-semibold text-slate-700">
-                {item.label}
-              </div>
-              <div className="text-[11px] text-slate-400">
-                {item.desc}
-              </div>
+              <div className="mt-0.5 text-xs font-semibold text-slate-700">{item.label}</div>
+              <div className="text-[11px] text-slate-400">{item.desc}</div>
             </div>
           ))}
         </div>

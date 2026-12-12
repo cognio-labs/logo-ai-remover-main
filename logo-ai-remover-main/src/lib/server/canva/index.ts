@@ -29,8 +29,5 @@ export {
 export type { PkceParams } from "./oauth";
 
 // Capabilities
-export {
-  checkCapabilities,
-  verifyBackgroundRemovalCapability,
-} from "./capabilities";
+export { checkCapabilities, verifyBackgroundRemovalCapability } from "./capabilities";
 export type { CanvaCapabilities } from "./capabilities";

@@ -9,8 +9,13 @@ export async function validateCutout(
 ) {
   const decoded = sharp(png, { limitInputPixels: 32_000_000, failOn: "error" });
   const metadata = await decoded.metadata();
-  if (metadata.format !== "png" || !metadata.hasAlpha ||
-      metadata.width !== width || metadata.height !== height || (metadata.pages ?? 1) !== 1) {
+  if (
+    metadata.format !== "png" ||
+    !metadata.hasAlpha ||
+    metadata.width !== width ||
+    metadata.height !== height ||
+    (metadata.pages ?? 1) !== 1
+  ) {
     throw new Error("Expected a single transparent PNG at the original dimensions.");
   }
   const decodeCutout = decoded.toColourspace("srgb").ensureAlpha().raw().toBuffer();
@@ -31,7 +36,8 @@ export async function validateCutout(
       visible ||= rgba[i] > 0;
       transparent ||= rgba[i] < 255;
     }
-    if (!visible || !transparent) throw new Error("There is no usable original transparency to preserve.");
+    if (!visible || !transparent)
+      throw new Error("There is no usable original transparency to preserve.");
     return { png };
   }
   if (!options.original) {

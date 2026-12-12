@@ -18,7 +18,9 @@ const knownAliases = [
   "/upscale",
   "/video-enhancer",
 ];
-const queue = [...new Set(["/", ...routes, ...sitemapRoutes, ...knownAliases, "/seo-missing-page-check"])],
+const queue = [
+    ...new Set(["/", ...routes, ...sitemapRoutes, ...knownAliases, "/seo-missing-page-check"]),
+  ],
   seen = new Set(),
   rows = [];
 const decode = (s) =>

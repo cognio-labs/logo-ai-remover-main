@@ -96,9 +96,7 @@ export default function OnboardingPage() {
             onChange={(e) => setConsent(e.target.checked)}
             className="mt-1 size-4 accent-[#0b0f0d]"
           />
-          <span>
-            I agree to Bellix storing this information.
-          </span>
+          <span>I agree to Bellix storing this information.</span>
         </label>
         {error && (
           <p role="alert" className="mt-4 text-sm font-bold text-red-700">

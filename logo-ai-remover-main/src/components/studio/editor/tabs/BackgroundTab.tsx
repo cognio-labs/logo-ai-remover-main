@@ -1,20 +1,8 @@
 import React, { useState, useRef } from "react";
 import { useEditor } from "../EditorContext";
-import {
-  MAGIC_BACKGROUNDS,
-  PHOTO_BACKGROUNDS,
-  COLOR_SWATCHES,
-} from "../backgroundData";
+import { MAGIC_BACKGROUNDS, PHOTO_BACKGROUNDS, COLOR_SWATCHES } from "../backgroundData";
 import type { BackgroundSubTab } from "../types";
-import {
-  Sparkles,
-  Camera,
-  Palette,
-  Upload,
-  Ban,
-  Check,
-  Sliders,
-} from "lucide-react";
+import { Sparkles, Camera, Palette, Upload, Ban, Check, Sliders } from "lucide-react";
 
 export function BackgroundTab() {
   const { state, dispatch } = useEditor();
@@ -42,7 +30,10 @@ export function BackgroundTab() {
   return (
     <div className="p-5 space-y-5 text-gray-800" style={{ color: "#10241E" }}>
       <div>
-        <h3 className="text-sm font-bold text-gray-950 uppercase tracking-wider mb-1" style={{ color: "#10241E" }}>
+        <h3
+          className="text-sm font-bold text-gray-950 uppercase tracking-wider mb-1"
+          style={{ color: "#10241E" }}
+        >
           Backdrop & Environments
         </h3>
         <p className="text-xs text-gray-500 font-normal" style={{ color: "#52645D" }}>
@@ -56,9 +47,7 @@ export function BackgroundTab() {
           type="button"
           onClick={() => setSubTab("magic")}
           className={`flex items-center justify-center gap-1.5 py-2 rounded-xl transition-all cursor-pointer ${
-            subTab === "magic"
-              ? "shadow-sm border border-[#2B4B3F]"
-              : "hover:bg-gray-200/60"
+            subTab === "magic" ? "shadow-sm border border-[#2B4B3F]" : "hover:bg-gray-200/60"
           }`}
           style={
             subTab === "magic"
@@ -66,8 +55,14 @@ export function BackgroundTab() {
               : { backgroundColor: "transparent", color: "#37433D" }
           }
         >
-          <Sparkles className="size-3.5" style={{ color: subTab === "magic" ? "#d0f471" : "#52645D" }} />
-          <span style={{ color: subTab === "magic" ? "#d0f471" : "#37433D" }} className="font-semibold">
+          <Sparkles
+            className="size-3.5"
+            style={{ color: subTab === "magic" ? "#d0f471" : "#52645D" }}
+          />
+          <span
+            style={{ color: subTab === "magic" ? "#d0f471" : "#37433D" }}
+            className="font-semibold"
+          >
             Magic ({MAGIC_BACKGROUNDS.length})
           </span>
         </button>
@@ -76,9 +71,7 @@ export function BackgroundTab() {
           type="button"
           onClick={() => setSubTab("photo")}
           className={`flex items-center justify-center gap-1.5 py-2 rounded-xl transition-all cursor-pointer ${
-            subTab === "photo"
-              ? "shadow-sm border border-[#2B4B3F]"
-              : "hover:bg-gray-200/60"
+            subTab === "photo" ? "shadow-sm border border-[#2B4B3F]" : "hover:bg-gray-200/60"
           }`}
           style={
             subTab === "photo"
@@ -86,8 +79,14 @@ export function BackgroundTab() {
               : { backgroundColor: "transparent", color: "#37433D" }
           }
         >
-          <Camera className="size-3.5" style={{ color: subTab === "photo" ? "#d0f471" : "#52645D" }} />
-          <span style={{ color: subTab === "photo" ? "#d0f471" : "#37433D" }} className="font-semibold">
+          <Camera
+            className="size-3.5"
+            style={{ color: subTab === "photo" ? "#d0f471" : "#52645D" }}
+          />
+          <span
+            style={{ color: subTab === "photo" ? "#d0f471" : "#37433D" }}
+            className="font-semibold"
+          >
             Photo ({PHOTO_BACKGROUNDS.length})
           </span>
         </button>
@@ -96,9 +95,7 @@ export function BackgroundTab() {
           type="button"
           onClick={() => setSubTab("color")}
           className={`flex items-center justify-center gap-1.5 py-2 rounded-xl transition-all cursor-pointer ${
-            subTab === "color"
-              ? "shadow-sm border border-[#2B4B3F]"
-              : "hover:bg-gray-200/60"
+            subTab === "color" ? "shadow-sm border border-[#2B4B3F]" : "hover:bg-gray-200/60"
           }`}
           style={
             subTab === "color"
@@ -106,8 +103,14 @@ export function BackgroundTab() {
               : { backgroundColor: "transparent", color: "#37433D" }
           }
         >
-          <Palette className="size-3.5" style={{ color: subTab === "color" ? "#d0f471" : "#52645D" }} />
-          <span style={{ color: subTab === "color" ? "#d0f471" : "#37433D" }} className="font-semibold">
+          <Palette
+            className="size-3.5"
+            style={{ color: subTab === "color" ? "#d0f471" : "#52645D" }}
+          />
+          <span
+            style={{ color: subTab === "color" ? "#d0f471" : "#37433D" }}
+            className="font-semibold"
+          >
             Solid Color
           </span>
         </button>
@@ -129,8 +132,13 @@ export function BackgroundTab() {
               : { backgroundColor: "#FFFFFF", color: "#37433D" }
           }
         >
-          <Ban className="size-3.5" style={{ color: background.type === "transparent" ? "#d0f471" : "#52645D" }} />
-          <span style={{ color: background.type === "transparent" ? "#d0f471" : "#37433D" }}>Transparent PNG</span>
+          <Ban
+            className="size-3.5"
+            style={{ color: background.type === "transparent" ? "#d0f471" : "#52645D" }}
+          />
+          <span style={{ color: background.type === "transparent" ? "#d0f471" : "#37433D" }}>
+            Transparent PNG
+          </span>
         </button>
 
         <button
@@ -154,14 +162,16 @@ export function BackgroundTab() {
       {/* SUB-TAB 1: MAGIC BACKGROUNDS GRID (50+) */}
       {subTab === "magic" && (
         <div className="space-y-2">
-          <div className="flex items-center justify-between text-xs text-gray-500" style={{ color: "#52645D" }}>
+          <div
+            className="flex items-center justify-between text-xs text-gray-500"
+            style={{ color: "#52645D" }}
+          >
             <span>50+ High-Definition AI Backgrounds</span>
             <span className="font-mono text-[11px]">8K Photoreal</span>
           </div>
           <div className="grid grid-cols-3 gap-2 max-h-[360px] overflow-y-auto pr-1">
             {MAGIC_BACKGROUNDS.map((bg) => {
-              const isSelected =
-                background.type === "image" && background.value === bg.url;
+              const isSelected = background.type === "image" && background.value === bg.url;
               return (
                 <button
                   key={bg.id}
@@ -191,7 +201,10 @@ export function BackgroundTab() {
                     </div>
                   )}
                   <div className="absolute inset-x-0 bottom-0 p-1.5 bg-gradient-to-t from-black/70 to-transparent">
-                    <p className="text-[10px] text-white font-medium truncate text-left" style={{ color: "#FFFFFF" }}>
+                    <p
+                      className="text-[10px] text-white font-medium truncate text-left"
+                      style={{ color: "#FFFFFF" }}
+                    >
                       {bg.name}
                     </p>
                   </div>
@@ -205,14 +218,16 @@ export function BackgroundTab() {
       {/* SUB-TAB 2: PHOTO STUDIO SCENES (50+) */}
       {subTab === "photo" && (
         <div className="space-y-2">
-          <div className="flex items-center justify-between text-xs text-gray-500" style={{ color: "#52645D" }}>
+          <div
+            className="flex items-center justify-between text-xs text-gray-500"
+            style={{ color: "#52645D" }}
+          >
             <span>50+ Real Photography Backdrops</span>
             <span className="font-mono text-[11px]">Unsplash Pro</span>
           </div>
           <div className="grid grid-cols-3 gap-2 max-h-[360px] overflow-y-auto pr-1">
             {PHOTO_BACKGROUNDS.map((bg) => {
-              const isSelected =
-                background.type === "image" && background.value === bg.url;
+              const isSelected = background.type === "image" && background.value === bg.url;
               return (
                 <button
                   key={bg.id}
@@ -242,7 +257,10 @@ export function BackgroundTab() {
                     </div>
                   )}
                   <div className="absolute inset-x-0 bottom-0 p-1.5 bg-gradient-to-t from-black/70 to-transparent">
-                    <p className="text-[10px] text-white font-medium truncate text-left" style={{ color: "#FFFFFF" }}>
+                    <p
+                      className="text-[10px] text-white font-medium truncate text-left"
+                      style={{ color: "#FFFFFF" }}
+                    >
                       {bg.name}
                     </p>
                   </div>
@@ -256,9 +274,15 @@ export function BackgroundTab() {
       {/* SUB-TAB 3: SOLID COLOR SWATCHES (25+) */}
       {subTab === "color" && (
         <div className="space-y-3">
-          <div className="flex items-center justify-between text-xs text-gray-500" style={{ color: "#52645D" }}>
+          <div
+            className="flex items-center justify-between text-xs text-gray-500"
+            style={{ color: "#52645D" }}
+          >
             <span>25+ Studio Color Swatches</span>
-            <label className="flex items-center gap-1.5 text-gray-700 font-medium cursor-pointer" style={{ color: "#10241E" }}>
+            <label
+              className="flex items-center gap-1.5 text-gray-700 font-medium cursor-pointer"
+              style={{ color: "#10241E" }}
+            >
               <span>Custom</span>
               <input
                 type="color"
@@ -302,7 +326,9 @@ export function BackgroundTab() {
                     {isSelected && (
                       <Check
                         className={`size-3.5 ${
-                          color.hex === "#FFFFFF" || color.hex === "#FEFCE8" || color.hex === "#ECFDF5"
+                          color.hex === "#FFFFFF" ||
+                          color.hex === "#FEFCE8" ||
+                          color.hex === "#ECFDF5"
                             ? "text-gray-900"
                             : "text-white"
                         }`}
@@ -310,7 +336,10 @@ export function BackgroundTab() {
                       />
                     )}
                   </span>
-                  <span className="text-[10px] font-medium truncate max-w-[55px]" style={{ color: "#10241E" }}>
+                  <span
+                    className="text-[10px] font-medium truncate max-w-[55px]"
+                    style={{ color: "#10241E" }}
+                  >
                     {color.name}
                   </span>
                 </button>
@@ -355,11 +384,16 @@ export function BackgroundTab() {
 
           <div className="space-y-2">
             <div className="flex items-center justify-between text-xs">
-              <span className="font-semibold text-gray-700 flex items-center gap-1.5" style={{ color: "#10241E" }}>
+              <span
+                className="font-semibold text-gray-700 flex items-center gap-1.5"
+                style={{ color: "#10241E" }}
+              >
                 <Sliders className="size-3.5 text-gray-500" />
                 <span>Depth of Field (Blur)</span>
               </span>
-              <span className="font-mono text-gray-500" style={{ color: "#52645D" }}>{background.blur}px</span>
+              <span className="font-mono text-gray-500" style={{ color: "#52645D" }}>
+                {background.blur}px
+              </span>
             </div>
             <input
               type="range"

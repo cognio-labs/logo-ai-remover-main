@@ -59,8 +59,7 @@ export const CREATIVE_SUITE_ASSETS: ProductCardItem[] = [
     thumbnail: "/creative-suite/pdf_cleaner_blueprint.jpg",
     badge: "100% Crisp",
     category: "Image Restoration",
-    description:
-      "Precision corner sparkle watermark removal from Google Gemini generated photos.",
+    description: "Precision corner sparkle watermark removal from Google Gemini generated photos.",
   },
 
   // --- ROW 2: Generative Inpainting & Visual Restoration ---

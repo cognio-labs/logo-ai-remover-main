@@ -7,7 +7,16 @@ import { BackgroundTab } from "./tabs/BackgroundTab";
 import { EffectsTab } from "./tabs/EffectsTab";
 import { AdjustTab } from "./tabs/AdjustTab";
 import { TextTab } from "./tabs/TextTab";
-import { X, RefreshCw, Sparkles, ExternalLink, Download, Plus, ChevronUp, Trash2 } from "lucide-react";
+import {
+  X,
+  RefreshCw,
+  Sparkles,
+  ExternalLink,
+  Download,
+  Plus,
+  ChevronUp,
+  Trash2,
+} from "lucide-react";
 import { toast } from "sonner";
 import confetti from "canvas-confetti";
 import { emitToolEvent } from "@/lib/tool-events";
@@ -120,9 +129,14 @@ function InnerEditor({
       const historyError = (error: unknown) => console.warn("Failed to save to history:", error);
       try {
         if (originalPng) {
-          void fetch(originalPng).then((response) => response.blob()).then(saveExport).catch(historyError);
+          void fetch(originalPng)
+            .then((response) => response.blob())
+            .then(saveExport)
+            .catch(historyError);
         } else {
-          canvas.toBlob((blob) => { void saveExport(blob).catch(historyError); }, "image/png");
+          canvas.toBlob((blob) => {
+            void saveExport(blob).catch(historyError);
+          }, "image/png");
         }
       } catch (e) {
         historyError(e);

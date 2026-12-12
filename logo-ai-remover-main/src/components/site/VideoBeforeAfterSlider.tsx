@@ -155,7 +155,9 @@ export function VideoBeforeAfterSlider({
         >
           {/* Round handle in the middle */}
           <div className="absolute top-1/2 left-1/2 flex size-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-[#d0f471] bg-[#10241E] text-[#d0f471] shadow-[0_4px_20px_rgba(208,244,113,0.6)] group-hover:scale-110 active:scale-95 transition-transform cursor-ew-resize">
-            <span className="text-sm font-semibold select-none tracking-tighter text-[#d0f471]">⇄</span>
+            <span className="text-sm font-semibold select-none tracking-tighter text-[#d0f471]">
+              ⇄
+            </span>
           </div>
         </div>
 

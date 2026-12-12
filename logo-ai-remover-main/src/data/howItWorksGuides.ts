@@ -60,7 +60,8 @@ export const howItWorksGuides = {
           text: "In a few seconds the background disappears and your subject is ready with clean edges around hair and fine details. Compare before and after, change the background if you like, then download it in HD.",
           visual: "background-result",
           imageOverride: "",
-          imageAlt: "Interactive before and after comparison of subject cutout with transparent background",
+          imageAlt:
+            "Interactive before and after comparison of subject cutout with transparent background",
         },
       ],
       tips: [
@@ -137,7 +138,8 @@ export const howItWorksGuides = {
           text: "A progress bar shows how far processing has reached. When it is done, compare before and after and download your cleaned MP4.",
           visual: "video-result",
           imageOverride: "",
-          imageAlt: "Illustration of video processing progress and a cleaned before-and-after result",
+          imageAlt:
+            "Illustration of video processing progress and a cleaned before-and-after result",
         },
       ],
       tips: [

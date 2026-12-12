@@ -6,7 +6,25 @@ import reactRefresh from "eslint-plugin-react-refresh";
 import tseslint from "typescript-eslint";
 
 export default tseslint.config(
-  { ignores: ["dist", ".output", ".vinxi", ".next", "node_modules"] },
+  {
+    // public/ holds built bundles; gwr-engine is a vendored third-party copy (MIT).
+    ignores: [
+      "dist",
+      ".output",
+      ".vinxi",
+      ".next",
+      "node_modules",
+      "public",
+      "src/lib/gwr-engine",
+      ".vercel",
+      ".wrangler",
+      ".tanstack",
+      ".temp",
+      "artifacts",
+      "output",
+      "logo-ai-remover-main",
+    ],
+  },
   {
     extends: [js.configs.recommended, ...tseslint.configs.recommended],
     files: ["**/*.{ts,tsx}"],

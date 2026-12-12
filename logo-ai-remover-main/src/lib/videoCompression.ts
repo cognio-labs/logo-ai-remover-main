@@ -63,7 +63,12 @@ function resolveCompressedBitrate(
   let target = Math.round(width * height * safeFps * bppFactor);
   target = Math.min(target, maxCap);
 
-  if (durationSeconds && Number.isFinite(durationSeconds) && durationSeconds > 0.2 && sourceBytes > 0) {
+  if (
+    durationSeconds &&
+    Number.isFinite(durationSeconds) &&
+    durationSeconds > 0.2 &&
+    sourceBytes > 0
+  ) {
     const sourceTotalBps = (sourceBytes * 8) / durationSeconds;
     const estVideoBps = Math.max(200_000, sourceTotalBps - 128_000);
     const ratioCap = preset === "high" ? 0.62 : preset === "balanced" ? 0.42 : 0.26;
@@ -90,8 +95,13 @@ async function compressViaWorker(
   );
 
   if (!prepResponse.ok) {
-    const payload = (await prepResponse.json().catch(() => null)) as { detail?: string; error?: string } | null;
-    throw new Error(payload?.detail || payload?.error || `Worker compression failed (${prepResponse.status}).`);
+    const payload = (await prepResponse.json().catch(() => null)) as {
+      detail?: string;
+      error?: string;
+    } | null;
+    throw new Error(
+      payload?.detail || payload?.error || `Worker compression failed (${prepResponse.status}).`,
+    );
   }
 
   const meta = (await prepResponse.json().catch(() => null)) as {
@@ -291,7 +301,8 @@ async function compressViaBrowserWebCodecs(
 
     const fallbackDuration = metadata.frameRate > 0 ? 1 / metadata.frameRate : 1 / 30;
     const frameEstimate =
-      metadata.frameCountEstimate || Math.max(1, Math.round((metadata.duration || 1) * metadata.frameRate));
+      metadata.frameCountEstimate ||
+      Math.max(1, Math.round((metadata.duration || 1) * metadata.frameRate));
     let processedFrames = 0;
     let lastTimestamp = -Infinity;
     let lastReportedAt = 0;
@@ -302,7 +313,9 @@ async function compressViaBrowserWebCodecs(
         timestamp = lastTimestamp + fallbackDuration;
       }
       const duration =
-        Number.isFinite(sample.duration) && sample.duration > 0 ? sample.duration : fallbackDuration;
+        Number.isFinite(sample.duration) && sample.duration > 0
+          ? sample.duration
+          : fallbackDuration;
 
       try {
         signal?.throwIfAborted();
@@ -319,7 +332,10 @@ async function compressViaBrowserWebCodecs(
       const now = performance.now();
       if (now - lastReportedAt >= 90 || processedFrames === frameEstimate) {
         lastReportedAt = now;
-        const pct = Math.min(96, Math.max(10, Math.round(10 + (processedFrames / frameEstimate) * 85)));
+        const pct = Math.min(
+          96,
+          Math.max(10, Math.round(10 + (processedFrames / frameEstimate) * 85)),
+        );
         onProgress?.(pct, `Compressing video (${VIDEO_PRESET_DETAILS[preset].label})...`);
       }
     }

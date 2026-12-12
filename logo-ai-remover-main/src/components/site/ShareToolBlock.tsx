@@ -35,13 +35,28 @@ export function ShareToolBlock({ path, text }: ShareToolBlockProps) {
       <button type="button" onClick={copyLink} className={btn}>
         {copied ? "Link copied!" : "Copy link"}
       </button>
-      <a className={btn} target="_blank" rel="noopener noreferrer" href={`https://twitter.com/intent/tweet?url=${u}&text=${t}`}>
+      <a
+        className={btn}
+        target="_blank"
+        rel="noopener noreferrer"
+        href={`https://twitter.com/intent/tweet?url=${u}&text=${t}`}
+      >
         X
       </a>
-      <a className={btn} target="_blank" rel="noopener noreferrer" href={`https://www.linkedin.com/sharing/share-offsite/?url=${u}`}>
+      <a
+        className={btn}
+        target="_blank"
+        rel="noopener noreferrer"
+        href={`https://www.linkedin.com/sharing/share-offsite/?url=${u}`}
+      >
         LinkedIn
       </a>
-      <a className={btn} target="_blank" rel="noopener noreferrer" href={`https://www.reddit.com/submit?url=${u}&title=${t}`}>
+      <a
+        className={btn}
+        target="_blank"
+        rel="noopener noreferrer"
+        href={`https://www.reddit.com/submit?url=${u}&title=${t}`}
+      >
         Reddit
       </a>
     </div>

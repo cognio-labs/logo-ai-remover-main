@@ -30,8 +30,7 @@ export const PinkButton: React.FC<PinkButtonProps> = ({
       "bg-[#0b0f0d] hover:bg-[#1a2420] !text-white text-white [&_*]:!text-white border-[2.5px] border-[#0b0f0d] shadow-[4px_4px_0px_#d0f471] hover:translate-x-[-1px] hover:translate-y-[-1px] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all duration-150",
     outline:
       "bg-white text-[#0b0f0d] hover:bg-[#ffe500] border-[2.5px] border-[#0b0f0d] shadow-[4px_4px_0px_#0b0f0d] hover:translate-x-[-1px] hover:translate-y-[-1px] hover:shadow-[6px_6px_0px_#0b0f0d] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all duration-150",
-    soft:
-      "bg-[#f7f5ee] text-[#0b0f0d] hover:bg-[#a8e6cf] border-[2px] border-[#0b0f0d] shadow-[3px_3px_0px_#0b0f0d] font-bold transition-all duration-150",
+    soft: "bg-[#f7f5ee] text-[#0b0f0d] hover:bg-[#a8e6cf] border-[2px] border-[#0b0f0d] shadow-[3px_3px_0px_#0b0f0d] font-bold transition-all duration-150",
     ghost:
       "bg-white/0 text-[#0b0f0d] hover:bg-[#ffe500] border-[2px] border-transparent hover:border-[#0b0f0d] transition-all duration-150",
   };

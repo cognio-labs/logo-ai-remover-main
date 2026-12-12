@@ -1,8 +1,5 @@
 import React from "react";
-import {
-  DOCUMENT_CASE_STUDIES,
-  type DocumentCaseStudy,
-} from "./documentCaseStudiesData";
+import { DOCUMENT_CASE_STUDIES, type DocumentCaseStudy } from "./documentCaseStudiesData";
 import { DocumentCaseStudySlider } from "./DocumentCaseStudySlider";
 import {
   ShieldCheck,
@@ -147,9 +144,7 @@ export function DocumentCaseStudyGallery({
                     <span className="text-[10px] text-[#0b0f0d] font-bold uppercase block">
                       {metric.label}
                     </span>
-                    <strong className="text-xs font-black text-[#0b0f0d]">
-                      {metric.value}
-                    </strong>
+                    <strong className="text-xs font-black text-[#0b0f0d]">{metric.value}</strong>
                   </div>
                 ))}
               </div>
@@ -168,7 +163,8 @@ export function DocumentCaseStudyGallery({
                 Enterprise Document Integrity Guarantee
               </h4>
               <p className="text-xs text-[#1f2924] mt-0.5 font-medium">
-                Every restoration preserves native vector paths, metadata, font embeddings, and OCR tables.
+                Every restoration preserves native vector paths, metadata, font embeddings, and OCR
+                tables.
               </p>
             </div>
           </div>

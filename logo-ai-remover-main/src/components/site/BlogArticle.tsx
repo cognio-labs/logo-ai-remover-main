@@ -53,10 +53,19 @@ export function BlogArticle({
 
   return (
     <article className="bg-[#f7f5ee] text-[#0b0f0d] min-h-screen py-8 sm:py-16 px-4 sm:px-6">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(schema) }} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(schema) }}
+      />
       <div className="max-w-3xl mx-auto space-y-8">
-        <nav aria-label="Breadcrumb" className="text-xs font-bold uppercase tracking-wider text-[#26302b]">
-          <Link href="/" className="hover:underline">Home</Link> / <span>Guide</span>
+        <nav
+          aria-label="Breadcrumb"
+          className="text-xs font-bold uppercase tracking-wider text-[#26302b]"
+        >
+          <Link href="/" className="hover:underline">
+            Home
+          </Link>{" "}
+          / <span>Guide</span>
         </nav>
         <header className="space-y-4">
           <h1 className="text-3xl sm:text-5xl font-black leading-tight text-balance">{title}</h1>
@@ -75,16 +84,22 @@ export function BlogArticle({
           <section key={s.heading} className="space-y-3">
             <h2 className="text-2xl font-black">{s.heading}</h2>
             {s.paragraphs?.map((p) => (
-              <p key={p} className="text-base leading-relaxed font-medium text-[#26302b]">{p}</p>
+              <p key={p} className="text-base leading-relaxed font-medium text-[#26302b]">
+                {p}
+              </p>
             ))}
             {s.steps && (
               <ol className="list-decimal pl-6 space-y-2 text-base font-medium text-[#26302b]">
-                {s.steps.map((x) => <li key={x}>{x}</li>)}
+                {s.steps.map((x) => (
+                  <li key={x}>{x}</li>
+                ))}
               </ol>
             )}
             {s.bullets && (
               <ul className="list-disc pl-6 space-y-2 text-base font-medium text-[#26302b]">
-                {s.bullets.map((x) => <li key={x}>{x}</li>)}
+                {s.bullets.map((x) => (
+                  <li key={x}>{x}</li>
+                ))}
               </ul>
             )}
           </section>
@@ -101,7 +116,11 @@ export function BlogArticle({
           <h2 className="text-lg font-black mb-2">Related guides</h2>
           <ul className="flex flex-wrap gap-3 text-sm font-bold">
             {related.map((r) => (
-              <li key={r.href}><Link href={r.href} className="underline">{r.label}</Link></li>
+              <li key={r.href}>
+                <Link href={r.href} className="underline">
+                  {r.label}
+                </Link>
+              </li>
             ))}
           </ul>
         </aside>

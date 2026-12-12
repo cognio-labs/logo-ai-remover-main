@@ -31,7 +31,8 @@ export const DOCUMENT_CASE_STUDIES: DocumentCaseStudy[] = [
     category: "Financial & Invoicing",
     badge: "Billing & Accounts",
     title: "Corporate Tax Invoice & Bank Ledger",
-    problemSummary: "Removes heavy 'PAID / VOID' diagonal stamps without distorting financial figures",
+    problemSummary:
+      "Removes heavy 'PAID / VOID' diagonal stamps without distorting financial figures",
     description:
       "Financial invoices frequently carry red ink audit stamps or diagonal watermark bands that obscure VAT totals, line item prices, and banking IBANs. Our vector neural separator isolates the ink layer from stamp artifacts, keeping 100% of the numbers intact.",
     watermarkText: "PAID · DO NOT DUPLICATE",
@@ -93,7 +94,8 @@ export const DOCUMENT_CASE_STUDIES: DocumentCaseStudy[] = [
     category: "Architecture & Engineering",
     badge: "CAD & Structural",
     title: "Architectural Blueprint & Floorplan",
-    problemSummary: "Erases CAD evaluation grid watermarks without breaking critical dimension lines",
+    problemSummary:
+      "Erases CAD evaluation grid watermarks without breaking critical dimension lines",
     description:
       "Engineering blueprints often have diagonal demo banners and grid overlays that obstruct dimension arrows, wall thicknesses, and room labels. The line-aware inpainting network reconstructs technical vectors with sub-millimeter fidelity.",
     watermarkText: "TRIAL EVALUATION · NOT FOR BUILD",
@@ -186,7 +188,8 @@ export const DOCUMENT_CASE_STUDIES: DocumentCaseStudy[] = [
     category: "Healthcare & Diagnostics",
     badge: "Clinical & Lab",
     title: "Medical Diagnostic Lab Report",
-    problemSummary: "Safely cleans hospital evaluation stamps while preserving critical diagnostic readings",
+    problemSummary:
+      "Safely cleans hospital evaluation stamps while preserving critical diagnostic readings",
     description:
       "Patient records stamped with 'SAMPLE RECORD' or 'COPY NOT FOR CLINICAL USE' require careful sanitization for case-study presentations. The model ensures numeric lab values and reference ranges remain 100% unaltered.",
     watermarkText: "SAMPLE RECORD · FOR REVIEW ONLY",
@@ -217,7 +220,8 @@ export const DOCUMENT_CASE_STUDIES: DocumentCaseStudy[] = [
     category: "Government & Identity",
     badge: "Registration Form",
     title: "Official Property & Land Title Registry",
-    problemSummary: "Strips heavy watermark scans and moiré security patterns from archival records",
+    problemSummary:
+      "Strips heavy watermark scans and moiré security patterns from archival records",
     description:
       "Public record documents and deeds frequently carry micro-dot security meshes that interfere with document archiving and OCR scanning. The dual-frequency neural filter wipes background noise while preserving handwritten ink signatures.",
     watermarkText: "OFFICIAL COPY · DO NOT LAMINATE",

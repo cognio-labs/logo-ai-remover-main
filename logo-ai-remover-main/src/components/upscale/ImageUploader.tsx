@@ -360,8 +360,6 @@ export function ImageUploader({
             {isDragging ? "Drop your image right here" : "Drop your image here"}
           </b>
 
-          
-
           <div className="up-drop-actions">
             <button
               type="button"

@@ -84,7 +84,11 @@ export function VideoZoomLens200({
         ctx.beginPath();
         ctx.rect(100, 0, 100, 200);
         ctx.clip();
-        if (previewImgRef.current && previewImgRef.current.complete && previewImgRef.current.naturalWidth > 0) {
+        if (
+          previewImgRef.current &&
+          previewImgRef.current.complete &&
+          previewImgRef.current.naturalWidth > 0
+        ) {
           const pw = previewImgRef.current.naturalWidth;
           const ph = previewImgRef.current.naturalHeight;
           const px = Math.round((sx / vw) * pw);

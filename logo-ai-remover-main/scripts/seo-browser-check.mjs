@@ -13,20 +13,27 @@ try {
   await page.goto(base, { waitUntil: "domcontentloaded" });
   const routeOrder = async () =>
     page.locator("header [aria-label='Main navigation'] a:visible").evaluateAll((links) =>
-      links.map((link) => new URL(link.href).pathname)
+      links
+        .map((link) => new URL(link.href).pathname)
         .filter((path) => ["/image", "/video", "/background-remover"].includes(path))
         .filter((path, index, routes) => routes.indexOf(path) === index),
     );
   assert.deepEqual(await routeOrder(), ["/image", "/video", "/background-remover"]);
   results.checks.push("Desktop navigation order passed");
-  const mobile = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true });
+  const mobile = await browser.newContext({
+    viewport: { width: 390, height: 844 },
+    isMobile: true,
+  });
   const phone = await mobile.newPage();
   await phone.goto(base + "/video", { waitUntil: "domcontentloaded" });
   await phone.locator("header button[aria-expanded]").click();
-  const mobileLinks = await phone.locator("header a:visible").evaluateAll((anchors) =>
-    anchors.map((a) => new URL(a.href).pathname)
-      .filter((path) => ["/image", "/video", "/background-remover"].includes(path)),
-  );
+  const mobileLinks = await phone
+    .locator("header a:visible")
+    .evaluateAll((anchors) =>
+      anchors
+        .map((a) => new URL(a.href).pathname)
+        .filter((path) => ["/image", "/video", "/background-remover"].includes(path)),
+    );
   assert.deepEqual(mobileLinks.slice(-3), ["/image", "/video", "/background-remover"]);
   const overflow = await phone.evaluate(() => document.documentElement.scrollWidth - innerWidth);
   assert.equal(overflow, 0);
@@ -49,14 +56,37 @@ try {
   assert.match((await download).suggestedFilename(), /family/);
   await page.reload({ waitUntil: "domcontentloaded" });
   await page.getByText("No files in project history").waitFor();
-  results.checks.push("Image result saved and downloaded in its tab, hidden in a second tab, cleared on reload");
+  results.checks.push(
+    "Image result saved and downloaded in its tab, hidden in a second tab, cleared on reload",
+  );
 
-  for (const path of ["/", "/tools", "/background-remover", "/background-remover/sample-images", "/image", "/video", "/faq", "/features", "/how-it-works", "/about", "/contact", "/pricing", "/pdf-watermark-remover", "/clear-corner", "/api-reference", "/affiliate"]) {
+  for (const path of [
+    "/",
+    "/tools",
+    "/background-remover",
+    "/background-remover/sample-images",
+    "/image",
+    "/video",
+    "/faq",
+    "/features",
+    "/how-it-works",
+    "/about",
+    "/contact",
+    "/pricing",
+    "/pdf-watermark-remover",
+    "/clear-corner",
+    "/api-reference",
+    "/affiliate",
+  ]) {
     await page.goto(base + path, { waitUntil: "domcontentloaded" });
     const copy = await page.locator("body").innerText();
-    const matches = copy.split("\n").filter((line) =>
-      /\b(?:ai|artificial intelligence|neural|machine learning)\b|99\.9%|zero artifacts|150k|soc ?2|within [24] hours/i.test(line),
-    );
+    const matches = copy
+      .split("\n")
+      .filter((line) =>
+        /\b(?:ai|artificial intelligence|neural|machine learning)\b|99\.9%|zero artifacts|150k|soc ?2|within [24] hours/i.test(
+          line,
+        ),
+      );
     if (matches.length) results.copyMatches.push({ path, matches });
   }
 } finally {

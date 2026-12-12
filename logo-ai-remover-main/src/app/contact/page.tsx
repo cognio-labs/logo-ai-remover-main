@@ -7,10 +7,7 @@ export const metadata = pageMetadata(
   "Contact Bellix support at bellixus062@gmail.com for questions about image/video cleanup formats, PDF layers, or billing.",
   true,
   {
-    keywords: [
-      "bellix support email",
-      "watermark remover customer help",
-    ],
+    keywords: ["bellix support email", "watermark remover customer help"],
   },
 );
 

@@ -25,9 +25,10 @@ const MAX_HD_PARTICLES = 40000;
 
 function computeGridDimensions(imageAspect: number): { cols: number; rows: number } {
   const safeAspect = Math.max(0.1, imageAspect);
-  let cols = safeAspect >= 1
-    ? BASE_COLUMNS
-    : Math.max(148, Math.round(BASE_COLUMNS * Math.sqrt(safeAspect)));
+  let cols =
+    safeAspect >= 1
+      ? BASE_COLUMNS
+      : Math.max(148, Math.round(BASE_COLUMNS * Math.sqrt(safeAspect)));
   let rows = Math.min(260, Math.max(64, Math.round(cols / safeAspect)));
   const total = cols * rows;
   if (total > MAX_HD_PARTICLES) {
@@ -443,12 +444,7 @@ export const ParticleGlobeLoader: React.FC<ParticleGlobeLoaderProps> = ({
             const spunX = sx * yawCos + sz * yawSin;
             const spunZ = -sx * yawSin + sz * yawCos;
 
-            posAttr.setXYZ(
-              i,
-              (x - 0.5) * imageHalfWidth * 2,
-              (0.5 - y) * imageHalfHeight * 2,
-              0,
-            );
+            posAttr.setXYZ(i, (x - 0.5) * imageHalfWidth * 2, (0.5 - y) * imageHalfHeight * 2, 0);
             sphereAttr.setXYZ(
               i,
               spunX * globeRadius,
@@ -535,13 +531,21 @@ export const ParticleGlobeLoader: React.FC<ParticleGlobeLoaderProps> = ({
           const stiffness = settlingRef.current ? 90 : isHoldingRef.current ? 70 : 60;
           flowVelocityRef.current +=
             (stiffness * (targetFlow - flowCurrentRef.current) -
-              2 * Math.sqrt(stiffness) * flowVelocityRef.current) * dt;
-          flowCurrentRef.current = Math.max(0, Math.min(1, flowCurrentRef.current + flowVelocityRef.current * dt));
-          if (Math.abs(flowCurrentRef.current - targetFlow) < 0.0015 && Math.abs(flowVelocityRef.current) < 0.01) {
+              2 * Math.sqrt(stiffness) * flowVelocityRef.current) *
+            dt;
+          flowCurrentRef.current = Math.max(
+            0,
+            Math.min(1, flowCurrentRef.current + flowVelocityRef.current * dt),
+          );
+          if (
+            Math.abs(flowCurrentRef.current - targetFlow) < 0.0015 &&
+            Math.abs(flowVelocityRef.current) < 0.01
+          ) {
             flowCurrentRef.current = targetFlow;
             flowVelocityRef.current = 0;
           }
-          bloomCurrentRef.current += (targetBloom - bloomCurrentRef.current) * (1 - Math.exp(-4 * dt));
+          bloomCurrentRef.current +=
+            (targetBloom - bloomCurrentRef.current) * (1 - Math.exp(-4 * dt));
 
           const fVal = flowCurrentRef.current;
           uFlow.value = fVal;
@@ -555,9 +559,10 @@ export const ParticleGlobeLoader: React.FC<ParticleGlobeLoaderProps> = ({
 
           if (hudRef.current) {
             // Hide the processing bar/HUD smoothly as soon as the assembled image appears
-            const hudOpacity = isHoldingRef.current || progressRef.current < 46
-              ? 1
-              : Math.max(0, 1 - Math.min(1, photoOpacity * 2.5));
+            const hudOpacity =
+              isHoldingRef.current || progressRef.current < 46
+                ? 1
+                : Math.max(0, 1 - Math.min(1, photoOpacity * 2.5));
             hudRef.current.style.opacity = hudOpacity.toFixed(3);
             hudRef.current.style.transform = `translateY(${((1 - hudOpacity) * 10).toFixed(1)}px)`;
           }
@@ -654,7 +659,11 @@ export const ParticleGlobeLoader: React.FC<ParticleGlobeLoaderProps> = ({
         role="status"
         aria-live="polite"
         className="pointer-events-none absolute inset-x-3 bottom-3 z-20 mx-auto max-w-md rounded-xl border border-[#0b0f0d]/20 px-3.5 py-2 shadow-[0_6px_20px_rgba(11,15,13,0.12)]"
-        style={{ backgroundColor: "rgba(255, 255, 255, 0.86)", color: "#0b0f0d", willChange: "opacity, transform" }}
+        style={{
+          backgroundColor: "rgba(255, 255, 255, 0.86)",
+          color: "#0b0f0d",
+          willChange: "opacity, transform",
+        }}
       >
         <div className="flex items-center justify-between gap-2 text-xs">
           <div className="flex items-center gap-2 min-w-0">
@@ -665,7 +674,10 @@ export const ParticleGlobeLoader: React.FC<ParticleGlobeLoaderProps> = ({
               <Sparkles className="size-3.5" style={{ color: "#0b0f0d" }} />
             </span>
             <div className="min-w-0">
-              <div className="flex items-center gap-1.5 font-bold truncate" style={{ color: "#0b0f0d" }}>
+              <div
+                className="flex items-center gap-1.5 font-bold truncate"
+                style={{ color: "#0b0f0d" }}
+              >
                 <span className="truncate">{isHoldingGlobe ? "Swirling ocean flow" : label}</span>
                 <ProcessingDots color="#0b0f0d" gap="2.5px" size="3.5px" />
               </div>

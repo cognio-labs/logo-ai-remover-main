@@ -19,11 +19,7 @@ interface UploadVideoModalProps {
   onAddVideo: (card: CardItem) => void;
 }
 
-export function UploadVideoModal({
-  isOpen,
-  onClose,
-  onAddVideo,
-}: UploadVideoModalProps) {
+export function UploadVideoModal({ isOpen, onClose, onAddVideo }: UploadVideoModalProps) {
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
@@ -169,9 +165,7 @@ export function UploadVideoModal({
               <Upload className="size-4" />
             </div>
             <div>
-              <h3 className="text-base font-bold text-white leading-tight">
-                Upload Custom Video
-              </h3>
+              <h3 className="text-base font-bold text-white leading-tight">Upload Custom Video</h3>
               <p className="text-xs text-zinc-400">
                 Auto-generates dynamic card with orientation adaptation
               </p>
@@ -280,9 +274,7 @@ export function UploadVideoModal({
 
                     <div className="p-2 rounded-lg bg-zinc-800/80 border border-zinc-700/60">
                       <span className="text-[10px] text-zinc-400 block">Duration</span>
-                      <span className="font-semibold text-zinc-200">
-                        {formatSeconds(duration)}
-                      </span>
+                      <span className="font-semibold text-zinc-200">{formatSeconds(duration)}</span>
                     </div>
                   </div>
 
@@ -301,9 +293,7 @@ export function UploadVideoModal({
 
           {/* Title Input */}
           <div className="space-y-1.5">
-            <label className="text-xs font-semibold text-zinc-300">
-              Template Card Title
-            </label>
+            <label className="text-xs font-semibold text-zinc-300">Template Card Title</label>
             <input
               type="text"
               value={title}
@@ -317,9 +307,7 @@ export function UploadVideoModal({
           {/* Badge & Tag Input */}
           <div className="grid grid-cols-2 gap-3">
             <div className="space-y-1.5">
-              <label className="text-xs font-semibold text-zinc-300">
-                Card Badge Tag
-              </label>
+              <label className="text-xs font-semibold text-zinc-300">Card Badge Tag</label>
               <input
                 type="text"
                 value={badgeText}
@@ -330,9 +318,7 @@ export function UploadVideoModal({
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-xs font-semibold text-zinc-300">
-                Category Section
-              </label>
+              <label className="text-xs font-semibold text-zinc-300">Category Section</label>
               <select
                 value={categoryChoice}
                 onChange={(e) => setCategoryChoice(e.target.value)}

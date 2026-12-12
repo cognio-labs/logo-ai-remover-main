@@ -18,10 +18,7 @@ const callbackHeaders = {
 
 export async function GET(req: NextRequest) {
   if (!isCanvaIntegrationEnabled()) {
-    return new NextResponse(
-      "Canva integration is disabled.",
-      { status: 403 },
-    );
+    return new NextResponse("Canva integration is disabled.", { status: 403 });
   }
 
   const url = req.nextUrl;
@@ -50,7 +47,11 @@ export async function GET(req: NextRequest) {
 
   if (!code && (url.searchParams.has("code") || url.searchParams.has("state"))) {
     return new NextResponse(
-      renderHtml("Missing Authorization Code", "Canva did not return an authorization code.", false),
+      renderHtml(
+        "Missing Authorization Code",
+        "Canva did not return an authorization code.",
+        false,
+      ),
       { status: 400, headers: callbackHeaders },
     );
   }
@@ -81,14 +82,22 @@ export async function GET(req: NextRequest) {
 
   if (!state || !savedState || state !== savedState) {
     return new NextResponse(
-      renderHtml("CSRF State Mismatch", "Invalid OAuth state parameter. Security check failed.", false),
+      renderHtml(
+        "CSRF State Mismatch",
+        "Invalid OAuth state parameter. Security check failed.",
+        false,
+      ),
       { status: 400, headers: callbackHeaders },
     );
   }
 
   if (!codeVerifier) {
     return new NextResponse(
-      renderHtml("Missing PKCE Verifier", "PKCE code verifier cookie missing or expired. Please retry connecting.", false),
+      renderHtml(
+        "Missing PKCE Verifier",
+        "PKCE code verifier cookie missing or expired. Please retry connecting.",
+        false,
+      ),
       { status: 400, headers: callbackHeaders },
     );
   }
@@ -98,10 +107,10 @@ export async function GET(req: NextRequest) {
     config = getCanvaConfig();
   } catch (err) {
     const msg = err instanceof Error ? err.message : "Configuration error";
-    return new NextResponse(
-      renderHtml("Configuration Error", msg, false),
-      { status: 500, headers: callbackHeaders },
-    );
+    return new NextResponse(renderHtml("Configuration Error", msg, false), {
+      status: 500,
+      headers: callbackHeaders,
+    });
   }
 
   try {

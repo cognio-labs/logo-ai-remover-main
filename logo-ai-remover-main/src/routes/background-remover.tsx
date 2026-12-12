@@ -816,10 +816,11 @@ function SeeTheDifferenceShowcase() {
                   key={cat.id}
                   type="button"
                   onClick={() => handleSelectCategory(cat.id)}
-                  className={`px-4 sm:px-5 py-2 rounded-lg text-xs sm:text-sm font-black transition-all duration-150 cursor-pointer whitespace-nowrap border-2 ${active
-                    ? "bg-[#d0f471] text-[#0b0f0d] border-[#0b0f0d] shadow-[2px_2px_0px_#0b0f0d]"
-                    : "border-transparent text-[#0b0f0d] hover:bg-[#f7f5ee]"
-                    }`}
+                  className={`px-4 sm:px-5 py-2 rounded-lg text-xs sm:text-sm font-black transition-all duration-150 cursor-pointer whitespace-nowrap border-2 ${
+                    active
+                      ? "bg-[#d0f471] text-[#0b0f0d] border-[#0b0f0d] shadow-[2px_2px_0px_#0b0f0d]"
+                      : "border-transparent text-[#0b0f0d] hover:bg-[#f7f5ee]"
+                  }`}
                 >
                   {cat.label}
                 </button>
@@ -830,10 +831,11 @@ function SeeTheDifferenceShowcase() {
 
         {/* 4 CARDS IN ONE HORIZONTAL ROW */}
         <div
-          className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6 transition-all duration-300 ${isTransitioning
-            ? "opacity-30 translate-y-2 scale-[0.99]"
-            : "opacity-100 translate-y-0 scale-100"
-            }`}
+          className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6 transition-all duration-300 ${
+            isTransitioning
+              ? "opacity-30 translate-y-2 scale-[0.99]"
+              : "opacity-100 translate-y-0 scale-100"
+          }`}
         >
           {cards.map((card) => (
             <div
@@ -857,8 +859,9 @@ function SeeTheDifferenceShowcase() {
                   <img
                     src={card.image}
                     alt={`${card.label} - ${current.subject}`}
-                    className={`size-full transition-transform duration-500 group-hover:scale-104 select-none pointer-events-none ${card.isTransparent ? "object-contain p-2 sm:p-3" : "object-cover"
-                      }`}
+                    className={`size-full transition-transform duration-500 group-hover:scale-104 select-none pointer-events-none ${
+                      card.isTransparent ? "object-contain p-2 sm:p-3" : "object-cover"
+                    }`}
                     loading="lazy"
                     decoding="async"
                   />
@@ -961,12 +964,12 @@ function formatBytes(bytes: number, decimals: number = 1): string {
 
 type InlineErrorState =
   | {
-    message: string;
-    action?: {
-      label: string;
-      to: string;
-    };
-  }
+      message: string;
+      action?: {
+        label: string;
+        to: string;
+      };
+    }
   | string
   | null;
 
@@ -1146,7 +1149,8 @@ export default function BackgroundRemoverPage() {
 
     // Rasterize SVGs for the worker and retain input handling for the other editor modes.
     const isSvg = rawFile.type === "image/svg+xml" || /\.svg$/i.test(rawFile.name);
-    const file = editingMode !== "background" || isSvg ? await normalizeImageFile(rawFile) : rawFile;
+    const file =
+      editingMode !== "background" || isSvg ? await normalizeImageFile(rawFile) : rawFile;
 
     if (version !== requestVersion.current) return;
 
@@ -1386,11 +1390,11 @@ export default function BackgroundRemoverPage() {
 
       const finalDims = dims ||
         imageDimensions || {
-        width: res.width,
-        height: res.height,
-        orientation: res.width > res.height ? "landscape" : "portrait",
-        aspectRatio: `${res.width} / ${res.height}`,
-      };
+          width: res.width,
+          height: res.height,
+          orientation: res.width > res.height ? "landscape" : "portrait",
+          aspectRatio: `${res.width} / ${res.height}`,
+        };
       setImageDimensions(finalDims);
 
       const newItem: ProcessedSessionItem = {
@@ -1487,12 +1491,12 @@ export default function BackgroundRemoverPage() {
         setCutoutResult((prev) =>
           prev
             ? {
-              ...prev,
-              transparentBlobUrl: url,
-              compositeBlobUrl: url,
-              status: "ok",
-              warnings: ["Sky removed successfully."],
-            }
+                ...prev,
+                transparentBlobUrl: url,
+                compositeBlobUrl: url,
+                status: "ok",
+                warnings: ["Sky removed successfully."],
+              }
             : null,
         );
         setStatus("success");
@@ -1650,10 +1654,10 @@ export default function BackgroundRemoverPage() {
       setCutoutResult((prev) =>
         prev
           ? {
-            ...prev,
-            compositeBlobUrl: recomputed.compositeBlobUrl,
-            fileSizeFormatted: recomputed.sizeFormatted,
-          }
+              ...prev,
+              compositeBlobUrl: recomputed.compositeBlobUrl,
+              fileSizeFormatted: recomputed.sizeFormatted,
+            }
           : null,
       );
     } catch (e) {
@@ -1785,7 +1789,8 @@ export default function BackgroundRemoverPage() {
                       : "Smart Custom Image Edit"}
               </h1>
               <p className="mx-auto mt-3 max-w-3xl text-[13px] leading-5 text-slate-600 sm:text-[14px]">
-                Upload your image, inspect the real result, and refine exactly what you want to keep.
+                Upload your image, inspect the real result, and refine exactly what you want to
+                keep.
               </p>
             </div>
           )}
@@ -1840,18 +1845,15 @@ export default function BackgroundRemoverPage() {
                 <h1 className="text-[26px] sm:text-[42px] lg:text-[44px] xl:text-[50px] font-black tracking-tight text-[#0b0f0d] leading-[1.1] text-balance">
                   {editingMode === "background" ? (
                     <>
-                      Remove Image{" "}
-                      <span className="inline sm:block">Background Online</span>
+                      Remove Image <span className="inline sm:block">Background Online</span>
                     </>
                   ) : editingMode === "text" ? (
                     <>
-                      Remove Exactly{" "}
-                      <span className="inline sm:block">Selected Text</span>
+                      Remove Exactly <span className="inline sm:block">Selected Text</span>
                     </>
                   ) : editingMode === "object" ? (
                     <>
-                      Select an Object{" "}
-                      <span className="inline sm:block">&amp; Repair Area</span>
+                      Select an Object <span className="inline sm:block">&amp; Repair Area</span>
                     </>
                   ) : (
                     <>
@@ -1869,13 +1871,15 @@ export default function BackgroundRemoverPage() {
                 {/* 3 Value Points */}
                 <div className="flex flex-wrap items-center gap-2 pt-0.5 sm:pt-1">
                   <span className="inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-md bg-[#d0f471] border-2 border-[#0b0f0d] text-[11px] sm:text-xs font-black text-[#0b0f0d] shadow-[2px_2px_0px_#0b0f0d] whitespace-nowrap">
-                    <CheckCircle2 className="size-3.5 text-[#0b0f0d] stroke-[2.5]" /> No sign-up required
+                    <CheckCircle2 className="size-3.5 text-[#0b0f0d] stroke-[2.5]" /> No sign-up
+                    required
                   </span>
                   <span className="inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-md bg-[#a8e6cf] border-2 border-[#0b0f0d] text-[11px] sm:text-xs font-black text-[#0b0f0d] shadow-[2px_2px_0px_#0b0f0d] whitespace-nowrap">
                     <Zap className="size-3.5 text-[#0b0f0d] stroke-[2.5]" /> Transparent PNG
                   </span>
                   <span className="inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-md bg-white border-2 border-[#0b0f0d] text-[11px] sm:text-xs font-black text-[#0b0f0d] shadow-[2px_2px_0px_#0b0f0d] whitespace-nowrap">
-                    <ShieldCheck className="size-3.5 text-[#0b0f0d] stroke-[2.5]" /> Original retained
+                    <ShieldCheck className="size-3.5 text-[#0b0f0d] stroke-[2.5]" /> Original
+                    retained
                   </span>
                 </div>
 
@@ -2161,7 +2165,9 @@ export default function BackgroundRemoverPage() {
                   <button
                     type="button"
                     className="mt-2 text-xs font-bold underline"
-                    onClick={() => void executeRemoval(sourceUrl, uploadedFile, imageDimensions ?? undefined)}
+                    onClick={() =>
+                      void executeRemoval(sourceUrl, uploadedFile, imageDimensions ?? undefined)
+                    }
                   >
                     Retry background removal
                   </button>

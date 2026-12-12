@@ -24,7 +24,7 @@ export function clearAllMediaBlobs(): void {
 export async function createThumbnailDataUrl(
   source: Blob | string,
   maxDimension = 360,
-  quality = 0.8
+  quality = 0.8,
 ): Promise<string> {
   return new Promise((resolve, reject) => {
     if (typeof window === "undefined") {

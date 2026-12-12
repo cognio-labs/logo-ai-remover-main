@@ -65,10 +65,7 @@ function TrustBadgeItem({ icon, line1, line2 }: TrustBadgeItemProps) {
 
 export function VideoTrustBadges({ className = "" }: { className?: string }) {
   return (
-    <section
-      aria-label="Video processing details"
-      className={`w-full py-4 ${className}`}
-    >
+    <section aria-label="Video processing details" className={`w-full py-4 ${className}`}>
       <div className="mx-auto max-w-5xl">
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 items-stretch">
           <TrustBadgeItem

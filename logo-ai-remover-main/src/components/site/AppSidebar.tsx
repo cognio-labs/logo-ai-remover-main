@@ -1,13 +1,7 @@
 "use client";
 
 import { Link, useRouterState } from "@tanstack/react-router";
-import {
-  createContext,
-  useContext,
-  useEffect,
-  useState,
-  type ReactNode,
-} from "react";
+import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import {
   Home,
   Scissors,
@@ -165,9 +159,7 @@ export function AppSidebar() {
       <aside
         className={`fixed top-0 bottom-0 left-0 z-50 flex flex-col bg-white text-gray-900 border-r border-gray-200 shadow-xs transition-all duration-300 ease-in-out ${
           isCollapsed ? "w-[72px]" : "w-64"
-        } ${
-          isMobileOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"
-        }`}
+        } ${isMobileOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"}`}
         aria-label="Sidebar navigation"
       >
         {/* ─── 1. TOP BRAND HEADER ─── */}
@@ -272,14 +264,10 @@ export function AppSidebar() {
                 <item.icon
                   size={17}
                   className={`shrink-0 transition-colors ${
-                    active
-                      ? "text-[#E11D48]"
-                      : "text-gray-400 group-hover:text-gray-800"
+                    active ? "text-[#E11D48]" : "text-gray-400 group-hover:text-gray-800"
                   }`}
                 />
-                {!isCollapsed && (
-                  <span className="truncate">{item.name}</span>
-                )}
+                {!isCollapsed && <span className="truncate">{item.name}</span>}
               </Link>
             );
           })}
@@ -298,7 +286,7 @@ export function TopHeader() {
 
   // Get current page title for breadcrumb
   const currentItem = SIDEBAR_NAV_ITEMS.find((item) =>
-    item.exact ? currentPath === item.path : currentPath.startsWith(item.path)
+    item.exact ? currentPath === item.path : currentPath.startsWith(item.path),
   );
 
   return (

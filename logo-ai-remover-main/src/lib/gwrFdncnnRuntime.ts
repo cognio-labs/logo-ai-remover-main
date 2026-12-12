@@ -81,11 +81,16 @@ export function getAllenkFdncnnTemporalReuseConfig(runtime: { executionProvider?
   };
 }
 
-export function resolveDetectionAllenkFdncnnSigma(detection: {
-  watermarkKind?: string;
-  template?: { cleanup?: { runtimeFdncnnSigma?: number } };
-} | null): number {
-  if (detection?.watermarkKind === "veo-text" && Number.isFinite(detection.template?.cleanup?.runtimeFdncnnSigma)) {
+export function resolveDetectionAllenkFdncnnSigma(
+  detection: {
+    watermarkKind?: string;
+    template?: { cleanup?: { runtimeFdncnnSigma?: number } };
+  } | null,
+): number {
+  if (
+    detection?.watermarkKind === "veo-text" &&
+    Number.isFinite(detection.template?.cleanup?.runtimeFdncnnSigma)
+  ) {
     return detection.template!.cleanup!.runtimeFdncnnSigma!;
   }
   return 24;
@@ -99,7 +104,10 @@ export function resolveDetectionAllenkFdncnnPadding(
   } | null,
   runtimeProfile: { padding?: number } | null,
 ): number | undefined {
-  if (detection?.watermarkKind === "veo-text" && Number.isFinite(detection.template?.cleanup?.allenkFdncnnPadding)) {
+  if (
+    detection?.watermarkKind === "veo-text" &&
+    Number.isFinite(detection.template?.cleanup?.allenkFdncnnPadding)
+  ) {
     return detection.template!.cleanup!.allenkFdncnnPadding;
   }
   return runtimeProfile?.padding;
@@ -126,16 +134,12 @@ export async function loadAllenkFdncnnRuntime(
   signal?: AbortSignal,
 ): Promise<unknown> {
   signal?.throwIfAborted();
-  const { resolveAllenkFdncnnRuntimeProfile } = await import(
-    "@/lib/gwr-engine/video/videoDenoiseRuntimePolicy.js"
-  );
-  const { createAllenkFdncnnOnnxRuntime } = await import(
-    "@/lib/gwr-engine/core/allenkFdncnnOnnxRuntime.js"
-  );
+  const { resolveAllenkFdncnnRuntimeProfile } =
+    await import("@/lib/gwr-engine/video/videoDenoiseRuntimePolicy.js");
+  const { createAllenkFdncnnOnnxRuntime } =
+    await import("@/lib/gwr-engine/core/allenkFdncnnOnnxRuntime.js");
 
-  const resolveProfile = resolveAllenkFdncnnRuntimeProfile as (
-    pos?: unknown,
-  ) => AllenkProfile;
+  const resolveProfile = resolveAllenkFdncnnRuntimeProfile as (pos?: unknown) => AllenkProfile;
   const createOnnxRuntime = createAllenkFdncnnOnnxRuntime as (
     opts: Record<string, unknown>,
   ) => Promise<unknown>;
@@ -150,7 +154,10 @@ export async function loadAllenkFdncnnRuntime(
       const modelBytes = new Uint8Array(await response.arrayBuffer());
       signal?.throwIfAborted();
 
-      const nav = typeof navigator !== "undefined" ? (navigator as Navigator & { gpu?: { requestAdapter?: () => Promise<unknown> } }) : null;
+      const nav =
+        typeof navigator !== "undefined"
+          ? (navigator as Navigator & { gpu?: { requestAdapter?: () => Promise<unknown> } })
+          : null;
       if (nav?.gpu?.requestAdapter) {
         try {
           const adapter = await nav.gpu.requestAdapter();
@@ -213,26 +220,21 @@ export async function resolveVideoCleanupPlan(
   signal?: AbortSignal,
 ) {
   const { VIDEO_DENOISE_BACKENDS } = await import("@/lib/gwr-engine/video/videoCleanupBackends.js");
-  const { getAutomaticVideoPresetConfig } = await import("@/lib/gwr-engine/video/videoPresetPolicy.js");
-  const { resolveAllenkFdncnnRuntimeProfile } = await import(
-    "@/lib/gwr-engine/video/videoDenoiseRuntimePolicy.js"
-  );
+  const { getAutomaticVideoPresetConfig } =
+    await import("@/lib/gwr-engine/video/videoPresetPolicy.js");
+  const { resolveAllenkFdncnnRuntimeProfile } =
+    await import("@/lib/gwr-engine/video/videoDenoiseRuntimePolicy.js");
 
   const getAutoPreset = getAutomaticVideoPresetConfig as (
     det?: unknown,
     meta?: unknown,
   ) => AutoVideoPreset;
-  const resolveProfile = resolveAllenkFdncnnRuntimeProfile as (
-    pos?: unknown,
-  ) => AllenkProfile;
+  const resolveProfile = resolveAllenkFdncnnRuntimeProfile as (pos?: unknown) => AllenkProfile;
 
   const preset = getAutoPreset(detection, metadata);
   const isVeoText = detection?.watermarkKind === "veo-text";
   const isRelocatedPreset = preset.id === "relocated-review";
-  const isConfidentDiamond =
-    !isVeoText &&
-    !isRelocatedPreset &&
-    Boolean(detection?.isConfident);
+  const isConfidentDiamond = !isVeoText && !isRelocatedPreset && Boolean(detection?.isConfident);
 
   const edgeDenoiseStrength = isVeoText
     ? preset.edgeDenoiseStrength
@@ -241,9 +243,7 @@ export async function resolveVideoCleanupPlan(
       : isRelocatedPreset
         ? 0.75
         : 0.85;
-  const residualCleanupStrength = isVeoText
-    ? preset.residualCleanupStrength
-    : 0;
+  const residualCleanupStrength = isVeoText ? preset.residualCleanupStrength : 0;
 
   // Confident Gemini diamond marks are cleaned mathematically in ~1-2ms/frame by
   // restoreRoiWithCollarPrecision + crisp footprint polish (keeps UI near-instant & sharp).

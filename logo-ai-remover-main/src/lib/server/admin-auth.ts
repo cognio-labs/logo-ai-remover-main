@@ -9,7 +9,14 @@ const pbkdf2Async = promisify(pbkdf2);
 const argon2Hash = /^\$argon2id\$v=19\$m=65536,t=3,p=1\$([A-Za-z0-9+/]{22})\$([A-Za-z0-9+/]{43})$/u;
 type Argon2 = (
   algorithm: "argon2id",
-  options: { message: Buffer; nonce: Buffer; memory: number; passes: number; parallelism: number; tagLength: number },
+  options: {
+    message: Buffer;
+    nonce: Buffer;
+    memory: number;
+    passes: number;
+    parallelism: number;
+    tagLength: number;
+  },
   callback: (error: Error | null, hash: Buffer) => void,
 ) => void;
 
@@ -43,7 +50,13 @@ export function isAdminAuthenticated(req: NextRequest) {
   const token = req.cookies.get(COOKIE)?.value;
   if (!token) return false;
   const [expires, supplied, extra] = token.split(".");
-  if (!/^\d{13}$/u.test(expires) || !supplied || extra !== undefined || Number(expires) <= Date.now()) return false;
+  if (
+    !/^\d{13}$/u.test(expires) ||
+    !supplied ||
+    extra !== undefined ||
+    Number(expires) <= Date.now()
+  )
+    return false;
   try {
     const expected = Buffer.from(signature(expires));
     const actual = Buffer.from(supplied);
@@ -58,7 +71,13 @@ export async function adminLoginMatches(username: string, password: string) {
   const expectedPassword = process.env.ADMIN_PASSWORD;
   const passwordHash = process.env.ADMIN_PASSWORD_HASH;
   const signingKey = secret();
-  if (!expectedUser || (!expectedPassword && !passwordHash) || !signingKey || username.length > 256 || password.length > 1024) {
+  if (
+    !expectedUser ||
+    (!expectedPassword && !passwordHash) ||
+    !signingKey ||
+    username.length > 256 ||
+    password.length > 1024
+  ) {
     return false;
   }
   const userOk = constantTimeMatch(signingKey, username.trim(), expectedUser);
@@ -70,16 +89,21 @@ export async function adminLoginMatches(username: string, password: string) {
   if (argonMatch) {
     // The installed Node 22 type definitions predate this Node 24 API.
     const argon2 = Reflect.get(crypto, "argon2") as Argon2 | undefined;
-    if (typeof argon2 !== "function") throw new Error("Argon2id admin login requires Node.js 24.7 or later.");
+    if (typeof argon2 !== "function")
+      throw new Error("Argon2id admin login requires Node.js 24.7 or later.");
     const actual = await new Promise<Buffer>((resolve, reject) => {
-      argon2("argon2id", {
-        message: Buffer.from(password),
-        nonce: Buffer.from(argonMatch[1], "base64"),
-        memory: 65536,
-        passes: 3,
-        parallelism: 1,
-        tagLength: 32,
-      }, (error, hash) => error ? reject(error) : resolve(hash));
+      argon2(
+        "argon2id",
+        {
+          message: Buffer.from(password),
+          nonce: Buffer.from(argonMatch[1], "base64"),
+          memory: 65536,
+          passes: 3,
+          parallelism: 1,
+          tagLength: 32,
+        },
+        (error, hash) => (error ? reject(error) : resolve(hash)),
+      );
     });
     const passwordOk = timingSafeEqual(actual, Buffer.from(argonMatch[2], "base64"));
     return userOk && passwordOk;
@@ -87,11 +111,34 @@ export async function adminLoginMatches(username: string, password: string) {
   // Keep existing server installations usable until their next password rotation.
   const [scheme, algorithm, iterationText, salt, expected] = passwordHash.split("$");
   const iterations = Number(iterationText);
-  if (scheme !== "pbkdf2" || algorithm !== "sha256" || !Number.isInteger(iterations) || iterations < 100_000 || iterations > 1_000_000 || !salt || !expected) return false;
-  const actualPassword = await pbkdf2Async(password, Buffer.from(salt, "base64url"), iterations, 32, "sha256") as Buffer;
+  if (
+    scheme !== "pbkdf2" ||
+    algorithm !== "sha256" ||
+    !Number.isInteger(iterations) ||
+    iterations < 100_000 ||
+    iterations > 1_000_000 ||
+    !salt ||
+    !expected
+  )
+    return false;
+  const actualPassword = (await pbkdf2Async(
+    password,
+    Buffer.from(salt, "base64url"),
+    iterations,
+    32,
+    "sha256",
+  )) as Buffer;
   let expectedPasswordBuf: Buffer;
-  try { expectedPasswordBuf = Buffer.from(expected, "base64url"); } catch { return false; }
-  return userOk && expectedPasswordBuf.length === actualPassword.length && timingSafeEqual(actualPassword, expectedPasswordBuf);
+  try {
+    expectedPasswordBuf = Buffer.from(expected, "base64url");
+  } catch {
+    return false;
+  }
+  return (
+    userOk &&
+    expectedPasswordBuf.length === actualPassword.length &&
+    timingSafeEqual(actualPassword, expectedPasswordBuf)
+  );
 }
 
 function shouldUseSecureCookie(req?: NextRequest) {
@@ -104,10 +151,16 @@ function shouldUseSecureCookie(req?: NextRequest) {
 export function setAdminSession(response: Response, req?: NextRequest) {
   const expires = String(Date.now() + MAX_AGE * 1000);
   const secure = shouldUseSecureCookie(req) ? "; Secure" : "";
-  response.headers.append("Set-Cookie", `${COOKIE}=${expires}.${signature(expires)}; Path=/; Max-Age=${MAX_AGE}; HttpOnly; SameSite=Strict${secure}`);
+  response.headers.append(
+    "Set-Cookie",
+    `${COOKIE}=${expires}.${signature(expires)}; Path=/; Max-Age=${MAX_AGE}; HttpOnly; SameSite=Strict${secure}`,
+  );
 }
 
 export function clearAdminSession(response: Response, req?: NextRequest) {
   const secure = shouldUseSecureCookie(req) ? "; Secure" : "";
-  response.headers.append("Set-Cookie", `${COOKIE}=; Path=/; Max-Age=0; HttpOnly; SameSite=Strict${secure}`);
+  response.headers.append(
+    "Set-Cookie",
+    `${COOKIE}=; Path=/; Max-Age=0; HttpOnly; SameSite=Strict${secure}`,
+  );
 }

@@ -42,17 +42,16 @@ export type UpscaleJobResult = {
   };
   resultVersion: number;
 };
-const API_ORIGIN =
-  (
-    (typeof process !== "undefined" &&
-      (process.env.NEXT_PUBLIC_API_URL ||
-        process.env.NEXT_PUBLIC_IMAGE_API_URL ||
-        process.env.NEXT_PUBLIC_VIDEO_API_URL ||
-        process.env.VITE_API_URL ||
-        process.env.VITE_IMAGE_API_URL ||
-        process.env.VITE_VIDEO_API_URL)) ||
-    ""
-  ).replace(/\/$/u, "");
+const API_ORIGIN = (
+  (typeof process !== "undefined" &&
+    (process.env.NEXT_PUBLIC_API_URL ||
+      process.env.NEXT_PUBLIC_IMAGE_API_URL ||
+      process.env.NEXT_PUBLIC_VIDEO_API_URL ||
+      process.env.VITE_API_URL ||
+      process.env.VITE_IMAGE_API_URL ||
+      process.env.VITE_VIDEO_API_URL)) ||
+  ""
+).replace(/\/$/u, "");
 
 export const apiImageUrl = (path: string) => `${API_ORIGIN}${path}`;
 

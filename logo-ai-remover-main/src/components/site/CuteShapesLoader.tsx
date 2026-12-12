@@ -108,7 +108,11 @@ export interface CuteShapesLoaderProps {
   complete?: boolean;
 }
 
-export default function CuteShapesLoader({ progress, label, complete = false }: CuteShapesLoaderProps) {
+export default function CuteShapesLoader({
+  progress,
+  label,
+  complete = false,
+}: CuteShapesLoaderProps) {
   const stageRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const completeRef = useRef(complete);
@@ -199,7 +203,11 @@ export default function CuteShapesLoader({ progress, label, complete = false }: 
 
     let shapeScale = 0.6;
     let textScale = 0.8;
-    let current: { target: ShapeTarget; motion: Motion; pulse: boolean } = { target: sphere, motion: "spin", pulse: true };
+    let current: { target: ShapeTarget; motion: Motion; pulse: boolean } = {
+      target: sphere,
+      motion: "spin",
+      pulse: true,
+    };
     let morphStart = 0;
     let morphSeconds = 1;
     const scaleFor = (target: ShapeTarget) => (target === message ? textScale : shapeScale);
@@ -222,7 +230,13 @@ export default function CuteShapesLoader({ progress, label, complete = false }: 
     resize();
     uniforms.uScale.value.set(shapeScale, shapeScale);
 
-    const morphTo = (target: ShapeTarget, motion: Motion, seconds: number, elapsed: number, pulse = false) => {
+    const morphTo = (
+      target: ShapeTarget,
+      motion: Motion,
+      seconds: number,
+      elapsed: number,
+      pulse = false,
+    ) => {
       // Start from wherever the particles are now, even mid-morph
       const t = uniforms.uMix.value;
       for (const [from, to] of [
@@ -299,7 +313,8 @@ export default function CuteShapesLoader({ progress, label, complete = false }: 
         }
       }
 
-      if (elapsed > morphStart) uniforms.uMix.value = Math.min(1, (elapsed - morphStart) / morphSeconds);
+      if (elapsed > morphStart)
+        uniforms.uMix.value = Math.min(1, (elapsed - morphStart) / morphSeconds);
       uniforms.uTime.value = elapsed;
       renderer.render(scene, camera);
       frame = requestAnimationFrame(tick);

@@ -1,15 +1,7 @@
 "use client";
 
 import { Link } from "@tanstack/react-router";
-import {
-  Sparkles,
-  ShieldCheck,
-  ArrowRight,
-  Mail,
-  Zap,
-  Film,
-  Scissors,
-} from "lucide-react";
+import { Sparkles, ShieldCheck, ArrowRight, Mail, Zap, Film, Scissors } from "lucide-react";
 import { BrandLogo } from "./BrandLogo";
 
 export function Footer() {
@@ -34,7 +26,8 @@ export function Footer() {
 
           {/* Subheading Copy */}
           <p className="mt-5 max-w-2xl text-base sm:text-lg lg:text-xl text-[#0b0f0d] font-semibold leading-relaxed">
-            Make a transparent cutout or clean a supported visible mark from media you own or have permission to edit.
+            Make a transparent cutout or clean a supported visible mark from media you own or have
+            permission to edit.
           </p>
 
           {/* Action Buttons */}
@@ -55,7 +48,6 @@ export function Footer() {
               <Sparkles className="size-4 text-[#0b0f0d] stroke-[2.5]" />
               <span>Image Cleaner</span>
             </Link>
-
           </div>
         </div>
       </div>
@@ -66,7 +58,13 @@ export function Footer() {
           {/* Brand Column */}
           <div className="lg:col-span-2 space-y-4">
             <div className="mb-2">
-              <BrandLogo href="/" logoAlt="Bellix footer logo" label="Bellix.us, back to home from the footer" size="lg" variant="light" />
+              <BrandLogo
+                href="/"
+                logoAlt="Bellix footer logo"
+                label="Bellix.us, back to home from the footer"
+                size="lg"
+                variant="light"
+              />
             </div>
 
             <p className="max-w-md text-sm text-zinc-200 leading-relaxed font-medium">
@@ -146,7 +144,8 @@ export function Footer() {
                 </a>
               </li>
               <li className="pt-2 text-xs text-zinc-300 leading-relaxed">
-                Questions about formats or an export? Contact Bellix support.</li>
+                Questions about formats or an export? Contact Bellix support.
+              </li>
             </ul>
           </div>
         </div>

@@ -125,7 +125,7 @@ export const SparklesCore: React.FC<SparklesCoreProps> = ({
           cancelAnimationFrame(animationFrameId);
         }
       },
-      { threshold: 0.05 }
+      { threshold: 0.05 },
     );
 
     observer.observe(canvas);

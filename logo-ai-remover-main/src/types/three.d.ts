@@ -91,7 +91,14 @@ declare module "three" {
     top: number;
     bottom: number;
     position: { z: number };
-    constructor(left: number, right: number, top: number, bottom: number, near: number, far: number);
+    constructor(
+      left: number,
+      right: number,
+      top: number,
+      bottom: number,
+      near: number,
+      far: number,
+    );
     updateProjectionMatrix(): void;
   }
 

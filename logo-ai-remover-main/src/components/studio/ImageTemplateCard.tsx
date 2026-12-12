@@ -19,11 +19,7 @@ interface ImageTemplateCardProps {
   onSelect: (card: CardItem) => void;
 }
 
-export function ImageTemplateCard({
-  card,
-  categoryName,
-  onSelect,
-}: ImageTemplateCardProps) {
+export function ImageTemplateCard({ card, categoryName, onSelect }: ImageTemplateCardProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const bgVideoRef = useRef<HTMLVideoElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -37,7 +33,7 @@ export function ImageTemplateCard({
     card.ratio === "16:9" ||
       card.title.toLowerCase().includes("speaker") ||
       card.title.toLowerCase().includes("flask") ||
-      card.title.toLowerCase().includes("bottle")
+      card.title.toLowerCase().includes("bottle"),
   );
 
   // Intelligent Intersection Observer: Only load and play video when near/in viewport
@@ -50,7 +46,10 @@ export function ImageTemplateCard({
           const bgVideo = bgVideoRef.current;
           if (video) {
             video.muted = true;
-            video.play().then(() => setIsPlaying(true)).catch(() => {});
+            video
+              .play()
+              .then(() => setIsPlaying(true))
+              .catch(() => {});
           }
           if (bgVideo && isLandscape) {
             bgVideo.muted = true;
@@ -65,7 +64,7 @@ export function ImageTemplateCard({
           setIsPlaying(false);
         }
       },
-      { rootMargin: "350px 0px", threshold: 0.05 }
+      { rootMargin: "350px 0px", threshold: 0.05 },
     );
 
     if (containerRef.current) {
@@ -121,10 +120,13 @@ export function ImageTemplateCard({
   const handleCopyPrompt = (e: React.MouseEvent) => {
     e.stopPropagation();
     if (card.prompt) {
-      navigator.clipboard.writeText(card.prompt).then(() => {
-        setIsCopied(true);
-        setTimeout(() => setIsCopied(false), 2200);
-      }).catch(() => {});
+      navigator.clipboard
+        .writeText(card.prompt)
+        .then(() => {
+          setIsCopied(true);
+          setTimeout(() => setIsCopied(false), 2200);
+        })
+        .catch(() => {});
     }
   };
 
@@ -185,23 +187,21 @@ export function ImageTemplateCard({
               </div>
             </div>
           </>
+        ) : /* ─── CASE B: PORTRAIT VIDEO (9:16 Full-Bleed Real Video, ZERO image) ─── */
+        isVisible ? (
+          <video
+            ref={videoRef}
+            src={card.video}
+            loop
+            muted={isMuted}
+            autoPlay
+            playsInline
+            preload="metadata"
+            onLoadedMetadata={handleLoadedMetadata}
+            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+          />
         ) : (
-          /* ─── CASE B: PORTRAIT VIDEO (9:16 Full-Bleed Real Video, ZERO image) ─── */
-          isVisible ? (
-            <video
-              ref={videoRef}
-              src={card.video}
-              loop
-              muted={isMuted}
-              autoPlay
-              playsInline
-              preload="metadata"
-              onLoadedMetadata={handleLoadedMetadata}
-              className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-            />
-          ) : (
-            <div className="w-full h-full bg-zinc-900 animate-pulse" />
-          )
+          <div className="w-full h-full bg-zinc-900 animate-pulse" />
         )}
 
         {/* ─── TOP LEFT: ANIMATED LIVE INDICATOR & AI BADGE ─── */}
@@ -241,8 +241,8 @@ export function ImageTemplateCard({
                 card.badgeType === "blue"
                   ? "bg-blue-600 border border-blue-400/30"
                   : card.badgeType === "orange"
-                  ? "bg-amber-600 border border-amber-400/30"
-                  : "bg-gradient-to-r from-pink-600 via-rose-600 to-rose-500 border border-rose-400/30"
+                    ? "bg-amber-600 border border-amber-400/30"
+                    : "bg-gradient-to-r from-pink-600 via-rose-600 to-rose-500 border border-rose-400/30"
               }`}
             >
               {card.badge}

@@ -103,8 +103,7 @@ export function UploadZone({
       if (text && (text.startsWith("http") || text.startsWith("data:image/"))) {
         if (
           type === "image" &&
-          (text.startsWith("data:image/") ||
-            /\.(png|jpe?g|webp|avif|gif|bmp)(\?.*)?$/i.test(text))
+          (text.startsWith("data:image/") || /\.(png|jpe?g|webp|avif|gif|bmp)(\?.*)?$/i.test(text))
         ) {
           e.preventDefault();
           fetch(text)
@@ -152,8 +151,7 @@ export function UploadZone({
           handle(file);
           return;
         }
-        const uri =
-          e.dataTransfer.getData("text/uri-list") || e.dataTransfer.getData("text/plain");
+        const uri = e.dataTransfer.getData("text/uri-list") || e.dataTransfer.getData("text/plain");
         if (uri && (uri.startsWith("http") || uri.startsWith("data:image/"))) {
           try {
             const res = await fetch(uri.trim());

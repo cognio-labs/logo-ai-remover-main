@@ -42,15 +42,19 @@ process.stdin.on("keypress", (character, key) => {
     const localUsername = process.argv[2] === "--write-local" ? process.argv[3] : undefined;
     if (localUsername) {
       if (!/^[A-Za-z0-9_.-]{1,256}$/u.test(localUsername)) {
-        process.stderr.write("Enter a username using letters, numbers, periods, underscores or hyphens.\n");
+        process.stderr.write(
+          "Enter a username using letters, numbers, periods, underscores or hyphens.\n",
+        );
         process.exit(1);
       }
       const path = ".env.local";
       const existing = readFileSync(path, "utf8");
       const separator = existing.includes("\r\n") ? "\r\n" : "\n";
-      const lines = existing.split(/\r?\n/u).filter(
-        (line) => !/^\s*(?:export\s+)?ADMIN_(?:USERNAME|PASSWORD_HASH|PASSWORD)\s*=/u.test(line),
-      );
+      const lines = existing
+        .split(/\r?\n/u)
+        .filter(
+          (line) => !/^\s*(?:export\s+)?ADMIN_(?:USERNAME|PASSWORD_HASH|PASSWORD)\s*=/u.test(line),
+        );
       if (lines.at(-1) === "") lines.pop();
       lines.push(`ADMIN_USERNAME=${localUsername}`, `ADMIN_PASSWORD_HASH=${escapedHash}`, "");
       writeFileSync(path, lines.join(separator), "utf8");

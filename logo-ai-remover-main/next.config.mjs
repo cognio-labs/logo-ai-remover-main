@@ -63,7 +63,11 @@ const nextConfig = {
       { source: "/transparent-background-maker", destination: "/", permanent: true },
       { source: "/remove-text-from-image", destination: "/", permanent: true },
       { source: "/watch/product-photo-cutout", destination: "/", permanent: true },
-      { source: "/blog/how-to-remove-background-from-image-free", destination: "/", permanent: true },
+      {
+        source: "/blog/how-to-remove-background-from-image-free",
+        destination: "/",
+        permanent: true,
+      },
       { source: "/blog/best-free-background-remover-tools", destination: "/", permanent: true },
       { source: "/tools/bulk-background-remover", destination: "/", permanent: true },
       { source: "/tools/remove-background-from-logo", destination: "/", permanent: true },
@@ -114,7 +118,10 @@ const nextConfig = {
           { key: "X-Frame-Options", value: "SAMEORIGIN" },
           { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
-          { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" },
+          {
+            key: "Strict-Transport-Security",
+            value: "max-age=63072000; includeSubDomains; preload",
+          },
           { key: "Content-Security-Policy", value: csp },
         ],
       },
@@ -128,21 +135,21 @@ const nextConfig = {
       },
       {
         source: "/:section(checkout|account)/:path*",
-        headers: [
-          { key: "Cross-Origin-Opener-Policy", value: "same-origin-allow-popups" },
-        ],
+        headers: [{ key: "Cross-Origin-Opener-Policy", value: "same-origin-allow-popups" }],
       },
       {
         source: "/:asset(guide|gemini-samples|tool-guides)/:path*",
-        headers: [
-          { key: "Cache-Control", value: "public, max-age=31536000, immutable" },
-        ],
+        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
       },
       {
         source: "/background-engine/u2netp-309c8469.onnx",
         headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
       },
-      ...["/architecture.html", "/gwr-engine/video-preview.html", "/landing-pages/meng-to-sketchbook.html"].map((source) => ({
+      ...[
+        "/architecture.html",
+        "/gwr-engine/video-preview.html",
+        "/landing-pages/meng-to-sketchbook.html",
+      ].map((source) => ({
         source,
         headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
       })),

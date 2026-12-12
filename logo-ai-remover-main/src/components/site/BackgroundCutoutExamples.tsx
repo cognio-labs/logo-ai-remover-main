@@ -27,10 +27,7 @@ const examples = [
 
 export function BackgroundCutoutExamples() {
   return (
-    <section
-      aria-labelledby="cutout-examples"
-      className="mx-auto max-w-6xl px-4 py-12 sm:px-6"
-    >
+    <section aria-labelledby="cutout-examples" className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
       <h2 id="cutout-examples" className="text-3xl font-black tracking-tight sm:text-4xl">
         Background removal before and after
       </h2>
@@ -66,8 +63,7 @@ export function BackgroundCutoutExamples() {
                   decoding="async"
                   className="h-auto w-full rounded-md bg-[#efefeb]"
                   style={{
-                    backgroundImage:
-                      "repeating-conic-gradient(#d9ded8 0% 25%, transparent 0% 50%)",
+                    backgroundImage: "repeating-conic-gradient(#d9ded8 0% 25%, transparent 0% 50%)",
                     backgroundSize: "16px 16px",
                   }}
                 />

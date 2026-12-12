@@ -47,10 +47,9 @@ const VideoCompareSlider = dynamic(
   () => import("@/components/site/VideoCompareSlider").then((m) => m.VideoCompareSlider),
   { ssr: false },
 );
-const CuteShapesLoader = dynamic(
-  () => import("@/components/site/CuteShapesLoader"),
-  { ssr: false },
-);
+const CuteShapesLoader = dynamic(() => import("@/components/site/CuteShapesLoader"), {
+  ssr: false,
+});
 
 /** Matches COMPLETION_MS in CuteShapesLoader, which stays out of the initial bundle. */
 const COMPLETION_ANIMATION_MS = 3800;
@@ -109,9 +108,8 @@ function workerError(response: Response, payload: WorkerResponse | null, fallbac
 }
 
 export function JobVideoCleaner() {
-  const npmCommand = typeof navigator !== "undefined" && /Windows/i.test(navigator.userAgent)
-    ? "npm.cmd"
-    : "npm";
+  const npmCommand =
+    typeof navigator !== "undefined" && /Windows/i.test(navigator.userAgent) ? "npm.cmd" : "npm";
   const workerCommand = `${npmCommand} run worker`;
   const accountRequestKey = useRef<string | null>(null);
   const [file, setFile] = useState<File | null>(null);
@@ -129,12 +127,15 @@ export function JobVideoCleaner() {
   >({});
   const [framePreviewUrl, setFramePreviewUrl] = useState<string | null>(null);
   const [resultNote, setResultNote] = useState<string | null>(null);
-  const [watermarkRegion, setWatermarkRegion] = useState<{
-    x: number;
-    y: number;
-    width: number;
-    height: number;
-  } | undefined>(undefined);
+  const [watermarkRegion, setWatermarkRegion] = useState<
+    | {
+        x: number;
+        y: number;
+        width: number;
+        height: number;
+      }
+    | undefined
+  >(undefined);
   const [previewLayout] = useState<"side-by-side" | "up-down">("side-by-side");
 
   const processingControllerRef = useRef<AbortController | null>(null);
@@ -179,7 +180,11 @@ export function JobVideoCleaner() {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const origVideoRef = useRef<HTMLVideoElement>(null);
   const secondVideoRef = useRef<HTMLVideoElement>(null);
-  const capturedFrameRef = useRef<{ canvas: HTMLCanvasElement; width: number; height: number } | null>(null);
+  const capturedFrameRef = useRef<{
+    canvas: HTMLCanvasElement;
+    width: number;
+    height: number;
+  } | null>(null);
   const settleTimerRef = useRef<number | null>(null);
 
   const clearCompressedVideos = useCallback(() => {
@@ -275,7 +280,8 @@ export function JobVideoCleaner() {
   // Load Video File (allow any video size for browser WebCodecs processing)
   const loadFile = useCallback(
     (f: File) => {
-      const ok = /\.(mp4|mov|webm|mkv|avi|m4v)$/i.test(f.name) || (f.type && f.type.startsWith("video/"));
+      const ok =
+        /\.(mp4|mov|webm|mkv|avi|m4v)$/i.test(f.name) || (f.type && f.type.startsWith("video/"));
       if (!ok) {
         toast.error("Unsupported video format. Choose an MP4, MOV, WebM, MKV, AVI or M4V video.");
         return;
@@ -460,8 +466,13 @@ export function JobVideoCleaner() {
     if (dur > 0) {
       setSeekValue(Math.round((v1.currentTime / dur) * 1000));
     }
-    if (v2 && !syncLockRef.current && !v2.seeking && Number.isFinite(v2.duration) &&
-        Math.abs(v2.currentTime - v1.currentTime) > 0.04) {
+    if (
+      v2 &&
+      !syncLockRef.current &&
+      !v2.seeking &&
+      Number.isFinite(v2.duration) &&
+      Math.abs(v2.currentTime - v1.currentTime) > 0.04
+    ) {
       syncLockRef.current = true;
       v2.currentTime = Math.min(v1.currentTime, v2.duration);
       requestAnimationFrame(() => {
@@ -554,7 +565,11 @@ export function JobVideoCleaner() {
     const timer = window.setTimeout(() => {
       const card = document.getElementById("gemini-video-upload-card");
       // scrollTo (not scrollIntoView) so the site-wide 84px scroll-padding does not push the cards off screen.
-      if (card) window.scrollTo({ top: card.getBoundingClientRect().top + window.scrollY - 8, behavior: "smooth" });
+      if (card)
+        window.scrollTo({
+          top: card.getBoundingClientRect().top + window.scrollY - 8,
+          behavior: "smooth",
+        });
     }, 350);
     return () => window.clearTimeout(timer);
   }, [origUrl, hasVideoRatio]);
@@ -582,10 +597,7 @@ export function JobVideoCleaner() {
       capturedFrameRef.current?.width ||
       Math.round((videoRatio > 0 ? videoRatio : 16 / 9) * 720);
     const vh =
-      activeVideo?.videoHeight ||
-      snapCanvas?.height ||
-      capturedFrameRef.current?.height ||
-      720;
+      activeVideo?.videoHeight || snapCanvas?.height || capturedFrameRef.current?.height || 720;
     setProcessingVisual({ canvas: snapCanvas, width: vw, height: vh });
 
     pauseBoth();
@@ -675,7 +687,10 @@ export function JobVideoCleaner() {
       try {
         // Probe quickly: an unreachable worker must not delay the in-browser engine.
         const probeSignal = AbortSignal.any([signal, AbortSignal.timeout(1500)]);
-        const config = await fetch("/api/video-worker", { signal: probeSignal, cache: "no-store" }).catch(() => null);
+        const config = await fetch("/api/video-worker", {
+          signal: probeSignal,
+          cache: "no-store",
+        }).catch(() => null);
         const worker = config?.ok ? await readWorkerResponse(config) : null;
         if (worker?.origin) {
           checkingConnection = true;
@@ -718,7 +733,8 @@ export function JobVideoCleaner() {
               if (!statusResponse.ok || !status) {
                 throw workerError(statusResponse, status, "The worker could not retrieve this job");
               }
-              if (status.state === "error") throw new Error(status.error || "Video processing failed.");
+              if (status.state === "error")
+                throw new Error(status.error || "Video processing failed.");
               if (status.state === "done") {
                 const quality = status.quality;
                 if (
@@ -739,18 +755,29 @@ export function JobVideoCleaner() {
                   };
                   setWatermarkRegion(region);
                 }
-                if (quality.method === "calibrated-opaque-inpainting" || quality.method === "manual-box-inpainting") {
-                  setResultNote("The worker estimated covered pixels from nearby detail. Review the restored texture and edges.");
+                if (
+                  quality.method === "calibrated-opaque-inpainting" ||
+                  quality.method === "manual-box-inpainting"
+                ) {
+                  setResultNote(
+                    "The worker estimated covered pixels from nearby detail. Review the restored texture and edges.",
+                  );
                 }
                 break;
               }
               setProgress(Math.min(99, Math.max(2, status.progress ?? 0)));
-              setStatusMsg(status.stage || (status.state === "queued" ? "Waiting for the worker" : "Removing watermark..."));
+              setStatusMsg(
+                status.stage ||
+                  (status.state === "queued" ? "Waiting for the worker" : "Removing watermark..."),
+              );
             }
 
             setProgress(99);
             setStatusMsg("Finalizing video...");
-            const result = await accountFetch(`${workerOrigin}/api/video/download/${jobId}`, options);
+            const result = await accountFetch(
+              `${workerOrigin}/api/video/download/${jobId}`,
+              options,
+            );
             if (!result.ok) {
               throw workerError(
                 result,
@@ -761,7 +788,8 @@ export function JobVideoCleaner() {
             const blob = await result.blob();
             signal.throwIfAborted();
             if (!blob.size) throw new Error("The worker returned an empty MP4.");
-            if (blob.type !== "video/mp4") throw new Error("The worker returned an unexpected file type.");
+            if (blob.type !== "video/mp4")
+              throw new Error("The worker returned an unexpected file type.");
             finalizeCleanBlob(blob, "Original resolution MP4", {
               origin: workerOrigin,
               jobId: job.job_id,
@@ -824,14 +852,15 @@ export function JobVideoCleaner() {
             reason: msg.slice(0, 120),
           });
           if (isDetectionReject) {
-            browserRejectionMessage =
-              "No confident Gemini sparkle was detected in this video.";
+            browserRejectionMessage = "No confident Gemini sparkle was detected in this video.";
           }
           throw browserErr;
         }
       }
 
-      throw new Error("No processing engine is available. Start the video worker or use a WebCodecs-compatible browser.");
+      throw new Error(
+        "No processing engine is available. Start the video worker or use a WebCodecs-compatible browser.",
+      );
     } catch (error) {
       if (signal.aborted || processingControllerRef.current !== controller) return;
       if (browserRejectionMessage && checkingConnection) {
@@ -888,7 +917,6 @@ export function JobVideoCleaner() {
     ]);
   };
 
-
   const triggerVideoDownload = (url: string, filename: string) => {
     const a = document.createElement("a");
     a.href = url;
@@ -909,7 +937,7 @@ export function JobVideoCleaner() {
       toast.success(
         pct !== null && pct > 0
           ? `Downloaded compressed MP4 (${formatFileSize(existing.size)} · ${pct}% smaller).`
-          : `Downloaded compressed MP4 (${formatFileSize(existing.size)}).`
+          : `Downloaded compressed MP4 (${formatFileSize(existing.size)}).`,
       );
       return;
     }
@@ -945,7 +973,7 @@ export function JobVideoCleaner() {
       toast.success(
         pct !== null && pct > 0
           ? `Downloaded ${outName} (${formatFileSize(entry.size)} · ${pct}% smaller).`
-          : `Downloaded ${outName} (${formatFileSize(entry.size)}).`
+          : `Downloaded ${outName} (${formatFileSize(entry.size)}).`,
       );
     } catch (err) {
       if (controller.signal.aborted) return;
@@ -963,8 +991,6 @@ export function JobVideoCleaner() {
     if (file && origUrl) void handleProcess();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [file, origUrl]);
-
-
 
   /* -------------------------------------------------------------------------- */
   /* STEP 1: UPLOAD BOX                                                         */
@@ -1005,7 +1031,8 @@ export function JobVideoCleaner() {
           </h3>
 
           <p className="mt-2 sm:mt-3 text-xs sm:text-base text-[#26302b] font-semibold max-w-lg">
-            Start with MP4, MOV, WebM or MKV. Formats and large files depend on the browser or worker.
+            Start with MP4, MOV, WebM or MKV. Formats and large files depend on the browser or
+            worker.
           </p>
 
           <div className="mt-4 sm:mt-6 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
@@ -1085,379 +1112,432 @@ export function JobVideoCleaner() {
   // Portrait clips: left/right cards, height-limited so they fit the screen.
   const fitStackH = "max(170px, calc((100vh - 90px) / 2))";
   const cardStyle: React.CSSProperties = isPortrait
-    ? { aspectRatio: String(cardRatio), maxHeight: fitPortraitH, maxWidth: `calc(${fitPortraitH} * ${cardRatio})` }
-    : { aspectRatio: String(cardRatio), maxHeight: fitStackH, maxWidth: `calc(${fitStackH} * ${cardRatio})` };
+    ? {
+        aspectRatio: String(cardRatio),
+        maxHeight: fitPortraitH,
+        maxWidth: `calc(${fitPortraitH} * ${cardRatio})`,
+      }
+    : {
+        aspectRatio: String(cardRatio),
+        maxHeight: fitStackH,
+        maxWidth: `calc(${fitStackH} * ${cardRatio})`,
+      };
 
   return (
     <div
       id="gemini-video-upload-card"
       className={`mx-auto w-full max-w-6xl rounded-2xl border-[3px] border-[#0b0f0d] bg-white p-4 sm:p-6 shadow-[7px_7px_0px_#0b0f0d] text-left transition-all duration-200 grid gap-5 lg:gap-6 lg:items-start ${
-        isPortrait ? "lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]" : "lg:grid-cols-[minmax(0,2.4fr)_minmax(0,1fr)]"
+        isPortrait
+          ? "lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]"
+          : "lg:grid-cols-[minmax(0,2.4fr)_minmax(0,1fr)]"
       }`}
     >
       {/* LEFT: 3D ocean-flow processor stage, final comparison result, or video preview cards */}
       <div className="min-w-0 space-y-5">
-      {isDone && cleanUrl && !manual && !showLoaderStage && resultNote && (
-        <p className="text-sm font-semibold text-[#0b0f0d]">{resultNote}</p>
-      )}
+        {isDone && cleanUrl && !manual && !showLoaderStage && resultNote && (
+          <p className="text-sm font-semibold text-[#0b0f0d]">{resultNote}</p>
+        )}
 
-      {showLoaderStage ? (
-        <div className="overflow-hidden bg-white p-2 sm:p-3 transition-all duration-300">
-          <div
-            className="gemini-video-scan-stage relative mx-auto flex items-center justify-center overflow-hidden rounded-2xl border-2 border-[#0b0f0d]/20 bg-white shadow-inner"
-            style={{
-              aspectRatio: String(cardRatio),
-              width: `min(100%, calc(min(68vh, 540px) * ${cardRatio}))`,
-            }}
-          >
-            <CuteShapesLoader progress={progress} label={statusMsg} complete={isSettlingResult} />
-          </div>
-        </div>
-      ) : isDone && cleanUrl && !manual && !showCompare ? (
-        <div className="space-y-2 p-2 sm:p-3 animate-in fade-in duration-700">
-          <div
-            className="relative mx-auto overflow-hidden rounded-2xl border-2 border-[#0b0f0d] bg-[#091712]"
-            style={{ aspectRatio: String(cardRatio), width: `min(100%, calc(min(68vh, 540px) * ${cardRatio}))` }}
-          >
-            <video src={cleanUrl} controls autoPlay muted loop playsInline className="size-full object-contain" />
-          </div>
-          <button
-            type="button"
-            onClick={() => setShowCompare(true)}
-            className="mx-auto flex items-center gap-1.5 rounded-lg border-2 border-[#0b0f0d] bg-white px-3 py-1.5 text-xs font-black text-[#0b0f0d] hover:bg-[#ffe500] cursor-pointer"
-          >
-            <Columns2 className="size-3.5" /> Compare with original
-          </button>
-        </div>
-      ) : isDone && cleanUrl && !manual ? (
-        <VideoCompareSlider
-          beforeSrc={origUrl}
-          afterSrc={cleanUrl}
-          beforeLabel="Original"
-          afterLabel="Processed"
-          initialRatio={videoRatio}
-          defaultViewMode={previewLayout}
-          watermarkRegion={watermarkRegion}
-          defaultFit="contain"
-          autoPlay
-          loop
-          controlsOutside
-          largeStack
-          className="!border-0 !shadow-none !rounded-none"
-        />
-      ) : (
-        <div className="overflow-hidden bg-white transition-all duration-300">
-          <div
-            className={`grid gap-3 p-3 bg-white ${
-              manual
-                ? "grid-cols-1 max-w-2xl mx-auto"
-                : previewLayout === "up-down"
-                  ? "grid-cols-1 max-w-2xl mx-auto"
-                  : isPortrait
-                    ? "grid-cols-2"
-                    : "grid-cols-1"
-            }`}
-          >
-            {/* CARD FRAME 1: ORIGINAL VIDEO (watermark stays visible for comparison) */}
+        {showLoaderStage ? (
+          <div className="overflow-hidden bg-white p-2 sm:p-3 transition-all duration-300">
             <div
-              className="relative flex items-center justify-center overflow-hidden rounded-xl border-2 border-[#0b0f0d] bg-[#091712] mx-auto w-full"
-              style={cardStyle}
+              className="gemini-video-scan-stage relative mx-auto flex items-center justify-center overflow-hidden rounded-2xl border-2 border-[#0b0f0d]/20 bg-white shadow-inner"
+              style={{
+                aspectRatio: String(cardRatio),
+                width: `min(100%, calc(min(68vh, 540px) * ${cardRatio}))`,
+              }}
             >
-              <span className="pointer-events-none absolute left-3 top-3 z-10 rounded-md bg-[#0b0f0d]/85 px-2.5 py-1 text-[11px] font-bold text-white shadow-sm">
-                Original
-              </span>
-              <video
-                ref={origVideoRef}
-                src={origUrl}
-                playsInline
-                loop
-                muted={isMuted}
-                autoPlay={!manual}
-                preload="auto"
-                onPlay={() => setIsPlaying(true)}
-                onPause={() => setIsPlaying(false)}
-                onError={() => setPreviewError(true)}
-                className="h-full w-full cursor-pointer object-contain"
-                onClick={togglePlay}
-                onLoadedMetadata={(event) => {
-                  const video = event.currentTarget;
-                  setDuration(video.duration);
-                  if (video.videoWidth && video.videoHeight) {
-                    setVideoRatio(video.videoWidth / video.videoHeight);
-                  }
-                  if (manual) video.currentTime = currentTime;
-                }}
-                onLoadedData={(event) => {
-                  const video = event.currentTarget;
-                  if (video.videoWidth && video.videoHeight && videoRatio === 0) {
-                    setVideoRatio(video.videoWidth / video.videoHeight);
-                  }
-                  const snap = captureVideoFrameCanvas(video);
-                  if (snap) {
-                    capturedFrameRef.current = {
-                      canvas: snap,
-                      width: video.videoWidth,
-                      height: video.videoHeight,
-                    };
-                  }
-                }}
-                onTimeUpdate={handleTimeUpdate}
-                onEnded={() => setIsPlaying(false)}
-              />
-              {previewError && !framePreviewUrl && (
-                <p className="absolute px-5 text-center text-sm text-white">
-                  This browser cannot preview the original format. The worker can still process it.
-                </p>
-              )}
-              {manual && videoRatio > 0 && !isProcessing && (
-                <div
-                  className="absolute inset-0 z-20 touch-none cursor-crosshair"
-                  onPointerDown={(event) => {
-                    event.currentTarget.setPointerCapture(event.pointerId);
-                    selectionStart.current = selectionPoint(event);
-                    updateSelection(event);
-                  }}
-                  onPointerMove={updateSelection}
-                  onPointerUp={(event) => {
-                    updateSelection(event);
-                    selectionStart.current = null;
-                    accountRequestKey.current = crypto.randomUUID();
-                  }}
-                  onPointerCancel={() => {
-                    selectionStart.current = null;
-                    setSelection(null);
-                  }}
-                >
-                  {selection && (
-                    <div
-                      className="pointer-events-none absolute border-2 border-[#d0f471] bg-[#d0f471]/15"
-                      style={{
-                        left: `${selection[0] * 100}%`,
-                        top: `${selection[1] * 100}%`,
-                        width: `${selection[2] * 100}%`,
-                        height: `${selection[3] * 100}%`,
-                      }}
-                    />
-                  )}
-                </div>
-              )}
+              <CuteShapesLoader progress={progress} label={statusMsg} complete={isSettlingResult} />
             </div>
-
-            {/* CARD FRAME 2: MIRRORED / LIVE PROCESSED PREVIEW VIDEO */}
-            {!manual && (
+          </div>
+        ) : isDone && cleanUrl && !manual && !showCompare ? (
+          <div className="space-y-2 p-2 sm:p-3 animate-in fade-in duration-700">
+            <div
+              className="relative mx-auto overflow-hidden rounded-2xl border-2 border-[#0b0f0d] bg-[#091712]"
+              style={{
+                aspectRatio: String(cardRatio),
+                width: `min(100%, calc(min(68vh, 540px) * ${cardRatio}))`,
+              }}
+            >
+              <video
+                src={cleanUrl}
+                controls
+                autoPlay
+                muted
+                loop
+                playsInline
+                className="size-full object-contain"
+              />
+            </div>
+            <button
+              type="button"
+              onClick={() => setShowCompare(true)}
+              className="mx-auto flex items-center gap-1.5 rounded-lg border-2 border-[#0b0f0d] bg-white px-3 py-1.5 text-xs font-black text-[#0b0f0d] hover:bg-[#ffe500] cursor-pointer"
+            >
+              <Columns2 className="size-3.5" /> Compare with original
+            </button>
+          </div>
+        ) : isDone && cleanUrl && !manual ? (
+          <VideoCompareSlider
+            beforeSrc={origUrl}
+            afterSrc={cleanUrl}
+            beforeLabel="Original"
+            afterLabel="Processed"
+            initialRatio={videoRatio}
+            defaultViewMode={previewLayout}
+            watermarkRegion={watermarkRegion}
+            defaultFit="contain"
+            autoPlay
+            loop
+            controlsOutside
+            largeStack
+            className="!border-0 !shadow-none !rounded-none"
+          />
+        ) : (
+          <div className="overflow-hidden bg-white transition-all duration-300">
+            <div
+              className={`grid gap-3 p-3 bg-white ${
+                manual
+                  ? "grid-cols-1 max-w-2xl mx-auto"
+                  : previewLayout === "up-down"
+                    ? "grid-cols-1 max-w-2xl mx-auto"
+                    : isPortrait
+                      ? "grid-cols-2"
+                      : "grid-cols-1"
+              }`}
+            >
+              {/* CARD FRAME 1: ORIGINAL VIDEO (watermark stays visible for comparison) */}
               <div
                 className="relative flex items-center justify-center overflow-hidden rounded-xl border-2 border-[#0b0f0d] bg-[#091712] mx-auto w-full"
                 style={cardStyle}
               >
                 <span className="pointer-events-none absolute left-3 top-3 z-10 rounded-md bg-[#0b0f0d]/85 px-2.5 py-1 text-[11px] font-bold text-white shadow-sm">
-                  Processed
+                  Original
                 </span>
                 <video
-                  ref={secondVideoRef}
+                  ref={origVideoRef}
                   src={origUrl}
                   playsInline
                   loop
-                  muted
+                  muted={isMuted}
                   autoPlay={!manual}
                   preload="auto"
+                  onPlay={() => setIsPlaying(true)}
+                  onPause={() => setIsPlaying(false)}
+                  onError={() => setPreviewError(true)}
                   className="h-full w-full cursor-pointer object-contain"
                   onClick={togglePlay}
+                  onLoadedMetadata={(event) => {
+                    const video = event.currentTarget;
+                    setDuration(video.duration);
+                    if (video.videoWidth && video.videoHeight) {
+                      setVideoRatio(video.videoWidth / video.videoHeight);
+                    }
+                    if (manual) video.currentTime = currentTime;
+                  }}
+                  onLoadedData={(event) => {
+                    const video = event.currentTarget;
+                    if (video.videoWidth && video.videoHeight && videoRatio === 0) {
+                      setVideoRatio(video.videoWidth / video.videoHeight);
+                    }
+                    const snap = captureVideoFrameCanvas(video);
+                    if (snap) {
+                      capturedFrameRef.current = {
+                        canvas: snap,
+                        width: video.videoWidth,
+                        height: video.videoHeight,
+                      };
+                    }
+                  }}
+                  onTimeUpdate={handleTimeUpdate}
+                  onEnded={() => setIsPlaying(false)}
                 />
-                {!isDone && framePreviewUrl && (
-                  <img
-                    src={framePreviewUrl}
-                    alt="Live watermark-removed preview"
-                    className="pointer-events-none absolute inset-0 size-full bg-[#091712] object-contain"
-                  />
+                {previewError && !framePreviewUrl && (
+                  <p className="absolute px-5 text-center text-sm text-white">
+                    This browser cannot preview the original format. The worker can still process
+                    it.
+                  </p>
+                )}
+                {manual && videoRatio > 0 && !isProcessing && (
+                  <div
+                    className="absolute inset-0 z-20 touch-none cursor-crosshair"
+                    onPointerDown={(event) => {
+                      event.currentTarget.setPointerCapture(event.pointerId);
+                      selectionStart.current = selectionPoint(event);
+                      updateSelection(event);
+                    }}
+                    onPointerMove={updateSelection}
+                    onPointerUp={(event) => {
+                      updateSelection(event);
+                      selectionStart.current = null;
+                      accountRequestKey.current = crypto.randomUUID();
+                    }}
+                    onPointerCancel={() => {
+                      selectionStart.current = null;
+                      setSelection(null);
+                    }}
+                  >
+                    {selection && (
+                      <div
+                        className="pointer-events-none absolute border-2 border-[#d0f471] bg-[#d0f471]/15"
+                        style={{
+                          left: `${selection[0] * 100}%`,
+                          top: `${selection[1] * 100}%`,
+                          width: `${selection[2] * 100}%`,
+                          height: `${selection[3] * 100}%`,
+                        }}
+                      />
+                    )}
+                  </div>
                 )}
               </div>
-            )}
+
+              {/* CARD FRAME 2: MIRRORED / LIVE PROCESSED PREVIEW VIDEO */}
+              {!manual && (
+                <div
+                  className="relative flex items-center justify-center overflow-hidden rounded-xl border-2 border-[#0b0f0d] bg-[#091712] mx-auto w-full"
+                  style={cardStyle}
+                >
+                  <span className="pointer-events-none absolute left-3 top-3 z-10 rounded-md bg-[#0b0f0d]/85 px-2.5 py-1 text-[11px] font-bold text-white shadow-sm">
+                    Processed
+                  </span>
+                  <video
+                    ref={secondVideoRef}
+                    src={origUrl}
+                    playsInline
+                    loop
+                    muted
+                    autoPlay={!manual}
+                    preload="auto"
+                    className="h-full w-full cursor-pointer object-contain"
+                    onClick={togglePlay}
+                  />
+                  {!isDone && framePreviewUrl && (
+                    <img
+                      src={framePreviewUrl}
+                      alt="Live watermark-removed preview"
+                      className="pointer-events-none absolute inset-0 size-full bg-[#091712] object-contain"
+                    />
+                  )}
+                </div>
+              )}
+            </div>
           </div>
-        </div>
-      )}
+        )}
       </div>
 
       {/* RIGHT: progress, playback and action controls */}
       <div className="min-w-0 space-y-5 lg:sticky lg:top-4">
-      {showLoaderStage && (
-        <div className="rounded-xl border-[2.5px] border-[#0b0f0d] bg-[#f7f5ee] p-4 shadow-[4px_4px_0px_#0b0f0d]">
-          <div
-            role="status"
-            className="mb-2.5 flex items-center justify-between gap-3 text-xs font-black text-[#0b0f0d]"
-          >
-            <span className="inline-flex items-center gap-2">
-              <span className="relative flex size-3 items-center justify-center">
-                <span className="gemini-pulse-ring" style={{ borderColor: "rgba(16, 36, 30, 0.55)" }} />
-                <span className="relative size-2 rounded-full bg-[#10241e]" />
-              </span>
-              <span>{statusMsg}</span>
-              <ProcessingDots color="#10241e" gap="2px" size="3.5px" />
-            </span>
-            <div className="flex items-center gap-2 shrink-0">
-              <span className="font-mono bg-[#ffe500] border-[1.5px] border-[#0b0f0d] px-2 py-0.5 rounded-md shadow-[1px_1px_0px_#0b0f0d] text-xs font-black">
-                {progress}%
-              </span>
-              <button
-                type="button"
-                onClick={handleCancel}
-                className="rounded-md border-[1.5px] border-[#0b0f0d] bg-white px-2.5 py-0.5 text-[11px] font-bold text-[#0b0f0d] hover:bg-[#ffdad6] shadow-[1px_1px_0px_#0b0f0d] active:translate-y-0.5 cursor-pointer transition-all"
-              >
-                Cancel
-              </button>
-            </div>
-          </div>
-
-          {/* Liquid Fill Progress Chamber */}
-          <div
-            role="progressbar"
-            aria-label="Video cleanup progress"
-            aria-valuemin={0}
-            aria-valuemax={100}
-            aria-valuenow={progress}
-            className={`liquid-fill-vessel ${cleanPreviewReady ? "liquid-steady" : ""}`}
-          >
+        {showLoaderStage && (
+          <div className="rounded-xl border-[2.5px] border-[#0b0f0d] bg-[#f7f5ee] p-4 shadow-[4px_4px_0px_#0b0f0d]">
             <div
-              className="liquid-fill-stream"
-              style={{ width: `${Math.max(4, Math.min(100, progress))}%` }}
+              role="status"
+              className="mb-2.5 flex items-center justify-between gap-3 text-xs font-black text-[#0b0f0d]"
             >
-              <div className="liquid-wave-layer liquid-wave-stream-1" />
-              <div className="liquid-wave-layer liquid-wave-stream-2" />
-              <div
-                className="liquid-bubble"
-                style={{ left: "20%", bottom: "4px", width: "5px", height: "5px", animationDelay: "0.2s" }}
-              />
-              <div
-                className="liquid-bubble"
-                style={{ left: "55%", bottom: "2px", width: "7px", height: "7px", animationDelay: "0.9s" }}
-              />
-              <div
-                className="liquid-bubble"
-                style={{ left: "80%", bottom: "3px", width: "4px", height: "4px", animationDelay: "1.4s" }}
-              />
-            </div>
-            <div className="liquid-fill-sheen" />
-            <div className="liquid-fill-label-badge font-mono">
-              <span className={`inline-block size-1.5 rounded-full bg-[#0b0f0d] ${cleanPreviewReady ? "" : "animate-pulse"}`} />
-              <span>LIQUID CLEAN • {progress}%</span>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* Playback Control Bar (hidden while 3D ocean-flow animation runs or finished compare slider is active) */}
-      {(!isDone || manual) && !showLoaderStage && (
-        <div className="flex flex-wrap items-center gap-2.5 px-3 py-2.5 bg-white rounded-xl border-[2.5px] border-[#0b0f0d] shadow-[4px_4px_0px_#0b0f0d]">
-          <button
-            type="button"
-            onClick={togglePlay}
-            className="size-10 rounded-lg bg-[#d0f471] hover:bg-[#ffe500] text-[#0b0f0d] border-2 border-[#0b0f0d] shadow-[2px_2px_0px_#0b0f0d] flex items-center justify-center transition-all cursor-pointer shrink-0"
-            title={isPlaying ? "Pause" : "Play"}
-          >
-            {isPlaying ? <Pause className="size-4" /> : <Play className="size-4 ml-0.5" />}
-          </button>
-
-          <input
-            type="range"
-            min={0}
-            max={1000}
-            value={seekValue}
-            onChange={handleSeek}
-            className="flex-1 min-w-[110px] accent-[#0b0f0d] cursor-pointer h-2 bg-[#f7f5ee] rounded-lg"
-            aria-label="Seek video position"
-          />
-
-          <span className="font-mono text-xs sm:text-sm font-black text-[#0b0f0d] whitespace-nowrap">
-            {fmt(currentTime)} / {fmt(duration)}
-          </span>
-
-          {!manual && (
-            <div className="flex flex-wrap items-center gap-1.5">
-              <button
-                type="button"
-                aria-pressed={true}
-                className={`px-2 py-1 rounded-md border-2 border-[#0b0f0d] text-[11px] font-black cursor-pointer inline-flex items-center gap-1 ${
-                  previewLayout === "side-by-side" ? "bg-[#ffe500]" : "bg-[#f7f5ee] hover:bg-[#ffe500]"
-                }`}
-                title="Side by Side View"
-              >
-                <Columns2 className="size-3.5" />
-                <span>Side by Side</span>
-              </button>
-            </div>
-          )}
-
-          <button
-            type="button"
-            onClick={toggleMute}
-            className="size-8 rounded-lg bg-[#f7f5ee] border-2 border-[#0b0f0d] text-[#0b0f0d] hover:bg-[#ffe500] flex items-center justify-center transition-all cursor-pointer"
-            title={isMuted ? "Unmute" : "Mute"}
-          >
-            {isMuted ? (
-              <VolumeX className="size-4 text-[#0b0f0d]" />
-            ) : (
-              <Volume2 className="size-4" />
-            )}
-          </button>
-        </div>
-      )}
-
-      {/* Error Message Box (Clean, friendly, actionable) */}
-      {isError && (
-        <div className="rounded-xl border-[2.5px] border-[#0b0f0d] bg-[#ffdad6] p-4 sm:p-5 flex flex-col gap-3 text-left shadow-[4px_4px_0px_#0b0f0d]">
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-            <div className="flex items-start gap-2.5 text-[#0b0f0d] text-sm font-bold">
-              <AlertTriangle className="size-5 text-[#ff5c5c] shrink-0 mt-0.5" />
-              <div className="space-y-1">
-                <span className="block font-black text-[#0b0f0d] text-sm">
-                  {errorDetails?.includes("npm run worker")
-                    ? "Video Processing Worker Offline"
-                    : "Processing Error"}
+              <span className="inline-flex items-center gap-2">
+                <span className="relative flex size-3 items-center justify-center">
+                  <span
+                    className="gemini-pulse-ring"
+                    style={{ borderColor: "rgba(16, 36, 30, 0.55)" }}
+                  />
+                  <span className="relative size-2 rounded-full bg-[#10241e]" />
                 </span>
-                <span className="text-xs text-[#0b0f0d] font-medium block leading-relaxed">
-                  {errorDetails ||
-                    "Unable to process this video. Please try again or upload a different file."}
+                <span>{statusMsg}</span>
+                <ProcessingDots color="#10241e" gap="2px" size="3.5px" />
+              </span>
+              <div className="flex items-center gap-2 shrink-0">
+                <span className="font-mono bg-[#ffe500] border-[1.5px] border-[#0b0f0d] px-2 py-0.5 rounded-md shadow-[1px_1px_0px_#0b0f0d] text-xs font-black">
+                  {progress}%
                 </span>
+                <button
+                  type="button"
+                  onClick={handleCancel}
+                  className="rounded-md border-[1.5px] border-[#0b0f0d] bg-white px-2.5 py-0.5 text-[11px] font-bold text-[#0b0f0d] hover:bg-[#ffdad6] shadow-[1px_1px_0px_#0b0f0d] active:translate-y-0.5 cursor-pointer transition-all"
+                >
+                  Cancel
+                </button>
               </div>
             </div>
-            <div className="flex items-center gap-2 shrink-0 self-end sm:self-auto">
-              {errorDetails?.includes(workerCommand) && (
+
+            {/* Liquid Fill Progress Chamber */}
+            <div
+              role="progressbar"
+              aria-label="Video cleanup progress"
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-valuenow={progress}
+              className={`liquid-fill-vessel ${cleanPreviewReady ? "liquid-steady" : ""}`}
+            >
+              <div
+                className="liquid-fill-stream"
+                style={{ width: `${Math.max(4, Math.min(100, progress))}%` }}
+              >
+                <div className="liquid-wave-layer liquid-wave-stream-1" />
+                <div className="liquid-wave-layer liquid-wave-stream-2" />
+                <div
+                  className="liquid-bubble"
+                  style={{
+                    left: "20%",
+                    bottom: "4px",
+                    width: "5px",
+                    height: "5px",
+                    animationDelay: "0.2s",
+                  }}
+                />
+                <div
+                  className="liquid-bubble"
+                  style={{
+                    left: "55%",
+                    bottom: "2px",
+                    width: "7px",
+                    height: "7px",
+                    animationDelay: "0.9s",
+                  }}
+                />
+                <div
+                  className="liquid-bubble"
+                  style={{
+                    left: "80%",
+                    bottom: "3px",
+                    width: "4px",
+                    height: "4px",
+                    animationDelay: "1.4s",
+                  }}
+                />
+              </div>
+              <div className="liquid-fill-sheen" />
+              <div className="liquid-fill-label-badge font-mono">
+                <span
+                  className={`inline-block size-1.5 rounded-full bg-[#0b0f0d] ${cleanPreviewReady ? "" : "animate-pulse"}`}
+                />
+                <span>LIQUID CLEAN • {progress}%</span>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Playback Control Bar (hidden while 3D ocean-flow animation runs or finished compare slider is active) */}
+        {(!isDone || manual) && !showLoaderStage && (
+          <div className="flex flex-wrap items-center gap-2.5 px-3 py-2.5 bg-white rounded-xl border-[2.5px] border-[#0b0f0d] shadow-[4px_4px_0px_#0b0f0d]">
+            <button
+              type="button"
+              onClick={togglePlay}
+              className="size-10 rounded-lg bg-[#d0f471] hover:bg-[#ffe500] text-[#0b0f0d] border-2 border-[#0b0f0d] shadow-[2px_2px_0px_#0b0f0d] flex items-center justify-center transition-all cursor-pointer shrink-0"
+              title={isPlaying ? "Pause" : "Play"}
+            >
+              {isPlaying ? <Pause className="size-4" /> : <Play className="size-4 ml-0.5" />}
+            </button>
+
+            <input
+              type="range"
+              min={0}
+              max={1000}
+              value={seekValue}
+              onChange={handleSeek}
+              className="flex-1 min-w-[110px] accent-[#0b0f0d] cursor-pointer h-2 bg-[#f7f5ee] rounded-lg"
+              aria-label="Seek video position"
+            />
+
+            <span className="font-mono text-xs sm:text-sm font-black text-[#0b0f0d] whitespace-nowrap">
+              {fmt(currentTime)} / {fmt(duration)}
+            </span>
+
+            {!manual && (
+              <div className="flex flex-wrap items-center gap-1.5">
+                <button
+                  type="button"
+                  aria-pressed={true}
+                  className={`px-2 py-1 rounded-md border-2 border-[#0b0f0d] text-[11px] font-black cursor-pointer inline-flex items-center gap-1 ${
+                    previewLayout === "side-by-side"
+                      ? "bg-[#ffe500]"
+                      : "bg-[#f7f5ee] hover:bg-[#ffe500]"
+                  }`}
+                  title="Side by Side View"
+                >
+                  <Columns2 className="size-3.5" />
+                  <span>Side by Side</span>
+                </button>
+              </div>
+            )}
+
+            <button
+              type="button"
+              onClick={toggleMute}
+              className="size-8 rounded-lg bg-[#f7f5ee] border-2 border-[#0b0f0d] text-[#0b0f0d] hover:bg-[#ffe500] flex items-center justify-center transition-all cursor-pointer"
+              title={isMuted ? "Unmute" : "Mute"}
+            >
+              {isMuted ? (
+                <VolumeX className="size-4 text-[#0b0f0d]" />
+              ) : (
+                <Volume2 className="size-4" />
+              )}
+            </button>
+          </div>
+        )}
+
+        {/* Error Message Box (Clean, friendly, actionable) */}
+        {isError && (
+          <div className="rounded-xl border-[2.5px] border-[#0b0f0d] bg-[#ffdad6] p-4 sm:p-5 flex flex-col gap-3 text-left shadow-[4px_4px_0px_#0b0f0d]">
+            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+              <div className="flex items-start gap-2.5 text-[#0b0f0d] text-sm font-bold">
+                <AlertTriangle className="size-5 text-[#ff5c5c] shrink-0 mt-0.5" />
+                <div className="space-y-1">
+                  <span className="block font-black text-[#0b0f0d] text-sm">
+                    {errorDetails?.includes("npm run worker")
+                      ? "Video Processing Worker Offline"
+                      : "Processing Error"}
+                  </span>
+                  <span className="text-xs text-[#0b0f0d] font-medium block leading-relaxed">
+                    {errorDetails ||
+                      "Unable to process this video. Please try again or upload a different file."}
+                  </span>
+                </div>
+              </div>
+              <div className="flex items-center gap-2 shrink-0 self-end sm:self-auto">
+                {errorDetails?.includes(workerCommand) && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      navigator.clipboard.writeText(workerCommand);
+                      toast.success("Worker command copied.");
+                    }}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border-2 border-[#0b0f0d] hover:bg-[#ffe500] text-[#0b0f0d] text-xs font-mono font-bold transition-all cursor-pointer shadow-[2px_2px_0px_#0b0f0d]"
+                    title="Copy command to clipboard"
+                  >
+                    <Copy className="size-3.5" />
+                    <span>Copy worker command</span>
+                  </button>
+                )}
                 <button
                   type="button"
                   onClick={() => {
-                    navigator.clipboard.writeText(workerCommand);
-                    toast.success("Worker command copied.");
+                    accountRequestKey.current = crypto.randomUUID();
+                    void handleProcess(manual ? (selection ?? undefined) : undefined);
                   }}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border-2 border-[#0b0f0d] hover:bg-[#ffe500] text-[#0b0f0d] text-xs font-mono font-bold transition-all cursor-pointer shadow-[2px_2px_0px_#0b0f0d]"
-                  title="Copy command to clipboard"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#ff5c5c] hover:bg-[#ffe500] text-[#0b0f0d] border-2 border-[#0b0f0d] shadow-[3px_3px_0px_#0b0f0d] text-xs font-black transition-all cursor-pointer shrink-0"
                 >
-                  <Copy className="size-3.5" />
-                  <span>Copy worker command</span>
+                  <RotateCcw className="size-3.5" />
+                  <span>Try Again</span>
                 </button>
-              )}
-              <button
-                type="button"
-                onClick={() => {
-                  accountRequestKey.current = crypto.randomUUID();
-                  void handleProcess(manual ? (selection ?? undefined) : undefined);
-                }}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#ff5c5c] hover:bg-[#ffe500] text-[#0b0f0d] border-2 border-[#0b0f0d] shadow-[3px_3px_0px_#0b0f0d] text-xs font-black transition-all cursor-pointer shrink-0"
-              >
-                <RotateCcw className="size-3.5" />
-                <span>Try Again</span>
-              </button>
+              </div>
             </div>
           </div>
-        </div>
-      )}
+        )}
 
-      {/* Removal mode */}
-      <div className="flex flex-col items-stretch justify-between gap-3 p-3.5 rounded-xl bg-[#f7f5ee] border-[2.5px] border-[#0b0f0d] shadow-[4px_4px_0px_#0b0f0d] text-left">
+        {/* Removal mode */}
+        <div className="flex flex-col items-stretch justify-between gap-3 p-3.5 rounded-xl bg-[#f7f5ee] border-[2.5px] border-[#0b0f0d] shadow-[4px_4px_0px_#0b0f0d] text-left">
           <div className="space-y-0.5">
             <div className="flex items-center gap-2">
-              <span className="text-xs font-black text-[#0b0f0d] uppercase tracking-wider">Removal Mode</span>
-              <span className={`text-[10px] font-black px-2 py-0.5 rounded border border-[#0b0f0d] ${
-                cleanMode === "crop" ? "bg-[#ffe500] text-[#0b0f0d]" : "bg-[#d0f471] text-[#0b0f0d]"
-              }`}>
+              <span className="text-xs font-black text-[#0b0f0d] uppercase tracking-wider">
+                Removal Mode
+              </span>
+              <span
+                className={`text-[10px] font-black px-2 py-0.5 rounded border border-[#0b0f0d] ${
+                  cleanMode === "crop"
+                    ? "bg-[#ffe500] text-[#0b0f0d]"
+                    : "bg-[#d0f471] text-[#0b0f0d]"
+                }`}
+              >
                 {cleanMode === "crop" ? "Cropped export" : "Original size"}
               </span>
             </div>
@@ -1499,188 +1579,195 @@ export function JobVideoCleaner() {
           </div>
         </div>
 
-      {/* Action Buttons Row */}
-      <div className="flex flex-col items-stretch gap-3 pt-1">
-        <button
-          type="button"
-          disabled={showLoaderStage || isCompressingVideo}
-          onClick={() => fileInputRef.current?.click()}
-          className="inline-flex w-full items-center justify-center whitespace-nowrap gap-2 rounded-lg border-2 border-[#0b0f0d] bg-white hover:bg-[#ffe500] text-[#0b0f0d] px-5 py-3 text-sm font-black shadow-[3px_3px_0px_#0b0f0d] transition-all cursor-pointer disabled:opacity-50"
-        >
-          <Upload className="size-4 text-[#0b0f0d]" />
-          Choose Another Video
-        </button>
-
-        {!isDone || manual || isSettlingResult ? (
+        {/* Action Buttons Row */}
+        <div className="flex flex-col items-stretch gap-3 pt-1">
           <button
             type="button"
-            disabled={
-              showLoaderStage ||
-              (manual &&
-                (!selection ||
-                  selection[2] < 0.005 ||
-                  selection[3] < 0.005 ||
-                  selection[2] > 0.35 ||
-                  selection[3] > 0.35))
-            }
-            onClick={() => {
-              accountRequestKey.current = crypto.randomUUID();
-              void handleProcess(manual ? (selection ?? undefined) : undefined);
-            }}
-            className="inline-flex w-full items-center justify-center whitespace-nowrap gap-2 rounded-lg bg-[#d0f471] hover:bg-[#ffe500] text-[#0b0f0d] border-[2.5px] border-[#0b0f0d] shadow-[4px_4px_0px_#0b0f0d] px-5 py-3 text-sm font-black uppercase tracking-wide transition-all cursor-pointer disabled:opacity-50"
+            disabled={showLoaderStage || isCompressingVideo}
+            onClick={() => fileInputRef.current?.click()}
+            className="inline-flex w-full items-center justify-center whitespace-nowrap gap-2 rounded-lg border-2 border-[#0b0f0d] bg-white hover:bg-[#ffe500] text-[#0b0f0d] px-5 py-3 text-sm font-black shadow-[3px_3px_0px_#0b0f0d] transition-all cursor-pointer disabled:opacity-50"
           >
-            {showLoaderStage ? (
-              <>
-                <span className="size-4 border-2 border-[#0b0f0d] border-t-transparent rounded-full animate-spin" />
-                <span>Removing Watermark...</span>
-              </>
-            ) : (
-              <>
-                <Sparkles className="size-4 text-[#0b0f0d]" />
-                <span>Remove Watermark</span>
-              </>
-            )}
+            <Upload className="size-4 text-[#0b0f0d]" />
+            Choose Another Video
           </button>
-        ) : (() => {
-          const originalBytes = cleanBlob?.size ?? 0;
-          const cachedCompressed = compressedVideos[compressPreset];
-          const savingsPct =
-            cachedCompressed && originalBytes > 0
-              ? formatSavingsPercent(originalBytes, cachedCompressed.size)
-              : null;
 
-          return (
-            <div className="space-y-2.5">
-              {/* Export & Compression Controls */}
-              <div className="rounded-xl border-[2.5px] border-[#0b0f0d] bg-[#f7f5ee] p-3.5 shadow-[4px_4px_0px_#0b0f0d] space-y-2.5 text-left">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="text-xs font-black uppercase tracking-wider text-[#0b0f0d]">
-                    Export &amp; Compress
-                  </span>
-                  <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-mono font-bold">
-                    <span className="px-2 py-0.5 rounded border border-[#0b0f0d]/25 bg-white text-[#0b0f0d]">
-                      Original: {formatFileSize(originalBytes)}
-                    </span>
-                    {cachedCompressed && (
-                      <span className="px-2 py-0.5 rounded border border-[#0b0f0d] bg-[#d0f471] text-[#0b0f0d] font-black">
-                        {formatFileSize(cachedCompressed.size)}
-                        {savingsPct !== null && savingsPct > 0 ? ` (-${savingsPct}%)` : ""}
+          {!isDone || manual || isSettlingResult ? (
+            <button
+              type="button"
+              disabled={
+                showLoaderStage ||
+                (manual &&
+                  (!selection ||
+                    selection[2] < 0.005 ||
+                    selection[3] < 0.005 ||
+                    selection[2] > 0.35 ||
+                    selection[3] > 0.35))
+              }
+              onClick={() => {
+                accountRequestKey.current = crypto.randomUUID();
+                void handleProcess(manual ? (selection ?? undefined) : undefined);
+              }}
+              className="inline-flex w-full items-center justify-center whitespace-nowrap gap-2 rounded-lg bg-[#d0f471] hover:bg-[#ffe500] text-[#0b0f0d] border-[2.5px] border-[#0b0f0d] shadow-[4px_4px_0px_#0b0f0d] px-5 py-3 text-sm font-black uppercase tracking-wide transition-all cursor-pointer disabled:opacity-50"
+            >
+              {showLoaderStage ? (
+                <>
+                  <span className="size-4 border-2 border-[#0b0f0d] border-t-transparent rounded-full animate-spin" />
+                  <span>Removing Watermark...</span>
+                </>
+              ) : (
+                <>
+                  <Sparkles className="size-4 text-[#0b0f0d]" />
+                  <span>Remove Watermark</span>
+                </>
+              )}
+            </button>
+          ) : (
+            (() => {
+              const originalBytes = cleanBlob?.size ?? 0;
+              const cachedCompressed = compressedVideos[compressPreset];
+              const savingsPct =
+                cachedCompressed && originalBytes > 0
+                  ? formatSavingsPercent(originalBytes, cachedCompressed.size)
+                  : null;
+
+              return (
+                <div className="space-y-2.5">
+                  {/* Export & Compression Controls */}
+                  <div className="rounded-xl border-[2.5px] border-[#0b0f0d] bg-[#f7f5ee] p-3.5 shadow-[4px_4px_0px_#0b0f0d] space-y-2.5 text-left">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="text-xs font-black uppercase tracking-wider text-[#0b0f0d]">
+                        Export &amp; Compress
                       </span>
-                    )}
-                  </div>
-                </div>
-
-                {/* Preset Pills */}
-                <div className="space-y-1.5">
-                  <div className="grid grid-cols-3 gap-1.5" role="group" aria-label="Video compression preset">
-                    {(["high", "balanced", "compact"] as CompressPreset[]).map((preset) => {
-                      const active = compressPreset === preset;
-                      return (
-                        <button
-                          key={preset}
-                          type="button"
-                          disabled={isCompressingVideo}
-                          onClick={() => setCompressPreset(preset)}
-                          aria-pressed={active}
-                          className={`px-2 py-1.5 rounded-lg border-2 text-xs font-black transition-all cursor-pointer disabled:opacity-60 ${
-                            active
-                              ? "bg-[#ffe500] border-[#0b0f0d] text-[#0b0f0d] shadow-[2px_2px_0px_#0b0f0d]"
-                              : "bg-white border-[#0b0f0d]/30 text-[#0b0f0d] hover:bg-[#fff8cc]"
-                          }`}
-                        >
-                          {COMPRESS_PRESET_LABELS[preset]}
-                        </button>
-                      );
-                    })}
-                  </div>
-                  <p className="text-[11px] font-medium text-[#26302b]">
-                    {VIDEO_PRESET_DETAILS[compressPreset].shortHint}
-                  </p>
-                </div>
-
-                {isCompressingVideo && (
-                  <div className="space-y-1.5 pt-1">
-                    <div className="flex items-center justify-between text-[11px] font-mono font-bold text-[#0b0f0d]">
-                      <span className="truncate">{compressStage || "Compressing MP4..."}</span>
-                      <div className="flex items-center gap-2 shrink-0">
-                        <span>{compressProgress}%</span>
-                        <button
-                          type="button"
-                          onClick={() => compressControllerRef.current?.abort()}
-                          className="underline font-black text-red-700 cursor-pointer"
-                        >
-                          Cancel
-                        </button>
+                      <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-mono font-bold">
+                        <span className="px-2 py-0.5 rounded border border-[#0b0f0d]/25 bg-white text-[#0b0f0d]">
+                          Original: {formatFileSize(originalBytes)}
+                        </span>
+                        {cachedCompressed && (
+                          <span className="px-2 py-0.5 rounded border border-[#0b0f0d] bg-[#d0f471] text-[#0b0f0d] font-black">
+                            {formatFileSize(cachedCompressed.size)}
+                            {savingsPct !== null && savingsPct > 0 ? ` (-${savingsPct}%)` : ""}
+                          </span>
+                        )}
                       </div>
                     </div>
-                    <div className="h-2 w-full rounded-full bg-white border border-[#0b0f0d] overflow-hidden">
+
+                    {/* Preset Pills */}
+                    <div className="space-y-1.5">
                       <div
-                        className="h-full bg-[#ffe500] transition-all duration-200"
-                        style={{ width: `${Math.max(4, Math.min(100, compressProgress))}%` }}
-                      />
+                        className="grid grid-cols-3 gap-1.5"
+                        role="group"
+                        aria-label="Video compression preset"
+                      >
+                        {(["high", "balanced", "compact"] as CompressPreset[]).map((preset) => {
+                          const active = compressPreset === preset;
+                          return (
+                            <button
+                              key={preset}
+                              type="button"
+                              disabled={isCompressingVideo}
+                              onClick={() => setCompressPreset(preset)}
+                              aria-pressed={active}
+                              className={`px-2 py-1.5 rounded-lg border-2 text-xs font-black transition-all cursor-pointer disabled:opacity-60 ${
+                                active
+                                  ? "bg-[#ffe500] border-[#0b0f0d] text-[#0b0f0d] shadow-[2px_2px_0px_#0b0f0d]"
+                                  : "bg-white border-[#0b0f0d]/30 text-[#0b0f0d] hover:bg-[#fff8cc]"
+                              }`}
+                            >
+                              {COMPRESS_PRESET_LABELS[preset]}
+                            </button>
+                          );
+                        })}
+                      </div>
+                      <p className="text-[11px] font-medium text-[#26302b]">
+                        {VIDEO_PRESET_DETAILS[compressPreset].shortHint}
+                      </p>
                     </div>
+
+                    {isCompressingVideo && (
+                      <div className="space-y-1.5 pt-1">
+                        <div className="flex items-center justify-between text-[11px] font-mono font-bold text-[#0b0f0d]">
+                          <span className="truncate">{compressStage || "Compressing MP4..."}</span>
+                          <div className="flex items-center gap-2 shrink-0">
+                            <span>{compressProgress}%</span>
+                            <button
+                              type="button"
+                              onClick={() => compressControllerRef.current?.abort()}
+                              className="underline font-black text-red-700 cursor-pointer"
+                            >
+                              Cancel
+                            </button>
+                          </div>
+                        </div>
+                        <div className="h-2 w-full rounded-full bg-white border border-[#0b0f0d] overflow-hidden">
+                          <div
+                            className="h-full bg-[#ffe500] transition-all duration-200"
+                            style={{ width: `${Math.max(4, Math.min(100, compressProgress))}%` }}
+                          />
+                        </div>
+                      </div>
+                    )}
                   </div>
-                )}
-              </div>
 
-              {/* 1. Original Processed MP4 */}
-              <a
-                href={cleanUrl || "#"}
-                onClick={() => emitToolEvent("download_requested", "gemini-video-watermark-remover")}
-                download={`cleaned-${file.name.replace(/\.[^/.]+$/, "")}.mp4`}
-                className="inline-flex w-full flex-wrap items-center justify-between gap-1.5 rounded-lg bg-[#d0f471] hover:bg-[#dbff83] text-[#0b0f0d] border-[2.5px] border-[#0b0f0d] shadow-[4px_4px_0px_#0b0f0d] px-3 py-2.5 text-xs sm:text-[13px] font-black transition-all cursor-pointer"
-              >
-                <span className="inline-flex items-center gap-1.5">
-                  <Download className="size-4 shrink-0" />
-                  <span>Download Processed MP4</span>
-                </span>
-                <span className="px-1.5 py-0.5 rounded bg-black/10 font-mono text-[10px] font-black shrink-0">
-                  Original · {formatFileSize(originalBytes)}
-                </span>
-              </a>
+                  {/* 1. Original Processed MP4 */}
+                  <a
+                    href={cleanUrl || "#"}
+                    onClick={() =>
+                      emitToolEvent("download_requested", "gemini-video-watermark-remover")
+                    }
+                    download={`cleaned-${file.name.replace(/\.[^/.]+$/, "")}.mp4`}
+                    className="inline-flex w-full flex-wrap items-center justify-between gap-1.5 rounded-lg bg-[#d0f471] hover:bg-[#dbff83] text-[#0b0f0d] border-[2.5px] border-[#0b0f0d] shadow-[4px_4px_0px_#0b0f0d] px-3 py-2.5 text-xs sm:text-[13px] font-black transition-all cursor-pointer"
+                  >
+                    <span className="inline-flex items-center gap-1.5">
+                      <Download className="size-4 shrink-0" />
+                      <span>Download Processed MP4</span>
+                    </span>
+                    <span className="px-1.5 py-0.5 rounded bg-black/10 font-mono text-[10px] font-black shrink-0">
+                      Original · {formatFileSize(originalBytes)}
+                    </span>
+                  </a>
 
-              {/* 2. Compressed MP4 */}
-              <button
-                type="button"
-                disabled={isCompressingVideo}
-                onClick={() => void handleCompressVideoDownload()}
-                className="inline-flex w-full flex-wrap items-center justify-between gap-1.5 rounded-lg bg-[#ffe500] hover:bg-[#ffec3d] text-[#0b0f0d] border-[2.5px] border-[#0b0f0d] shadow-[4px_4px_0px_#0b0f0d] px-3 py-2.5 text-xs sm:text-[13px] font-black transition-all cursor-pointer disabled:opacity-70"
-              >
-                <span className="inline-flex items-center gap-1.5">
-                  <Minimize2 className="size-4 shrink-0" />
-                  <span>
-                    {isCompressingVideo
-                      ? `Compressing (${compressProgress}%)...`
-                      : cachedCompressed
-                        ? "Download Compressed MP4"
-                        : "Compress & Download"}
-                  </span>
-                </span>
-                <span className="px-1.5 py-0.5 rounded bg-black/10 font-mono text-[10px] font-black shrink-0">
-                  {cachedCompressed
-                    ? `${formatFileSize(cachedCompressed.size)}${
-                        savingsPct !== null && savingsPct > 0 ? ` · -${savingsPct}%` : ""
-                      }`
-                    : VIDEO_PRESET_DETAILS[compressPreset].label}
-                </span>
-              </button>
-            </div>
-          );
-        })()}
-      </div>
+                  {/* 2. Compressed MP4 */}
+                  <button
+                    type="button"
+                    disabled={isCompressingVideo}
+                    onClick={() => void handleCompressVideoDownload()}
+                    className="inline-flex w-full flex-wrap items-center justify-between gap-1.5 rounded-lg bg-[#ffe500] hover:bg-[#ffec3d] text-[#0b0f0d] border-[2.5px] border-[#0b0f0d] shadow-[4px_4px_0px_#0b0f0d] px-3 py-2.5 text-xs sm:text-[13px] font-black transition-all cursor-pointer disabled:opacity-70"
+                  >
+                    <span className="inline-flex items-center gap-1.5">
+                      <Minimize2 className="size-4 shrink-0" />
+                      <span>
+                        {isCompressingVideo
+                          ? `Compressing (${compressProgress}%)...`
+                          : cachedCompressed
+                            ? "Download Compressed MP4"
+                            : "Compress & Download"}
+                      </span>
+                    </span>
+                    <span className="px-1.5 py-0.5 rounded bg-black/10 font-mono text-[10px] font-black shrink-0">
+                      {cachedCompressed
+                        ? `${formatFileSize(cachedCompressed.size)}${
+                            savingsPct !== null && savingsPct > 0 ? ` · -${savingsPct}%` : ""
+                          }`
+                        : VIDEO_PRESET_DETAILS[compressPreset].label}
+                    </span>
+                  </button>
+                </div>
+              );
+            })()
+          )}
+        </div>
 
-      {manual && !isProcessing && (
-        <p className="text-xs text-[#637069]">
-          Pause on a clear moment and drag a small box around the entire visible sparkle.
-        </p>
-      )}
-      {isDone && !manual && !isSettlingResult && (
-        <p className="text-xs text-[#637069]">
-          Review the full result before use. Removal quality depends on whether the detector
-          recognizes the watermark.
-        </p>
-      )}
-
+        {manual && !isProcessing && (
+          <p className="text-xs text-[#637069]">
+            Pause on a clear moment and drag a small box around the entire visible sparkle.
+          </p>
+        )}
+        {isDone && !manual && !isSettlingResult && (
+          <p className="text-xs text-[#637069]">
+            Review the full result before use. Removal quality depends on whether the detector
+            recognizes the watermark.
+          </p>
+        )}
       </div>
 
       <input

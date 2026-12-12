@@ -1,17 +1,17 @@
-const fs = require('fs');
-const path = require('path');
-const sharp = require('sharp');
+const fs = require("fs");
+const path = require("path");
+const sharp = require("sharp");
 
 async function createOgImage() {
   const width = 1200;
   const height = 630;
 
   // Read the logo mark and navbar logo
-  const markBuffer = await sharp('public/creative-suite/bellix_mark.png')
+  const markBuffer = await sharp("public/creative-suite/bellix_mark.png")
     .trim()
-    .resize({ height: 160, fit: 'contain' })
+    .resize({ height: 160, fit: "contain" })
     .toBuffer();
-  const markBase64 = `data:image/png;base64,${markBuffer.toString('base64')}`;
+  const markBase64 = `data:image/png;base64,${markBuffer.toString("base64")}`;
 
   const svgBanner = `
   <svg width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" xmlns="http://www.w3.org/2000/svg">
@@ -173,16 +173,16 @@ async function createOgImage() {
 
   // 1. Generate og-image.jpg (JPEG with quality 92 - ideal for WhatsApp crawler under 200KB)
   const jpgBuffer = await sharp(svgBuffer)
-    .jpeg({ quality: 92, chromaSubsampling: '4:4:4' })
-    .toFile('public/og-image.jpg');
+    .jpeg({ quality: 92, chromaSubsampling: "4:4:4" })
+    .toFile("public/og-image.jpg");
 
   // 2. Generate og-image.png (optimized PNG)
   const pngBuffer = await sharp(svgBuffer)
     .png({ compressionLevel: 8 })
-    .toFile('public/og-image.png');
+    .toFile("public/og-image.png");
 
-  console.log('Generated og-image.jpg:', jpgBuffer);
-  console.log('Generated og-image.png:', pngBuffer);
+  console.log("Generated og-image.jpg:", jpgBuffer);
+  console.log("Generated og-image.png:", pngBuffer);
 }
 
 createOgImage().catch(console.error);

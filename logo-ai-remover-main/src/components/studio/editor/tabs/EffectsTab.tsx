@@ -114,9 +114,7 @@ export function EffectsTab() {
             <div className="space-y-1.5">
               <div className="flex items-center justify-between text-xs">
                 <span className="text-gray-600 font-medium">Shadow Opacity</span>
-                <span className="font-mono text-gray-500">
-                  {Math.round(shadow.opacity * 100)}%
-                </span>
+                <span className="font-mono text-gray-500">{Math.round(shadow.opacity * 100)}%</span>
               </div>
               <input
                 type="range"
@@ -183,9 +181,7 @@ export function EffectsTab() {
                 <button
                   key={f.id}
                   type="button"
-                  onClick={() =>
-                    dispatch({ type: "SET_FILTER", payload: f.id })
-                  }
+                  onClick={() => dispatch({ type: "SET_FILTER", payload: f.id })}
                   className={`flex items-center gap-2.5 p-2 rounded-xl border text-left transition-all cursor-pointer ${
                     isSelected
                       ? "ring-2 ring-[#E11D48] border-[#E11D48] bg-rose-50/50 shadow-xs"
@@ -201,9 +197,7 @@ export function EffectsTab() {
                     />
                   </div>
                   <div className="flex-1 min-w-0">
-                    <p className="text-xs font-semibold text-gray-900 truncate">
-                      {f.name}
-                    </p>
+                    <p className="text-xs font-semibold text-gray-900 truncate">{f.name}</p>
                     <p className="text-[10px] text-gray-400">
                       {f.id === "none" ? "Default" : "Preset"}
                     </p>

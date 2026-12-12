@@ -192,7 +192,9 @@ export function EditorToolbar({
                   <Zap className="size-4 text-emerald-600 group-hover:scale-110 transition-transform" />
                   <div>
                     <div className="text-xs font-bold text-slate-900">PNG (Transparent)</div>
-                    <div className="text-[11px] text-slate-500 font-mono">32-Bit RGBA · True Alpha</div>
+                    <div className="text-[11px] text-slate-500 font-mono">
+                      32-Bit RGBA · True Alpha
+                    </div>
                   </div>
                 </div>
                 <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
@@ -213,7 +215,9 @@ export function EditorToolbar({
                   <div className="size-4 rounded-full border border-slate-300 bg-white shadow-2xs" />
                   <div>
                     <div className="text-xs font-bold text-slate-900">JPG (White BG)</div>
-                    <div className="text-[11px] text-slate-500 font-mono">Shopify · Amazon Studio</div>
+                    <div className="text-[11px] text-slate-500 font-mono">
+                      Shopify · Amazon Studio
+                    </div>
                   </div>
                 </div>
                 <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">
@@ -234,7 +238,9 @@ export function EditorToolbar({
                   <div className="size-4 rounded-full border border-slate-700 bg-slate-900 shadow-2xs" />
                   <div>
                     <div className="text-xs font-bold text-slate-900">JPG (Dark BG)</div>
-                    <div className="text-[11px] text-slate-500 font-mono">Pro Charcoal Backdrop</div>
+                    <div className="text-[11px] text-slate-500 font-mono">
+                      Pro Charcoal Backdrop
+                    </div>
                   </div>
                 </div>
                 <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">

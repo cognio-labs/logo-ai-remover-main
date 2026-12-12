@@ -6,10 +6,7 @@ export const metadata = pageMetadata(
   "Compare published plans, separate image and video tool allowances, limits, and manual renewal terms on Bellix.",
   true,
   {
-    keywords: [
-      "watermark remover plans",
-      "image video watermark remover pricing",
-    ],
+    keywords: ["watermark remover plans", "image video watermark remover pricing"],
   },
 );
 

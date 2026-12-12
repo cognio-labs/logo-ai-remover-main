@@ -1,7 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, ArrowDownRight, Check, ShieldCheck, Sparkles } from "lucide-react";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  ArrowDownRight,
+  Check,
+  ShieldCheck,
+  Sparkles,
+} from "lucide-react";
 
 // Brand Star Mark
 function BrandMark() {
@@ -30,13 +37,11 @@ function HeroSection() {
             <span className="eyebrow-pip" /> THE CREATIVE FINISHING STUDIO
           </p>
           <h1>
-            Clean Visible{" "}
-            <em className="not-italic font-black">
-              Watermarks
-            </em>
+            Clean Visible <em className="not-italic font-black">Watermarks</em>
           </h1>
           <p className="hero-description">
-            Clean a supported visible mark from an image or video you own. Preview the result before exporting.
+            Clean a supported visible mark from an image or video you own. Preview the result before
+            exporting.
           </p>
           <div className="hero-actions">
             <Link className="button button-lime cursor-pointer font-bold" href="/#tools">
@@ -58,7 +63,9 @@ function HeroSection() {
         <div className="hero-art-wrap">
           <div className="hero-art">
             <img
-              src="/hero-trusted-studio.webp" fetchPriority="high" decoding="async"
+              src="/hero-trusted-studio.webp"
+              fetchPriority="high"
+              decoding="async"
               alt="Bellix editor showing a photo with its background removed and a transparent cutout preview"
             />
             <div className="hero-art-topline">
@@ -95,16 +102,25 @@ const toolGuides = [
     description: "Clean a supported corner mark from an image you own or have permission to edit.",
     image: "/tool-guides/image.webp",
     alt: "An ivory villa among olive trees in a split-view image",
-    steps: ["Upload the original image.", "Run cleanup and inspect the corner.", "Download the processed image."],
+    steps: [
+      "Upload the original image.",
+      "Run cleanup and inspect the corner.",
+      "Download the processed image.",
+    ],
     action: "Open Image Cleaner",
   },
   {
     id: "video",
     title: "Clean a visible video mark",
-    description: "Remove a supported visible sparkle and compare both videos at the same playback position.",
+    description:
+      "Remove a supported visible sparkle and compare both videos at the same playback position.",
     image: "/tool-guides/video.webp",
     alt: "Cinematic comparison stills of a blue car driving through a pine forest",
-    steps: ["Upload the original video.", "Review the original and processed sides in the player.", "Download the processed MP4."],
+    steps: [
+      "Upload the original video.",
+      "Review the original and processed sides in the player.",
+      "Download the processed MP4.",
+    ],
     action: "Open Video Cleaner",
   },
 ];
@@ -123,7 +139,9 @@ function HomeToolGuides() {
               <h3 id={id + "-guide"}>{title}</h3>
               <p>{description}</p>
               <ol>
-                {steps.map((step) => <li key={step}>{step}</li>)}
+                {steps.map((step) => (
+                  <li key={step}>{step}</li>
+                ))}
               </ol>
               <Link className="home-tool-guide-link" href={`/${id}`}>
                 {action} <ArrowUpRight size={17} aria-hidden="true" />
@@ -143,22 +161,47 @@ function HomeSeoContent() {
         <h2 id="home-seo-title">Clean Visible Watermarks Online with Bellix</h2>
         <h3>What is Bellix?</h3>
         <p>
-          Bellix is a web-based editing suite with two tools: an image watermark remover for visible corner sparkle marks and a video watermark remover for Gemini and Veo clips. It runs in the browser with nothing to install. Each tool lists its supported formats and limits, and published plans and credits are on the Pricing page. Bellix removes visible marks only, not invisible watermarks such as SynthID.
+          Bellix is a web-based editing suite with two tools: an image watermark remover for visible
+          corner sparkle marks and a video watermark remover for Gemini and Veo clips. It runs in
+          the browser with nothing to install. Each tool lists its supported formats and limits, and
+          published plans and credits are on the Pricing page. Bellix removes visible marks only,
+          not invisible watermarks such as SynthID.
         </p>
         <h3>AI watermark remover for images and videos</h3>
         <p>
-          Bellix cleans the visible corner watermark and sparkle marks left on AI-generated images and on Gemini and Veo videos. The image cleaner works locally in your browser, keeps the original dimensions and supports batch queues. The video watermark remover accepts MP4, MOV, WebM and MKV clips up to 500 MB and gives you Restore and Crop modes, plus a side-by-side player to compare the result before you export.
+          Bellix cleans the visible corner watermark and sparkle marks left on AI-generated images
+          and on Gemini and Veo videos. The image cleaner works locally in your browser, keeps the
+          original dimensions and supports batch queues. The video watermark remover accepts MP4,
+          MOV, WebM and MKV clips up to 500 MB and gives you Restore and Crop modes, plus a
+          side-by-side player to compare the result before you export.
         </p>
         <h3>Why creators choose Bellix</h3>
         <ul>
           <li>No software to install: open a tool, add your file and preview the edit online.</li>
-          <li>Fast results: most images are ready in seconds, and cleaning runs privately in your browser where possible.</li>
-          <li>Clear limits: every tool shows its supported file types and size limits before you start.</li>
-          <li>Honest scope: Bellix removes visible watermarks and marks only. It does not remove invisible provenance data such as SynthID, and you should only edit files you own or have permission to change.</li>
+          <li>
+            Fast results: most images are ready in seconds, and cleaning runs privately in your
+            browser where possible.
+          </li>
+          <li>
+            Clear limits: every tool shows its supported file types and size limits before you
+            start.
+          </li>
+          <li>
+            Honest scope: Bellix removes visible watermarks and marks only. It does not remove
+            invisible provenance data such as SynthID, and you should only edit files you own or
+            have permission to change.
+          </li>
         </ul>
         <p>
-          Ready to start? Pick a tool above, upload your image or video, and clean the watermark in a few clicks. Read the{" "}
-          <a href="https://developers.google.com/search/docs/fundamentals/seo-starter-guide" target="_blank" rel="noopener noreferrer">Google SEO starter guide</a>{" "}
+          Ready to start? Pick a tool above, upload your image or video, and clean the watermark in
+          a few clicks. Read the{" "}
+          <a
+            href="https://developers.google.com/search/docs/fundamentals/seo-starter-guide"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Google SEO starter guide
+          </a>{" "}
           to learn how clean, well-described images help your pages get found.
         </p>
       </div>
@@ -178,7 +221,8 @@ function FinalCTASection() {
         </div>
         <div className="cta-copy">
           <h2>
-            Make something<br />
+            Make something
+            <br />
             <em>worth a second look.</em>
           </h2>
           <p>Choose the tool that fits your file and preview the edit.</p>
@@ -192,8 +236,10 @@ function FinalCTASection() {
         <div className="cta-stamp" aria-hidden="true">
           <BrandMark />
           <span>
-            MAKE<br />
-            A LITTLE<br />
+            MAKE
+            <br />
+            A LITTLE
+            <br />
             <em>MAGIC</em>
           </span>
           <ArrowDownRight size={17} />

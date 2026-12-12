@@ -105,7 +105,10 @@ export function SeoLandingPage({
 
       <div className="max-w-5xl mx-auto space-y-8 sm:space-y-12">
         {/* Breadcrumb */}
-        <nav aria-label="Breadcrumb" className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#26302b]">
+        <nav
+          aria-label="Breadcrumb"
+          className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#26302b]"
+        >
           <ol className="flex flex-wrap items-center gap-2">
             <li>
               <Link href="/" className="hover:underline">
@@ -220,7 +223,9 @@ export function SeoLandingPage({
                   </div>
                   <div>
                     <h3 className="text-base font-black">{ex.title}</h3>
-                    <p className="text-xs font-medium text-[#26302b] mt-1 leading-relaxed">{ex.caption}</p>
+                    <p className="text-xs font-medium text-[#26302b] mt-1 leading-relaxed">
+                      {ex.caption}
+                    </p>
                   </div>
                 </article>
               ))}
@@ -241,7 +246,9 @@ export function SeoLandingPage({
                   {index + 1}
                 </span>
                 <h3 className="text-lg font-black">{step.title}</h3>
-                <p className="text-sm font-medium text-[#26302b] leading-relaxed">{step.description}</p>
+                <p className="text-sm font-medium text-[#26302b] leading-relaxed">
+                  {step.description}
+                </p>
               </div>
             ))}
           </div>
@@ -268,7 +275,10 @@ export function SeoLandingPage({
               <h3 className="text-lg font-black">Included Capabilities</h3>
               <ul className="space-y-2">
                 {featureList.map((feature) => (
-                  <li key={feature} className="flex items-start gap-2 text-sm font-bold text-[#0b0f0d]">
+                  <li
+                    key={feature}
+                    className="flex items-start gap-2 text-sm font-bold text-[#0b0f0d]"
+                  >
                     <CheckCircle2 className="size-4 shrink-0 mt-0.5" />
                     <span>{feature}</span>
                   </li>
@@ -281,7 +291,9 @@ export function SeoLandingPage({
                 <Info className="size-4 shrink-0" />
                 <span>Scope & Responsible Use</span>
               </div>
-              <p className="text-xs font-medium text-[#26302b] leading-relaxed">{limitationsNote}</p>
+              <p className="text-xs font-medium text-[#26302b] leading-relaxed">
+                {limitationsNote}
+              </p>
             </div>
           </div>
         </section>
@@ -298,7 +310,9 @@ export function SeoLandingPage({
                 <summary className="cursor-pointer list-none font-black text-base text-[#0b0f0d] flex items-center justify-between gap-4">
                   <span>{faq.question}</span>
                 </summary>
-                <p className="mt-2 text-sm font-medium text-[#26302b] leading-relaxed">{faq.answer}</p>
+                <p className="mt-2 text-sm font-medium text-[#26302b] leading-relaxed">
+                  {faq.answer}
+                </p>
               </details>
             ))}
           </div>
@@ -319,10 +333,13 @@ export function SeoLandingPage({
                     {item.tag}
                   </span>
                   <h3 className="text-base font-black text-[#0b0f0d]">{item.title}</h3>
-                  <p className="text-xs font-medium text-[#26302b] leading-relaxed">{item.description}</p>
+                  <p className="text-xs font-medium text-[#26302b] leading-relaxed">
+                    {item.description}
+                  </p>
                 </div>
                 <span className="inline-flex items-center gap-1 text-xs font-black text-[#0b0f0d]">
-                  Open tool <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
+                  Open tool{" "}
+                  <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
                 </span>
               </Link>
             ))}

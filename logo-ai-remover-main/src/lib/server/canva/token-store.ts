@@ -69,9 +69,7 @@ function persistentStoreError(message: string, error: { code?: string; message?:
     error.message ?? "",
   );
   if (error.code === "PGRST106" || error.code === "PGRST205") {
-    return new Error(
-      `${message} Ensure the public.canva_oauth_tokens table exists in Supabase.`,
-    );
+    return new Error(`${message} Ensure the public.canva_oauth_tokens table exists in Supabase.`);
   }
   return new Error(message);
 }

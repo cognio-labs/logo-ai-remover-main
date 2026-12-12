@@ -182,7 +182,7 @@ export function ImageToolPage() {
       if (backgroundUrl) URL.revokeObjectURL(backgroundUrl);
       if (run === processingRunRef.current) setBusy(false);
     }
-  };
+  }
   const processBatch = async (files: FileList | null) => {
     if (!files?.length) return;
     const selected = Array.from(files).slice(0, 20);
@@ -328,7 +328,8 @@ export function ImageToolPage() {
                       {file.name}
                     </p>
                     <p className="mt-1 text-xs text-slate-500">
-                      {(file.size / 1048576).toFixed(2)} MB · {file.type.split("/")[1].toUpperCase()}
+                      {(file.size / 1048576).toFixed(2)} MB ·{" "}
+                      {file.type.split("/")[1].toUpperCase()}
                     </p>
                     <div className="mt-5 flex flex-wrap justify-center gap-3">
                       <button
@@ -370,349 +371,352 @@ export function ImageToolPage() {
         )}
 
         {!isLogoTool && (
-        <div className="mb-8 text-center">
-          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-cyan-200 bg-cyan-50 px-4 py-2 text-sm font-semibold text-cyan-950">
-            <Sparkles size={16} /> Bellix image studio
+          <div className="mb-8 text-center">
+            <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-cyan-200 bg-cyan-50 px-4 py-2 text-sm font-semibold text-cyan-950">
+              <Sparkles size={16} /> Bellix image studio
+            </div>
+            <h1 className="text-4xl font-bold tracking-tight sm:text-6xl">{tool.title}</h1>
+            <p className="mx-auto mt-4 max-w-2xl text-base text-slate-600 sm:text-lg">
+              {tool.description}
+            </p>
           </div>
-          <h1 className="text-4xl font-bold tracking-tight sm:text-6xl">{tool.title}</h1>
-          <p className="mx-auto mt-4 max-w-2xl text-base text-slate-600 sm:text-lg">
-            {tool.description}
-          </p>
-        </div>
         )}
         {!isLogoTool && (
-        <div className="grid items-center gap-6 rounded-3xl bg-[#ddfbfa] p-4 sm:p-7 lg:grid-cols-[.85fr_1.15fr] lg:p-10">
-          <div className="relative min-h-[220px] overflow-hidden rounded-2xl border border-white/80 bg-white shadow-sm sm:min-h-[300px]">
-            <img
-              src={tool.image}
-              alt={`${tool.title} example`}
-              className="absolute inset-0 h-full w-full object-cover"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-slate-950/65 via-transparent to-transparent" />
-            <div className="absolute bottom-4 left-4 rounded-full bg-white/95 px-3 py-1.5 text-xs font-bold">
-              Made for your next edit
-            </div>
-          </div>
-          <div
-            className="rounded-2xl border border-cyan-100 bg-white/95 p-5 shadow-[0_12px_35px_rgba(12,90,110,.08)] sm:p-8"
-            onDrop={onDrop}
-            onDragOver={(e) => e.preventDefault()}
-            onPaste={onPaste}
-            tabIndex={0}
-            aria-label="Image upload area"
-          >
-            <div className="mb-5 flex items-start justify-between gap-4">
-              <div>
-                <h2 className="text-xl font-bold">Start with an image</h2>
-                <p className="mt-1 text-sm text-slate-600">
-                  Drop it here, browse your files, or paste from clipboard.
-                </p>
+          <div className="grid items-center gap-6 rounded-3xl bg-[#ddfbfa] p-4 sm:p-7 lg:grid-cols-[.85fr_1.15fr] lg:p-10">
+            <div className="relative min-h-[220px] overflow-hidden rounded-2xl border border-white/80 bg-white shadow-sm sm:min-h-[300px]">
+              <img
+                src={tool.image}
+                alt={`${tool.title} example`}
+                className="absolute inset-0 h-full w-full object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/65 via-transparent to-transparent" />
+              <div className="absolute bottom-4 left-4 rounded-full bg-white/95 px-3 py-1.5 text-xs font-bold">
+                Made for your next edit
               </div>
-              <ShieldCheck className="text-teal-600" size={22} />
             </div>
-            {!file ? (
-              <button
-                type="button"
-                onClick={() => fileInput.current?.click()}
-                className="flex min-h-44 w-full flex-col items-center justify-center rounded-2xl border-2 border-dashed border-violet-300 bg-[#fbfaff] px-4 text-center outline-none transition hover:border-violet-500 hover:bg-violet-50 focus-visible:ring-4 focus-visible:ring-violet-200"
-              >
-                <span className="mb-3 grid size-12 place-items-center rounded-xl bg-violet-600 text-white">
-                  <UploadCloud size={24} />
-                </span>
-                <span className="font-bold">Upload your image</span>
-                <span className="mt-1 text-sm text-slate-500">or drag and drop it here</span>
-              </button>
-            ) : (
-              <div className="grid gap-4 sm:grid-cols-[120px_1fr] sm:items-center">
-                <div className="relative overflow-hidden rounded-xl bg-slate-100">
-                  <img
-                    src={preview}
-                    alt="Selected image preview"
-                    className="h-28 w-full object-contain sm:w-[120px]"
-                  />
-                  {busy && (
+            <div
+              className="rounded-2xl border border-cyan-100 bg-white/95 p-5 shadow-[0_12px_35px_rgba(12,90,110,.08)] sm:p-8"
+              onDrop={onDrop}
+              onDragOver={(e) => e.preventDefault()}
+              onPaste={onPaste}
+              tabIndex={0}
+              aria-label="Image upload area"
+            >
+              <div className="mb-5 flex items-start justify-between gap-4">
+                <div>
+                  <h2 className="text-xl font-bold">Start with an image</h2>
+                  <p className="mt-1 text-sm text-slate-600">
+                    Drop it here, browse your files, or paste from clipboard.
+                  </p>
+                </div>
+                <ShieldCheck className="text-teal-600" size={22} />
+              </div>
+              {!file ? (
+                <button
+                  type="button"
+                  onClick={() => fileInput.current?.click()}
+                  className="flex min-h-44 w-full flex-col items-center justify-center rounded-2xl border-2 border-dashed border-violet-300 bg-[#fbfaff] px-4 text-center outline-none transition hover:border-violet-500 hover:bg-violet-50 focus-visible:ring-4 focus-visible:ring-violet-200"
+                >
+                  <span className="mb-3 grid size-12 place-items-center rounded-xl bg-violet-600 text-white">
+                    <UploadCloud size={24} />
+                  </span>
+                  <span className="font-bold">Upload your image</span>
+                  <span className="mt-1 text-sm text-slate-500">or drag and drop it here</span>
+                </button>
+              ) : (
+                <div className="grid gap-4 sm:grid-cols-[120px_1fr] sm:items-center">
+                  <div className="relative overflow-hidden rounded-xl bg-slate-100">
+                    <img
+                      src={preview}
+                      alt="Selected image preview"
+                      className="h-28 w-full object-contain sm:w-[120px]"
+                    />
+                    {busy && (
+                      <>
+                        <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-violet-500/10 via-cyan-300/20 to-violet-500/10" />
+                        <div className="bellix-image-scan pointer-events-none absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-violet-400/55 to-transparent" />
+                      </>
+                    )}
+                  </div>
+                  <div>
+                    <strong className="block truncate">{file.name}</strong>
+                    <span className="text-sm text-slate-500">
+                      {(file.size / 1048576).toFixed(2)} MB ·{" "}
+                      {file.type.split("/")[1].toUpperCase()}
+                    </span>
+                    <button
+                      className="mt-2 block text-sm font-semibold text-violet-700 underline"
+                      onClick={() => fileInput.current?.click()}
+                    >
+                      Choose another image
+                    </button>
+                  </div>
+                </div>
+              )}
+              <input
+                ref={fileInput}
+                type="file"
+                accept="image/jpeg,image/png,image/webp"
+                multiple={tool.mode === "bulk"}
+                className="sr-only"
+                aria-label="Choose image file"
+                onChange={(e) =>
+                  tool.mode === "bulk"
+                    ? processBatch(e.target.files)
+                    : e.target.files?.[0] && setUpload(e.target.files[0])
+                }
+              />
+              {file && tool.mode !== "bulk" && (
+                <div className="mt-5 space-y-4 rounded-xl bg-slate-50 p-4">
+                  {(tool.mode === "change-bg" ||
+                    tool.mode === "key-white" ||
+                    tool.mode === "key-black" ||
+                    tool.mode === "screenshot") && (
+                    <label className="flex items-center justify-between gap-3 text-sm font-semibold">
+                      Background color{" "}
+                      <input
+                        type="color"
+                        value={color}
+                        onChange={(e) => setColor(e.target.value)}
+                        aria-label="Background color"
+                      />
+                    </label>
+                  )}
+                  {tool.mode === "change-bg" && (
+                    <label className="flex items-center justify-between text-sm font-semibold">
+                      Use a background photo{" "}
+                      <input
+                        type="file"
+                        accept="image/*"
+                        onChange={(e) => setBgFile(e.target.files?.[0] ?? null)}
+                      />
+                    </label>
+                  )}
+                  {(tool.mode === "blur-bg" ||
+                    tool.mode === "blur" ||
+                    tool.mode === "pixelate" ||
+                    tool.mode.startsWith("key-")) && (
+                    <label className="block text-sm font-semibold">
+                      {tool.mode === "pixelate"
+                        ? "Pixel size"
+                        : tool.mode.startsWith("key-")
+                          ? "Color tolerance"
+                          : "Effect strength"}
+                      <input
+                        type="range"
+                        min={tool.mode === "pixelate" ? 2 : 0}
+                        max={
+                          tool.mode === "pixelate" ? 48 : tool.mode.startsWith("key-") ? 180 : 30
+                        }
+                        value={amount}
+                        onChange={(e) => setAmount(Number(e.target.value))}
+                        className="mt-2 w-full accent-violet-600"
+                      />
+                      <span className="text-xs text-slate-500">{amount}</span>
+                    </label>
+                  )}
+                  {tool.mode === "screenshot" && (
                     <>
-                      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-violet-500/10 via-cyan-300/20 to-violet-500/10" />
-                      <div className="bellix-image-scan pointer-events-none absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-violet-400/55 to-transparent" />
+                      <label className="block text-sm font-semibold">
+                        Padding{" "}
+                        <input
+                          type="range"
+                          min="0"
+                          max="100"
+                          value={padding}
+                          onChange={(e) => setPadding(Number(e.target.value))}
+                          className="mt-2 w-full accent-violet-600"
+                        />
+                      </label>
+                      <label className="block text-sm font-semibold">
+                        Corner rounding{" "}
+                        <input
+                          type="range"
+                          min="0"
+                          max="48"
+                          value={radius}
+                          onChange={(e) => setRadius(Number(e.target.value))}
+                          className="mt-2 w-full accent-violet-600"
+                        />
+                      </label>
+                      <label className="flex gap-2 text-sm">
+                        <input
+                          type="checkbox"
+                          checked={shadow}
+                          onChange={(e) => setShadow(e.target.checked)}
+                        />{" "}
+                        Add shadow
+                      </label>
+                      <label className="flex gap-2 text-sm">
+                        <input
+                          type="checkbox"
+                          checked={frame}
+                          onChange={(e) => setFrame(e.target.checked)}
+                        />{" "}
+                        Add browser frame
+                      </label>
                     </>
                   )}
                 </div>
-                <div>
-                  <strong className="block truncate">{file.name}</strong>
-                  <span className="text-sm text-slate-500">
-                    {(file.size / 1048576).toFixed(2)} MB · {file.type.split("/")[1].toUpperCase()}
-                  </span>
-                  <button
-                    className="mt-2 block text-sm font-semibold text-violet-700 underline"
-                    onClick={() => fileInput.current?.click()}
-                  >
-                    Choose another image
-                  </button>
-                </div>
-              </div>
-            )}
-            <input
-              ref={fileInput}
-              type="file"
-              accept="image/jpeg,image/png,image/webp"
-              multiple={tool.mode === "bulk"}
-              className="sr-only"
-              aria-label="Choose image file"
-              onChange={(e) =>
-                tool.mode === "bulk"
-                  ? processBatch(e.target.files)
-                  : e.target.files?.[0] && setUpload(e.target.files[0])
-              }
-            />
-            {file && tool.mode !== "bulk" && (
-              <div className="mt-5 space-y-4 rounded-xl bg-slate-50 p-4">
-                {(tool.mode === "change-bg" ||
-                  tool.mode === "key-white" ||
-                  tool.mode === "key-black" ||
-                  tool.mode === "screenshot") && (
-                  <label className="flex items-center justify-between gap-3 text-sm font-semibold">
-                    Background color{" "}
-                    <input
-                      type="color"
-                      value={color}
-                      onChange={(e) => setColor(e.target.value)}
-                      aria-label="Background color"
-                    />
-                  </label>
-                )}
-                {tool.mode === "change-bg" && (
-                  <label className="flex items-center justify-between text-sm font-semibold">
-                    Use a background photo{" "}
+              )}
+              {tool.mode === "bulk" && (
+                <div className="mt-4 rounded-xl bg-violet-50 p-4">
+                  <p className="text-sm font-semibold">
+                    Choose up to 20 images for a transparent PNG batch.
+                  </p>
+                  <label className="mt-3 inline-flex cursor-pointer items-center gap-2 rounded-lg bg-violet-600 px-4 py-2 text-sm font-bold text-white">
+                    <ImagePlus size={17} /> Select batch
                     <input
                       type="file"
-                      accept="image/*"
-                      onChange={(e) => setBgFile(e.target.files?.[0] ?? null)}
+                      multiple
+                      accept="image/jpeg,image/png,image/webp"
+                      className="sr-only"
+                      onChange={(e) => processBatch(e.target.files)}
                     />
                   </label>
-                )}
-                {(tool.mode === "blur-bg" ||
-                  tool.mode === "blur" ||
-                  tool.mode === "pixelate" ||
-                  tool.mode.startsWith("key-")) && (
-                  <label className="block text-sm font-semibold">
-                    {tool.mode === "pixelate"
-                      ? "Pixel size"
-                      : tool.mode.startsWith("key-")
-                        ? "Color tolerance"
-                        : "Effect strength"}
-                    <input
-                      type="range"
-                      min={tool.mode === "pixelate" ? 2 : 0}
-                      max={tool.mode === "pixelate" ? 48 : tool.mode.startsWith("key-") ? 180 : 30}
-                      value={amount}
-                      onChange={(e) => setAmount(Number(e.target.value))}
-                      className="mt-2 w-full accent-violet-600"
-                    />
-                    <span className="text-xs text-slate-500">{amount}</span>
-                  </label>
-                )}
-                {tool.mode === "screenshot" && (
-                  <>
-                    <label className="block text-sm font-semibold">
-                      Padding{" "}
-                      <input
-                        type="range"
-                        min="0"
-                        max="100"
-                        value={padding}
-                        onChange={(e) => setPadding(Number(e.target.value))}
-                        className="mt-2 w-full accent-violet-600"
-                      />
-                    </label>
-                    <label className="block text-sm font-semibold">
-                      Corner rounding{" "}
-                      <input
-                        type="range"
-                        min="0"
-                        max="48"
-                        value={radius}
-                        onChange={(e) => setRadius(Number(e.target.value))}
-                        className="mt-2 w-full accent-violet-600"
-                      />
-                    </label>
-                    <label className="flex gap-2 text-sm">
-                      <input
-                        type="checkbox"
-                        checked={shadow}
-                        onChange={(e) => setShadow(e.target.checked)}
-                      />{" "}
-                      Add shadow
-                    </label>
-                    <label className="flex gap-2 text-sm">
-                      <input
-                        type="checkbox"
-                        checked={frame}
-                        onChange={(e) => setFrame(e.target.checked)}
-                      />{" "}
-                      Add browser frame
-                    </label>
-                  </>
-                )}
-              </div>
-            )}
-            {tool.mode === "bulk" && (
-              <div className="mt-4 rounded-xl bg-violet-50 p-4">
-                <p className="text-sm font-semibold">
-                  Choose up to 20 images for a transparent PNG batch.
-                </p>
-                <label className="mt-3 inline-flex cursor-pointer items-center gap-2 rounded-lg bg-violet-600 px-4 py-2 text-sm font-bold text-white">
-                  <ImagePlus size={17} /> Select batch
-                  <input
-                    type="file"
-                    multiple
-                    accept="image/jpeg,image/png,image/webp"
-                    className="sr-only"
-                    onChange={(e) => processBatch(e.target.files)}
-                  />
-                </label>
-                {queue.length > 0 && (
-                  <div className="mt-3 max-h-36 space-y-2 overflow-auto">
-                    {queue.map((row, i) => (
-                      <div
-                        key={`${row.file.name}-${i}`}
-                        className="flex justify-between gap-2 text-xs"
-                      >
-                        <span className="truncate">{row.file.name}</span>
-                        <span>{row.state}</span>
-                      </div>
-                    ))}
-                    {queue.every((row) => row.state === "Done") && (
-                      <button
-                        className="mt-2 font-bold text-violet-700"
-                        onClick={async () => {
-                          const JSZip = (await import("jszip")).default;
-                          const zip = new JSZip();
-                          queue.forEach(
-                            (row, i) =>
-                              row.url &&
-                              zip.file(
-                                `${i + 1}-${row.file.name.replace(/\.[^.]+$/, "")}.png`,
-                                fetch(row.url).then((r) => r.blob()),
-                              ),
-                          );
-                          const blob = await zip.generateAsync({ type: "blob" });
-                          const a = document.createElement("a");
-                          a.href = URL.createObjectURL(blob);
-                          a.download = "bellix-background-cutouts.zip";
-                          a.click();
-                          emitToolEvent("download_requested", tool.slug);
-                        }}
-                      >
-                        Download all as ZIP
-                      </button>
-                    )}
-                  </div>
-                )}
-              </div>
-            )}
-            {error && (
-              <div
-                role="alert"
-                className="mt-4 rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-800"
-              >
-                {error}{" "}
-                <button onClick={process} className="ml-1 font-bold underline">
-                  Try again
-                </button>
-              </div>
-            )}
-            {busy && (
-              <div
-                className="mt-5 overflow-hidden rounded-xl border border-violet-100 bg-gradient-to-r from-sky-50 via-violet-50 to-cyan-50 p-4"
-                role="status"
-                aria-live="polite"
-              >
-                <div className="flex items-center gap-3">
-                  <span className="grid size-10 shrink-0 place-items-center rounded-full bg-white shadow-[0_0_18px_rgba(139,92,246,.35)] ring-2 ring-violet-300">
-                    <LoaderCircle className="animate-spin text-violet-600" size={22} />
-                  </span>
-                  <div className="min-w-0 flex-1">
-                    <div className="flex items-center justify-between gap-3 text-sm font-semibold">
-                      <span className="truncate text-violet-700">
-                        {stage || "Processing image…"}
-                      </span>
-                      <span className="shrink-0 text-slate-500">{progress}%</span>
+                  {queue.length > 0 && (
+                    <div className="mt-3 max-h-36 space-y-2 overflow-auto">
+                      {queue.map((row, i) => (
+                        <div
+                          key={`${row.file.name}-${i}`}
+                          className="flex justify-between gap-2 text-xs"
+                        >
+                          <span className="truncate">{row.file.name}</span>
+                          <span>{row.state}</span>
+                        </div>
+                      ))}
+                      {queue.every((row) => row.state === "Done") && (
+                        <button
+                          className="mt-2 font-bold text-violet-700"
+                          onClick={async () => {
+                            const JSZip = (await import("jszip")).default;
+                            const zip = new JSZip();
+                            queue.forEach(
+                              (row, i) =>
+                                row.url &&
+                                zip.file(
+                                  `${i + 1}-${row.file.name.replace(/\.[^.]+$/, "")}.png`,
+                                  fetch(row.url).then((r) => r.blob()),
+                                ),
+                            );
+                            const blob = await zip.generateAsync({ type: "blob" });
+                            const a = document.createElement("a");
+                            a.href = URL.createObjectURL(blob);
+                            a.download = "bellix-background-cutouts.zip";
+                            a.click();
+                            emitToolEvent("download_requested", tool.slug);
+                          }}
+                        >
+                          Download all as ZIP
+                        </button>
+                      )}
                     </div>
-                    <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-white/90">
-                      <div
-                        className="h-full rounded-full bg-gradient-to-r from-cyan-400 via-violet-500 to-fuchsia-400 transition-[width] duration-500"
-                        style={{ width: `${Math.max(4, progress)}%` }}
-                      />
+                  )}
+                </div>
+              )}
+              {error && (
+                <div
+                  role="alert"
+                  className="mt-4 rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-800"
+                >
+                  {error}{" "}
+                  <button onClick={process} className="ml-1 font-bold underline">
+                    Try again
+                  </button>
+                </div>
+              )}
+              {busy && (
+                <div
+                  className="mt-5 overflow-hidden rounded-xl border border-violet-100 bg-gradient-to-r from-sky-50 via-violet-50 to-cyan-50 p-4"
+                  role="status"
+                  aria-live="polite"
+                >
+                  <div className="flex items-center gap-3">
+                    <span className="grid size-10 shrink-0 place-items-center rounded-full bg-white shadow-[0_0_18px_rgba(139,92,246,.35)] ring-2 ring-violet-300">
+                      <LoaderCircle className="animate-spin text-violet-600" size={22} />
+                    </span>
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-center justify-between gap-3 text-sm font-semibold">
+                        <span className="truncate text-violet-700">
+                          {stage || "Processing image…"}
+                        </span>
+                        <span className="shrink-0 text-slate-500">{progress}%</span>
+                      </div>
+                      <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-white/90">
+                        <div
+                          className="h-full rounded-full bg-gradient-to-r from-cyan-400 via-violet-500 to-fuchsia-400 transition-[width] duration-500"
+                          style={{ width: `${Math.max(4, progress)}%` }}
+                        />
+                      </div>
                     </div>
                   </div>
                 </div>
-              </div>
-            )}
-            <div className="mt-5 flex flex-wrap gap-3">
-              {file && tool.mode !== "bulk" && (
-                <button
-                  disabled={busy}
-                  onClick={process}
-                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-violet-600 px-5 py-3 font-bold text-white shadow-lg shadow-violet-200 transition hover:bg-violet-700 disabled:opacity-50"
-                >
-                  <Sparkles size={18} />
-                  {result ? "Update preview" : "Create preview"}
-                </button>
               )}
-              {result && (
-                <>
-                  {!tool.mode.startsWith("key-") && tool.mode !== "remove" && (
-                    <label className="flex items-center gap-2 rounded-xl border border-slate-200 px-3 text-sm font-semibold">
-                      Format
-                      <select
-                        aria-label="Download format"
-                        value={format}
-                        onChange={(e) => setFormat(e.target.value as "png" | "jpeg" | "webp")}
-                        className="bg-transparent py-2"
-                      >
-                        <option value="png">PNG</option>
-                        <option value="jpeg">JPG</option>
-                        <option value="webp">WebP</option>
-                      </select>
-                    </label>
-                  )}
+              <div className="mt-5 flex flex-wrap gap-3">
+                {file && tool.mode !== "bulk" && (
                   <button
-                    onClick={download}
-                    className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-5 py-3 font-bold"
+                    disabled={busy}
+                    onClick={process}
+                    className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-violet-600 px-5 py-3 font-bold text-white shadow-lg shadow-violet-200 transition hover:bg-violet-700 disabled:opacity-50"
                   >
-                    <Download size={18} /> Download{" "}
-                    {tool.mode === "remove" || tool.mode.startsWith("key-")
-                      ? "PNG"
-                      : format.toUpperCase()}
+                    <Sparkles size={18} />
+                    {result ? "Update preview" : "Create preview"}
                   </button>
-                </>
-              )}
-              {file && (
-                <button
-                  onClick={() => {
-                    processingRunRef.current += 1;
-                    setBusy(false);
-                    setFile(null);
-                    setResult("");
-                    setError("");
-                  }}
-                  className="inline-flex items-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold text-slate-600"
-                >
-                  <RefreshCw size={16} /> Try another
-                </button>
-              )}
+                )}
+                {result && (
+                  <>
+                    {!tool.mode.startsWith("key-") && tool.mode !== "remove" && (
+                      <label className="flex items-center gap-2 rounded-xl border border-slate-200 px-3 text-sm font-semibold">
+                        Format
+                        <select
+                          aria-label="Download format"
+                          value={format}
+                          onChange={(e) => setFormat(e.target.value as "png" | "jpeg" | "webp")}
+                          className="bg-transparent py-2"
+                        >
+                          <option value="png">PNG</option>
+                          <option value="jpeg">JPG</option>
+                          <option value="webp">WebP</option>
+                        </select>
+                      </label>
+                    )}
+                    <button
+                      onClick={download}
+                      className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-5 py-3 font-bold"
+                    >
+                      <Download size={18} /> Download{" "}
+                      {tool.mode === "remove" || tool.mode.startsWith("key-")
+                        ? "PNG"
+                        : format.toUpperCase()}
+                    </button>
+                  </>
+                )}
+                {file && (
+                  <button
+                    onClick={() => {
+                      processingRunRef.current += 1;
+                      setBusy(false);
+                      setFile(null);
+                      setResult("");
+                      setError("");
+                    }}
+                    className="inline-flex items-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold text-slate-600"
+                  >
+                    <RefreshCw size={16} /> Try another
+                  </button>
+                )}
+              </div>
+              <p className="mt-4 text-xs text-slate-500">
+                JPG, PNG, or WebP · up to 35 MB.{" "}
+                {tool.mode === "bulk" ||
+                tool.mode === "remove" ||
+                tool.mode === "change-bg" ||
+                tool.mode === "blur-bg"
+                  ? "Subject cutout uses Bellix's configured processing service."
+                  : "This effect is processed in your browser."}
+              </p>
             </div>
-            <p className="mt-4 text-xs text-slate-500">
-              JPG, PNG, or WebP · up to 35 MB.{" "}
-              {tool.mode === "bulk" ||
-              tool.mode === "remove" ||
-              tool.mode === "change-bg" ||
-              tool.mode === "blur-bg"
-                ? "Subject cutout uses Bellix's configured processing service."
-                : "This effect is processed in your browser."}
-            </p>
           </div>
-        </div>
         )}
 
         {isBlackBackgroundTool && (
@@ -770,7 +774,10 @@ export function ImageToolPage() {
                 </p>
                 <div className="mt-6 flex flex-wrap gap-2 text-xs font-semibold text-slate-700">
                   {["Portraits", "Product photos", "Logos & graphics"].map((label) => (
-                    <span key={label} className="rounded-full border border-slate-200 bg-white px-3 py-2">
+                    <span
+                      key={label}
+                      className="rounded-full border border-slate-200 bg-white px-3 py-2"
+                    >
                       {label}
                     </span>
                   ))}
@@ -964,7 +971,9 @@ export function ImageToolPage() {
                   </div>
                 ) : error ? (
                   <div className="mt-4 rounded-xl border border-red-200 bg-red-50 p-4 text-center">
-                    <p className="text-sm text-red-700" role="alert">{error}</p>
+                    <p className="text-sm text-red-700" role="alert">
+                      {error}
+                    </p>
                     <button
                       type="button"
                       onClick={() => void process(file)}
@@ -975,7 +984,9 @@ export function ImageToolPage() {
                   </div>
                 ) : result ? (
                   <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-                    <span className="text-sm font-semibold text-emerald-700">Transparent PNG ready</span>
+                    <span className="text-sm font-semibold text-emerald-700">
+                      Transparent PNG ready
+                    </span>
                     <div className="flex gap-2">
                       <button
                         type="button"
@@ -1032,7 +1043,11 @@ export function ImageToolPage() {
               >
                 <img
                   src={result && !busy && !error ? result : preview}
-                  alt={result && !busy && !error ? "Transparent background removal result" : "Image being processed"}
+                  alt={
+                    result && !busy && !error
+                      ? "Transparent background removal result"
+                      : "Image being processed"
+                  }
                   className={`max-h-[68vh] w-full object-contain ${busy ? "scale-[1.02] blur-[2px]" : ""}`}
                 />
                 {busy && (
@@ -1053,8 +1068,15 @@ export function ImageToolPage() {
                 <p className="text-xs font-bold uppercase tracking-[.16em] text-violet-700">
                   Bellix image studio
                 </p>
-                <h2 id="black-background-modal-title" className="mt-3 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
-                  {busy ? "Removing the black background" : result && !error ? "Your transparent image is ready" : "We couldn’t finish this image"}
+                <h2
+                  id="black-background-modal-title"
+                  className="mt-3 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl"
+                >
+                  {busy
+                    ? "Removing the black background"
+                    : result && !error
+                      ? "Your transparent image is ready"
+                      : "We couldn’t finish this image"}
                 </h2>
                 <p className="mt-3 text-sm leading-6 text-slate-600">
                   {busy
@@ -1065,13 +1087,19 @@ export function ImageToolPage() {
                 </p>
 
                 {busy ? (
-                  <div className="mt-7 rounded-2xl bg-gradient-to-r from-sky-50 via-violet-50 to-fuchsia-50 p-4" role="status" aria-live="polite">
+                  <div
+                    className="mt-7 rounded-2xl bg-gradient-to-r from-sky-50 via-violet-50 to-fuchsia-50 p-4"
+                    role="status"
+                    aria-live="polite"
+                  >
                     <div className="flex items-center gap-3">
                       <LoaderCircle className="shrink-0 animate-spin text-violet-600" size={21} />
                       <span className="min-w-0 flex-1 truncate text-sm font-semibold text-violet-800">
                         {stage || "Preparing image…"}
                       </span>
-                      <span className="text-sm font-bold tabular-nums text-slate-600">{progress}%</span>
+                      <span className="text-sm font-bold tabular-nums text-slate-600">
+                        {progress}%
+                      </span>
                     </div>
                     <div className="mt-3 h-2 overflow-hidden rounded-full bg-white">
                       <div
@@ -1082,7 +1110,9 @@ export function ImageToolPage() {
                   </div>
                 ) : error ? (
                   <div className="mt-6 rounded-xl border border-red-200 bg-red-50 p-4">
-                    <p className="text-sm leading-6 text-red-700" role="alert">{error}</p>
+                    <p className="text-sm leading-6 text-red-700" role="alert">
+                      {error}
+                    </p>
                     <button
                       type="button"
                       onClick={() => void process(file)}
@@ -1109,7 +1139,9 @@ export function ImageToolPage() {
                           );
                           setCanvaMessage(outcome.message);
                         } catch {
-                          setCanvaMessage("Canva could not open right now. Download the PNG and add it to your design.");
+                          setCanvaMessage(
+                            "Canva could not open right now. Download the PNG and add it to your design.",
+                          );
                         }
                       }}
                       className="flex w-full items-center justify-center gap-2 rounded-xl bg-violet-600 px-4 py-3 font-bold text-white transition hover:bg-violet-700"
@@ -1141,7 +1173,11 @@ export function ImageToolPage() {
                         <RefreshCw size={16} /> Try another
                       </button>
                     </div>
-                    {canvaMessage && <p className="text-xs leading-5 text-slate-500" role="status">{canvaMessage}</p>}
+                    {canvaMessage && (
+                      <p className="text-xs leading-5 text-slate-500" role="status">
+                        {canvaMessage}
+                      </p>
+                    )}
                   </div>
                 ) : null}
               </div>
@@ -1270,7 +1306,10 @@ export function ImageToolPage() {
                       Transparent PNG
                     </span>
                   </div>
-                  <div className="grid min-h-44 place-items-center rounded-lg p-4" style={logoCheckerboard}>
+                  <div
+                    className="grid min-h-44 place-items-center rounded-lg p-4"
+                    style={logoCheckerboard}
+                  >
                     <img
                       src="/bg-showcase/tab-logos-cutout.png"
                       alt="Logo ready to place in a design"
@@ -1322,14 +1361,23 @@ export function ImageToolPage() {
                     <span className="size-2 rounded-full bg-rose-400" />
                     <span className="size-2 rounded-full bg-amber-400" />
                     <span className="size-2 rounded-full bg-emerald-400" />
-                    <span className="ml-auto text-[10px] font-medium text-slate-400">brand-kit.png</span>
+                    <span className="ml-auto text-[10px] font-medium text-slate-400">
+                      brand-kit.png
+                    </span>
                   </div>
                   <div className="mt-4 grid grid-cols-3 gap-3">
                     {["Packaging", "Social", "Storefront"].map((label, index) => (
-                      <div key={label} className="rounded-lg border border-slate-100 p-2 text-center">
+                      <div
+                        key={label}
+                        className="rounded-lg border border-slate-100 p-2 text-center"
+                      >
                         <div
                           className={`grid aspect-square place-items-center rounded-md ${
-                            index === 1 ? "bg-[#f4efff]" : index === 2 ? "bg-[#eff8ff]" : "bg-[#fff6ed]"
+                            index === 1
+                              ? "bg-[#f4efff]"
+                              : index === 2
+                                ? "bg-[#eff8ff]"
+                                : "bg-[#fff6ed]"
                           }`}
                         >
                           <img
@@ -1339,7 +1387,9 @@ export function ImageToolPage() {
                             loading="lazy"
                           />
                         </div>
-                        <span className="mt-2 block text-[9px] font-medium text-slate-500">{label}</span>
+                        <span className="mt-2 block text-[9px] font-medium text-slate-500">
+                          {label}
+                        </span>
                       </div>
                     ))}
                   </div>
@@ -1356,7 +1406,12 @@ export function ImageToolPage() {
                       className="grid aspect-[4/5] place-items-center overflow-hidden rounded-xl border border-white bg-white p-3 shadow-sm"
                       style={logoCheckerboard}
                     >
-                      <img src={image} alt="Transparent background cutout example" className="size-full object-contain" loading="lazy" />
+                      <img
+                        src={image}
+                        alt="Transparent background cutout example"
+                        className="size-full object-contain"
+                        loading="lazy"
+                      />
                     </div>
                   ),
                 )}

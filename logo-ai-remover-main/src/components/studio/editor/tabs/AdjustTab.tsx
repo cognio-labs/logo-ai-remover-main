@@ -1,15 +1,7 @@
 import React from "react";
 import { useEditor } from "../EditorContext";
 import type { CropAspect } from "../types";
-import {
-  Sun,
-  Contrast,
-  Droplets,
-  Gauge,
-  Crop,
-  Maximize2,
-  RotateCcw,
-} from "lucide-react";
+import { Sun, Contrast, Droplets, Gauge, Crop, Maximize2, RotateCcw } from "lucide-react";
 
 const ASPECT_PRESETS: { id: CropAspect; label: string; ratio: string }[] = [
   { id: "free", label: "Original", ratio: "Auto" },
@@ -175,9 +167,7 @@ export function AdjustTab() {
                 }`}
               >
                 <div className="text-xs truncate">{preset.label}</div>
-                <div className="text-[10px] text-gray-400 font-mono mt-0.5">
-                  {preset.ratio}
-                </div>
+                <div className="text-[10px] text-gray-400 font-mono mt-0.5">{preset.ratio}</div>
               </button>
             );
           })}
@@ -191,9 +181,7 @@ export function AdjustTab() {
             <Maximize2 className="size-4 text-purple-600" />
             <span>Canvas Border Outline</span>
           </span>
-          <span className="font-mono text-xs text-gray-500">
-            {adjust.borderWidth}px
-          </span>
+          <span className="font-mono text-xs text-gray-500">{adjust.borderWidth}px</span>
         </div>
         <input
           type="range"

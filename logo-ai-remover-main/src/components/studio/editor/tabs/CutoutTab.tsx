@@ -48,7 +48,11 @@ export function CutoutTab({
         <div className="grid grid-cols-3 gap-1.5 p-1 bg-gray-100 rounded-2xl border border-gray-200">
           <button
             type="button"
-            onClick={() => toast.success("Auto Mode active: Preserves thumbnail & banner titles, strips distant watermarks.")}
+            onClick={() =>
+              toast.success(
+                "Auto Mode active: Preserves thumbnail & banner titles, strips distant watermarks.",
+              )
+            }
             className="flex flex-col items-center justify-center py-2 px-1 rounded-xl text-xs font-semibold transition-all cursor-pointer shadow-sm border border-[#2B4B3F] bg-[#10241E] text-[#d0f471]"
           >
             <span>Auto</span>
@@ -67,7 +71,11 @@ export function CutoutTab({
           </button>
           <button
             type="button"
-            onClick={() => toast.success("Keep Text Mode active: Retains sharp typographic edges on all text and graphics.")}
+            onClick={() =>
+              toast.success(
+                "Keep Text Mode active: Retains sharp typographic edges on all text and graphics.",
+              )
+            }
             className="flex flex-col items-center justify-center py-2 px-1 rounded-xl text-xs font-semibold transition-all cursor-pointer bg-white text-[#52645D] hover:text-[#10241E] border border-gray-200"
           >
             <span>Keep Text</span>

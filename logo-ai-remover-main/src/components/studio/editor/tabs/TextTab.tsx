@@ -55,8 +55,8 @@ export function TextTab() {
         type === "heading"
           ? "Add a Heading"
           : type === "subheading"
-          ? "Add a Subheading"
-          : "Add your text description here",
+            ? "Add a Subheading"
+            : "Add your text description here",
       x: 50,
       y: type === "heading" ? 25 : type === "subheading" ? 38 : 75,
       fontSize: type === "heading" ? 54 : type === "subheading" ? 32 : 20,
@@ -111,7 +111,8 @@ export function TextTab() {
           </span>
         </div>
         <p className="text-xs text-[#52645D] leading-relaxed">
-          Add headings, captions, and badges. Positioned directly above the subject and exportable in full resolution.
+          Add headings, captions, and badges. Positioned directly above the subject and exportable
+          in full resolution.
         </p>
       </div>
 
@@ -156,7 +157,9 @@ export function TextTab() {
         <div className="space-y-1.5">
           <label className="text-[11px] font-bold text-[#52645D] uppercase tracking-wider flex items-center justify-between">
             <span>Text Layers ({textLayers.length})</span>
-            <span className="text-[10px] lowercase font-normal text-gray-400">click to select & edit</span>
+            <span className="text-[10px] lowercase font-normal text-gray-400">
+              click to select & edit
+            </span>
           </label>
           <div className="space-y-1 max-h-36 overflow-y-auto pr-1">
             {textLayers.map((l, index) => {

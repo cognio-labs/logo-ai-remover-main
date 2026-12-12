@@ -43,7 +43,7 @@ function inpaintCanvasBox(
   pw: number,
   ph: number,
   canvasWidth: number,
-  canvasHeight: number
+  canvasHeight: number,
 ) {
   const pad = 4;
   const x0 = Math.max(0, px - pad);
@@ -105,9 +105,18 @@ function inpaintCanvasBox(
       const grain = (Math.random() - 0.5) * 4;
 
       const idx = (cy * patchW + cx) * 4;
-      data[idx] = Math.min(255, Math.max(0, Math.round((rH * weightH + rV * weightV) / sumWeight + grain)));
-      data[idx + 1] = Math.min(255, Math.max(0, Math.round((gH * weightH + gV * weightV) / sumWeight + grain)));
-      data[idx + 2] = Math.min(255, Math.max(0, Math.round((bH * weightH + bV * weightV) / sumWeight + grain)));
+      data[idx] = Math.min(
+        255,
+        Math.max(0, Math.round((rH * weightH + rV * weightV) / sumWeight + grain)),
+      );
+      data[idx + 1] = Math.min(
+        255,
+        Math.max(0, Math.round((gH * weightH + gV * weightV) / sumWeight + grain)),
+      );
+      data[idx + 2] = Math.min(
+        255,
+        Math.max(0, Math.round((bH * weightH + bV * weightV) / sumWeight + grain)),
+      );
       data[idx + 3] = 255;
     }
   }
@@ -123,7 +132,7 @@ async function processVideoWithCanvas(
   file: File,
   region: WatermarkRegion,
   onProgress: ProgressCallback,
-  signal?: AbortSignal
+  signal?: AbortSignal,
 ): Promise<CleanResult> {
   return new Promise((resolve, reject) => {
     if (signal?.aborted) {
@@ -273,7 +282,7 @@ async function processVideoWithCanvas(
         frameCount++;
         const currentProgress = Math.min(
           95,
-          Math.max(12, Math.round((video.currentTime / totalDuration) * 92) + 5)
+          Math.max(12, Math.round((video.currentTime / totalDuration) * 92) + 5),
         );
 
         onProgress({
@@ -305,7 +314,7 @@ export async function cleanVideoWatermark(
   file: File,
   region: WatermarkRegion,
   onProgress: ProgressCallback,
-  signal?: AbortSignal
+  signal?: AbortSignal,
 ): Promise<CleanResult> {
   // 1. Try Remote Backend API if configured
   const videoApi = (typeof process !== "undefined" && process.env.NEXT_PUBLIC_VIDEO_API) || "";
@@ -349,4 +358,3 @@ export async function cleanVideoWatermark(
   // 2. Run High-Quality Client-Side Inpainting Engine
   return await processVideoWithCanvas(file, region, onProgress, signal);
 }
-

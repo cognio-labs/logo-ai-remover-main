@@ -155,7 +155,7 @@ export function VideoCompareSlider({
             x: Math.max(0.05, Math.min(0.95, watermarkRegion.x + watermarkRegion.width / 2)),
             y: Math.max(0.05, Math.min(0.95, watermarkRegion.y + watermarkRegion.height / 2)),
           }
-        : { x: 0.90, y: 0.90 },
+        : { x: 0.9, y: 0.9 },
     [watermarkRegion],
   );
   const [internalShowLens, setInternalShowLens] = useState<boolean>(defaultShowLens);
@@ -171,20 +171,17 @@ export function VideoCompareSlider({
     setLensFocus(cornerFocus);
   }, [cornerFocus]);
 
-  const applyAudioMuteState = useCallback(
-    (mode: VideoCompareViewMode, muted: boolean) => {
-      const v1 = beforeVideoRef.current;
-      const v2 = afterVideoRef.current;
-      if (mode === "clean") {
-        if (v1) v1.muted = true;
-        if (v2) v2.muted = muted;
-      } else {
-        if (v1) v1.muted = muted;
-        if (v2) v2.muted = true;
-      }
-    },
-    [],
-  );
+  const applyAudioMuteState = useCallback((mode: VideoCompareViewMode, muted: boolean) => {
+    const v1 = beforeVideoRef.current;
+    const v2 = afterVideoRef.current;
+    if (mode === "clean") {
+      if (v1) v1.muted = true;
+      if (v2) v2.muted = muted;
+    } else {
+      if (v1) v1.muted = muted;
+      if (v2) v2.muted = true;
+    }
+  }, []);
 
   useEffect(() => {
     setMetadataRatio(0);
@@ -215,7 +212,10 @@ export function VideoCompareSlider({
 
     if (players.every((video) => video.paused)) {
       try {
-        if (players.every((video) => video.ended)) players.forEach((video) => { video.currentTime = 0; });
+        if (players.every((video) => video.ended))
+          players.forEach((video) => {
+            video.currentTime = 0;
+          });
         await Promise.all(players.map((video) => video.play()));
         setIsPlaying(true);
       } catch (err) {
@@ -259,8 +259,12 @@ export function VideoCompareSlider({
     }
 
     // Bidirectional drift correction (keeps frames locked within 40ms)
-    if (!syncLockRef.current && !follow.seeking && Number.isFinite(follow.duration) &&
-        Math.abs(follow.currentTime - lead.currentTime) > 0.04) {
+    if (
+      !syncLockRef.current &&
+      !follow.seeking &&
+      Number.isFinite(follow.duration) &&
+      Math.abs(follow.currentTime - lead.currentTime) > 0.04
+    ) {
       syncLockRef.current = true;
       follow.currentTime = Math.min(lead.currentTime, follow.duration);
       requestAnimationFrame(() => {
@@ -472,7 +476,9 @@ export function VideoCompareSlider({
     return () => cancelAnimationFrame(rafId);
   }, [isPlaying, viewMode, beforeSrc, afterSrc]);
 
-  const updateLensFromPointer = (e: React.PointerEvent<HTMLElement> | React.MouseEvent<HTMLElement>) => {
+  const updateLensFromPointer = (
+    e: React.PointerEvent<HTMLElement> | React.MouseEvent<HTMLElement>,
+  ) => {
     if (!showLens) return;
     const rect = e.currentTarget.getBoundingClientRect();
     if (!rect.width || !rect.height) return;
@@ -491,9 +497,19 @@ export function VideoCompareSlider({
   const frameRatio = detectedRatio > 0 ? detectedRatio : 16 / 9;
   const dualFrameStyle: React.CSSProperties =
     isPortraitVideo && viewMode === "side-by-side"
-      ? { aspectRatio: String(frameRatio), maxHeight: fitPortraitH, maxWidth: `calc(${fitPortraitH} * ${frameRatio})`, marginInline: "auto" }
+      ? {
+          aspectRatio: String(frameRatio),
+          maxHeight: fitPortraitH,
+          maxWidth: `calc(${fitPortraitH} * ${frameRatio})`,
+          marginInline: "auto",
+        }
       : largeStack && viewMode === "side-by-side"
-        ? { aspectRatio: String(frameRatio), maxHeight: fitStackH, maxWidth: `calc(${fitStackH} * ${frameRatio})`, marginInline: "auto" }
+        ? {
+            aspectRatio: String(frameRatio),
+            maxHeight: fitStackH,
+            maxWidth: `calc(${fitStackH} * ${frameRatio})`,
+            marginInline: "auto",
+          }
         : { aspectRatio: "16/9" };
 
   return (
@@ -622,7 +638,8 @@ export function VideoCompareSlider({
             )}
             {afterError && (
               <div className="absolute inset-0 flex items-center justify-center bg-[#091712] px-4 text-center text-xs font-bold text-rose-300">
-                Unable to decode the processed video preview in this browser. You can still download the MP4 below.
+                Unable to decode the processed video preview in this browser. You can still download
+                the MP4 below.
               </div>
             )}
           </div>
@@ -739,7 +756,8 @@ export function VideoCompareSlider({
             )}
             {afterError && (
               <div className="absolute inset-0 flex items-center justify-center bg-[#091712] px-4 text-center text-xs font-bold text-rose-300">
-                Unable to decode the processed video preview in this browser. You can still download the MP4 below.
+                Unable to decode the processed video preview in this browser. You can still download
+                the MP4 below.
               </div>
             )}
           </div>
@@ -899,7 +917,9 @@ export function VideoCompareSlider({
               }`}
               title="Side by Side (Left Original / Right Processed)"
             >
-              <Columns2 className={`size-3 ${viewMode === "side-by-side" ? "!text-[#0b0f0d]" : "text-gray-200"}`} />
+              <Columns2
+                className={`size-3 ${viewMode === "side-by-side" ? "!text-[#0b0f0d]" : "text-gray-200"}`}
+              />
               <span>Side by Side</span>
             </button>
 
@@ -936,7 +956,9 @@ export function VideoCompareSlider({
               }`}
               title="Split Comparison Slider (50/50)"
             >
-              <SlidersHorizontal className={`size-3 ${viewMode === "split" ? "!text-[#0b0f0d]" : "text-gray-200"}`} />
+              <SlidersHorizontal
+                className={`size-3 ${viewMode === "split" ? "!text-[#0b0f0d]" : "text-gray-200"}`}
+              />
               <span className={viewMode === "split" ? "!text-[#0b0f0d]" : "text-gray-200"}>
                 Split
               </span>
@@ -957,7 +979,9 @@ export function VideoCompareSlider({
               }`}
               title="Show processed video"
             >
-              <Sparkles className={`size-3 ${viewMode === "clean" ? "!text-[#0b0f0d]" : "text-gray-200"}`} />
+              <Sparkles
+                className={`size-3 ${viewMode === "clean" ? "!text-[#0b0f0d]" : "text-gray-200"}`}
+              />
               <span className={viewMode === "clean" ? "!text-[#0b0f0d]" : "text-gray-200"}>
                 Processed
               </span>
@@ -980,7 +1004,9 @@ export function VideoCompareSlider({
                 title="Cycle Slow-Motion speed (0.5x -> 0.25x -> 1x)"
               >
                 <Gauge className="size-3" />
-                <span>{playbackRate}x{playbackRate < 1 ? " Slow" : ""}</span>
+                <span>
+                  {playbackRate}x{playbackRate < 1 ? " Slow" : ""}
+                </span>
               </button>
             )}
 
@@ -1008,7 +1034,10 @@ export function VideoCompareSlider({
               title="Toggle Cover (Fill) vs Contain (Fit)"
             >
               <span>{fitMode === "cover" ? "Fill" : "Fit"}</span>
-              <span className="hidden sm:inline"> ({fitMode === "cover" ? "Cover" : "Contain"})</span>
+              <span className="hidden sm:inline">
+                {" "}
+                ({fitMode === "cover" ? "Cover" : "Contain"})
+              </span>
             </button>
 
             {/* Audio Mute/Unmute */}

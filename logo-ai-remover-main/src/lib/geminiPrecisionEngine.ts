@@ -13,7 +13,11 @@ import { canUseWatermarkWorker, WatermarkWorkerClient } from "./gwr-engine/core/
 import { removeWatermarkFromImage, type WatermarkMeta } from "./gwr-engine/sdk/browser.js";
 import { removeWatermarkFromImageDataSync } from "./gwr-engine/sdk/image-data.js";
 import { getCachedImageWatermarkEngine, loadAllenkFdncnnRuntime } from "./gwrFdncnnRuntime";
-import { blendAllenkDenoisedRoi, buildAllenkFdncnnInput, convertAllenkFdncnnOutputToRgba } from "./gwr-engine/core/allenkFdncnnDenoise.js";
+import {
+  blendAllenkDenoisedRoi,
+  buildAllenkFdncnnInput,
+  convertAllenkFdncnnOutputToRgba,
+} from "./gwr-engine/core/allenkFdncnnDenoise.js";
 
 async function applyOptionalBrowserFdncnnPolish(
   canvas: HTMLCanvasElement,
@@ -29,8 +33,14 @@ async function applyOptionalBrowserFdncnnPolish(
 
   try {
     const tgt = box.w <= 64 ? 104 : 200;
-    const rx0 = Math.max(0, Math.min(canvas.width - tgt, Math.round(box.x + box.w * 0.5 - tgt * 0.5)));
-    const ry0 = Math.max(0, Math.min(canvas.height - tgt, Math.round(box.y + box.h * 0.5 - tgt * 0.5)));
+    const rx0 = Math.max(
+      0,
+      Math.min(canvas.width - tgt, Math.round(box.x + box.w * 0.5 - tgt * 0.5)),
+    );
+    const ry0 = Math.max(
+      0,
+      Math.min(canvas.height - tgt, Math.round(box.y + box.h * 0.5 - tgt * 0.5)),
+    );
     if (rx0 + tgt > canvas.width || ry0 + tgt > canvas.height) return;
 
     const runtime = await Promise.race([
@@ -46,12 +56,16 @@ async function applyOptionalBrowserFdncnnPolish(
 
     const patch = ctx.getImageData(rx0, ry0, tgt, tgt);
     const sigma = Math.min(60, 22 + Math.max(0, coreAlpha) * 40);
-    const inputTensor = (buildAllenkFdncnnInput as (opts: Record<string, unknown>) => Float32Array)({
-      imageData: patch,
-      sigma,
-    });
+    const inputTensor = (buildAllenkFdncnnInput as (opts: Record<string, unknown>) => Float32Array)(
+      {
+        imageData: patch,
+        sigma,
+      },
+    );
     const outTensor = await runtime.execute(inputTensor);
-    const denoised = (convertAllenkFdncnnOutputToRgba as (opts: Record<string, unknown>) => Uint8ClampedArray)({
+    const denoised = (
+      convertAllenkFdncnnOutputToRgba as (opts: Record<string, unknown>) => Uint8ClampedArray
+    )({
       output: outTensor,
       width: tgt,
       height: tgt,
@@ -64,10 +78,13 @@ async function applyOptionalBrowserFdncnnPolish(
     for (let y = 0; y < tgt; y++) {
       for (let x = 0; x < tgt; x++) {
         const d = Math.hypot(x - cx, y - cy);
-        weights[y * tgt + x] = d <= rad ? Math.min(0.75, Math.max(0, (1 - (d / (rad + 1)) ** 2) * 0.78)) : 0;
+        weights[y * tgt + x] =
+          d <= rad ? Math.min(0.75, Math.max(0, (1 - (d / (rad + 1)) ** 2) * 0.78)) : 0;
       }
     }
-    const blended = (blendAllenkDenoisedRoi as (opts: Record<string, unknown>) => Uint8ClampedArray)({
+    const blended = (
+      blendAllenkDenoisedRoi as (opts: Record<string, unknown>) => Uint8ClampedArray
+    )({
       originalData: patch.data,
       denoisedData: denoised,
       weights,
@@ -85,11 +102,7 @@ async function applyOptionalBrowserFdncnnPolish(
 let imageWorker: WatermarkWorkerClient | undefined;
 
 export type DetectionDiagnosticStatus =
-  | "cleaned"
-  | "low-confidence"
-  | "no-watermark"
-  | "unsupported-input"
-  | "processing-error";
+  "cleaned" | "low-confidence" | "no-watermark" | "unsupported-input" | "processing-error";
 
 export interface DetectionDiagnosticInfo {
   status: DetectionDiagnosticStatus;
@@ -146,14 +159,23 @@ function classifyMetaFailure(meta: WatermarkMeta | null | undefined): {
   bestCandidateScore: number;
   threshold: number;
 } {
-  const diag = (meta as { diagnostic?: { category?: string; code?: string; bestCandidateScore?: number; threshold?: number } } | null | undefined)?.diagnostic;
+  const diag = (
+    meta as
+      | {
+          diagnostic?: {
+            category?: string;
+            code?: string;
+            bestCandidateScore?: number;
+            threshold?: number;
+          };
+        }
+      | null
+      | undefined
+  )?.diagnostic;
   const det = meta?.detection;
-  const bestScore = Number(
-    diag?.bestCandidateScore ??
-      det?.adaptiveConfidence ??
-      det?.originalSpatialScore ??
-      0,
-  ) || 0;
+  const bestScore =
+    Number(diag?.bestCandidateScore ?? det?.adaptiveConfidence ?? det?.originalSpatialScore ?? 0) ||
+    0;
   const threshold = Number(diag?.threshold ?? 0.34) || 0.34;
   if (
     diag?.category === "low-confidence" ||
@@ -177,11 +199,7 @@ function classifyMetaFailure(meta: WatermarkMeta | null | undefined): {
   };
 }
 
-function createImageDataCopy(
-  data: Uint8ClampedArray,
-  width: number,
-  height: number,
-): ImageData {
+function createImageDataCopy(data: Uint8ClampedArray, width: number, height: number): ImageData {
   const copy = new Uint8ClampedArray(data);
   if (typeof ImageData !== "undefined") {
     return new ImageData(copy, width, height);
@@ -247,9 +265,7 @@ export function cleanGeminiWatermarkPrecisionSync(
   });
   const meta = result?.meta;
   const applied = Boolean(meta?.applied);
-  const box = applied
-    ? mapPosition(meta?.position)
-    : { x: 0, y: 0, w: 0, h: 0 };
+  const box = applied ? mapPosition(meta?.position) : { x: 0, y: 0, w: 0, h: 0 };
   const conf = mapConfidence(meta, applied);
   const failInfo = classifyMetaFailure(meta);
   const diag: DetectionDiagnosticInfo = {
@@ -320,7 +336,14 @@ export async function cleanGeminiWatermarkPrecision(
       elapsedMs: performance.now() - t0,
     };
     logDetectionDiagnostic(diag);
-    return { canvas, box: mapPosition(null), applied: false, confidence: 0, status: diag.status, diagnostic: diag };
+    return {
+      canvas,
+      box: mapPosition(null),
+      applied: false,
+      confidence: 0,
+      status: diag.status,
+      diagnostic: diag,
+    };
   }
 
   let workerError: unknown = null;
@@ -361,7 +384,9 @@ export async function cleanGeminiWatermarkPrecision(
       const image = await createImageBitmap(blob);
       try {
         if (image.width !== W || image.height !== H) {
-          throw new Error(`Worker decoded dimensions (${image.width}x${image.height}) differ from canvas (${W}x${H}).`);
+          throw new Error(
+            `Worker decoded dimensions (${image.width}x${image.height}) differ from canvas (${W}x${H}).`,
+          );
         }
         const output = document.createElement("canvas");
         output.width = W;
@@ -498,9 +523,7 @@ export async function cleanGeminiWatermarkPrecision(
   let backendError: unknown = null;
   {
     try {
-      const blob = await new Promise<Blob | null>((res) =>
-        canvas.toBlob(res, "image/png"),
-      );
+      const blob = await new Promise<Blob | null>((res) => canvas.toBlob(res, "image/png"));
       if (blob) {
         const formData = new FormData();
         formData.append("file", blob, "image.png");
@@ -521,9 +544,15 @@ export async function cleanGeminiWatermarkPrecision(
           if (loaded) {
             const xBox = response.headers.get("X-Box") || response.headers.get("x-box");
             const xApplied = response.headers.get("X-Applied") || response.headers.get("x-applied");
-            const xConf = Number(response.headers.get("X-Confidence") || response.headers.get("x-confidence") || 0);
-            const xReason = response.headers.get("X-Reason") || response.headers.get("x-reason") || "";
-            const xCode = response.headers.get("X-Diagnostic-Code") || response.headers.get("x-diagnostic-code") || "";
+            const xConf = Number(
+              response.headers.get("X-Confidence") || response.headers.get("x-confidence") || 0,
+            );
+            const xReason =
+              response.headers.get("X-Reason") || response.headers.get("x-reason") || "";
+            const xCode =
+              response.headers.get("X-Diagnostic-Code") ||
+              response.headers.get("x-diagnostic-code") ||
+              "";
             let box = { x: 0, y: 0, w: 0, h: 0 };
             if (xBox) {
               const parts = xBox.split(",").map(Number);

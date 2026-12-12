@@ -262,13 +262,29 @@ export const COLOR_SWATCHES: ColorItem[] = [
 /* -------------------------------------------------------------------------- */
 export const PHOTO_FILTERS: FilterPreset[] = [
   { id: "none", name: "Normal", cssFilter: "none" },
-  { id: "vintage", name: "Vintage", cssFilter: "sepia(0.35) contrast(1.15) brightness(1.05) saturate(1.1)" },
+  {
+    id: "vintage",
+    name: "Vintage",
+    cssFilter: "sepia(0.35) contrast(1.15) brightness(1.05) saturate(1.1)",
+  },
   { id: "sepia", name: "Sepia", cssFilter: "sepia(0.85) contrast(0.95)" },
   { id: "bw", name: "B & W", cssFilter: "grayscale(1) contrast(1.2) brightness(1.05)" },
-  { id: "warm", name: "Warm Glow", cssFilter: "sepia(0.2) saturate(1.3) hue-rotate(-10deg) brightness(1.05)" },
-  { id: "cool", name: "Nordic Cool", cssFilter: "hue-rotate(180deg) saturate(0.85) brightness(1.05) contrast(1.1)" },
+  {
+    id: "warm",
+    name: "Warm Glow",
+    cssFilter: "sepia(0.2) saturate(1.3) hue-rotate(-10deg) brightness(1.05)",
+  },
+  {
+    id: "cool",
+    name: "Nordic Cool",
+    cssFilter: "hue-rotate(180deg) saturate(0.85) brightness(1.05) contrast(1.1)",
+  },
   { id: "vivid", name: "Vivid Pop", cssFilter: "contrast(1.25) saturate(1.5) brightness(1.02)" },
   { id: "dramatic", name: "Dramatic", cssFilter: "contrast(1.4) saturate(0.9) brightness(0.95)" },
-  { id: "cyberpunk", name: "Cyberpunk", cssFilter: "contrast(1.3) hue-rotate(290deg) saturate(1.6)" },
+  {
+    id: "cyberpunk",
+    name: "Cyberpunk",
+    cssFilter: "contrast(1.3) hue-rotate(290deg) saturate(1.6)",
+  },
   { id: "matte", name: "Film Matte", cssFilter: "contrast(0.9) brightness(1.1) saturate(0.85)" },
 ];

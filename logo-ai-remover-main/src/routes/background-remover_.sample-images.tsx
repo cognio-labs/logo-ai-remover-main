@@ -355,9 +355,8 @@ export default function SampleImagesPage() {
           {/* Top Bar: Sample Count & Clear "Try your own image →" CTA */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-8 pb-4 border-b-2 border-[#0b0f0d]">
             <p className="text-xs sm:text-sm text-[#1f2924] font-bold">
-              Showing <span className="font-black text-[#0b0f0d]">{displayedItems.length}</span>{" "}
-              of <span className="font-black text-[#0b0f0d]">{filteredItems.length}</span> samples
-              in{" "}
+              Showing <span className="font-black text-[#0b0f0d]">{displayedItems.length}</span> of{" "}
+              <span className="font-black text-[#0b0f0d]">{filteredItems.length}</span> samples in{" "}
               <span className="inline-block bg-[#ffe500] border border-[#0b0f0d] px-2 py-0.5 rounded text-[#0b0f0d] font-black">
                 {CATEGORY_INFO[activeCategory].label}
               </span>

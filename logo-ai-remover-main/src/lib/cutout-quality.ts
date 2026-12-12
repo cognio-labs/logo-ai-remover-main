@@ -12,8 +12,8 @@ export function inspectCutout(
   let visible = 0;
   for (let y = 0; y < rows; y++) {
     for (let x = 0; x < columns; x++) {
-      const source = Math.floor((y + 0.5) * height / rows) * width
-        + Math.floor((x + 0.5) * width / columns);
+      const source =
+        Math.floor(((y + 0.5) * height) / rows) * width + Math.floor(((x + 0.5) * width) / columns);
       const alpha = rgba[source * 4 + 3];
       grid[y * columns + x] = alpha;
       if (alpha <= 4) clear++;
@@ -21,7 +21,8 @@ export function inspectCutout(
       if (alpha >= 32) visible++;
     }
   }
-  if (!clear || !visible) return { error: "The result has no usable foreground or transparent background." };
+  if (!clear || !visible)
+    return { error: "The result has no usable foreground or transparent background." };
   if (solid < Math.max(1, visible * 0.08)) {
     return { error: "Almost the entire visible cutout is translucent." };
   }
@@ -34,12 +35,20 @@ export function inspectCutout(
     for (let x = radius; x < columns - radius; x++) {
       const i = y * columns + x;
       if (grid[i] < 32 || grid[i] >= 235) continue;
-      if ([i - radius, i + radius, i - radius * columns, i + radius * columns]
-        .every((neighbor) => grid[neighbor] >= 32)) softInterior++;
+      if (
+        [i - radius, i + radius, i - radius * columns, i + radius * columns].every(
+          (neighbor) => grid[neighbor] >= 32,
+        )
+      )
+        softInterior++;
     }
   }
   const fraction = softInterior / visible;
   if (fraction >= 0.25) return { error: "A large interior area of the cutout became translucent." };
-  if (fraction >= 0.08) return { warning: "Some interior areas are translucent. Compare the result with the original, especially for people, glass, or thin fabric." };
+  if (fraction >= 0.08)
+    return {
+      warning:
+        "Some interior areas are translucent. Compare the result with the original, especially for people, glass, or thin fabric.",
+    };
   return {};
 }

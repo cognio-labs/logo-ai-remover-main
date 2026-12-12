@@ -27,7 +27,9 @@ export const PulsingLoader: React.FC<PulsingLoaderProps> = ({
       role="status"
       aria-live="polite"
       className={`relative z-10 flex flex-col items-center justify-center text-center select-none ${
-        compact ? "gap-3 p-4" : "w-[min(90%,340px)] gap-5 rounded-2xl border border-lime-400/25 bg-black/88 px-6 py-7 shadow-[0_0_40px_rgba(0,0,0,0.65)] backdrop-blur-md"
+        compact
+          ? "gap-3 p-4"
+          : "w-[min(90%,340px)] gap-5 rounded-2xl border border-lime-400/25 bg-black/88 px-6 py-7 shadow-[0_0_40px_rgba(0,0,0,0.65)] backdrop-blur-md"
       } ${className}`}
     >
       {/* Concentric GPU pulsing radar rings + glowing core */}

@@ -22,8 +22,7 @@ export function FeatureComparisonCard({ card, className = "" }: FeatureCompariso
 
   const scrollToUploader = () => {
     const el =
-      document.getElementById("upscale-hero-uploader") ||
-      document.querySelector(".up-hero");
+      document.getElementById("upscale-hero-uploader") || document.querySelector(".up-hero");
     if (el) {
       el.scrollIntoView({ behavior: "smooth", block: "start" });
     }
@@ -70,9 +69,7 @@ export function FeatureComparisonCard({ card, className = "" }: FeatureCompariso
             </h3>
           </div>
 
-          <p className="text-xs text-gray-600 leading-relaxed font-normal">
-            {card.description}
-          </p>
+          <p className="text-xs text-gray-600 leading-relaxed font-normal">{card.description}</p>
         </div>
 
         {/* 3. CLEAN SINGLE CONNECTED ACTION */}

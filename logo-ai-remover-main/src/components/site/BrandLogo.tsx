@@ -43,8 +43,11 @@ export function BrandLogo({
         decoding="async"
       />
       {!showIconOnly && (
-        <span className={`font-black tracking-tight ${wordSizeClasses[size]} ${variant === "dark" ? "text-[#0b0f0d]" : "text-white"}`}>
-          Bellix<span className={variant === "dark" ? "text-[#5530ad]" : "text-[#d0f471]"}>.us</span>
+        <span
+          className={`font-black tracking-tight ${wordSizeClasses[size]} ${variant === "dark" ? "text-[#0b0f0d]" : "text-white"}`}
+        >
+          Bellix
+          <span className={variant === "dark" ? "text-[#5530ad]" : "text-[#d0f471]"}>.us</span>
         </span>
       )}
     </div>

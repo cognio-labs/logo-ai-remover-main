@@ -83,14 +83,16 @@ export function BeforeAfterSlider({
         className="absolute inset-0 overflow-hidden transition-none"
         style={{ clipPath: `inset(0 0 0 ${pos}%)` }}
       >
-        <img src={afterImage} alt={labelAfter} className="size-full object-cover" draggable={false} />
+        <img
+          src={afterImage}
+          alt={labelAfter}
+          className="size-full object-cover"
+          draggable={false}
+        />
       </div>
 
       {/* Slider Line & Handle */}
-      <div
-        className="absolute inset-y-0 w-0.5 bg-[#d0f471]"
-        style={{ left: `${pos}%` }}
-      >
+      <div className="absolute inset-y-0 w-0.5 bg-[#d0f471]" style={{ left: `${pos}%` }}>
         <div className="absolute top-1/2 left-1/2 flex size-10 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-[#d0f471] bg-[#10241E] text-[#d0f471] shadow-[0_4px_16px_rgba(208,244,113,0.4)] group-hover:scale-110 transition-transform">
           <span className="text-xs font-bold select-none text-[#d0f471]">⇄</span>
         </div>

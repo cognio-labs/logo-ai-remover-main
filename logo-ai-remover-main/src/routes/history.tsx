@@ -171,12 +171,13 @@ function HistoryCard({
           </span>
 
           <span
-            className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded text-[10px] font-black border-2 border-[#0b0f0d] ${item.status === "completed"
-              ? "bg-[#d0f471] text-[#0b0f0d]"
-              : item.status === "processing"
-                ? "bg-[#ffe500] text-[#0b0f0d]"
-                : "bg-[#ff5c5c] text-white"
-              }`}
+            className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded text-[10px] font-black border-2 border-[#0b0f0d] ${
+              item.status === "completed"
+                ? "bg-[#d0f471] text-[#0b0f0d]"
+                : item.status === "processing"
+                  ? "bg-[#ffe500] text-[#0b0f0d]"
+                  : "bg-[#ff5c5c] text-white"
+            }`}
           >
             {item.status === "completed" ? (
               <>
@@ -260,15 +261,10 @@ function HistoryCard({
         {/* Metadata Body */}
         <div className="p-4 space-y-2">
           <div className="space-y-0.5">
-            <h4
-              className="font-bold text-sm text-[#10241e] truncate"
-              title={item.file_name}
-            >
+            <h4 className="font-bold text-sm text-[#10241e] truncate" title={item.file_name}>
               {item.file_name}
             </h4>
-            <p className="text-[11px] text-[#637069] truncate">
-              Created via {tool.name}
-            </p>
+            <p className="text-[11px] text-[#637069] truncate">Created via {tool.name}</p>
           </div>
 
           <div className="flex items-center justify-between text-[11px] font-medium text-[#637069] pt-1 border-t border-[#10241e]/6">
@@ -368,7 +364,11 @@ export default function HistoryPage() {
   };
 
   const handleClearAll = () => {
-    if (window.confirm("Are you sure you want to clear your entire project history? This cannot be undone.")) {
+    if (
+      window.confirm(
+        "Are you sure you want to clear your entire project history? This cannot be undone.",
+      )
+    ) {
       clearAllJobs();
       toast.success("Project history cleared.");
     }
@@ -388,7 +388,8 @@ export default function HistoryPage() {
               Private Project History
             </h1>
             <p className="text-sm sm:text-base text-[#26302b] font-medium max-w-2xl">
-              Review and download edits made in this tab. History clears when you reload or close the tab. Download anything you want to keep.
+              Review and download edits made in this tab. History clears when you reload or close
+              the tab. Download anything you want to keep.
             </p>
           </div>
 
@@ -495,7 +496,10 @@ export default function HistoryPage() {
               <HistoryCard
                 key={item.id}
                 item={item}
-                onInspect={(item) => { setPreviewBlobUrl(null); setPreviewItem(item); }}
+                onInspect={(item) => {
+                  setPreviewBlobUrl(null);
+                  setPreviewItem(item);
+                }}
                 onDownload={handleDownload}
                 onDelete={handleDelete}
               />
@@ -583,10 +587,14 @@ export default function HistoryPage() {
             <div className="p-4 bg-black/60 border-t border-white/10 flex flex-wrap items-center justify-between gap-3 text-xs text-white/70">
               <div className="flex items-center gap-4">
                 <span>
-                  Resolution: <strong className="text-white font-mono">{previewItem.quality}</strong>
+                  Resolution:{" "}
+                  <strong className="text-white font-mono">{previewItem.quality}</strong>
                 </span>
                 <span>
-                  Date: <strong className="text-white">{new Date(previewItem.created_at).toLocaleString()}</strong>
+                  Date:{" "}
+                  <strong className="text-white">
+                    {new Date(previewItem.created_at).toLocaleString()}
+                  </strong>
                 </span>
               </div>
               <div className="flex items-center gap-1.5 text-[#d0f471]">

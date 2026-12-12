@@ -22,7 +22,8 @@ export function isAllowedCanvaOutputUrl(url: URL): boolean {
     return false;
   }
   const hostname = url.hostname.toLowerCase();
-  const ipCandidate = hostname.startsWith("[") && hostname.endsWith("]") ? hostname.slice(1, -1) : hostname;
+  const ipCandidate =
+    hostname.startsWith("[") && hostname.endsWith("]") ? hostname.slice(1, -1) : hostname;
   if (!hostname || isIP(ipCandidate) !== 0 || !VALID_OUTPUT_HOSTNAME_RE.test(hostname)) {
     return false;
   }
@@ -32,7 +33,10 @@ export function isAllowedCanvaOutputUrl(url: URL): boolean {
 function redactCanvaText(value: string, token?: string) {
   return value
     .replace(/Bearer\s+[^\s"',}]+/giu, "Bearer [REDACTED]")
-    .replace(/(access_token|refresh_token|client_secret)["']?\s*[:=]\s*["']?[^\s"',}]+/giu, "$1=[REDACTED]")
+    .replace(
+      /(access_token|refresh_token|client_secret)["']?\s*[:=]\s*["']?[^\s"',}]+/giu,
+      "$1=[REDACTED]",
+    )
     .replace(/\b[A-Za-z0-9_-]{30,}\b/gu, "[REDACTED]")
     .replaceAll(token ?? "\u0000", "[REDACTED]")
     .slice(0, 4_000);
@@ -40,7 +44,9 @@ function redactCanvaText(value: string, token?: string) {
 
 function logCanvaResponse(endpoint: string, status: number, body: string, token?: string) {
   const safeBody = redactCanvaText(body, token);
-  console.info(`[canva] ${endpoint} HTTP ${status}${status >= 400 ? ` error body: ${safeBody || "(empty)"}` : ""}`);
+  console.info(
+    `[canva] ${endpoint} HTTP ${status}${status >= 400 ? ` error body: ${safeBody || "(empty)"}` : ""}`,
+  );
 }
 
 class CanvaRequestError extends Error {
@@ -97,7 +103,10 @@ export async function tryCanvaBackgroundRemoval(
   if (autoOrient.width * autoOrient.height > MAX_CANVA_PIXELS) {
     return { warning: "This image exceeds Canva’s 25 megapixel limit." };
   }
-  if ((pages ?? 1) !== 1 || !["png", "jpeg", "webp", "heif", "gif", "tiff"].includes(format ?? "")) {
+  if (
+    (pages ?? 1) !== 1 ||
+    !["png", "jpeg", "webp", "heif", "gif", "tiff"].includes(format ?? "")
+  ) {
     return { warning: "Canva requires a supported single-frame photo for this workflow." };
   }
   const signal = AbortSignal.any([requestSignal, AbortSignal.timeout(CANVA_TIMEOUT_MS)]);
@@ -187,10 +196,11 @@ export async function tryCanvaBackgroundRemoval(
         }
       }
       if (job.status !== "success") {
-        const jobError = typeof job.error === "string"
-          ? job.error
-          : job.error?.code || job.error?.message;
-        throw new Error(jobError ? `Canva job failed: ${jobError}` : `Canva job ended with status ${job.status}.`);
+        const jobError =
+          typeof job.error === "string" ? job.error : job.error?.code || job.error?.message;
+        throw new Error(
+          jobError ? `Canva job failed: ${jobError}` : `Canva job ended with status ${job.status}.`,
+        );
       }
       return job;
     }
@@ -237,8 +247,12 @@ export async function tryCanvaBackgroundRemoval(
     );
     const transformMs = Math.round(performance.now() - transformStart);
     const resultAsset = transformation.result?.asset;
-    if (resultAsset?.type !== "image" || !resultAsset.id ||
-        resultAsset.id === upload.asset.id || !transformation.result?.url) {
+    if (
+      resultAsset?.type !== "image" ||
+      !resultAsset.id ||
+      resultAsset.id === upload.asset.id ||
+      !transformation.result?.url
+    ) {
       throw new Error("Missing full-resolution image");
     }
 
@@ -273,9 +287,14 @@ export async function tryCanvaBackgroundRemoval(
     const downloadMs = Math.round(performance.now() - downloadStart);
     failureStage = "transparent PNG validation";
     const validateStart = performance.now();
-    const validated = await validateCutout(Buffer.concat(chunks, size), autoOrient.width, autoOrient.height, {
-      original: bytes,
-    });
+    const validated = await validateCutout(
+      Buffer.concat(chunks, size),
+      autoOrient.width,
+      autoOrient.height,
+      {
+        original: bytes,
+      },
+    );
     const validateMs = Math.round(performance.now() - validateStart);
     const totalMs = Math.round(performance.now() - startedAt);
     console.info(
@@ -288,9 +307,10 @@ export async function tryCanvaBackgroundRemoval(
     console.error(`[canva] ${failureStage} failed: ${detail}`);
     if (error instanceof CanvaRequestError && [402, 403].includes(error.status)) {
       return {
-        warning: error.status === 402
-          ? "Canva API returned HTTP 402 (insufficient allowance). Check server logs for its redacted error body."
-          : "Canva API returned HTTP 403 (access denied). Check server logs for its redacted error body.",
+        warning:
+          error.status === 402
+            ? "Canva API returned HTTP 402 (insufficient allowance). Check server logs for its redacted error body."
+            : "Canva API returned HTTP 403 (access denied). Check server logs for its redacted error body.",
       };
     }
     if (error instanceof CanvaRequestError) {

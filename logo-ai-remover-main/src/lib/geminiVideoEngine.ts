@@ -180,7 +180,10 @@ async function auditExportRegion(
       sampleRegion(file, rect, primaryFractions, signal),
       sampleRegion(blob, rect, primaryFractions, signal),
     ]);
-    const measureSamples = (beforeSamples: Uint8ClampedArray[], afterSamples: Uint8ClampedArray[]) => {
+    const measureSamples = (
+      beforeSamples: Uint8ClampedArray[],
+      afterSamples: Uint8ClampedArray[],
+    ) => {
       let changed = 0;
       let pixels = 0;
       for (let frame = 0; frame < beforeSamples.length; frame++) {
@@ -212,7 +215,9 @@ async function auditExportRegion(
     ]);
     const tailCheck = measureSamples(beforeTail, afterTail);
     const totalPixels = midCheck.pixels + tailCheck.pixels;
-    const changedPixelRatio = totalPixels ? (midCheck.changed + tailCheck.changed) / totalPixels : 0;
+    const changedPixelRatio = totalPixels
+      ? (midCheck.changed + tailCheck.changed) / totalPixels
+      : 0;
     return {
       status: changedPixelRatio < 0.01 ? "unchanged" : "review-required",
       sampledFrames: 1 + tailFractions.length,
@@ -370,14 +375,10 @@ export async function processWithGeminiEngine(
     message: "Initializing video engine...",
   });
 
-  const {
-    detectGeminiVideoWatermark,
-    removeGeminiVideoWatermark,
-  } = await import("@/lib/gwr-engine/video/videoExport.js");
-  const {
-    createThrottledYieldToMainThread,
-    resolveVideoCleanupPlan,
-  } = await import("./gwrFdncnnRuntime");
+  const { detectGeminiVideoWatermark, removeGeminiVideoWatermark } =
+    await import("@/lib/gwr-engine/video/videoExport.js");
+  const { createThrottledYieldToMainThread, resolveVideoCleanupPlan } =
+    await import("./gwrFdncnnRuntime");
 
   signal?.throwIfAborted();
 
@@ -454,8 +455,7 @@ export async function processWithGeminiEngine(
         typeof info.progress === "number" ? Math.max(0, Math.min(1, info.progress)) : 0;
       const processedFrames =
         typeof info.processedFrames === "number" ? info.processedFrames : null;
-      const frameEstimate =
-        typeof info.frameEstimate === "number" ? info.frameEstimate : null;
+      const frameEstimate = typeof info.frameEstimate === "number" ? info.frameEstimate : null;
 
       let phase: GeminiVideoPhase = "processing";
       let message = "Removing watermark...";

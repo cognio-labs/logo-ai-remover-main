@@ -44,7 +44,10 @@ export function formatFileSize(bytes: number | null | undefined): string {
   return `${gb.toFixed(2)} GB`;
 }
 
-export function formatSavingsPercent(originalBytes: number, compressedBytes: number): number | null {
+export function formatSavingsPercent(
+  originalBytes: number,
+  compressedBytes: number,
+): number | null {
   if (!Number.isFinite(originalBytes) || originalBytes <= 0) return null;
   if (!Number.isFinite(compressedBytes) || compressedBytes <= 0) return null;
   return Math.round(((originalBytes - compressedBytes) / originalBytes) * 100);
@@ -86,9 +89,9 @@ function makePngChunk(type: string, data: Uint8Array): Uint8Array {
 
 async function zlibDeflate(input: Uint8Array): Promise<Uint8Array> {
   if (typeof CompressionStream !== "undefined") {
-    const stream = new Blob([input as unknown as BlobPart]).stream().pipeThrough(
-      new CompressionStream("deflate"),
-    );
+    const stream = new Blob([input as unknown as BlobPart])
+      .stream()
+      .pipeThrough(new CompressionStream("deflate"));
     const compressedBuffer = await new Response(stream).arrayBuffer();
     return new Uint8Array(compressedBuffer);
   }
@@ -124,10 +127,14 @@ function buildQuantizedPalette(
   const buckets: ColorBucket[] = [{ indices: samples }];
 
   const getChannelRange = (bucketIndices: number[]) => {
-    let minR = 255, maxR = 0;
-    let minG = 255, maxG = 0;
-    let minB = 255, maxB = 0;
-    let minA = 255, maxA = 0;
+    let minR = 255,
+      maxR = 0;
+    let minG = 255,
+      maxG = 0;
+    let minB = 255,
+      maxB = 0;
+    let minA = 255,
+      maxA = 0;
     for (let i = 0; i < bucketIndices.length; i++) {
       const p = bucketIndices[i];
       const r = rgba[p];
@@ -195,7 +202,10 @@ function buildQuantizedPalette(
     colors.push([0, 0, 0, 0, -1]);
   }
   for (const bucket of buckets) {
-    let sumR = 0, sumG = 0, sumB = 0, sumA = 0;
+    let sumR = 0,
+      sumG = 0,
+      sumB = 0,
+      sumA = 0;
     for (let i = 0; i < bucket.indices.length; i++) {
       const p = bucket.indices[i];
       sumR += rgba[p];
@@ -403,7 +413,11 @@ export async function canvasToOriginalPngBlob(canvas: HTMLCanvasElement): Promis
   return blob;
 }
 
-export async function urlToCanvas(url: string, width: number, height: number): Promise<HTMLCanvasElement> {
+export async function urlToCanvas(
+  url: string,
+  width: number,
+  height: number,
+): Promise<HTMLCanvasElement> {
   const image = new Image();
   image.src = url;
   await new Promise<void>((resolve, reject) => {
@@ -428,8 +442,11 @@ export async function compressCanvasImage(
     try {
       const quantizedBlob = await encodeCompressedIndexedPng(canvas, preset);
       // Compare against standard lossless PNG in case image is tiny/degenerate
-      const losslessBlob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, "image/png"));
-      const blob = losslessBlob && losslessBlob.size < quantizedBlob.size ? losslessBlob : quantizedBlob;
+      const losslessBlob = await new Promise<Blob | null>((resolve) =>
+        canvas.toBlob(resolve, "image/png"),
+      );
+      const blob =
+        losslessBlob && losslessBlob.size < quantizedBlob.size ? losslessBlob : quantizedBlob;
       return {
         blob,
         format: "png",
@@ -464,13 +481,16 @@ export async function compressCanvasImage(
   }
   ctx.drawImage(canvas, 0, 0);
 
-  const blob = await new Promise<Blob | null>((resolve) => encodeCanvas.toBlob(resolve, mimeType, quality));
+  const blob = await new Promise<Blob | null>((resolve) =>
+    encodeCanvas.toBlob(resolve, mimeType, quality),
+  );
   if (!blob) {
     throw new Error(`Browser could not encode ${format.toUpperCase()} output.`);
   }
 
   // Fallback check if browser silently fell back to PNG when WebP encoder is missing
-  const actualExt = blob.type === "image/webp" ? "webp" : blob.type === "image/jpeg" ? "jpg" : "png";
+  const actualExt =
+    blob.type === "image/webp" ? "webp" : blob.type === "image/jpeg" ? "jpg" : "png";
   return {
     blob,
     format,

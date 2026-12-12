@@ -130,9 +130,7 @@ export async function resolveCreditIdentity(
   }
 
   const secret = getSigningSecret();
-  const anonKey = createHash("sha256")
-    .update(`${secret}:${ip}:${cookieIdForHash}`)
-    .digest("hex");
+  const anonKey = createHash("sha256").update(`${secret}:${ip}:${cookieIdForHash}`).digest("hex");
 
   return {
     kind: "guest",

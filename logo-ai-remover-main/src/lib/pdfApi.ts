@@ -138,9 +138,12 @@ export async function detectPdfWatermarks(
   jobId: string,
   page: number = 1,
 ): Promise<PdfDetectResponse> {
-  const res = await accountFetch(apiPdfUrl(`/api/pdf/detect/${encodeURIComponent(jobId)}?page=${page}`), {
-    method: "POST",
-  });
+  const res = await accountFetch(
+    apiPdfUrl(`/api/pdf/detect/${encodeURIComponent(jobId)}?page=${page}`),
+    {
+      method: "POST",
+    },
+  );
   return parse<PdfDetectResponse>(res);
 }
 

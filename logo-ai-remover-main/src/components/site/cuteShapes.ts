@@ -72,8 +72,16 @@ function blob(
       const nx = u / rx;
       const ny = v / ry;
       return {
-        p: [cx + u * rx * cos - v * ry * sin, cy + u * rx * sin + v * ry * cos, z + face * bulge * depth],
-        n: normalize(nx * cos - ny * sin, nx * sin + ny * cos, ((face < 0 ? -1 : 1) * bulge) / depth),
+        p: [
+          cx + u * rx * cos - v * ry * sin,
+          cy + u * rx * sin + v * ry * cos,
+          z + face * bulge * depth,
+        ],
+        n: normalize(
+          nx * cos - ny * sin,
+          nx * sin + ny * cos,
+          ((face < 0 ? -1 : 1) * bulge) / depth,
+        ),
       };
     },
     height: (x, y) => {
@@ -86,7 +94,16 @@ function blob(
 }
 
 /** Rounded tube between two points: arms, legs, stems. */
-function capsule(x1: number, y1: number, x2: number, y2: number, radius: number, weight: number, color?: string, z = 0): Part {
+function capsule(
+  x1: number,
+  y1: number,
+  x2: number,
+  y2: number,
+  radius: number,
+  weight: number,
+  color?: string,
+  z = 0,
+): Part {
   const length = Math.hypot(x2 - x1, y2 - y1) || 1;
   const ax = -(y2 - y1) / length;
   const ay = (x2 - x1) / length;
@@ -99,12 +116,19 @@ function capsule(x1: number, y1: number, x2: number, y2: number, radius: number,
       const across = Math.cos(angle);
       const front = Math.sin(angle);
       return {
-        p: [x1 + (x2 - x1) * t + ax * across * radius, y1 + (y2 - y1) * t + ay * across * radius, z + front * radius],
+        p: [
+          x1 + (x2 - x1) * t + ax * across * radius,
+          y1 + (y2 - y1) * t + ay * across * radius,
+          z + front * radius,
+        ],
         n: normalize(ax * across, ay * across, front),
       };
     },
     height: (x, y) => {
-      const t = Math.max(0, Math.min(1, ((x - x1) * (x2 - x1) + (y - y1) * (y2 - y1)) / (length * length)));
+      const t = Math.max(
+        0,
+        Math.min(1, ((x - x1) * (x2 - x1) + (y - y1) * (y2 - y1)) / (length * length)),
+      );
       const d = Math.hypot(x - x1 - (x2 - x1) * t, y - y1 - (y2 - y1) * t) / radius;
       return d <= 1 ? z + Math.sqrt(1 - d * d) * radius : null;
     },
@@ -112,7 +136,14 @@ function capsule(x1: number, y1: number, x2: number, y2: number, radius: number,
 }
 
 /** A triangle extruded into a pillow: thickest in the middle, closing at the edges. */
-function wedge(a: Point, b: Point, c: Point, weight: number, color?: string, { z = 0, depth = 0.12 } = {}): Part {
+function wedge(
+  a: Point,
+  b: Point,
+  c: Point,
+  weight: number,
+  color?: string,
+  { z = 0, depth = 0.12 } = {},
+): Part {
   const centre: Point = [(a[0] + b[0] + c[0]) / 3, (a[1] + b[1] + c[1]) / 3];
   return {
     weight,
@@ -137,15 +168,26 @@ function wedge(a: Point, b: Point, c: Point, weight: number, color?: string, { z
       const d = (b[1] - c[1]) * (a[0] - c[0]) + (c[0] - b[0]) * (a[1] - c[1]);
       const u = ((b[1] - c[1]) * (x - c[0]) + (c[0] - b[0]) * (y - c[1])) / d;
       const v = ((c[1] - a[1]) * (x - c[0]) + (a[0] - c[0]) * (y - c[1])) / d;
-      return u >= 0 && v >= 0 && u + v <= 1 ? z + Math.pow(3 * Math.min(u, v, 1 - u - v), 0.4) * depth : null;
+      return u >= 0 && v >= 0 && u + v <= 1
+        ? z + Math.pow(3 * Math.min(u, v, 1 - u - v), 0.4) * depth
+        : null;
     },
   };
 }
 
 /** Trapezoid for dresses, skirts and shirts. */
-const panel = (top: number, bottom: number, halfTop: number, halfBottom: number, weight: number, color: string): Part[] => [
+const panel = (
+  top: number,
+  bottom: number,
+  halfTop: number,
+  halfBottom: number,
+  weight: number,
+  color: string,
+): Part[] => [
   wedge([-halfTop, top], [halfTop, top], [-halfBottom, bottom], weight / 2, color, { depth: 0.16 }),
-  wedge([halfTop, top], [halfBottom, bottom], [-halfBottom, bottom], weight / 2, color, { depth: 0.16 }),
+  wedge([halfTop, top], [halfBottom, bottom], [-halfBottom, bottom], weight / 2, color, {
+    depth: 0.16,
+  }),
 ];
 
 /** A cupped, pointed petal or leaf growing from `base`. */
@@ -163,7 +205,11 @@ function petal(
   const at = (t: number, across: number): Vec3 => {
     const half = width * Math.sin(Math.PI * Math.pow(t, 0.8)) * across;
     // The tip and edges curl toward the viewer
-    return [base[0] + dx * length * t - dy * half, base[1] + dy * length * t + dx * half, z + 0.14 * across * across + 0.1 * t * t];
+    return [
+      base[0] + dx * length * t - dy * half,
+      base[1] + dy * length * t + dx * half,
+      z + 0.14 * across * across + 0.1 * t * t,
+    ];
   };
   const area = length * width;
   return [
@@ -208,7 +254,11 @@ function rosette(
       const r = reach * radius(angle);
       const slope = (lift(Math.min(1, reach + 0.05)) - lift(Math.max(0, reach - 0.05))) * 5;
       return {
-        p: [cx + Math.cos(angle) * r, cy + Math.sin(angle) * r, lift(reach) + (random() - 0.5) * 0.04],
+        p: [
+          cx + Math.cos(angle) * r,
+          cy + Math.sin(angle) * r,
+          lift(reach) + (random() - 0.5) * 0.04,
+        ],
         n: normalize(-Math.cos(angle) * slope, -Math.sin(angle) * slope, 1),
       };
     },
@@ -222,7 +272,11 @@ function rosette(
 
 /* ---------------------------------- decals --------------------------------- */
 
-const decal = (weight: number, color: string, point: (random: Random, index: number, total: number) => Point): Part => ({
+const decal = (
+  weight: number,
+  color: string,
+  point: (random: Random, index: number, total: number) => Point,
+): Part => ({
   weight,
   color,
   decal: point,
@@ -236,14 +290,26 @@ const dot = (cx: number, cy: number, rx: number, ry: number, weight: number, col
     return [cx + Math.cos(angle) * reach * rx, cy + Math.sin(angle) * reach * ry];
   });
 
-const stroke = (path: (t: number) => Point, thickness: number, weight: number, color: string): Part =>
+const stroke = (
+  path: (t: number) => Point,
+  thickness: number,
+  weight: number,
+  color: string,
+): Part =>
   decal(weight, color, (random) => {
     const [x, y] = path(random());
     return [x + (random() - 0.5) * thickness, y + (random() - 0.5) * thickness];
   });
 
-const line = (x1: number, y1: number, x2: number, y2: number, weight: number, color: string, thickness = 0.03) =>
-  stroke((t) => [x1 + (x2 - x1) * t, y1 + (y2 - y1) * t], thickness, weight, color);
+const line = (
+  x1: number,
+  y1: number,
+  x2: number,
+  y2: number,
+  weight: number,
+  color: string,
+  thickness = 0.03,
+) => stroke((t) => [x1 + (x2 - x1) * t, y1 + (y2 - y1) * t], thickness, weight, color);
 
 const eyes = (x: number, y: number, radius: number, color = INK): Part[] =>
   [-x, x].flatMap((cx) => [
@@ -296,7 +362,9 @@ const DEFINITIONS: Definition[] = [
       dot(0, -0.16, 0.06, 0.04, 1, "#e8457a"),
       smile(-0.27),
       ...[-1, 1].flatMap((s) =>
-        [-0.09, 0.02, 0.13].map((tilt) => line(s * 0.36, -0.2 + tilt * 0.4, s * 0.98, -0.2 + tilt, 1.1, "#b04a6c", 0.018)),
+        [-0.09, 0.02, 0.13].map((tilt) =>
+          line(s * 0.36, -0.2 + tilt * 0.4, s * 0.98, -0.2 + tilt, 1.1, "#b04a6c", 0.018),
+        ),
       ),
     ],
   },
@@ -322,8 +390,18 @@ const DEFINITIONS: Definition[] = [
       blob(-0.58, 0.54, 0.28, 0.28, 10, "#4b5170"),
       blob(0.58, 0.54, 0.28, 0.28, 10, "#4b5170"),
       blob(0, -0.08, 0.8, 0.72, 68, undefined, { depth: 0.48 }),
-      stroke((t) => [-0.31 + Math.cos(t * TAU) * 0.16, 0.02 + Math.sin(t * TAU) * 0.2], 0.09, 6, "#3b405c"),
-      stroke((t) => [0.31 + Math.cos(t * TAU) * 0.16, 0.02 + Math.sin(t * TAU) * 0.2], 0.09, 6, "#3b405c"),
+      stroke(
+        (t) => [-0.31 + Math.cos(t * TAU) * 0.16, 0.02 + Math.sin(t * TAU) * 0.2],
+        0.09,
+        6,
+        "#3b405c",
+      ),
+      stroke(
+        (t) => [0.31 + Math.cos(t * TAU) * 0.16, 0.02 + Math.sin(t * TAU) * 0.2],
+        0.09,
+        6,
+        "#3b405c",
+      ),
       ...eyes(0.3, 0.04, 0.095, "#0d0b16"),
       dot(0, -0.26, 0.11, 0.075, 2, INK),
       smile(-0.42),
@@ -447,7 +525,12 @@ const DEFINITIONS: Definition[] = [
       ...eyes(0.21, 0.29, 0.088),
       ...blush(0.36, 0.11, 0.1),
       dot(0, 0.02, 0.14, 0.09, 3.5, "#8EC5FC"),
-      stroke((t) => [Math.cos(t * TAU) * 0.055, -0.05 + Math.sin(t * TAU) * 0.055], 0.025, 2, "#ffd93d"),
+      stroke(
+        (t) => [Math.cos(t * TAU) * 0.055, -0.05 + Math.sin(t * TAU) * 0.055],
+        0.025,
+        2,
+        "#ffd93d",
+      ),
     ],
   },
 
@@ -480,12 +563,20 @@ const DEFINITIONS: Definition[] = [
               sample: (random: Random): Sample => {
                 const angle = random() * TAU;
                 const r = radius(angle);
-                return { p: [Math.cos(angle) * r, 0.33 + Math.sin(angle) * r, lift(1) + 0.02], n: [0, 0, 1] };
+                return {
+                  p: [Math.cos(angle) * r, 0.33 + Math.sin(angle) * r, lift(1) + 0.02],
+                  n: [0, 0, 1],
+                };
               },
             },
           ];
         }),
-        stroke((t) => [Math.cos(t * 13) * t * 0.14, 0.33 + Math.sin(t * 13) * t * 0.14], 0.024, 6, "#ffd0da"),
+        stroke(
+          (t) => [Math.cos(t * 13) * t * 0.14, 0.33 + Math.sin(t * 13) * t * 0.14],
+          0.024,
+          6,
+          "#ffd0da",
+        ),
       ];
     },
   },
@@ -496,11 +587,27 @@ const DEFINITIONS: Definition[] = [
       // Two rings of petals, rooted at the rim of the seed head
       ...Array.from({ length: 16 }, (_, k) => {
         const angle = (k / 16) * TAU;
-        return petal([Math.cos(angle) * 0.4, Math.sin(angle) * 0.4], angle, 0.58, 0.11, "#ffa51f", "#d97706", -0.2);
+        return petal(
+          [Math.cos(angle) * 0.4, Math.sin(angle) * 0.4],
+          angle,
+          0.58,
+          0.11,
+          "#ffa51f",
+          "#d97706",
+          -0.2,
+        );
       }).flat(),
       ...Array.from({ length: 16 }, (_, k) => {
         const angle = ((k + 0.5) / 16) * TAU;
-        return petal([Math.cos(angle) * 0.38, Math.sin(angle) * 0.38], angle, 0.42, 0.09, "#ffe066", "#e8940c", -0.12);
+        return petal(
+          [Math.cos(angle) * 0.38, Math.sin(angle) * 0.38],
+          angle,
+          0.42,
+          0.09,
+          "#ffe066",
+          "#e8940c",
+          -0.12,
+        );
       }).flat(),
       blob(0, 0, 0.44, 0.44, 34, "#7a3f10", { z: 0.08, depth: 0.2 }),
       // Fermat spiral of seeds, one golden angle apart
@@ -508,7 +615,10 @@ const DEFINITIONS: Definition[] = [
         const seed = Math.floor((index / total) * 150) + 0.5;
         const r = Math.sqrt(seed / 150) * 0.42;
         const angle = seed * ((137.5 * Math.PI) / 180);
-        return [Math.cos(angle) * r + (random() - 0.5) * 0.022, Math.sin(angle) * r + (random() - 0.5) * 0.022];
+        return [
+          Math.cos(angle) * r + (random() - 0.5) * 0.022,
+          Math.sin(angle) * r + (random() - 0.5) * 0.022,
+        ];
       }),
     ],
   },
@@ -528,12 +638,23 @@ const DEFINITIONS: Definition[] = [
     caption: "Lotus calm",
     palette: ["#FF9FDB", "#E8489A"],
     parts: () => [
-      ...[0.1, 0.62, 2.52, 3.04].flatMap((angle) => petal([0, -0.4], angle, 1.0, 0.2, "#e75fa3", "#a82a72", -0.18)),
-      ...[0.95, 1.57, 2.19].flatMap((angle) => petal([0, -0.4], angle, 1.16, 0.25, "#ff8fc8", "#c23885", -0.05)),
-      ...[0.36, 1.22, 1.92, 2.78].flatMap((angle) => petal([0, -0.44], angle, 0.72, 0.19, "#ffc2e2", "#d4509a", 0.1)),
+      ...[0.1, 0.62, 2.52, 3.04].flatMap((angle) =>
+        petal([0, -0.4], angle, 1.0, 0.2, "#e75fa3", "#a82a72", -0.18),
+      ),
+      ...[0.95, 1.57, 2.19].flatMap((angle) =>
+        petal([0, -0.4], angle, 1.16, 0.25, "#ff8fc8", "#c23885", -0.05),
+      ),
+      ...[0.36, 1.22, 1.92, 2.78].flatMap((angle) =>
+        petal([0, -0.44], angle, 0.72, 0.19, "#ffc2e2", "#d4509a", 0.1),
+      ),
       blob(0, -0.4, 0.2, 0.09, 4, "#ffd93d", { z: 0.3 }),
       ...[-0.6, -0.76].map((y, i) =>
-        stroke((t) => [(t * 2 - 1) * (0.9 - i * 0.3), y + Math.sin(t * 14) * 0.03], 0.03, 5, "#4fc3c9"),
+        stroke(
+          (t) => [(t * 2 - 1) * (0.9 - i * 0.3), y + Math.sin(t * 14) * 0.03],
+          0.03,
+          5,
+          "#4fc3c9",
+        ),
       ),
     ],
   },
@@ -545,7 +666,8 @@ const DEFINITIONS: Definition[] = [
       const radius = (angle: number) => {
         const local = ((((angle - Math.PI / 2) % (TAU / 5)) + TAU / 5) % (TAU / 5)) - TAU / 10;
         const fromTip = TAU / 10 - Math.abs(local);
-        const body = 0.95 * Math.pow(Math.max(0, Math.cos(((fromTip / (TAU / 10)) * Math.PI) / 2.15)), 0.45);
+        const body =
+          0.95 * Math.pow(Math.max(0, Math.cos(((fromTip / (TAU / 10)) * Math.PI) / 2.15)), 0.45);
         return body - 0.17 * Math.exp(-((fromTip / 0.1) ** 2));
       };
       return [
@@ -623,7 +745,14 @@ function build({ caption, palette, parts }: Definition, seed: number): ShapeTarg
         p = [x, y, z + 0.04];
         n = [0, 0, 1];
       }
-      put(target, written, p, n, part.color ? rgb(part.color) : gradient(palette, (0.8 - p[1]) / 1.6), random);
+      put(
+        target,
+        written,
+        p,
+        n,
+        part.color ? rgb(part.color) : gradient(palette, (0.8 - p[1]) / 1.6),
+        random,
+      );
     }
   }
   return target;
@@ -655,7 +784,11 @@ export function buildSparkleTarget(): ShapeTarget {
   for (let i = 0; i < PARTICLE_COUNT; i++) {
     const angle = random() * TAU;
     const reach = Math.sqrt(random()) * 0.24;
-    const p: Vec3 = [Math.cos(angle) ** 3 * reach, Math.sin(angle) ** 3 * reach, (random() - 0.5) * 0.05];
+    const p: Vec3 = [
+      Math.cos(angle) ** 3 * reach,
+      Math.sin(angle) ** 3 * reach,
+      (random() - 0.5) * 0.05,
+    ];
     put(target, i, p, [0, 0, 1], gradient(["#FFC21A", "#FF8A00"], reach / 0.24), random);
   }
   return target;
@@ -678,15 +811,22 @@ export function buildMessageTarget(): ShapeTarget {
     const { data } = ctx.getImageData(0, 0, canvas.width, canvas.height);
     for (let y = 0; y < canvas.height; y += 2) {
       for (let x = 0; x < canvas.width; x += 2) {
-        if (data[(y * canvas.width + x) * 4 + 3] > 128) points.push([(x - 320) / 320, (110 - y) / 320]);
+        if (data[(y * canvas.width + x) * 4 + 3] > 128)
+          points.push([(x - 320) / 320, (110 - y) / 320]);
       }
     }
   }
   const random = seeded(13);
   const target = emptyTarget("All done!", 0.34);
   for (let i = 0; i < PARTICLE_COUNT; i++) {
-    const [x, y] = points.length ? points[Math.floor((i * points.length) / PARTICLE_COUNT)] : [0, 0];
-    const p: Vec3 = [x + (random() - 0.5) * 0.004, y + (random() - 0.5) * 0.004, (random() - 0.5) * 0.04];
+    const [x, y] = points.length
+      ? points[Math.floor((i * points.length) / PARTICLE_COUNT)]
+      : [0, 0];
+    const p: Vec3 = [
+      x + (random() - 0.5) * 0.004,
+      y + (random() - 0.5) * 0.004,
+      (random() - 0.5) * 0.04,
+    ];
     put(target, i, p, [0, 0, 1], gradient(["#4D8C00", "#00876A"], (x + 1) / 2), random);
   }
   return target;

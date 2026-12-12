@@ -216,7 +216,13 @@ export async function POST(req: NextRequest) {
         req.signal.throwIfAborted();
         console.error("Background worker unavailable", error);
         return Response.json(
-          { error: canvaFailure || (error instanceof Error ? error.message : "The Bellix image worker could not process the image.") },
+          {
+            error:
+              canvaFailure ||
+              (error instanceof Error
+                ? error.message
+                : "The Bellix image worker could not process the image."),
+          },
           { status: 502 },
         );
       });
@@ -243,7 +249,11 @@ export async function POST(req: NextRequest) {
     } catch (error) {
       console.error("Background removal request failed", error);
       return Response.json(
-        { error: canvaFailure || (error instanceof Error ? error.message : "Background processing failed.") },
+        {
+          error:
+            canvaFailure ||
+            (error instanceof Error ? error.message : "Background processing failed."),
+        },
         { status: 503 },
       );
     }

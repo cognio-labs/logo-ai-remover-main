@@ -1,9 +1,21 @@
 /** Waving rainbow lettering framed by two spinning, blooming flowers. */
 function Flower({ color, delay }: { color: string; delay: string }) {
   return (
-    <svg viewBox="-12 -12 24 24" className="flower-caption-bloom size-5 shrink-0" style={{ animationDelay: delay }}>
+    <svg
+      viewBox="-12 -12 24 24"
+      className="flower-caption-bloom size-5 shrink-0"
+      style={{ animationDelay: delay }}
+    >
       {[0, 60, 120, 180, 240, 300].map((turn) => (
-        <ellipse key={turn} cx="0" cy="-6" rx="3.4" ry="5.4" fill={color} transform={`rotate(${turn})`} />
+        <ellipse
+          key={turn}
+          cx="0"
+          cy="-6"
+          rx="3.4"
+          ry="5.4"
+          fill={color}
+          transform={`rotate(${turn})`}
+        />
       ))}
       <circle r="3" fill="#ffe500" stroke="#0b0f0d" strokeWidth="0.8" />
     </svg>

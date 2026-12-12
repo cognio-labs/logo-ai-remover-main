@@ -89,11 +89,7 @@ export const PORTRAIT_TRUST_VIDEOS: PortraitTrustVideo[] = [
   },
 ];
 
-export function BackgroundRemoverTrustVideos({
-  onUploadClick,
-}: {
-  onUploadClick?: () => void;
-}) {
+export function BackgroundRemoverTrustVideos({ onUploadClick }: { onUploadClick?: () => void }) {
   const [playingStates, setPlayingStates] = useState<Record<string, boolean>>({
     perfume: true,
     pets: true,
@@ -106,15 +102,13 @@ export function BackgroundRemoverTrustVideos({
     const v = videoRefs.current[id];
     if (!v) return;
     if (v.paused) {
-      v.play().catch(() => { });
+      v.play().catch(() => {});
       setPlayingStates((prev) => ({ ...prev, [id]: true }));
     } else {
       v.pause();
       setPlayingStates((prev) => ({ ...prev, [id]: false }));
     }
   };
-
-
 
   const handleCtaClick = () => {
     if (onUploadClick) {
@@ -148,7 +142,8 @@ export function BackgroundRemoverTrustVideos({
 
           <p className="mt-4 text-base sm:text-lg text-[#26302b] leading-relaxed font-medium max-w-2xl mx-auto">
             Zero mockups. Zero pen tool clipping. Watch actual AI background removal transform
-            luxury glass perfume bottles, fluffy pets &amp; animals, and high-detail fashion portraits in vertical portrait format.
+            luxury glass perfume bottles, fluffy pets &amp; animals, and high-detail fashion
+            portraits in vertical portrait format.
           </p>
         </div>
 
@@ -274,7 +269,8 @@ export function BackgroundRemoverTrustVideos({
                 Authentic AI Output Guarantee
               </h4>
               <p className="text-xs sm:text-sm text-[#0b0f0d] mt-0.5 font-semibold">
-                Every video demonstrates genuine sub-pixel neural segmentation with zero post-retouching.
+                Every video demonstrates genuine sub-pixel neural segmentation with zero
+                post-retouching.
               </p>
             </div>
           </div>

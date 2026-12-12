@@ -1,6 +1,6 @@
 /**
  * Bellix.us Canva Integration Service
- * 
+ *
  * Provides a clean architecture for exporting background-removed transparent PNGs to Canva.
  * Supports:
  * 1. Direct Canva Connect API (when CANVA_APP_ID / OAuth credentials are configured).
@@ -22,7 +22,7 @@ export interface CanvaExportResult {
 
 /**
  * Cleanly handles "Edit in Canva" action for a transparent cutout image.
- * 
+ *
  * @param imageBlob - Transparent 32-bit PNG blob
  * @param fileName - Original or sanitized file name
  * @param config - Optional Canva Connect API credentials
@@ -31,16 +31,12 @@ export async function handleEditInCanva(
   imageBlob: Blob,
   fileName: string = "bellix-cutout.png",
   config?: CanvaExportConfig,
-  targetWindow?: Window | null
+  targetWindow?: Window | null,
 ): Promise<CanvaExportResult> {
   // Copy the 32-bit alpha PNG to clipboard BEFORE opening Canva so the current tab still has focus.
   let copiedToClipboard = false;
   try {
-    if (
-      typeof window !== "undefined" &&
-      document.hasFocus() &&
-      navigator?.clipboard?.write
-    ) {
+    if (typeof window !== "undefined" && document.hasFocus() && navigator?.clipboard?.write) {
       await Promise.race([
         navigator.clipboard
           .write([
@@ -69,7 +65,8 @@ export async function handleEditInCanva(
 
   const canvaAppId =
     config?.appId ||
-    (typeof process !== "undefined" && (process.env.NEXT_PUBLIC_CANVA_APP_ID || process.env.VITE_CANVA_APP_ID));
+    (typeof process !== "undefined" &&
+      (process.env.NEXT_PUBLIC_CANVA_APP_ID || process.env.VITE_CANVA_APP_ID));
 
   // 1. If Canva Connect API credentials are fully configured
   if (canvaAppId) {
@@ -102,7 +99,10 @@ export async function handleEditInCanva(
         }
       }
     } catch (apiError) {
-      console.warn("Canva Connect API call failed, falling back to instant clipboard transfer:", apiError);
+      console.warn(
+        "Canva Connect API call failed, falling back to instant clipboard transfer:",
+        apiError,
+      );
     }
   }
 

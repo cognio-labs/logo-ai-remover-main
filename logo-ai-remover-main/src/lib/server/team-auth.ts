@@ -9,7 +9,8 @@ export async function requireTeamRole(request: Request, minimum: TeamRole = "vie
 
   const db = serviceClient();
   const sessionEmail = session.user.email?.trim().toLowerCase();
-  if (!sessionEmail) return { error: "Account email is required for team access.", status: 403 as const };
+  if (!sessionEmail)
+    return { error: "Account email is required for team access.", status: 403 as const };
 
   const { data: profile, error: profileError } = await db
     .from("profiles")
@@ -17,15 +18,23 @@ export async function requireTeamRole(request: Request, minimum: TeamRole = "vie
     .eq("id", session.user.id)
     .maybeSingle();
   if (profileError) throw new Error(`Could not read public.profiles: ${profileError.message}`);
-  if (!profile) return { error: "Profile is missing. Complete sign-in setup first.", status: 403 as const };
-  if (profile.status === "blocked") return { error: "This Bellix account is blocked.", status: 403 as const };
+  if (!profile)
+    return { error: "Profile is missing. Complete sign-in setup first.", status: 403 as const };
+  if (profile.status === "blocked")
+    return { error: "This Bellix account is blocked.", status: 403 as const };
 
   if (profile.email?.toLowerCase() === process.env.ADMIN_NOTIFY_EMAIL?.trim().toLowerCase()) {
     const { error } = await db.from("team_members").upsert(
-      { email: profile.email.toLowerCase(), user_id: session.user.id, role: "owner", status: "active" },
+      {
+        email: profile.email.toLowerCase(),
+        user_id: session.user.id,
+        role: "owner",
+        status: "active",
+      },
       { onConflict: "email" },
     );
-    if (error) throw new Error(`Could not bootstrap owner in public.team_members: ${error.message}`);
+    if (error)
+      throw new Error(`Could not bootstrap owner in public.team_members: ${error.message}`);
   }
 
   const { data: member, error } = await db

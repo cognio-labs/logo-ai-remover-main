@@ -2,7 +2,19 @@
 
 import dynamic from "next/dynamic";
 import Image from "next/image";
-import { Check, Download, MousePointer2, Play, Sparkles, Upload, Video, Folder, HardDrive, Image as ImageIcon, Laptop } from "lucide-react";
+import {
+  Check,
+  Download,
+  MousePointer2,
+  Play,
+  Sparkles,
+  Upload,
+  Video,
+  Folder,
+  HardDrive,
+  Image as ImageIcon,
+  Laptop,
+} from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import type { GuideVisual, HowItWorksGuideData } from "@/data/howItWorksGuides";
 import "./how-it-works-guide.css";
@@ -22,11 +34,27 @@ const IMAGE_PICKER_ITEMS = [
 ];
 
 const GEMINI_IMAGE_PICKER_ITEMS = [
-  { name: "cyberpunk_neon_samurai.webp", src: "/guide/gemini_thumb_cyberpunk.webp", size: "3.2 MB" },
+  {
+    name: "cyberpunk_neon_samurai.webp",
+    src: "/guide/gemini_thumb_cyberpunk.webp",
+    size: "3.2 MB",
+  },
   { name: "celestial_dragon_art.webp", src: "/guide/gemini_thumb_dragon.webp", size: "2.4 MB" },
-  { name: "ethereal_crystal_goddess.webp", src: "/guide/gemini_thumb_goddess.webp", size: "2.8 MB" },
-  { name: "cosmic_astronaut_crystals.webp", src: "/guide/gemini_thumb_astronaut.webp", size: "4.1 MB" },
-  { name: "luxury_hypercar_coastal.webp", src: "/guide/gemini_thumb_hypercar.webp", size: "3.7 MB" },
+  {
+    name: "ethereal_crystal_goddess.webp",
+    src: "/guide/gemini_thumb_goddess.webp",
+    size: "2.8 MB",
+  },
+  {
+    name: "cosmic_astronaut_crystals.webp",
+    src: "/guide/gemini_thumb_astronaut.webp",
+    size: "4.1 MB",
+  },
+  {
+    name: "luxury_hypercar_coastal.webp",
+    src: "/guide/gemini_thumb_hypercar.webp",
+    size: "3.7 MB",
+  },
   { name: "macro_jewelry_diamond.webp", src: "/guide/gemini_thumb_diamond.webp", size: "1.9 MB" },
 ];
 
@@ -56,7 +84,11 @@ function GuideArtwork({ visual }: { visual: GuideVisual }) {
   // Auto-sweep the before/after divider so the watermark removal plays by itself.
   useEffect(() => {
     if (!isResult || !isSparkle || isHovering) return;
-    if (typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+    if (
+      typeof window !== "undefined" &&
+      window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
+    )
+      return;
     let raf = 0;
     let start: number | null = null;
     const PERIOD = 6000;
@@ -90,14 +122,26 @@ function GuideArtwork({ visual }: { visual: GuideVisual }) {
 
   // STEP 2: Realistic File Picker Dialog with real photo thumbnails
   if (isPicker) {
-    const items = isVideo ? VIDEO_PICKER_ITEMS : isGeminiImage ? GEMINI_IMAGE_PICKER_ITEMS : IMAGE_PICKER_ITEMS;
+    const items = isVideo
+      ? VIDEO_PICKER_ITEMS
+      : isGeminiImage
+        ? GEMINI_IMAGE_PICKER_ITEMS
+        : IMAGE_PICKER_ITEMS;
     const selectedIndex = isGeminiImage ? 0 : 3;
     const selectedItem = items[selectedIndex];
-    const windowTitle = isVideo ? "Videos > Camera Roll" : isGeminiImage ? "Pictures > Gemini Creations" : "Pictures > Camera Roll";
+    const windowTitle = isVideo
+      ? "Videos > Camera Roll"
+      : isGeminiImage
+        ? "Pictures > Gemini Creations"
+        : "Pictures > Camera Roll";
     const activeFolder = isVideo ? "Videos" : isGeminiImage ? "Gemini" : "Pictures";
 
     return (
-      <div className="guide-art guide-picker-art" role="img" aria-label="File picker illustration with real photos">
+      <div
+        className="guide-art guide-picker-art"
+        role="img"
+        aria-label="File picker illustration with real photos"
+      >
         <div className="guide-window-bar">
           <div className="guide-window-dots">
             <i className="dot-red" />
@@ -123,7 +167,10 @@ function GuideArtwork({ visual }: { visual: GuideVisual }) {
             {items.map((item, index) => {
               const isSelected = index === selectedIndex;
               return (
-                <div className={`guide-file-thumb ${isSelected ? "is-selected" : ""}`} key={item.name}>
+                <div
+                  className={`guide-file-thumb ${isSelected ? "is-selected" : ""}`}
+                  key={item.name}
+                >
                   <div className="guide-file-thumb-media">
                     <img
                       src={item.src}
@@ -170,8 +217,14 @@ function GuideArtwork({ visual }: { visual: GuideVisual }) {
   if (isResult) {
     if (visual === "video-result") {
       return (
-        <div className="guide-art guide-result-art has-sparkle" role="region" aria-label="Before and after video cleanup result with real synchronized playback">
-          <div className="guide-mini-progress"><span /></div>
+        <div
+          className="guide-art guide-result-art has-sparkle"
+          role="region"
+          aria-label="Before and after video cleanup result with real synchronized playback"
+        >
+          <div className="guide-mini-progress">
+            <span />
+          </div>
           <div className="guide-result-frame is-video-frame">
             <VideoCompareSlider
               beforeSrc="/gemini-example-before.mp4"
@@ -197,7 +250,11 @@ function GuideArtwork({ visual }: { visual: GuideVisual }) {
     }
 
     return (
-      <div className={`guide-art guide-result-art ${sparkle ? "has-sparkle" : ""}`} role="img" aria-label="Before and after result illustration with real images">
+      <div
+        className={`guide-art guide-result-art ${sparkle ? "has-sparkle" : ""}`}
+        role="img"
+        aria-label="Before and after result illustration with real images"
+      >
         <div
           ref={frameRef}
           className="guide-result-frame is-interactive"
@@ -298,19 +355,45 @@ function GuideArtwork({ visual }: { visual: GuideVisual }) {
   // STEP 1: Upload Drop Area with real photo card animation
   return (
     <div className="guide-art guide-upload-art" role="img" aria-label="Upload card illustration">
-      <div className="guide-corner guide-corner-a" /><div className="guide-corner guide-corner-b" />
-      <div className="guide-corner guide-corner-c" /><div className="guide-corner guide-corner-d" />
-      <span className="guide-upload-icon">{isVideo ? <Video aria-hidden="true" /> : <Upload aria-hidden="true" />}</span>
-      <p>{isVideo ? "Drop a Gemini or Veo video" : isGeminiImage ? "Drop your Gemini image" : "Drop your image here"}</p>
-      <small><kbd>Ctrl+V</kbd> / <kbd>Cmd+V</kbd></small>
+      <div className="guide-corner guide-corner-a" />
+      <div className="guide-corner guide-corner-b" />
+      <div className="guide-corner guide-corner-c" />
+      <div className="guide-corner guide-corner-d" />
+      <span className="guide-upload-icon">
+        {isVideo ? <Video aria-hidden="true" /> : <Upload aria-hidden="true" />}
+      </span>
+      <p>
+        {isVideo
+          ? "Drop a Gemini or Veo video"
+          : isGeminiImage
+            ? "Drop your Gemini image"
+            : "Drop your image here"}
+      </p>
+      <small>
+        <kbd>Ctrl+V</kbd> / <kbd>Cmd+V</kbd>
+      </small>
       <div className="guide-upload-actions">
         <span className="guide-faux-button">{isVideo ? "Browse Video" : "Choose image"}</span>
-        {(isVideo || isGeminiImage) && <span className="guide-faux-button is-secondary">Paste</span>}
+        {(isVideo || isGeminiImage) && (
+          <span className="guide-faux-button is-secondary">Paste</span>
+        )}
       </div>
-      <em>{isVideo ? "MP4, MOV, WebM or MKV · up to 500 MB" : isGeminiImage ? "PNG, JPG, WebP and AVIF · Batch processing" : "PNG, JPG, WebP and AVIF supported"}</em>
+      <em>
+        {isVideo
+          ? "MP4, MOV, WebM or MKV · up to 500 MB"
+          : isGeminiImage
+            ? "PNG, JPG, WebP and AVIF · Batch processing"
+            : "PNG, JPG, WebP and AVIF supported"}
+      </em>
       <div className="guide-dropping-file-card" aria-hidden="true">
         <img
-          src={isVideo ? "/guide/thumb_video_1.webp" : isGeminiImage ? "/guide/gemini_thumb_upload.webp" : "/guide/thumb_portrait.webp"}
+          src={
+            isVideo
+              ? "/guide/thumb_video_1.webp"
+              : isGeminiImage
+                ? "/guide/gemini_thumb_upload.webp"
+                : "/guide/thumb_portrait.webp"
+          }
           alt="File preview being dropped"
           width={96}
           height={96}
@@ -318,7 +401,9 @@ function GuideArtwork({ visual }: { visual: GuideVisual }) {
           decoding="async"
           className="guide-dropping-thumb"
         />
-        <span className="guide-dropping-badge">{isVideo ? "MP4" : isGeminiImage ? "WEBP" : "PNG"}</span>
+        <span className="guide-dropping-badge">
+          {isVideo ? "MP4" : isGeminiImage ? "WEBP" : "PNG"}
+        </span>
       </div>
     </div>
   );
@@ -341,7 +426,9 @@ function GuideVisual({ step }: { step: HowItWorksGuideData["steps"][number] }) {
           onError={() => setImageFailed(true)}
         />
       )}
-      <div className="guide-code-art"><GuideArtwork visual={step.visual} /></div>
+      <div className="guide-code-art">
+        <GuideArtwork visual={step.visual} />
+      </div>
     </figure>
   );
 }
@@ -355,12 +442,15 @@ export function HowItWorksGuide({ guide }: { guide: HowItWorksGuideData }) {
       section?.classList.add("is-visible");
       return;
     }
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry?.isIntersecting) {
-        section.classList.add("is-visible");
-        observer.disconnect();
-      }
-    }, { threshold: 0.12 });
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry?.isIntersecting) {
+          section.classList.add("is-visible");
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.12 },
+    );
     observer.observe(section);
     return () => observer.disconnect();
   }, []);
@@ -390,8 +480,16 @@ export function HowItWorksGuide({ guide }: { guide: HowItWorksGuideData }) {
   };
 
   return (
-    <section id="how-it-works" ref={sectionRef} className="how-it-works-guide" aria-labelledby={`${guide.id}-heading`}>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(howToJson) }} />
+    <section
+      id="how-it-works"
+      ref={sectionRef}
+      className="how-it-works-guide"
+      aria-labelledby={`${guide.id}-heading`}
+    >
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(howToJson) }}
+      />
       <div className="how-it-works-guide__inner">
         <div className="guide-heading">
           <p>{guide.label}</p>

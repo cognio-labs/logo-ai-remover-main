@@ -32,8 +32,7 @@ const sharedFaq = (name: string) => [
   },
   {
     question: "Are my images uploaded to Bellix?",
-    answer:
-      "Most edits happen in your browser.",
+    answer: "Most edits happen in your browser.",
   },
   {
     question: "Can I preview before downloading?",

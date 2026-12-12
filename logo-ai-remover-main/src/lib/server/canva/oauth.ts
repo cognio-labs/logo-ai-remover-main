@@ -3,10 +3,7 @@
  * All functions run server-side only. Never import in client-side code.
  */
 
-import {
-  createHash,
-  randomBytes,
-} from "node:crypto";
+import { createHash, randomBytes } from "node:crypto";
 import type { CanvaConfig } from "./config";
 import type { CanvaTokens } from "./token-store";
 import { readTokens, writeTokens } from "./token-store";
@@ -141,10 +138,7 @@ export async function refreshAccessToken(
   return parseTokenResponse(data);
 }
 
-export async function revokeToken(
-  config: CanvaConfig,
-  token: string,
-): Promise<void> {
+export async function revokeToken(config: CanvaConfig, token: string): Promise<void> {
   const body = new URLSearchParams({ token });
 
   const res = await fetch(CANVA_REVOKE_URL, {

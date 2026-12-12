@@ -202,9 +202,15 @@ export function VideoPlayerModal({
   const toggleFullscreen = () => {
     if (!containerRef.current) return;
     if (!document.fullscreenElement) {
-      containerRef.current.requestFullscreen?.().then(() => setIsFullscreen(true)).catch(() => {});
+      containerRef.current
+        .requestFullscreen?.()
+        .then(() => setIsFullscreen(true))
+        .catch(() => {});
     } else {
-      document.exitFullscreen?.().then(() => setIsFullscreen(false)).catch(() => {});
+      document
+        .exitFullscreen?.()
+        .then(() => setIsFullscreen(false))
+        .catch(() => {});
     }
   };
 
@@ -222,7 +228,11 @@ export function VideoPlayerModal({
     return `${minutes.toString().padStart(2, "0")}:${seconds.toString().padStart(2, "0")}`;
   };
 
-  const isLandscape = card.ratio === "16:9" || card.title.toLowerCase().includes("speaker") || card.title.toLowerCase().includes("flask") || card.title.toLowerCase().includes("bottle");
+  const isLandscape =
+    card.ratio === "16:9" ||
+    card.title.toLowerCase().includes("speaker") ||
+    card.title.toLowerCase().includes("flask") ||
+    card.title.toLowerCase().includes("bottle");
   const progressPercent = duration > 0 ? (currentTime / duration) * 100 : 0;
 
   return (
@@ -362,7 +372,11 @@ export function VideoPlayerModal({
                 className="size-8 sm:size-9 rounded-full bg-white text-zinc-950 hover:bg-zinc-200 flex items-center justify-center transition-colors cursor-pointer"
                 title={isPlaying ? "Pause (Space)" : "Play (Space)"}
               >
-                {isPlaying ? <Pause className="size-4 fill-zinc-950" /> : <Play className="size-4 ml-0.5 fill-zinc-950" />}
+                {isPlaying ? (
+                  <Pause className="size-4 fill-zinc-950" />
+                ) : (
+                  <Play className="size-4 ml-0.5 fill-zinc-950" />
+                )}
               </button>
 
               <button
@@ -489,10 +503,13 @@ export function VideoPlayerModal({
             <button
               onClick={() => {
                 if (card.prompt) {
-                  navigator.clipboard.writeText(card.prompt).then(() => {
-                    setIsPromptCopied(true);
-                    setTimeout(() => setIsPromptCopied(false), 2200);
-                  }).catch(() => {});
+                  navigator.clipboard
+                    .writeText(card.prompt)
+                    .then(() => {
+                      setIsPromptCopied(true);
+                      setTimeout(() => setIsPromptCopied(false), 2200);
+                    })
+                    .catch(() => {});
                 }
               }}
               className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-white text-xs font-bold border border-zinc-700 shrink-0 cursor-pointer active:scale-95 transition-all self-start sm:self-auto shadow-sm"
@@ -513,18 +530,40 @@ export function VideoPlayerModal({
           </div>
         )}
 
-
         {/* ─── BOTTOM KEYBOARD HINTS FOOTER ─── */}
         <div className="px-6 py-2 bg-zinc-900/40 border-t border-zinc-800/40 hidden sm:flex items-center justify-between text-[11px] text-zinc-500 font-medium">
           <div className="flex items-center gap-4">
-            <span><kbd className="px-1.5 py-0.5 rounded bg-zinc-800 text-zinc-400 font-mono text-[10px]">Space</kbd> Play / Pause</span>
-            <span><kbd className="px-1.5 py-0.5 rounded bg-zinc-800 text-zinc-400 font-mono text-[10px]">M</kbd> Mute Audio</span>
-            <span><kbd className="px-1.5 py-0.5 rounded bg-zinc-800 text-zinc-400 font-mono text-[10px]">F</kbd> Fullscreen</span>
-            <span><kbd className="px-1.5 py-0.5 rounded bg-zinc-800 text-zinc-400 font-mono text-[10px]">Esc</kbd> Close</span>
+            <span>
+              <kbd className="px-1.5 py-0.5 rounded bg-zinc-800 text-zinc-400 font-mono text-[10px]">
+                Space
+              </kbd>{" "}
+              Play / Pause
+            </span>
+            <span>
+              <kbd className="px-1.5 py-0.5 rounded bg-zinc-800 text-zinc-400 font-mono text-[10px]">
+                M
+              </kbd>{" "}
+              Mute Audio
+            </span>
+            <span>
+              <kbd className="px-1.5 py-0.5 rounded bg-zinc-800 text-zinc-400 font-mono text-[10px]">
+                F
+              </kbd>{" "}
+              Fullscreen
+            </span>
+            <span>
+              <kbd className="px-1.5 py-0.5 rounded bg-zinc-800 text-zinc-400 font-mono text-[10px]">
+                Esc
+              </kbd>{" "}
+              Close
+            </span>
           </div>
 
           <div className="text-zinc-400 flex items-center gap-2">
-            <span>Dynamic Resolution: <strong>{isLandscape ? "1920 × 1080 (HD)" : "1080 × 1920 (4K)"}</strong></span>
+            <span>
+              Dynamic Resolution:{" "}
+              <strong>{isLandscape ? "1920 × 1080 (HD)" : "1080 × 1920 (4K)"}</strong>
+            </span>
           </div>
         </div>
       </div>
