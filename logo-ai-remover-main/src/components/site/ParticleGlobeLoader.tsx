@@ -7,13 +7,17 @@ import { ProcessingDots } from "@/components/ui/ProcessingDots";
 import { PulsingLoader } from "@/components/site/PulsingLoader";
 
 export interface ParticleGlobeLoaderProps {
-  imageUrl: string;
+  imageUrl?: string;
   sourceCanvas?: HTMLCanvasElement | null;
   width: number;
   height: number;
   progress: number;
   label?: string;
   sublabel?: string;
+  /** Keep orbiting & blooming smoothly across long jobs (e.g., video processing) until `settling` becomes true. */
+  continuousFlow?: boolean;
+  /** When true, smoothly lay the 3D particles flat onto the assembled image to hand off cleanly. */
+  settling?: boolean;
 }
 
 const BASE_COLUMNS = 200;
@@ -53,6 +57,7 @@ const OCEAN_VERTEX_SHADER = /* glsl */ `
   uniform float uTime;
   uniform float uSpin;
   uniform float uGlobeRadius;
+  uniform float uPetalBloom;
   uniform vec2 uParticleSize;
   uniform vec2 uFlowParticleSize;
 
@@ -82,25 +87,31 @@ const OCEAN_VERTEX_SHADER = /* glsl */ `
       -aGlobePos.x * s + aGlobePos.z * c
     );
 
+    // Graceful harmonic ocean-petal wave modulation during continuous video flow
+    float azimuth = atan(spunGlobe.z, spunGlobe.x);
+    float polar = acos(clamp(spunGlobe.y / max(uGlobeRadius, 0.1), -1.0, 1.0));
+    float petalHarmonic = sin(azimuth * 5.0 + uTime * 1.15) * sin(polar * 3.0 - uTime * 0.75);
+    vec3 bloomedGlobe = spunGlobe * (1.0 + uPetalBloom * 0.17 * petalHarmonic);
+
     // Coherent multi-octave ocean currents & gentle rolling waves
-    float waveA = sin(spunGlobe.y * 4.4 - uTime * 2.1 + spunGlobe.x * 2.6 + aPhase * 0.25);
-    float waveB = cos(spunGlobe.x * 4.1 + uTime * 1.7 - spunGlobe.z * 2.8);
-    float waveC = sin((spunGlobe.x + spunGlobe.y) * 3.0 - uTime * 1.4);
+    float waveA = sin(bloomedGlobe.y * 4.4 - uTime * 2.1 + bloomedGlobe.x * 2.6 + aPhase * 0.25);
+    float waveB = cos(bloomedGlobe.x * 4.1 + uTime * 1.7 - bloomedGlobe.z * 2.8);
+    float waveC = sin((bloomedGlobe.x + bloomedGlobe.y) * 3.0 - uTime * 1.4);
 
     vec3 oceanCurrent = vec3(
       waveA * 0.064 + waveC * 0.028,
-      waveB * 0.064 + sin(uTime * 1.25 + spunGlobe.x * 3.2) * 0.024,
+      waveB * 0.064 + sin(uTime * 1.25 + bloomedGlobe.x * 3.2) * 0.024,
       (waveA - waveB) * 0.068
     );
 
     // Subtle mid-flight tidal arc as particles stream back to the photo plane
     float arcZ = sin(localFlow * 3.14159265) * 0.16 * sin(aWaveDelay * 6.28318 + uTime * 1.6);
-    vec3 targetFlowPos = spunGlobe + oceanCurrent;
+    vec3 targetFlowPos = bloomedGlobe + oceanCurrent;
     vec3 center = mix(aImagePos, targetFlowPos, localFlow);
     center.z += arcZ;
 
-    vDepth = clamp(spunGlobe.z / max(uGlobeRadius, 0.1), -1.0, 1.0);
-    vCrest = 0.5 + 0.5 * sin(spunGlobe.y * 4.5 - uTime * 2.2 + spunGlobe.x * 2.8);
+    vDepth = clamp(bloomedGlobe.z / max(uGlobeRadius, 0.1), -1.0, 1.0);
+    vCrest = 0.5 + 0.5 * sin(bloomedGlobe.y * 4.5 - uTime * 2.2 + bloomedGlobe.x * 2.8);
 
     // Surface-calibrated HD rounded-facet droplet size in ocean flow -> exact crisp tile size at rest
     vec2 flowDim = uFlowParticleSize * (0.96 + clamp(vDepth * 0.5 + 0.5, 0.0, 1.0) * 0.20);
@@ -178,6 +189,8 @@ export const ParticleGlobeLoader: React.FC<ParticleGlobeLoaderProps> = ({
   progress = 0,
   label = "Processing watermark...",
   sublabel = "Ocean flow restoration",
+  continuousFlow = false,
+  settling = false,
 }) => {
   const stageRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -186,8 +199,13 @@ export const ParticleGlobeLoader: React.FC<ParticleGlobeLoaderProps> = ({
   const [isHoldingGlobe, setIsHoldingGlobe] = useState(false);
   const isHoldingRef = useRef(false);
   const flowCurrentRef = useRef(1);
+  const bloomCurrentRef = useRef(0);
   const progressRef = useRef(progress);
+  const continuousFlowRef = useRef(continuousFlow);
+  const settlingRef = useRef(settling);
   progressRef.current = progress;
+  continuousFlowRef.current = continuousFlow;
+  settlingRef.current = settling;
 
   const safeProgress = Math.max(0, Math.min(100, Math.round(progress)));
 
@@ -225,7 +243,7 @@ export const ParticleGlobeLoader: React.FC<ParticleGlobeLoaderProps> = ({
           fullTextureSource = sourceCanvas;
           imgW = sourceCanvas.width;
           imgH = sourceCanvas.height;
-        } else {
+        } else if (imageUrl) {
           const img = new Image();
           img.src = imageUrl;
           await new Promise<void>((resolve, reject) => {
@@ -235,6 +253,23 @@ export const ParticleGlobeLoader: React.FC<ParticleGlobeLoaderProps> = ({
           fullTextureSource = img;
           imgW = img.naturalWidth || width;
           imgH = img.naturalHeight || height;
+        } else {
+          // Codec-agnostic procedural ocean canvas fallback when browser cannot preview the raw stream
+          const synth = document.createElement("canvas");
+          const aspect = Math.max(0.4, Math.min(2.5, (width || 16) / Math.max(1, height || 9)));
+          synth.width = Math.round(aspect >= 1 ? 360 : 360 * aspect);
+          synth.height = Math.round(aspect >= 1 ? 360 / aspect : 360);
+          const sctx = synth.getContext("2d");
+          if (!sctx) throw new Error("Fallback 2D context unavailable.");
+          const grad = sctx.createLinearGradient(0, 0, synth.width, synth.height);
+          grad.addColorStop(0, "#0ea5e9");
+          grad.addColorStop(0.5, "#14b8a6");
+          grad.addColorStop(1, "#a3e635");
+          sctx.fillStyle = grad;
+          sctx.fillRect(0, 0, synth.width, synth.height);
+          fullTextureSource = synth;
+          imgW = width || synth.width;
+          imgH = height || synth.height;
         }
 
         if (disposed) return;
@@ -311,6 +346,7 @@ export const ParticleGlobeLoader: React.FC<ParticleGlobeLoaderProps> = ({
         const uTime = { value: 0 };
         const uSpin = { value: 0 };
         const uGlobeRadius = { value: 0.68 };
+        const uPetalBloom = { value: 0 };
         const uParticleSize = { value: new THREE.Vector2(0.01, 0.01) };
         const uFlowParticleSize = { value: new THREE.Vector2(0.014, 0.014) };
 
@@ -322,6 +358,7 @@ export const ParticleGlobeLoader: React.FC<ParticleGlobeLoaderProps> = ({
             uTime,
             uSpin,
             uGlobeRadius,
+            uPetalBloom,
             uParticleSize,
             uFlowParticleSize,
             uPass: { value: -1.0 },
@@ -340,6 +377,7 @@ export const ParticleGlobeLoader: React.FC<ParticleGlobeLoaderProps> = ({
             uTime,
             uSpin,
             uGlobeRadius,
+            uPetalBloom,
             uParticleSize,
             uFlowParticleSize,
             uPass: { value: 1.0 },
@@ -469,12 +507,20 @@ export const ParticleGlobeLoader: React.FC<ParticleGlobeLoaderProps> = ({
           const elapsed = (now - startTime) * 0.001;
 
           // Determine smooth target flow purely in RAF (zero React re-render overhead):
-          // 0..38% -> full swirling ocean flow (1.0)
-          // 38..80% -> ocean wave gently lays down into flat image (1.0 -> 0.0)
-          // 80..100% -> crisp final image fully visible before state handoff (0.0)
+          // - In continuousFlow (video processing): keep breathing between ocean sphere & petal wave bloom
+          //   until `settling` becomes true when the job finishes.
+          // - In standard image mode: 0..38% ocean swirl -> 38..80% lay flat -> 80..100% crisp reveal.
           let targetFlow = 0;
+          let targetBloom = 0;
           if (isHoldingRef.current) {
             targetFlow = 1;
+            targetBloom = continuousFlowRef.current ? 0.5 : 0;
+          } else if (continuousFlowRef.current && !settlingRef.current) {
+            targetFlow = 0.88 + 0.12 * Math.sin(elapsed * 0.9);
+            targetBloom = 0.5 - 0.5 * Math.cos(elapsed * 0.85);
+          } else if (settlingRef.current) {
+            targetFlow = 0;
+            targetBloom = 0;
           } else {
             const p = progressRef.current;
             if (p <= 38) {
@@ -488,15 +534,17 @@ export const ParticleGlobeLoader: React.FC<ParticleGlobeLoaderProps> = ({
           }
 
           // Frame-rate independent exponential smoothing for buttery zero-drop motion
-          const lerpRate = isHoldingRef.current ? 7.5 : 5.8;
+          const lerpRate = settlingRef.current ? 10.0 : isHoldingRef.current ? 7.5 : 5.8;
           const factor = 1 - Math.exp(-lerpRate * dt);
           flowCurrentRef.current += (targetFlow - flowCurrentRef.current) * factor;
           if (Math.abs(flowCurrentRef.current - targetFlow) < 0.0015) {
             flowCurrentRef.current = targetFlow;
           }
+          bloomCurrentRef.current += (targetBloom - bloomCurrentRef.current) * factor;
 
           const fVal = flowCurrentRef.current;
           uFlow.value = fVal;
+          uPetalBloom.value = bloomCurrentRef.current * fVal;
           uTime.value = elapsed;
           uSpin.value = elapsed * 0.42 * fVal;
           const photoOpacity = highResolutionMix(fVal);
@@ -553,11 +601,13 @@ export const ParticleGlobeLoader: React.FC<ParticleGlobeLoaderProps> = ({
   if (fallbackMode) {
     return (
       <>
-        <img
-          src={imageUrl}
-          alt="Original image being processed"
-          className="absolute inset-0 size-full object-contain opacity-30"
-        />
+        {imageUrl && (
+          <img
+            src={imageUrl}
+            alt="Original image being processed"
+            className="absolute inset-0 size-full object-contain opacity-30"
+          />
+        )}
         <PulsingLoader progress={safeProgress} label={label} sublabel={sublabel} />
       </>
     );
