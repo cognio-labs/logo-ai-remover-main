@@ -64,15 +64,14 @@ export type VideoResult = {
   resultVersion: number;
   downloadUrls?: Record<string, string>;
 };
-const API_ORIGIN =
-  (
-    (typeof process !== "undefined" &&
-      (process.env.NEXT_PUBLIC_API_URL ||
-        process.env.NEXT_PUBLIC_VIDEO_API_URL ||
-        process.env.VITE_API_URL ||
-        process.env.VITE_VIDEO_API_URL)) ||
-    ""
-  ).replace(/\/$/u, "");
+const API_ORIGIN = (
+  (typeof process !== "undefined" &&
+    (process.env.NEXT_PUBLIC_API_URL ||
+      process.env.NEXT_PUBLIC_VIDEO_API_URL ||
+      process.env.VITE_API_URL ||
+      process.env.VITE_VIDEO_API_URL)) ||
+  ""
+).replace(/\/$/u, "");
 
 export const apiUrl = (path: string) => `${API_ORIGIN}${path}`;
 
@@ -84,7 +83,7 @@ async function parseResponse<T>(response: Response): Promise<T> {
   const contentType = response.headers.get("content-type") || "";
   const isJson = contentType.includes("application/json");
 
-  let bodyData: any = null;
+  let bodyData: { error?: { message?: string }; detail?: unknown; message?: string } | null = null;
   let rawText = "";
 
   try {

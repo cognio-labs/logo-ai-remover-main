@@ -66,7 +66,7 @@ export interface BackgroundJobResponse {
   processing_time_ms: number;
   error?: string;
   confidence_score?: number;
-  confidence_report?: any;
+  confidence_report?: unknown;
   warnings?: string[];
   actions?: Array<{ id: string; label: string; type: string }>;
 }
@@ -81,19 +81,18 @@ export interface DirectRemovalResult {
   result_url: string;
   mask_url: string;
   confidence_score?: number;
-  confidence_report?: any;
+  confidence_report?: unknown;
   warnings?: string[];
   actions?: Array<{ id: string; label: string; type: string }>;
 }
-const API_ORIGIN =
-  (
-    (typeof process !== "undefined" &&
-      (process.env.NEXT_PUBLIC_API_URL ||
-        process.env.NEXT_PUBLIC_VIDEO_API_URL ||
-        process.env.VITE_API_URL ||
-        process.env.VITE_VIDEO_API_URL)) ||
-    ""
-  ).replace(/\/$/u, "");
+const API_ORIGIN = (
+  (typeof process !== "undefined" &&
+    (process.env.NEXT_PUBLIC_API_URL ||
+      process.env.NEXT_PUBLIC_VIDEO_API_URL ||
+      process.env.VITE_API_URL ||
+      process.env.VITE_VIDEO_API_URL)) ||
+  ""
+).replace(/\/$/u, "");
 const API_BASE = `${API_ORIGIN}/api/v1`;
 
 /**

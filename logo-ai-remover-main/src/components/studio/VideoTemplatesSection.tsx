@@ -261,7 +261,8 @@ export const CATEGORY_SECTIONS: CategorySection[] = [
       {
         id: "hal-1",
         title: "Pumpkin Perfume",
-        prompt: "Create an 8-second vertical luxury Halloween ad. A glass perfume bottle stands between carved pumpkins as orange mist and candlelight move around it. Dark cinematic studio, realistic reflections, slow camera push-in, dramatic premium atmosphere. End with only \"Bellix.us\".",
+        prompt:
+          'Create an 8-second vertical luxury Halloween ad. A glass perfume bottle stands between carved pumpkins as orange mist and candlelight move around it. Dark cinematic studio, realistic reflections, slow camera push-in, dramatic premium atmosphere. End with only "Bellix.us".',
         video: "/templates_media/videos/hal-1.mp4",
         badge: "HALLOWEEN",
         badgeType: "orange",
@@ -272,7 +273,8 @@ export const CATEGORY_SECTIONS: CategorySection[] = [
       {
         id: "hal-2",
         title: "Halloween Chocolate",
-        prompt: "Create an 8-second vertical product commercial for a premium chocolate box. The box opens on a black table surrounded by miniature pumpkins and autumn leaves. Rich chocolate textures, amber lighting, macro shots, smooth cinematic movement. Only \"Bellix.us\" appears at the end.",
+        prompt:
+          'Create an 8-second vertical product commercial for a premium chocolate box. The box opens on a black table surrounded by miniature pumpkins and autumn leaves. Rich chocolate textures, amber lighting, macro shots, smooth cinematic movement. Only "Bellix.us" appears at the end.',
         video: "/templates_media/videos/hal-2.mp4",
         badge: "NEW",
         badgeType: "blue",
@@ -283,7 +285,8 @@ export const CATEGORY_SECTIONS: CategorySection[] = [
       {
         id: "hal-3",
         title: "Pumpkin LED Lamp",
-        prompt: "Create an 8-second vertical Halloween product video of an orange pumpkin-shaped LED lamp switching on in a dark modern room. Purple shadows, glowing orange light, gentle fog, realistic materials, slow camera orbit. Final frame displays only \"Bellix.us\".",
+        prompt:
+          'Create an 8-second vertical Halloween product video of an orange pumpkin-shaped LED lamp switching on in a dark modern room. Purple shadows, glowing orange light, gentle fog, realistic materials, slow camera orbit. Final frame displays only "Bellix.us".',
         video: "/templates_media/videos/hal-3.mp4",
         badge: "HOT",
         badgeType: "pink",
@@ -294,7 +297,8 @@ export const CATEGORY_SECTIONS: CategorySection[] = [
       {
         id: "hal-4",
         title: "Halloween Sneakers",
-        prompt: "Create an 8-second vertical sneaker advertisement. Black premium sneakers emerge from swirling orange smoke on a reflective dark floor, with subtle pumpkin silhouettes in the background. Dramatic lighting, crisp stitching, slow reveal, premium fashion aesthetic. Show only \"Bellix.us\" at the end.",
+        prompt:
+          'Create an 8-second vertical sneaker advertisement. Black premium sneakers emerge from swirling orange smoke on a reflective dark floor, with subtle pumpkin silhouettes in the background. Dramatic lighting, crisp stitching, slow reveal, premium fashion aesthetic. Show only "Bellix.us" at the end.',
         video: "/templates_media/videos/hal-4.mp4",
         badge: "TRENDING",
         badgeType: "orange",
@@ -314,7 +318,8 @@ export const CATEGORY_SECTIONS: CategorySection[] = [
       {
         id: "pih-1",
         title: "Perfume Bottle",
-        prompt: "Create an 8-second vertical macro product video. A realistic hand lifts a luxury perfume bottle from a marble counter and slowly rotates it under soft studio lighting. Accurate fingers, beautiful glass reflections, beige background, elegant commercial cinematography. Only \"Bellix.us\" at the end.",
+        prompt:
+          'Create an 8-second vertical macro product video. A realistic hand lifts a luxury perfume bottle from a marble counter and slowly rotates it under soft studio lighting. Accurate fingers, beautiful glass reflections, beige background, elegant commercial cinematography. Only "Bellix.us" at the end.',
         video: "/templates_media/videos/pih-1.mp4",
         badge: "MACRO",
         badgeType: "pink",
@@ -324,7 +329,8 @@ export const CATEGORY_SECTIONS: CategorySection[] = [
       {
         id: "pih-2",
         title: "Smartphone",
-        prompt: "Create an 8-second vertical smartphone commercial. A hand holds a sleek modern smartphone, tilts it slowly, and wakes its screen with an abstract colorful wallpaper. Black studio, edge highlights, realistic reflections, no text on the screen. Final frame: only \"Bellix.us\".",
+        prompt:
+          'Create an 8-second vertical smartphone commercial. A hand holds a sleek modern smartphone, tilts it slowly, and wakes its screen with an abstract colorful wallpaper. Black studio, edge highlights, realistic reflections, no text on the screen. Final frame: only "Bellix.us".',
         video: "/templates_media/videos/pih-2.mp4",
         badge: "TECH",
         badgeType: "blue",
@@ -334,7 +340,8 @@ export const CATEGORY_SECTIONS: CategorySection[] = [
       {
         id: "pih-3",
         title: "Luxury Watch",
-        prompt: "Create an 8-second vertical luxury watch ad. A wrist wearing a premium stainless-steel watch moves into sunlight. Show the dial, polished metal links, and detailed finish in macro close-ups. Shallow depth of field, elegant lighting, realistic motion. End with only \"Bellix.us\".",
+        prompt:
+          'Create an 8-second vertical luxury watch ad. A wrist wearing a premium stainless-steel watch moves into sunlight. Show the dial, polished metal links, and detailed finish in macro close-ups. Shallow depth of field, elegant lighting, realistic motion. End with only "Bellix.us".',
         video: "/templates_media/videos/pih-3.mp4",
         badge: "LUXURY",
         badgeType: "orange",
@@ -344,7 +351,8 @@ export const CATEGORY_SECTIONS: CategorySection[] = [
       {
         id: "pih-4",
         title: "Headphones",
-        prompt: "Create an 8-second vertical product-in-hand video. Two realistic hands lift premium over-ear headphones from a case and rotate them to reveal the ear cushions and headband. Clean white studio, soft shadows, high-detail materials, controlled movement. End with only \"Bellix.us\".",
+        prompt:
+          'Create an 8-second vertical product-in-hand video. Two realistic hands lift premium over-ear headphones from a case and rotate them to reveal the ear cushions and headband. Clean white studio, soft shadows, high-detail materials, controlled movement. End with only "Bellix.us".',
         video: "/templates_media/videos/pih-4.mp4",
         badge: "STUDIO",
         badgeType: "blue",
@@ -363,7 +371,8 @@ export const CATEGORY_SECTIONS: CategorySection[] = [
       {
         id: "bt-1",
         title: "Vitamin C Serum",
-        prompt: "Create an 8-second vertical beauty commercial. An amber serum bottle stands on a glass platform while a golden liquid droplet falls in slow motion. Warm light rays, macro details, clean luxury skincare styling, smooth camera orbit. Final frame: only \"Bellix.us\".",
+        prompt:
+          'Create an 8-second vertical beauty commercial. An amber serum bottle stands on a glass platform while a golden liquid droplet falls in slow motion. Warm light rays, macro details, clean luxury skincare styling, smooth camera orbit. Final frame: only "Bellix.us".',
         video: "/templates_media/videos/bt-1.mp4",
         badge: "SKINCARE",
         badgeType: "orange",
@@ -373,7 +382,8 @@ export const CATEGORY_SECTIONS: CategorySection[] = [
       {
         id: "bt-2",
         title: "Red Lipstick",
-        prompt: "Create an 8-second vertical luxury lipstick ad. A rich red lipstick rises from a glossy black case against a burgundy background. A light sweep reveals the satin texture and reflective packaging. Cinematic beauty lighting, slow push-in. End with only \"Bellix.us\".",
+        prompt:
+          'Create an 8-second vertical luxury lipstick ad. A rich red lipstick rises from a glossy black case against a burgundy background. A light sweep reveals the satin texture and reflective packaging. Cinematic beauty lighting, slow push-in. End with only "Bellix.us".',
         video: "/templates_media/videos/bt-2.mp4",
         badge: "SATIN",
         badgeType: "pink",
@@ -383,7 +393,8 @@ export const CATEGORY_SECTIONS: CategorySection[] = [
       {
         id: "bt-3",
         title: "Face Cream",
-        prompt: "Create an 8-second vertical skincare product ad. A pearl-white face cream jar sits beside a swirl of cream on pale stone. Tiny water droplets, soft daylight, minimalist styling, realistic textures, gentle camera slide. Only \"Bellix.us\" in the final frame.",
+        prompt:
+          'Create an 8-second vertical skincare product ad. A pearl-white face cream jar sits beside a swirl of cream on pale stone. Tiny water droplets, soft daylight, minimalist styling, realistic textures, gentle camera slide. Only "Bellix.us" in the final frame.',
         video: "/templates_media/videos/bt-3.mp4",
         badge: "MINIMAL",
         badgeType: "blue",
@@ -393,7 +404,8 @@ export const CATEGORY_SECTIONS: CategorySection[] = [
       {
         id: "bt-4",
         title: "Floral Perfume",
-        prompt: "Create an 8-second vertical luxury fragrance video. A sculptural perfume bottle rests on a mirrored platform surrounded by translucent flower petals. Soft mist, champagne highlights, pink reflections, elegant camera orbit, premium beauty campaign. End with only \"Bellix.us\".",
+        prompt:
+          'Create an 8-second vertical luxury fragrance video. A sculptural perfume bottle rests on a mirrored platform surrounded by translucent flower petals. Soft mist, champagne highlights, pink reflections, elegant camera orbit, premium beauty campaign. End with only "Bellix.us".',
         video: "/templates_media/videos/bt-4.mp4",
         badge: "ELEGANT",
         badgeType: "pink",
@@ -412,7 +424,8 @@ export const CATEGORY_SECTIONS: CategorySection[] = [
       {
         id: "hook-1",
         title: "Energy Drink Splash",
-        prompt: "Create an 8-second vertical scroll-stopping product ad. A metallic energy drink can bursts upward from a pool of water, with a circular splash frozen in slow motion. Sharp condensation, dramatic studio lighting, fast opening hook, cinematic camera push. End with only \"Bellix.us\".",
+        prompt:
+          'Create an 8-second vertical scroll-stopping product ad. A metallic energy drink can bursts upward from a pool of water, with a circular splash frozen in slow motion. Sharp condensation, dramatic studio lighting, fast opening hook, cinematic camera push. End with only "Bellix.us".',
         video: "/templates_media/videos/hook-1.mp4",
         badge: "HIGH HOOK",
         badgeType: "blue",
@@ -422,7 +435,8 @@ export const CATEGORY_SECTIONS: CategorySection[] = [
       {
         id: "hook-2",
         title: "Floating Sneaker",
-        prompt: "Create an 8-second vertical sneaker commercial. A premium white sneaker drops toward a dark platform and hovers above it, surrounded by a ring of dust and light. Crisp sole detail, dramatic shadows, slow camera orbit, photorealistic finish. Show only \"Bellix.us\" at the end.",
+        prompt:
+          'Create an 8-second vertical sneaker commercial. A premium white sneaker drops toward a dark platform and hovers above it, surrounded by a ring of dust and light. Crisp sole detail, dramatic shadows, slow camera orbit, photorealistic finish. Show only "Bellix.us" at the end.',
         video: "/templates_media/videos/hook-2.mp4",
         badge: "VIRAL",
         badgeType: "pink",
@@ -432,7 +446,8 @@ export const CATEGORY_SECTIONS: CategorySection[] = [
       {
         id: "hook-3",
         title: "Chrome Headphones",
-        prompt: "Create an 8-second vertical futuristic product ad. Liquid chrome flows across a dark frame and reveals premium black headphones. Reflective ribbons settle around the product, with dramatic studio highlights and smooth macro movement. Final frame: only \"Bellix.us\".",
+        prompt:
+          'Create an 8-second vertical futuristic product ad. Liquid chrome flows across a dark frame and reveals premium black headphones. Reflective ribbons settle around the product, with dramatic studio highlights and smooth macro movement. Final frame: only "Bellix.us".',
         video: "/templates_media/videos/hook-3.mp4",
         badge: "CHROME 3D",
         badgeType: "blue",
@@ -442,7 +457,8 @@ export const CATEGORY_SECTIONS: CategorySection[] = [
       {
         id: "hook-4",
         title: "Coffee Transformation",
-        prompt: "Create an 8-second vertical coffee commercial. A black coffee cup rotates as beans and steam swirl around it, then settle into a perfect product shot. Warm cinematic light, rich textures, satisfying motion, dramatic opening. End with only \"Bellix.us\".",
+        prompt:
+          'Create an 8-second vertical coffee commercial. A black coffee cup rotates as beans and steam swirl around it, then settle into a perfect product shot. Warm cinematic light, rich textures, satisfying motion, dramatic opening. End with only "Bellix.us".',
         video: "/templates_media/videos/hook-4.mp4",
         badge: "CINEMATIC",
         badgeType: "orange",
@@ -461,7 +477,8 @@ export const CATEGORY_SECTIONS: CategorySection[] = [
       {
         id: "fsh-1",
         title: "Black Hoodie",
-        prompt: "Create an 8-second vertical streetwear fashion film. A model walks through a modern concrete city wearing a premium oversized black hoodie. Natural fabric movement, low-angle tracking shot, muted colors, editorial lighting. Only \"Bellix.us\" at the end.",
+        prompt:
+          'Create an 8-second vertical streetwear fashion film. A model walks through a modern concrete city wearing a premium oversized black hoodie. Natural fabric movement, low-angle tracking shot, muted colors, editorial lighting. Only "Bellix.us" at the end.',
         video: "/templates_media/videos/fsh-1.mp4",
         badge: "STREETWEAR",
         badgeType: "blue",
@@ -471,7 +488,8 @@ export const CATEGORY_SECTIONS: CategorySection[] = [
       {
         id: "fsh-2",
         title: "Luxury Handbag",
-        prompt: "Create an 8-second vertical luxury handbag commercial. A structured premium handbag sits on a stone pedestal. Slowly reveal the handle, stitching, clasp, and leather texture. Soft directional light, neutral background, cinematic camera movement. End with only \"Bellix.us\".",
+        prompt:
+          'Create an 8-second vertical luxury handbag commercial. A structured premium handbag sits on a stone pedestal. Slowly reveal the handle, stitching, clasp, and leather texture. Soft directional light, neutral background, cinematic camera movement. End with only "Bellix.us".',
         video: "/templates_media/videos/fsh-2.mp4",
         badge: "LUXURY",
         badgeType: "orange",
@@ -481,7 +499,8 @@ export const CATEGORY_SECTIONS: CategorySection[] = [
       {
         id: "fsh-3",
         title: "Running Sneakers",
-        prompt: "Create an 8-second vertical fashion-sports commercial. A runner ties modern performance sneakers and accelerates along a sunlit urban track. Low-angle tracking, detailed mesh fabric, realistic foot movement, premium cinematic finish. End with only \"Bellix.us\".",
+        prompt:
+          'Create an 8-second vertical fashion-sports commercial. A runner ties modern performance sneakers and accelerates along a sunlit urban track. Low-angle tracking, detailed mesh fabric, realistic foot movement, premium cinematic finish. End with only "Bellix.us".',
         video: "/templates_media/videos/fsh-3.mp4",
         badge: "EDITORIAL",
         badgeType: "pink",
@@ -491,7 +510,8 @@ export const CATEGORY_SECTIONS: CategorySection[] = [
       {
         id: "fsh-4",
         title: "Black Sunglasses",
-        prompt: "Create an 8-second vertical luxury sunglasses ad. A fashion model puts on black sunglasses beside a glass skyscraper. City reflections move across the lenses as the camera transitions from profile to close-up. Golden-hour lighting, editorial style. Show only \"Bellix.us\" at the end.",
+        prompt:
+          'Create an 8-second vertical luxury sunglasses ad. A fashion model puts on black sunglasses beside a glass skyscraper. City reflections move across the lenses as the camera transitions from profile to close-up. Golden-hour lighting, editorial style. Show only "Bellix.us" at the end.',
         video: "/templates_media/videos/fsh-4.mp4",
         badge: "GOLDEN HOUR",
         badgeType: "orange",
@@ -510,7 +530,8 @@ export const CATEGORY_SECTIONS: CategorySection[] = [
       {
         id: "rot-1",
         title: "Dancing Soda Can",
-        prompt: "Create an 8-second vertical absurdist brainrot product ad. A colorful soda can grows tiny cartoon legs and dances on a supermarket conveyor belt. Shoppers react with exaggerated surprise, fast comedic zooms, vivid colors, polished 3D animation. Final frame: only \"Bellix.us\".",
+        prompt:
+          'Create an 8-second vertical absurdist brainrot product ad. A colorful soda can grows tiny cartoon legs and dances on a supermarket conveyor belt. Shoppers react with exaggerated surprise, fast comedic zooms, vivid colors, polished 3D animation. Final frame: only "Bellix.us".',
         video: "/templates_media/videos/rot-1.mp4",
         badge: "BRAINROT",
         badgeType: "pink",
@@ -520,7 +541,8 @@ export const CATEGORY_SECTIONS: CategorySection[] = [
       {
         id: "rot-2",
         title: "Cartoon Sneakers",
-        prompt: "Create an 8-second vertical surreal sneaker ad. Cartoon sneakers with expressive eyes race across a kitchen counter, jump over a coffee mug, and land in a superhero pose. Absurd physics, rapid cuts, colorful 3D animation. End with only \"Bellix.us\".",
+        prompt:
+          'Create an 8-second vertical surreal sneaker ad. Cartoon sneakers with expressive eyes race across a kitchen counter, jump over a coffee mug, and land in a superhero pose. Absurd physics, rapid cuts, colorful 3D animation. End with only "Bellix.us".',
         video: "/templates_media/videos/rot-2.mp4",
         badge: "SURREAL 3D",
         badgeType: "orange",
@@ -530,7 +552,8 @@ export const CATEGORY_SECTIONS: CategorySection[] = [
       {
         id: "rot-3",
         title: "Flying Burger",
-        prompt: "Create an 8-second vertical brainrot food commercial. A giant cheeseburger flies through a neon city while tiny fries orbit it like satellites. It lands on a plate with an exaggerated slow-motion sauce splash. Surreal comedy, vivid colors, appetizing textures. End with only \"Bellix.us\".",
+        prompt:
+          'Create an 8-second vertical brainrot food commercial. A giant cheeseburger flies through a neon city while tiny fries orbit it like satellites. It lands on a plate with an exaggerated slow-motion sauce splash. Surreal comedy, vivid colors, appetizing textures. End with only "Bellix.us".',
         video: "/templates_media/videos/rot-3.mp4",
         badge: "VIRAL FEED",
         badgeType: "blue",
@@ -540,7 +563,8 @@ export const CATEGORY_SECTIONS: CategorySection[] = [
       {
         id: "rot-4",
         title: "Talking Perfume",
-        prompt: "Create an 8-second vertical absurdist product ad. A luxury perfume bottle comes alive with animated eyebrows and tiny arms, dramatically posing on a rotating pedestal while sparkles burst behind it. Funny timing, cinematic reflections, high-quality 3D animation. Final frame: only \"Bellix.us\".",
+        prompt:
+          'Create an 8-second vertical absurdist product ad. A luxury perfume bottle comes alive with animated eyebrows and tiny arms, dramatically posing on a rotating pedestal while sparkles burst behind it. Funny timing, cinematic reflections, high-quality 3D animation. Final frame: only "Bellix.us".',
         video: "/templates_media/videos/rot-4.mp4",
         badge: "COMEDY",
         badgeType: "pink",
@@ -559,7 +583,8 @@ export const CATEGORY_SECTIONS: CategorySection[] = [
       {
         id: "spr-1",
         title: "Cricket Bat",
-        prompt: "Create an 8-second vertical sports commercial. A cricket batter strikes a ball across a floodlit stadium. Dust particles catch the light, the camera follows the ball, and then cuts to a detailed premium cricket bat hero shot. Realistic cricket action. End with only \"Bellix.us\".",
+        prompt:
+          'Create an 8-second vertical sports commercial. A cricket batter strikes a ball across a floodlit stadium. Dust particles catch the light, the camera follows the ball, and then cuts to a detailed premium cricket bat hero shot. Realistic cricket action. End with only "Bellix.us".',
         video: "/templates_media/videos/spr-1.mp4",
         badge: "CRICKET",
         badgeType: "blue",
@@ -569,7 +594,8 @@ export const CATEGORY_SECTIONS: CategorySection[] = [
       {
         id: "spr-2",
         title: "Football Boots",
-        prompt: "Create an 8-second vertical football boot ad. A player accelerates across a wet pitch and strikes a football. Water sprays from the grass, stadium lights reflect off the boots, and a low tracking camera captures the action. End with only \"Bellix.us\".",
+        prompt:
+          'Create an 8-second vertical football boot ad. A player accelerates across a wet pitch and strikes a football. Water sprays from the grass, stadium lights reflect off the boots, and a low tracking camera captures the action. End with only "Bellix.us".',
         video: "/templates_media/videos/spr-2.mp4",
         badge: "FOOTBALL",
         badgeType: "orange",
@@ -579,7 +605,8 @@ export const CATEGORY_SECTIONS: CategorySection[] = [
       {
         id: "spr-3",
         title: "Sports Shaker",
-        prompt: "Create an 8-second vertical sports product video. An athlete picks up a stainless-steel protein shaker from a gym bench, shakes it, and places it beside a towel. Close-up condensation, dramatic side lighting, realistic materials. Final frame: only \"Bellix.us\".",
+        prompt:
+          'Create an 8-second vertical sports product video. An athlete picks up a stainless-steel protein shaker from a gym bench, shakes it, and places it beside a towel. Close-up condensation, dramatic side lighting, realistic materials. Final frame: only "Bellix.us".',
         video: "/templates_media/videos/spr-3.mp4",
         badge: "FITNESS",
         badgeType: "blue",
@@ -589,7 +616,8 @@ export const CATEGORY_SECTIONS: CategorySection[] = [
       {
         id: "spr-4",
         title: "Basketball",
-        prompt: "Create an 8-second vertical basketball product ad. A basketball spins on a player's finger, then the player drives toward the hoop and scores. Arena spotlights, slow-motion ball movement, detailed basketball texture, energetic sports cinematography. End with only \"Bellix.us\".",
+        prompt:
+          'Create an 8-second vertical basketball product ad. A basketball spins on a player\'s finger, then the player drives toward the hoop and scores. Arena spotlights, slow-motion ball movement, detailed basketball texture, energetic sports cinematography. End with only "Bellix.us".',
         video: "/templates_media/videos/spr-4.mp4",
         badge: "SLAM DUNK",
         badgeType: "pink",
@@ -608,7 +636,8 @@ export const CATEGORY_SECTIONS: CategorySection[] = [
       {
         id: "av-1",
         title: "Tech Presenter",
-        prompt: "Create an 8-second vertical stock-avatar advertisement. A professional male AI presenter in a minimalist studio holds a sleek smartphone and demonstrates its design to camera. Natural expressions, realistic lip movement, subtle gestures, soft lighting. Final frame: only \"Bellix.us\". No subtitles or other text.",
+        prompt:
+          'Create an 8-second vertical stock-avatar advertisement. A professional male AI presenter in a minimalist studio holds a sleek smartphone and demonstrates its design to camera. Natural expressions, realistic lip movement, subtle gestures, soft lighting. Final frame: only "Bellix.us". No subtitles or other text.',
         video: "/templates_media/videos/av-1.mp4",
         badge: "AI AVATAR",
         badgeType: "blue",
@@ -618,7 +647,8 @@ export const CATEGORY_SECTIONS: CategorySection[] = [
       {
         id: "av-2",
         title: "Beauty Presenter",
-        prompt: "Create an 8-second vertical stock-avatar beauty ad. A professional female AI presenter in a bright studio holds a skincare serum, lifts it toward camera, and turns it to reveal the packaging. Realistic hands, natural expressions, premium soft lighting. End with only \"Bellix.us\".",
+        prompt:
+          'Create an 8-second vertical stock-avatar beauty ad. A professional female AI presenter in a bright studio holds a skincare serum, lifts it toward camera, and turns it to reveal the packaging. Realistic hands, natural expressions, premium soft lighting. End with only "Bellix.us".',
         video: "/templates_media/videos/av-2.mp4",
         badge: "BEAUTY AI",
         badgeType: "pink",
@@ -628,7 +658,8 @@ export const CATEGORY_SECTIONS: CategorySection[] = [
       {
         id: "av-3",
         title: "Fitness Presenter",
-        prompt: "Create an 8-second vertical stock-avatar sports ad. An athletic AI presenter in a modern gym demonstrates a premium sports water bottle, showing its lid and grip. Natural speaking gestures, realistic movement, professional studio quality. Final frame displays only \"Bellix.us\".",
+        prompt:
+          'Create an 8-second vertical stock-avatar sports ad. An athletic AI presenter in a modern gym demonstrates a premium sports water bottle, showing its lid and grip. Natural speaking gestures, realistic movement, professional studio quality. Final frame displays only "Bellix.us".',
         video: "/templates_media/videos/av-3.mp4",
         badge: "FITNESS AI",
         badgeType: "orange",
@@ -638,7 +669,8 @@ export const CATEGORY_SECTIONS: CategorySection[] = [
       {
         id: "av-4",
         title: "Fashion Presenter",
-        prompt: "Create an 8-second vertical stock-avatar fashion ad. A professional female AI presenter in a luxury boutique picks up a premium handbag and turns it to show its shape and details. Warm architectural lighting, realistic leather and hands, elegant editorial style. End with only \"Bellix.us\".",
+        prompt:
+          'Create an 8-second vertical stock-avatar fashion ad. A professional female AI presenter in a luxury boutique picks up a premium handbag and turns it to show its shape and details. Warm architectural lighting, realistic leather and hands, elegant editorial style. End with only "Bellix.us".',
         video: "/templates_media/videos/av-4.mp4",
         badge: "LUXURY AI",
         badgeType: "pink",
@@ -669,7 +701,9 @@ export function VideoTemplatesSection() {
       const updated = [newCard, ...prev];
       try {
         sessionStorage.setItem("user_uploaded_cards", JSON.stringify(updated));
-      } catch {}
+      } catch {
+        // Best effort: a failure here is safe to ignore.
+      }
       return updated;
     });
     setActiveCategory("my-uploads");
@@ -770,11 +804,7 @@ export function VideoTemplatesSection() {
         {/* ─── LIST OF CATEGORY CARD BOXES ─── */}
         <div className="flex flex-col gap-8 sm:gap-10 md:gap-12">
           {displaySections.map((section) => (
-            <CategoryCardBox
-              key={section.id}
-              section={section}
-              onSelect={setSelectedCard}
-            />
+            <CategoryCardBox key={section.id} section={section} onSelect={setSelectedCard} />
           ))}
         </div>
       </div>
@@ -881,4 +911,3 @@ function CategoryCardBox({
     </div>
   );
 }
-

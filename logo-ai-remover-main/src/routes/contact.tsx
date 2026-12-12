@@ -130,7 +130,8 @@ export default function ContactPage() {
         message: "",
         honeypot: "",
       });
-    } catch (err: any) {
+    } catch (error) {
+      const err = error as Error;
       toast.error(
         err?.message || "Failed to send message. Please email bellixus062@gmail.com directly.",
       );

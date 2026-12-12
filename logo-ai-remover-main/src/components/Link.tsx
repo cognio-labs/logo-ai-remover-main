@@ -14,7 +14,6 @@ export interface LinkProps extends Omit<
   target?: string;
   rel?: string;
   onClick?: React.MouseEventHandler<HTMLAnchorElement>;
-  [key: string]: any;
 }
 
 export const Link = React.forwardRef<HTMLAnchorElement, LinkProps>(

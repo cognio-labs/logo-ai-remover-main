@@ -195,7 +195,7 @@ export async function POST(request: Request) {
       },
       { status: 200 },
     );
-  } catch (error: any) {
+  } catch (error) {
     console.error("Contact API unhandled error:", error);
     return NextResponse.json(
       { error: "An unexpected error occurred. Please try again later." },

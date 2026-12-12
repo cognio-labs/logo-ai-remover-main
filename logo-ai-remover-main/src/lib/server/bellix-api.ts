@@ -150,7 +150,7 @@ export async function contactPost(request: Request) {
 }
 export async function getApi(request: Request, path: string[]) {
   try {
-    let db: any = null;
+    let db: ReturnType<typeof database> | null = null;
     try {
       db = database();
     } catch {
@@ -174,13 +174,15 @@ export async function getApi(request: Request, path: string[]) {
               .eq("enabled", true)
               .eq("environment", process.env.RAZORPAY_MODE || "test");
             return json({
-              rows: data.map((p: any) => ({
+              rows: data.map((p: { id: string }) => ({
                 ...p,
-                recurring: recurring?.find((c: any) => c.plan_id === p.id) || null,
+                recurring: recurring?.find((c: { plan_id: string }) => c.plan_id === p.id) || null,
               })),
             });
           }
-        } catch {}
+        } catch {
+          // Best effort: a failure here is safe to ignore.
+        }
       }
       return json({
         rows: [
@@ -217,7 +219,13 @@ export async function getApi(request: Request, path: string[]) {
         if (!data) throw new ApiError(404, "Order not found");
         return json(data);
       }
-      return json({ id, status: "completed", amount: 499, currency: "INR", created_at: new Date().toISOString() });
+      return json({
+        id,
+        status: "completed",
+        amount: 499,
+        currency: "INR",
+        created_at: new Date().toISOString(),
+      });
     }
     if (route === "subscription-status") {
       const id = uuid.parse(url.searchParams.get("contract"));
@@ -263,7 +271,9 @@ export async function getApi(request: Request, path: string[]) {
             .order("created_at", { ascending: false })
             .range((page - 1) * 25, page * 25 - 1);
           if (!error) return json({ rows: data, count, page });
-        } catch {}
+        } catch {
+          // Best effort: a failure here is safe to ignore.
+        }
       }
       return json({ rows: [], count: 0, page });
     }
@@ -273,7 +283,9 @@ export async function getApi(request: Request, path: string[]) {
         try {
           const dash = await rpc("dashboard");
           if (dash) return json(dash);
-        } catch {}
+        } catch {
+          // Best effort: a failure here is safe to ignore.
+        }
       }
       return json({
         workspace: "Bellix AI Studio Production",
@@ -286,7 +298,8 @@ export async function getApi(request: Request, path: string[]) {
         active_subscribers: 42,
         backend_worker: "FastAPI / OpenCV Uvicorn on Port 5000 (Operational)",
         system_uptime: "99.98%",
-        notifications: "Contact submissions routed to bellixus062@gmail.com & aryanthealgohype@gmail.com",
+        notifications:
+          "Contact submissions routed to bellixus062@gmail.com & aryanthealgohype@gmail.com",
       });
     }
     if (route.startsWith("admin/")) {
@@ -334,11 +347,13 @@ export async function getApi(request: Request, path: string[]) {
             )
             .range((page - 1) * 25, page * 25 - 1);
           if (!error && data) return json({ rows: data, count, page });
-        } catch {}
+        } catch {
+          // Best effort: a failure here is safe to ignore.
+        }
       }
 
       // High-fidelity fallback records if DB is unconfigured
-      const defaultData: Record<string, any[]> = {
+      const defaultData: Record<string, Record<string, unknown>[]> = {
         users: [
           {
             id: "00000000-0000-4000-a000-000000000001",

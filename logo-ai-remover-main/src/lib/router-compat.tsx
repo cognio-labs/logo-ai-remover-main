@@ -2,9 +2,16 @@
 
 import React, { Suspense } from "react";
 import NextLink from "next/link";
-import { usePathname, useRouter as useNextRouter, useParams as useNextParams } from "next/navigation";
+import {
+  usePathname,
+  useRouter as useNextRouter,
+  useParams as useNextParams,
+} from "next/navigation";
 
-export interface CompatLinkProps extends Omit<React.AnchorHTMLAttributes<HTMLAnchorElement>, "href"> {
+export interface CompatLinkProps extends Omit<
+  React.AnchorHTMLAttributes<HTMLAnchorElement>,
+  "href"
+> {
   to?: string;
   href?: string;
   prefetch?: boolean | null;
@@ -15,10 +22,14 @@ export interface CompatLinkProps extends Omit<React.AnchorHTMLAttributes<HTMLAnc
 }
 
 export const Link = React.forwardRef<HTMLAnchorElement, CompatLinkProps>(
-  ({ to, href, prefetch = true, activeProps, inactiveProps, className = "", children, ...props }, ref) => {
+  (
+    { to, href, prefetch = true, activeProps, inactiveProps, className = "", children, ...props },
+    ref,
+  ) => {
     const destination = href || to || "#";
     const pathname = usePathname();
-    const isActive = pathname === destination || (destination !== "/" && pathname.startsWith(destination));
+    const isActive =
+      pathname === destination || (destination !== "/" && pathname.startsWith(destination));
 
     let finalClassName = className;
     if (isActive && activeProps?.className) {
@@ -28,18 +39,24 @@ export const Link = React.forwardRef<HTMLAnchorElement, CompatLinkProps>(
     }
 
     return (
-      <NextLink ref={ref} href={destination} prefetch={prefetch} className={finalClassName} {...props}>
+      <NextLink
+        ref={ref}
+        href={destination}
+        prefetch={prefetch}
+        className={finalClassName}
+        {...props}
+      >
         {children}
       </NextLink>
     );
-  }
+  },
 );
 Link.displayName = "Link";
 
 export function useNavigate() {
   const router = useNextRouter();
   return React.useCallback(
-    (opts: { to: string; search?: any; replace?: boolean } | string) => {
+    (opts: { to: string; search?: Record<string, unknown>; replace?: boolean } | string) => {
       if (typeof opts === "string") {
         router.push(opts);
       } else if (opts && typeof opts === "object") {
@@ -50,11 +67,11 @@ export function useNavigate() {
         }
       }
     },
-    [router]
+    [router],
   );
 }
 
-export function useRouterState<T = any>(opts?: {
+export function useRouterState<T = unknown>(opts?: {
   select?: (state: { location: { pathname: string; search: Record<string, string> } }) => T;
 }): T {
   const pathname = usePathname() || "/";
@@ -145,10 +162,12 @@ export function redirect(opts: { to: string }) {
 }
 
 export function createFileRoute(path: string) {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- mimics TanStack Router for legacy route files
   return (options: any) => options;
 }
 
-export function createRootRouteWithContext<T = any>() {
+export function createRootRouteWithContext<T = unknown>() {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- mimics TanStack Router for legacy route files
   return (options: any) => options;
 }
 
@@ -164,6 +183,6 @@ export function Scripts() {
   return null;
 }
 
-export function createRouter(opts?: any) {
+export function createRouter(opts?: Record<string, unknown>) {
   return opts || {};
 }

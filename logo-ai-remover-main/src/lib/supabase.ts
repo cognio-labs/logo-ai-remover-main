@@ -9,6 +9,7 @@ const dummySubscription = {
 const dummyAuth = {
   getSession: async () => ({ data: { session: null }, error: null }),
   getUser: async () => ({ data: { user: null }, error: null }),
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- loose offline stub
   onAuthStateChange: (_callback?: any) => ({
     data: { subscription: dummySubscription },
     error: null,
@@ -18,6 +19,7 @@ const dummyAuth = {
   signOut: async () => ({ error: null }),
 };
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any -- loose offline stub
 const dummyQueryBuilder: any = {
   select: () => dummyQueryBuilder,
   insert: () => dummyQueryBuilder,
@@ -30,6 +32,7 @@ const dummyQueryBuilder: any = {
   order: () => dummyQueryBuilder,
   range: () => dummyQueryBuilder,
   limit: () => dummyQueryBuilder,
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- loose offline stub
   then: (resolve: any) => resolve({ data: [], error: null, count: 0 }),
 };
 
@@ -43,6 +46,7 @@ export const supabase = {
       getPublicUrl: () => ({ data: { publicUrl: "" } }),
     }),
   },
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- loose offline stub
 } as any;
 
 export function getStoredSupabaseConfig() {

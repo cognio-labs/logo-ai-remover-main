@@ -10,6 +10,7 @@ export class ApiError extends Error {
     super(message);
   }
 }
+// eslint-disable-next-line @typescript-eslint/no-explicit-any -- loose offline stub
 const dummyQuery: any = {
   select: () => dummyQuery,
   insert: () => dummyQuery,
@@ -22,9 +23,11 @@ const dummyQuery: any = {
   order: () => dummyQuery,
   range: () => dummyQuery,
   limit: () => dummyQuery,
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- loose offline stub
   then: (resolve: any) => resolve({ data: [], error: null, count: 0 }),
 };
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any -- loose offline stub
 const dummyDb: any = {
   from: () => dummyQuery,
   rpc: async () => ({ data: null, error: null }),

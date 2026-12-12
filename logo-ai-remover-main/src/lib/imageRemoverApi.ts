@@ -14,7 +14,8 @@ const API_BASE =
     (import.meta as unknown as Record<string, unknown>).env &&
     ((import.meta as unknown as Record<string, unknown>).env as Record<string, string>)
       .VITE_IMAGE_API_URL) ||
-  (typeof window !== "undefined" && (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1")
+  (typeof window !== "undefined" &&
+  (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1")
     ? "http://127.0.0.1:5000"
     : "https://watermark-backend-weld.vercel.app");
 
@@ -40,7 +41,7 @@ export interface UploadResult {
  */
 export async function uploadImageForCleaning(
   file: File,
-  box?: [number, number, number, number]
+  box?: [number, number, number, number],
 ): Promise<UploadResult> {
   const fd = new FormData();
   fd.append("image", file);
@@ -56,7 +57,9 @@ export async function uploadImageForCleaning(
     try {
       const json = await res.json();
       if (json.error) msg = json.error;
-    } catch {}
+    } catch {
+      // Best effort: a failure here is safe to ignore.
+    }
     throw new Error(msg);
   }
   return res.json() as Promise<UploadResult>;
@@ -71,7 +74,7 @@ export async function pollJobStatus(
   jobId: string,
   onProgress: (job: ImageJob) => void,
   intervalMs = 1200,
-  signal?: AbortSignal
+  signal?: AbortSignal,
 ): Promise<ImageJob> {
   return new Promise((resolve, reject) => {
     let timer: ReturnType<typeof setTimeout>;
@@ -137,4 +140,3 @@ export async function checkBackendHealth(): Promise<boolean> {
     return false;
   }
 }
-

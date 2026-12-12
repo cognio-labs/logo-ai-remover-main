@@ -4,7 +4,7 @@ import { fetchFile, toBlobURL } from "@ffmpeg/util";
 export type CornerSettings = { sizePct: number; distancePct: number; strengthPct: number };
 let engine: FFmpeg | null = null;
 let loading: Promise<FFmpeg> | null = null;
-let assetUrls: string[] = [];
+const assetUrls: string[] = [];
 
 // Circular buffer for last 30 log lines
 const MAX_LOG_LINES = 30;
@@ -47,15 +47,26 @@ export async function getClearCornerEngine(onProgress: (value: number) => void) 
     engine = ffmpeg;
     return ffmpeg;
   })();
-  try { return await loading; } finally { loading = null; }
+  try {
+    return await loading;
+  } finally {
+    loading = null;
+  }
 }
 
-export function even(value: number) { return Math.max(2, Math.round(value / 2) * 2); }
+export function even(value: number) {
+  return Math.max(2, Math.round(value / 2) * 2);
+}
 
 /**
  * Ensures dimensions and crop box are clamped and strictly even numbers
  */
-export function getHardenedCornerGeometry(width: number, height: number, sizePct: number, distancePct: number) {
+export function getHardenedCornerGeometry(
+  width: number,
+  height: number,
+  sizePct: number,
+  distancePct: number,
+) {
   const W = Math.max(2, even(width));
   const H = Math.max(2, even(height));
   const shortSide = Math.min(W, H);
@@ -85,7 +96,7 @@ export async function processClearCorner(
   width: number,
   height: number,
   settings: CornerSettings,
-  onProgress: (value: number) => void
+  onProgress: (value: number) => void,
 ) {
   return processGeminiVideoFfmpeg(
     file,
@@ -96,7 +107,7 @@ export async function processClearCorner(
       sizePct: settings.sizePct || 7,
       distancePct: settings.distancePct || 4,
     },
-    onProgress
+    onProgress,
   );
 }
 
@@ -108,7 +119,7 @@ export function getGeminiFilterString(
   x: number,
   y: number,
   alpha: number,
-  enableEdgeBlur = false
+  enableEdgeBlur = false,
 ) {
   const c = (box / 2).toFixed(2);
   const radius = ((box / 2) * 1.05).toFixed(2);
@@ -148,10 +159,15 @@ export async function processGeminiVideoFfmpeg(
     distancePct: number;
     enableEdgeBlur?: boolean;
   },
-  onProgress: (pct: number) => void
+  onProgress: (pct: number) => void,
 ): Promise<{ blob: Blob; url: string; ext: string }> {
   const ffmpeg = await getClearCornerEngine(onProgress);
-  const { box, x, y } = getHardenedCornerGeometry(width, height, options.sizePct, options.distancePct);
+  const { box, x, y } = getHardenedCornerGeometry(
+    width,
+    height,
+    options.sizePct,
+    options.distancePct,
+  );
   const vf = getGeminiFilterString(box, x, y, options.alpha, options.enableEdgeBlur);
 
   const inputExt = file.name.split(".").pop() || "mp4";
@@ -161,16 +177,27 @@ export async function processGeminiVideoFfmpeg(
   await ffmpeg.writeFile(inputName, await fetchFile(file));
 
   // Delete out.mp4 before every exec
-  try { await ffmpeg.deleteFile("out.mp4"); } catch {}
+  try {
+    await ffmpeg.deleteFile("out.mp4");
+  } catch {
+    // Best effort: a failure here is safe to ignore.
+  }
 
   const baseArgs = [
-    "-i", inputName,
-    "-vf", vf,
-    "-c:v", "libx264",
-    "-crf", "16",
-    "-preset", "veryfast",
-    "-pix_fmt", "yuv420p",
-    "-movflags", "+faststart",
+    "-i",
+    inputName,
+    "-vf",
+    vf,
+    "-c:v",
+    "libx264",
+    "-crf",
+    "16",
+    "-preset",
+    "veryfast",
+    "-pix_fmt",
+    "yuv420p",
+    "-movflags",
+    "+faststart",
   ];
 
   let success = false;
@@ -180,36 +207,52 @@ export async function processGeminiVideoFfmpeg(
   try {
     await execFfmpegChecked(ffmpeg, [...baseArgs, "-c:a", "copy", "out.mp4"]);
     success = true;
-  } catch (err1: any) {
+  } catch (err1) {
     lastError = err1;
-    try { await ffmpeg.deleteFile("out.mp4"); } catch {}
+    try {
+      await ffmpeg.deleteFile("out.mp4");
+    } catch {
+      // Best effort: a failure here is safe to ignore.
+    }
 
     // Try 2: -c:a aac -b:a 192k
     try {
       await execFfmpegChecked(ffmpeg, [...baseArgs, "-c:a", "aac", "-b:a", "192k", "out.mp4"]);
       success = true;
-    } catch (err2: any) {
+    } catch (err2) {
       lastError = err2;
-      try { await ffmpeg.deleteFile("out.mp4"); } catch {}
+      try {
+        await ffmpeg.deleteFile("out.mp4");
+      } catch {
+        // Best effort: a failure here is safe to ignore.
+      }
 
       // Try 3: -an (strip audio)
       try {
         await execFfmpegChecked(ffmpeg, [...baseArgs, "-an", "out.mp4"]);
         success = true;
-      } catch (err3: any) {
+      } catch (err3) {
         lastError = err3;
       }
     }
   }
 
-  try { await ffmpeg.deleteFile(inputName); } catch {}
+  try {
+    await ffmpeg.deleteFile(inputName);
+  } catch {
+    // Best effort: a failure here is safe to ignore.
+  }
 
   if (!success) {
     throw lastError || new Error("FFmpeg encoding failed");
   }
 
   const data = await ffmpeg.readFile("out.mp4");
-  try { await ffmpeg.deleteFile("out.mp4"); } catch {}
+  try {
+    await ffmpeg.deleteFile("out.mp4");
+  } catch {
+    // Best effort: a failure here is safe to ignore.
+  }
 
   const blob = new Blob([data as BlobPart], { type: "video/mp4" });
   return { blob, url: URL.createObjectURL(blob), ext: "mp4" };
@@ -226,7 +269,7 @@ export function applyGeminiFrameUnblend(
   boxX: number,
   boxY: number,
   box: number,
-  alpha: number
+  alpha: number,
 ) {
   const W = targetCtx.canvas.width;
   const H = targetCtx.canvas.height;
@@ -235,9 +278,9 @@ export function applyGeminiFrameUnblend(
   const radius = (box / 2) * 1.05;
   const boxHalf = box / 2;
   const p = 0.68;
-  const xp = [0.00, 0.20, 0.85, 0.92, 0.97, 1.02, 1.07, 1.11];
-  const fp = [0.304, 0.302, 0.294, 0.278, 0.185, 0.055, 0.012, 0.000];
-  const alphaScale = alpha / 0.30;
+  const xp = [0.0, 0.2, 0.85, 0.92, 0.97, 1.02, 1.07, 1.11];
+  const fp = [0.304, 0.302, 0.294, 0.278, 0.185, 0.055, 0.012, 0.0];
+  const alphaScale = alpha / 0.3;
 
   function getAlpha(d: number): number {
     if (d <= xp[0]) return fp[0] * alphaScale;
@@ -287,7 +330,7 @@ export function processGeminiVideoCanvasFallback(
     sizePct: number;
     distancePct: number;
   },
-  onProgress: (progress: number, message: string) => void
+  onProgress: (progress: number, message: string) => void,
 ): Promise<{ blob: Blob; url: string; ext: string }> {
   return new Promise((resolve, reject) => {
     const video = document.createElement("video");
@@ -296,19 +339,20 @@ export function processGeminiVideoCanvasFallback(
     video.playsInline = true;
     video.preload = "auto";
 
-    const { box, x: boxX, y: boxY, W, H } = getHardenedCornerGeometry(
-      width,
-      height,
-      options.sizePct,
-      options.distancePct
-    );
+    const {
+      box,
+      x: boxX,
+      y: boxY,
+      W,
+      H,
+    } = getHardenedCornerGeometry(width, height, options.sizePct, options.distancePct);
 
     const radius = (box / 2) * 1.05;
     const boxHalf = box / 2;
     const p = 0.68;
-    const xp = [0.00, 0.20, 0.85, 0.92, 0.97, 1.02, 1.07, 1.11];
-    const fp = [0.304, 0.302, 0.294, 0.278, 0.185, 0.055, 0.012, 0.000];
-    const alphaScale = options.alpha / 0.30;
+    const xp = [0.0, 0.2, 0.85, 0.92, 0.97, 1.02, 1.07, 1.11];
+    const fp = [0.304, 0.302, 0.294, 0.278, 0.185, 0.055, 0.012, 0.0];
+    const alphaScale = options.alpha / 0.3;
 
     function getTableAlpha(d: number): number {
       if (d <= xp[0]) return fp[0] * alphaScale;
@@ -345,7 +389,9 @@ export function processGeminiVideoCanvasFallback(
     let audioCtx: AudioContext | null = null;
     let audioTrack: MediaStreamTrack | null = null;
     try {
-      const AudioCtxClass = window.AudioContext || (window as any).webkitAudioContext;
+      const AudioCtxClass =
+        window.AudioContext ||
+        (window as Window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
       if (AudioCtxClass) {
         audioCtx = new AudioCtxClass();
         const source = audioCtx.createMediaElementSource(video);
@@ -406,7 +452,7 @@ export function processGeminiVideoCanvasFallback(
     const cleanup = () => {
       isDoneProcessing = true;
       if (vfcId !== null && "cancelVideoFrameCallback" in video) {
-        (video as any).cancelVideoFrameCallback(vfcId);
+        video.cancelVideoFrameCallback(vfcId);
       }
       if (animId !== null) {
         cancelAnimationFrame(animId);
@@ -425,7 +471,7 @@ export function processGeminiVideoCanvasFallback(
       resolve({ blob: outputBlob, url: outputUrl, ext });
     };
 
-    recorder.onerror = (e: any) => {
+    recorder.onerror = (e: Event & { error?: { message?: string } }) => {
       cleanup();
       reject(new Error(e.error?.message || "MediaRecorder processing error"));
     };
@@ -458,7 +504,7 @@ export function processGeminiVideoCanvasFallback(
       }
 
       if ("requestVideoFrameCallback" in video) {
-        vfcId = (video as any).requestVideoFrameCallback(renderFrame);
+        vfcId = video.requestVideoFrameCallback(renderFrame);
       } else {
         animId = requestAnimationFrame(renderFrame);
       }
@@ -471,13 +517,16 @@ export function processGeminiVideoCanvasFallback(
     video.onseeked = () => {
       try {
         recorder.start(100);
-        video.play().then(() => {
-          if ("requestVideoFrameCallback" in video) {
-            vfcId = (video as any).requestVideoFrameCallback(renderFrame);
-          } else {
-            animId = requestAnimationFrame(renderFrame);
-          }
-        }).catch(reject);
+        video
+          .play()
+          .then(() => {
+            if ("requestVideoFrameCallback" in video) {
+              vfcId = video.requestVideoFrameCallback(renderFrame);
+            } else {
+              animId = requestAnimationFrame(renderFrame);
+            }
+          })
+          .catch(reject);
       } catch (recErr) {
         reject(recErr);
       }

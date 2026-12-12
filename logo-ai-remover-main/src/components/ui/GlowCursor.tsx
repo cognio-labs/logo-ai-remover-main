@@ -1,7 +1,7 @@
-'use client';
+"use client";
 
-import React, { useEffect, useRef } from 'react';
-import './GlowCursor.css';
+import React, { useEffect, useRef } from "react";
+import "./GlowCursor.css";
 
 const VERTEX = `#version 300 es
 in vec2 aPosition;
@@ -254,7 +254,7 @@ void main() {
 const QUALITY: Record<string, { sim: number; dye: number }> = {
   low: { sim: 96, dye: 384 },
   medium: { sim: 128, dye: 576 },
-  high: { sim: 160, dye: 768 }
+  high: { sim: 160, dye: 768 },
 };
 
 const PRESSURE_STEPS = 20;
@@ -292,7 +292,17 @@ const fromHsv = (hue: number, saturation: number, value: number): [number, numbe
   const x = c * (1 - Math.abs((h % 2) - 1));
   const m = value - c;
   const [r, g, b] =
-    h < 1 ? [c, x, 0] : h < 2 ? [x, c, 0] : h < 3 ? [0, c, x] : h < 4 ? [0, x, c] : h < 5 ? [x, 0, c] : [c, 0, x];
+    h < 1
+      ? [c, x, 0]
+      : h < 2
+        ? [x, c, 0]
+        : h < 3
+          ? [0, c, x]
+          : h < 4
+            ? [0, x, c]
+            : h < 5
+              ? [x, 0, c]
+              : [c, 0, x];
   return [r + m, g + m, b + m];
 };
 
@@ -307,9 +317,9 @@ export interface GlowCursorProps extends React.HTMLAttributes<HTMLDivElement> {
   followSpeed?: number;
   grain?: number;
   clickBurst?: boolean;
-  quality?: 'low' | 'medium' | 'high';
-  theme?: 'dark' | 'light';
-  blendMode?: React.CSSProperties['mixBlendMode'];
+  quality?: "low" | "medium" | "high";
+  theme?: "dark" | "light";
+  blendMode?: React.CSSProperties["mixBlendMode"];
   maxDevicePixelRatio?: number;
   enabled?: boolean;
   children?: React.ReactNode;
@@ -348,7 +358,7 @@ interface ProgramInfo {
 }
 
 const GlowCursor: React.FC<GlowCursorProps> = ({
-  color = '#5f8bff',
+  color = "#5f8bff",
   secondaryColor,
   intensity = 1.3,
   trailWidth = 3,
@@ -358,13 +368,13 @@ const GlowCursor: React.FC<GlowCursorProps> = ({
   followSpeed = 0.6,
   grain = 0,
   clickBurst = true,
-  quality = 'high',
-  theme = 'dark',
+  quality = "high",
+  theme = "dark",
   blendMode,
   maxDevicePixelRatio = 2,
   enabled = true,
   children,
-  className = '',
+  className = "",
   style,
   ...rest
 }) => {
@@ -373,8 +383,8 @@ const GlowCursor: React.FC<GlowCursorProps> = ({
   const [shouldRender, setShouldRender] = React.useState<boolean>(false);
 
   useEffect(() => {
-    if (typeof window !== 'undefined') {
-      const isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    if (typeof window !== "undefined") {
+      const isFinePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
       if (!isFinePointer) return;
 
       // Defer WebGL compilation so it never blocks FCP or LCP
@@ -387,7 +397,7 @@ const GlowCursor: React.FC<GlowCursorProps> = ({
 
   const settingsRef = useRef({
     color: String(color),
-    secondaryColor: secondaryColor ? String(secondaryColor) : '',
+    secondaryColor: secondaryColor ? String(secondaryColor) : "",
     intensity: Math.max(0, intensity),
     trailWidth: clamp(trailWidth, 0.5, 40),
     linger: clamp(linger, 0.1, 10),
@@ -396,15 +406,15 @@ const GlowCursor: React.FC<GlowCursorProps> = ({
     followSpeed: clamp(followSpeed, 0, 1),
     grain: Math.max(0, grain),
     clickBurst,
-    quality: QUALITY[quality] ? quality : 'high',
+    quality: QUALITY[quality] ? quality : "high",
     theme,
     maxDevicePixelRatio,
-    enabled
+    enabled,
   });
 
   settingsRef.current = {
     color: String(color),
-    secondaryColor: secondaryColor ? String(secondaryColor) : '',
+    secondaryColor: secondaryColor ? String(secondaryColor) : "",
     intensity: Math.max(0, intensity),
     trailWidth: clamp(trailWidth, 0.5, 40),
     linger: clamp(linger, 0.1, 10),
@@ -413,10 +423,10 @@ const GlowCursor: React.FC<GlowCursorProps> = ({
     followSpeed: clamp(followSpeed, 0, 1),
     grain: Math.max(0, grain),
     clickBurst,
-    quality: QUALITY[quality] ? quality : 'high',
+    quality: QUALITY[quality] ? quality : "high",
     theme,
     maxDevicePixelRatio,
-    enabled
+    enabled,
   };
 
   useEffect(() => {
@@ -425,15 +435,15 @@ const GlowCursor: React.FC<GlowCursorProps> = ({
     const canvas = canvasRef.current;
     if (!container || !canvas) return;
 
-    const gl = canvas.getContext('webgl2', {
+    const gl = canvas.getContext("webgl2", {
       alpha: true,
       premultipliedAlpha: true,
       antialias: false,
       depth: false,
-      stencil: false
+      stencil: false,
     }) as WebGL2RenderingContext | null;
 
-    if (!gl || !gl.getExtension('EXT_color_buffer_float')) return undefined;
+    if (!gl || !gl.getExtension("EXT_color_buffer_float")) return undefined;
 
     const vertexShader = compile(gl, gl.VERTEX_SHADER, VERTEX);
     if (!vertexShader) return undefined;
@@ -444,7 +454,7 @@ const GlowCursor: React.FC<GlowCursorProps> = ({
       if (!fragment || !program) return null;
       gl.attachShader(program, vertexShader);
       gl.attachShader(program, fragment);
-      gl.bindAttribLocation(program, 0, 'aPosition');
+      gl.bindAttribLocation(program, 0, "aPosition");
       gl.linkProgram(program);
       gl.deleteShader(fragment);
       if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
@@ -471,9 +481,9 @@ const GlowCursor: React.FC<GlowCursorProps> = ({
       prefilter: build(PREFILTER),
       down: build(DOWN),
       up: build(UP),
-      display: build(DISPLAY)
+      display: build(DISPLAY),
     };
-    if (Object.values(passesMap).some(pass => !pass)) return undefined;
+    if (Object.values(passesMap).some((pass) => !pass)) return undefined;
     const passes = passesMap as Record<string, ProgramInfo>;
 
     const vao = gl.createVertexArray();
@@ -484,17 +494,17 @@ const GlowCursor: React.FC<GlowCursorProps> = ({
     gl.enableVertexAttribArray(0);
     gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
 
-    const probe = document.createElement('canvas');
+    const probe = document.createElement("canvas");
     probe.width = 1;
     probe.height = 1;
-    const probeContext = probe.getContext('2d', { willReadFrequently: true });
-    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+    const probeContext = probe.getContext("2d", { willReadFrequently: true });
+    const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
 
     const state = {
       width: 1,
       height: 1,
       ratio: 1,
-      colorKey: '',
+      colorKey: "",
       color: [0.37, 0.55, 1] as [number, number, number],
       secondary: [0.25, 0.3, 1] as [number, number, number],
       pointer: { x: 0, y: 0, inside: false },
@@ -503,8 +513,8 @@ const GlowCursor: React.FC<GlowCursorProps> = ({
       bursts: [] as [number, number][],
       active: -Infinity,
       time: 0,
-      allocated: '',
-      targets: null as Targets | null
+      allocated: "",
+      targets: null as Targets | null,
     };
     let raf = 0;
     let last = 0;
@@ -515,7 +525,7 @@ const GlowCursor: React.FC<GlowCursorProps> = ({
       if (!probeContext || !value) return fallback;
       const css = /^[0-9a-f]{3,8}$/i.test(value) ? `#${value}` : value;
       probeContext.clearRect(0, 0, 1, 1);
-      probeContext.fillStyle = '#000000';
+      probeContext.fillStyle = "#000000";
       probeContext.fillStyle = css;
       probeContext.fillRect(0, 0, 1, 1);
       const [r, g, b] = probeContext.getImageData(0, 0, 1, 1).data;
@@ -540,7 +550,7 @@ const GlowCursor: React.FC<GlowCursorProps> = ({
       height: number,
       internalFormat: number,
       format: number,
-      filter: number
+      filter: number,
     ): Target => {
       const texture = gl.createTexture()!;
       gl.bindTexture(gl.TEXTURE_2D, texture);
@@ -548,7 +558,17 @@ const GlowCursor: React.FC<GlowCursorProps> = ({
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, filter);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-      gl.texImage2D(gl.TEXTURE_2D, 0, internalFormat, width, height, 0, format, gl.HALF_FLOAT, null);
+      gl.texImage2D(
+        gl.TEXTURE_2D,
+        0,
+        internalFormat,
+        width,
+        height,
+        0,
+        format,
+        gl.HALF_FLOAT,
+        null,
+      );
       const fbo = gl.createFramebuffer()!;
       gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
       gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, texture, 0);
@@ -563,7 +583,7 @@ const GlowCursor: React.FC<GlowCursorProps> = ({
       height: number,
       internalFormat: number,
       format: number,
-      filter: number
+      filter: number,
     ): TargetPair => {
       let read = createTarget(width, height, internalFormat, format, filter);
       let write = createTarget(width, height, internalFormat, format, filter);
@@ -581,7 +601,7 @@ const GlowCursor: React.FC<GlowCursorProps> = ({
         },
         targets() {
           return [read, write];
-        }
+        },
       };
     };
 
@@ -600,7 +620,7 @@ const GlowCursor: React.FC<GlowCursorProps> = ({
         t.divergence,
         t.forward,
         t.back,
-        ...t.bloom
+        ...t.bloom,
       ].forEach(destroyTarget);
       state.targets = null;
     };
@@ -609,7 +629,7 @@ const GlowCursor: React.FC<GlowCursorProps> = ({
       const t = state.targets;
       if (!t) return;
       gl.clearColor(0, 0, 0, 0);
-      [...t.velocity.targets(), ...t.dye.targets(), ...t.pressure.targets()].forEach(target => {
+      [...t.velocity.targets(), ...t.dye.targets(), ...t.pressure.targets()].forEach((target) => {
         gl.bindFramebuffer(gl.FRAMEBUFFER, target.fbo);
         gl.clear(gl.COLOR_BUFFER_BIT);
       });
@@ -634,7 +654,9 @@ const GlowCursor: React.FC<GlowCursorProps> = ({
       let bloomW = dyeW >> 1;
       let bloomH = dyeH >> 1;
       for (let i = 0; i < BLOOM_LEVELS; i++) {
-        bloom.push(createTarget(Math.max(1, bloomW), Math.max(1, bloomH), gl.RGBA16F, gl.RGBA, gl.LINEAR));
+        bloom.push(
+          createTarget(Math.max(1, bloomW), Math.max(1, bloomH), gl.RGBA16F, gl.RGBA, gl.LINEAR),
+        );
         bloomW >>= 1;
         bloomH >>= 1;
       }
@@ -645,7 +667,7 @@ const GlowCursor: React.FC<GlowCursorProps> = ({
         back: createTarget(dyeW, dyeH, gl.RGBA16F, gl.RGBA, gl.LINEAR),
         pressure: createPair(simW, simH, gl.R16F, gl.RED, gl.NEAREST),
         divergence: createTarget(simW, simH, gl.R16F, gl.RED, gl.NEAREST),
-        bloom
+        bloom,
       };
     };
 
@@ -653,7 +675,10 @@ const GlowCursor: React.FC<GlowCursorProps> = ({
       const s = settingsRef.current;
       const width = Math.max(1, container.clientWidth);
       const height = Math.max(1, container.clientHeight);
-      const ratio = Math.min(window.devicePixelRatio || 1, Math.max(0.5, s.maxDevicePixelRatio || 2));
+      const ratio = Math.min(
+        window.devicePixelRatio || 1,
+        Math.max(0.5, s.maxDevicePixelRatio || 2),
+      );
       const pixelWidth = Math.max(1, Math.round(width * ratio));
       const pixelHeight = Math.max(1, Math.round(height * ratio));
       if (canvas.width !== pixelWidth || canvas.height !== pixelHeight) {
@@ -677,7 +702,7 @@ const GlowCursor: React.FC<GlowCursorProps> = ({
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     };
 
-    const use = (pass: ProgramInfo, texel: [number, number]) => {
+    const bindProgram = (pass: ProgramInfo, texel: [number, number]) => {
       gl.useProgram(pass.program);
       if (pass.uniforms.uTexel) gl.uniform2f(pass.uniforms.uTexel, texel[0], texel[1]);
       return pass.uniforms;
@@ -699,9 +724,9 @@ const GlowCursor: React.FC<GlowCursorProps> = ({
       value: [number, number, number],
       mode: number,
       strength: number,
-      wide: number = radius
+      wide: number = radius,
     ) => {
-      const u = use(passes.splat, pair.read.texel);
+      const u = bindProgram(passes.splat, pair.read.texel);
       gl.uniform1i(u.uTarget!, bind(0, pair.read));
       gl.uniform1f(u.uAspect!, state.width / state.height);
       gl.uniform2f(u.uA!, ax / state.width, 1 - ay / state.height);
@@ -717,7 +742,10 @@ const GlowCursor: React.FC<GlowCursorProps> = ({
 
     const toGrid = (vx: number, vy: number): [number, number] => {
       const { velocity } = state.targets!;
-      return [(vx * velocity.read.width) / state.width, (-vy * velocity.read.height) / state.height];
+      return [
+        (vx * velocity.read.width) / state.width,
+        (-vy * velocity.read.height) / state.height,
+      ];
     };
 
     const lightRadius = (s: typeof settingsRef.current) =>
@@ -759,10 +787,21 @@ const GlowCursor: React.FC<GlowCursorProps> = ({
           radius * 4 + 18,
           [target[0], target[1], 0],
           3,
-          FLOW * 0.6
+          FLOW * 0.6,
         );
       }
-      splat(dye, emitter.px, emitter.py, emitter.x, emitter.y, radius, [5.6, 5.6, 0.7], 2, 1, radius * 5 + 6);
+      splat(
+        dye,
+        emitter.px,
+        emitter.py,
+        emitter.x,
+        emitter.y,
+        radius,
+        [5.6, 5.6, 0.7],
+        2,
+        1,
+        radius * 5 + 6,
+      );
       state.active = now;
     };
 
@@ -795,17 +834,17 @@ const GlowCursor: React.FC<GlowCursorProps> = ({
       if (!state.targets) return;
       const { velocity, dye, pressure, divergence } = state.targets;
       if (!reduce) {
-        let u = use(passes.divergence, velocity.read.texel);
+        let u = bindProgram(passes.divergence, velocity.read.texel);
         gl.uniform1i(u.uVelocity!, bind(0, velocity.read));
         draw(divergence);
 
-        u = use(passes.scale, pressure.read.texel);
+        u = bindProgram(passes.scale, pressure.read.texel);
         gl.uniform1i(u.uSource!, bind(0, pressure.read));
         gl.uniform1f(u.uValue!, 0.8);
         draw(pressure.write);
         pressure.swap();
 
-        u = use(passes.pressure, pressure.read.texel);
+        u = bindProgram(passes.pressure, pressure.read.texel);
         gl.uniform1i(u.uDivergence!, bind(1, divergence));
         for (let i = 0; i < PRESSURE_STEPS; i++) {
           gl.uniform1i(u.uPressure!, bind(0, pressure.read));
@@ -813,13 +852,13 @@ const GlowCursor: React.FC<GlowCursorProps> = ({
           pressure.swap();
         }
 
-        u = use(passes.gradient, velocity.read.texel);
+        u = bindProgram(passes.gradient, velocity.read.texel);
         gl.uniform1i(u.uPressure!, bind(0, pressure.read));
         gl.uniform1i(u.uVelocity!, bind(1, velocity.read));
         draw(velocity.write);
         velocity.swap();
 
-        u = use(passes.advect, velocity.read.texel);
+        u = bindProgram(passes.advect, velocity.read.texel);
         gl.uniform2f(u.uVelocityTexel!, velocity.read.texel[0], velocity.read.texel[1]);
         gl.uniform1i(u.uVelocity!, bind(0, velocity.read));
         gl.uniform1i(u.uSource!, bind(0, velocity.read));
@@ -834,11 +873,11 @@ const GlowCursor: React.FC<GlowCursorProps> = ({
         Math.exp((-dt * 4.6) / (s.linger * 0.8)),
         Math.exp((-dt * 4.6) / (s.linger * 0.2)),
         Math.exp((-dt * 4.6) / (s.linger * 1.2)),
-        1
+        1,
       ];
       const { forward, back } = state.targets;
       if (reduce) {
-        const u = use(passes.advect, dye.read.texel);
+        const u = bindProgram(passes.advect, dye.read.texel);
         gl.uniform2f(u.uVelocityTexel!, velocity.read.texel[0], velocity.read.texel[1]);
         gl.uniform1i(u.uVelocity!, bind(0, velocity.read));
         gl.uniform1i(u.uSource!, bind(1, dye.read));
@@ -848,7 +887,7 @@ const GlowCursor: React.FC<GlowCursorProps> = ({
         dye.swap();
         return;
       }
-      let u = use(passes.advect, dye.read.texel);
+      let u = bindProgram(passes.advect, dye.read.texel);
       gl.uniform2f(u.uVelocityTexel!, velocity.read.texel[0], velocity.read.texel[1]);
       gl.uniform1i(u.uVelocity!, bind(0, velocity.read));
       gl.uniform1i(u.uSource!, bind(1, dye.read));
@@ -858,7 +897,7 @@ const GlowCursor: React.FC<GlowCursorProps> = ({
       gl.uniform1i(u.uSource!, bind(1, forward));
       gl.uniform1f(u.uDt!, -dt);
       draw(back);
-      u = use(passes.maccormack, dye.read.texel);
+      u = bindProgram(passes.maccormack, dye.read.texel);
       gl.uniform2f(u.uVelocityTexel!, velocity.read.texel[0], velocity.read.texel[1]);
       gl.uniform2f(u.uSourceTexel!, dye.read.texel[0], dye.read.texel[1]);
       gl.uniform1i(u.uVelocity!, bind(0, velocity.read));
@@ -871,7 +910,10 @@ const GlowCursor: React.FC<GlowCursorProps> = ({
       dye.swap();
     };
 
-    const setShade = (u: Record<string, WebGLUniformLocation | null>, s: typeof settingsRef.current) => {
+    const setShade = (
+      u: Record<string, WebGLUniformLocation | null>,
+      s: typeof settingsRef.current,
+    ) => {
       gl.uniform3f(u.uColor!, state.color[0], state.color[1], state.color[2]);
       gl.uniform3f(u.uSecondary!, state.secondary[0], state.secondary[1], state.secondary[2]);
       gl.uniform1f(u.uIntensity!, s.intensity);
@@ -882,12 +924,12 @@ const GlowCursor: React.FC<GlowCursorProps> = ({
       if (!state.targets) return;
       const { dye, bloom } = state.targets;
       if (s.glow > 0) {
-        let u = use(passes.prefilter, bloom[0].texel);
+        let u = bindProgram(passes.prefilter, bloom[0].texel);
         gl.uniform1i(u.uDye!, bind(0, dye.read));
         gl.uniform2f(u.uDyeTexel!, dye.read.texel[0], dye.read.texel[1]);
         setShade(u, s);
         draw(bloom[0]);
-        u = use(passes.down, bloom[0].texel);
+        u = bindProgram(passes.down, bloom[0].texel);
         for (let i = 1; i < bloom.length; i++) {
           gl.uniform1i(u.uSource!, bind(0, bloom[i - 1]));
           gl.uniform2f(u.uSourceTexel!, bloom[i - 1].texel[0], bloom[i - 1].texel[1]);
@@ -895,7 +937,7 @@ const GlowCursor: React.FC<GlowCursorProps> = ({
         }
         gl.enable(gl.BLEND);
         gl.blendFunc(gl.ONE, gl.ONE);
-        u = use(passes.up, bloom[0].texel);
+        u = bindProgram(passes.up, bloom[0].texel);
         for (let i = bloom.length - 1; i > 0; i--) {
           gl.uniform1i(u.uSource!, bind(0, bloom[i]));
           gl.uniform2f(u.uSourceTexel!, bloom[i].texel[0], bloom[i].texel[1]);
@@ -903,14 +945,14 @@ const GlowCursor: React.FC<GlowCursorProps> = ({
         }
         gl.disable(gl.BLEND);
       }
-      const u = use(passes.display, [1 / canvas.width, 1 / canvas.height]);
+      const u = bindProgram(passes.display, [1 / canvas.width, 1 / canvas.height]);
       gl.uniform1i(u.uDye!, bind(0, dye.read));
       gl.uniform1i(u.uBloom!, bind(1, bloom[0]));
       setShade(u, s);
       gl.uniform1f(u.uGlow!, s.glow > 0 ? (s.glow * 1.4) / BLOOM_LEVELS : 0);
       gl.uniform1f(u.uGrain!, s.grain);
       gl.uniform1f(u.uTime!, state.time);
-      gl.uniform1f(u.uLight!, s.theme === 'light' ? 1 : 0);
+      gl.uniform1f(u.uLight!, s.theme === "light" ? 1 : 0);
       draw(null);
     };
 
@@ -928,7 +970,10 @@ const GlowCursor: React.FC<GlowCursorProps> = ({
       const dt = last ? Math.min(1 / 30, (now - last) / 1000) : 1 / 60;
       last = now;
       state.time += dt;
-      const wanted = Math.min(window.devicePixelRatio || 1, Math.max(0.5, s.maxDevicePixelRatio || 2));
+      const wanted = Math.min(
+        window.devicePixelRatio || 1,
+        Math.max(0.5, s.maxDevicePixelRatio || 2),
+      );
       if (Math.abs(wanted - state.ratio) > 0.01) resize();
       allocate();
       resolveColors(s);
@@ -1013,18 +1058,18 @@ const GlowCursor: React.FC<GlowCursorProps> = ({
       wake();
     });
     resizeObserver.observe(container);
-    const intersection = new IntersectionObserver(entries => {
-      visible = entries.some(entry => entry.isIntersecting);
+    const intersection = new IntersectionObserver((entries) => {
+      visible = entries.some((entry) => entry.isIntersecting);
       if (visible) {
         last = 0;
         wake();
       }
     });
     intersection.observe(container);
-    window.addEventListener('pointermove', onPointerMove, { passive: true });
-    window.addEventListener('pointerdown', onPointerDown, { passive: true });
-    document.documentElement.addEventListener('pointerleave', onPointerLeave);
-    document.addEventListener('visibilitychange', onVisibility);
+    window.addEventListener("pointermove", onPointerMove, { passive: true });
+    window.addEventListener("pointerdown", onPointerDown, { passive: true });
+    document.documentElement.addEventListener("pointerleave", onPointerLeave);
+    document.addEventListener("visibilitychange", onVisibility);
     resize();
     blank();
 
@@ -1033,27 +1078,37 @@ const GlowCursor: React.FC<GlowCursorProps> = ({
       cancelAnimationFrame(raf);
       resizeObserver.disconnect();
       intersection.disconnect();
-      window.removeEventListener('pointermove', onPointerMove);
-      window.removeEventListener('pointerdown', onPointerDown);
-      document.documentElement.removeEventListener('pointerleave', onPointerLeave);
-      document.removeEventListener('visibilitychange', onVisibility);
+      window.removeEventListener("pointermove", onPointerMove);
+      window.removeEventListener("pointerdown", onPointerDown);
+      document.documentElement.removeEventListener("pointerleave", onPointerLeave);
+      document.removeEventListener("visibilitychange", onVisibility);
       release();
-      Object.values(passes).forEach(pass => gl.deleteProgram(pass.program));
+      Object.values(passes).forEach((pass) => gl.deleteProgram(pass.program));
       gl.deleteShader(vertexShader);
       gl.deleteBuffer(buffer);
       gl.deleteVertexArray(vao);
     };
   }, [shouldRender]);
 
-  const mode = blendMode ?? (theme === 'light' ? 'normal' : 'screen');
+  const mode = blendMode ?? (theme === "light" ? "normal" : "screen");
 
   if (!shouldRender) {
     return children ? <>{children}</> : null;
   }
 
   return (
-    <div ref={containerRef} className={`glow-cursor${className ? ` ${className}` : ''}`} style={style} {...rest}>
-      <canvas ref={canvasRef} className="glow-cursor__canvas" style={{ mixBlendMode: mode }} aria-hidden="true" />
+    <div
+      ref={containerRef}
+      className={`glow-cursor${className ? ` ${className}` : ""}`}
+      style={style}
+      {...rest}
+    >
+      <canvas
+        ref={canvasRef}
+        className="glow-cursor__canvas"
+        style={{ mixBlendMode: mode }}
+        aria-hidden="true"
+      />
       {children && <div className="glow-cursor__content">{children}</div>}
     </div>
   );

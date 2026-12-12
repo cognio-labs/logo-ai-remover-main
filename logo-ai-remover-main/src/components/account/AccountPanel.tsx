@@ -71,12 +71,14 @@ export function AccountPanel({ section = "" }: { section?: string }) {
     void load();
     if (!supabase?.auth?.onAuthStateChange) return;
     try {
-      const { data } = supabase.auth.onAuthStateChange((_event: any, session: any) => {
-        if (session)
-          void accountApi("session", { access_token: session.access_token })
-            .then(() => load())
-            .catch(() => {});
-      });
+      const { data } = supabase.auth.onAuthStateChange(
+        (_event: string, session: { access_token: string } | null) => {
+          if (session)
+            void accountApi("session", { access_token: session.access_token })
+              .then(() => load())
+              .catch(() => {});
+        },
+      );
       return () => data?.subscription?.unsubscribe?.();
     } catch {
       return;

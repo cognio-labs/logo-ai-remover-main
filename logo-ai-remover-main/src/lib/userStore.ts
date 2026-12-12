@@ -89,7 +89,9 @@ const saveState = (user: UserProfile, isLoggedIn: boolean) => {
   if (typeof window === "undefined") return;
   try {
     window.localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify({ user, isLoggedIn }));
-  } catch {}
+  } catch {
+    // Best effort: a failure here is safe to ignore.
+  }
 };
 
 const saved = loadState();

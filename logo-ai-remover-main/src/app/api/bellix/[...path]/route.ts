@@ -10,7 +10,8 @@ export async function GET(request: Request, context: Context) {
     const rawParams = await Promise.resolve(context.params);
     const path = rawParams?.path || [];
     return await getApi(request, path);
-  } catch (err: any) {
+  } catch (error) {
+    const err = error as { message?: string; status?: number };
     console.error("GET /api/bellix error:", err);
     return Response.json(
       { error: err?.message || "Internal Server Error" },
@@ -24,7 +25,8 @@ export async function POST(request: Request, context: Context) {
     const rawParams = await Promise.resolve(context.params);
     const path = rawParams?.path || [];
     return await postApi(request, path);
-  } catch (err: any) {
+  } catch (error) {
+    const err = error as { message?: string; status?: number };
     console.error("POST /api/bellix error:", err);
     return Response.json(
       { error: err?.message || "Internal Server Error" },

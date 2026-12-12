@@ -33,7 +33,7 @@ import {
   VOLTA_ATELIER_TYPOGRAPHY,
 } from "./pageRecipes";
 const innerGreenSource = "";
-const buildSandboxedPageDocument = (source: string, _options?: any): string => source;
+const buildSandboxedPageDocument = (source: string, _options?: unknown): string => source;
 const buildTidecrestDocument = (_variant?: string) => undefined;
 const buildMeridianDocument = (_variant?: string, _presentation?: string) => undefined;
 const buildAsciiFieldDocument = (_variant?: string) => undefined;
