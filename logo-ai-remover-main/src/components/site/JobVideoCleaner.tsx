@@ -47,10 +47,13 @@ const VideoCompareSlider = dynamic(
   () => import("@/components/site/VideoCompareSlider").then((m) => m.VideoCompareSlider),
   { ssr: false },
 );
-const ParticleGlobeLoader = dynamic(
-  () => import("@/components/site/ParticleGlobeLoader"),
+const CuteShapesLoader = dynamic(
+  () => import("@/components/site/CuteShapesLoader"),
   { ssr: false },
 );
+
+/** Matches COMPLETION_MS in CuteShapesLoader, which stays out of the initial bundle. */
+const COMPLETION_ANIMATION_MS = 3800;
 
 function captureVideoFrameCanvas(video: HTMLVideoElement | null): HTMLCanvasElement | null {
   if (!video || video.readyState < 2 || !video.videoWidth || !video.videoHeight) return null;
@@ -160,6 +163,7 @@ export function JobVideoCleaner() {
   // Processing State
   const [isProcessing, setIsProcessing] = useState(false);
   const [isSettlingResult, setIsSettlingResult] = useState(false);
+  const [showCompare, setShowCompare] = useState(false);
   const [processingVisual, setProcessingVisual] = useState<{
     canvas: HTMLCanvasElement | null;
     width: number;
@@ -291,7 +295,7 @@ export function JobVideoCleaner() {
       clearCompressedVideos();
       selectionStart.current = null;
       capturedFrameRef.current = null;
-      void import("@/components/site/ParticleGlobeLoader");
+      void import("@/components/site/CuteShapesLoader");
 
       if (origUrlRef.current) URL.revokeObjectURL(origUrlRef.current);
       if (cleanUrlRef.current) URL.revokeObjectURL(cleanUrlRef.current);
@@ -527,6 +531,11 @@ export function JobVideoCleaner() {
       window.clearTimeout(settleTimerRef.current);
       settleTimerRef.current = null;
     }
+    // The export already exists: skip the closing animation and keep it
+    if (isSettlingResult) {
+      setIsSettlingResult(false);
+      return;
+    }
     processingControllerRef.current?.abort();
     processingControllerRef.current = null;
     clearFramePreview();
@@ -591,6 +600,7 @@ export function JobVideoCleaner() {
     setResultNote(null);
     setIsDone(false);
     setIsSettlingResult(false);
+    setShowCompare(false);
     setIsProcessing(true);
     setIsError(false);
     setErrorDetails(null);
@@ -619,12 +629,12 @@ export function JobVideoCleaner() {
       setProgress(100);
       setStatusMsg("Processing complete. Review the result before downloading.");
       emitToolEvent("processing_completed", "gemini-video-watermark-remover");
-      toast.success("Video export is ready to review.");
       if (settleTimerRef.current) window.clearTimeout(settleTimerRef.current);
       settleTimerRef.current = window.setTimeout(() => {
         setIsSettlingResult(false);
         settleTimerRef.current = null;
-      }, 620);
+        toast.success("Done ✓");
+      }, COMPLETION_ANIMATION_MS);
 
       try {
         const newJob = useUserStore.getState().addJob({
@@ -1100,17 +1110,24 @@ export function JobVideoCleaner() {
               width: `min(100%, calc(min(68vh, 540px) * ${cardRatio}))`,
             }}
           >
-            <ParticleGlobeLoader
-              sourceCanvas={processingVisual?.canvas}
-              width={processingVisual?.width || 1280}
-              height={processingVisual?.height || 720}
-              progress={progress}
-              label={statusMsg}
-              sublabel="Ocean flow restoration"
-              continuousFlow={isProcessing && !isSettlingResult}
-              settling={isSettlingResult}
-            />
+            <CuteShapesLoader progress={progress} label={statusMsg} complete={isSettlingResult} />
           </div>
+        </div>
+      ) : isDone && cleanUrl && !manual && !showCompare ? (
+        <div className="space-y-2 p-2 sm:p-3 animate-in fade-in duration-700">
+          <div
+            className="relative mx-auto overflow-hidden rounded-2xl border-2 border-[#0b0f0d] bg-[#091712]"
+            style={{ aspectRatio: String(cardRatio), width: `min(100%, calc(min(68vh, 540px) * ${cardRatio}))` }}
+          >
+            <video src={cleanUrl} controls autoPlay muted loop playsInline className="size-full object-contain" />
+          </div>
+          <button
+            type="button"
+            onClick={() => setShowCompare(true)}
+            className="mx-auto flex items-center gap-1.5 rounded-lg border-2 border-[#0b0f0d] bg-white px-3 py-1.5 text-xs font-black text-[#0b0f0d] hover:bg-[#ffe500] cursor-pointer"
+          >
+            <Columns2 className="size-3.5" /> Compare with original
+          </button>
         </div>
       ) : isDone && cleanUrl && !manual ? (
         <VideoCompareSlider

@@ -14,6 +14,7 @@ import numpy as np
 from gemini_corner_inpainter import apply_normal_dipole_contour_polish_bgr, detect_and_align_gemini_sparkle
 from lama_residual import LamaResidual
 from logo_target import detect_target, measure_alpha_and_polarity, repair as repair_tracked
+from static_overlay import measure_static_overlay
 from video_stream import (
     YUV_COEFFICIENTS,
     apply_yuv_delta,
@@ -1247,6 +1248,25 @@ def remove_watermark(
         if tmpl_energy > 1e-2:
             hq_state["ncc_probe"] = (tmpl_hp, tmpl_energy, sigma_hp)
 
+    # A fixed light sparkle can be measured from the clip and removed without any smoothing
+    overlay = None
+    if (
+        not crop_mode and lama is None and calibrated is not None and not is_opaque_stationary
+        and calibrated_polarity == "light" and det_method != "manual-box-inpainting"
+    ):
+        bx, by, bw, bh = box
+        left, top = max(0, bx - 8), max(0, by - 8)
+        right, bottom = min(width, bx + bw + 8), min(height, by + bh + 8)
+        inner = (slice(by - top, by - top + bh), slice(bx - left, bx - left + bw))
+        wide = np.zeros((bottom - top, right - left), np.float32)
+        wide[inner] = matte
+        crops = np.stack(_sample_crops_bgr(src, (left, top, right, bottom), total, count=48))
+        overlay = measure_static_overlay(crops, wide)
+        if overlay is not None:
+            overlay = measure_static_overlay(crops[:, inner[0], inner[1]], overlay.alpha[inner[0], inner[1], 0])
+        if overlay is not None:
+            det_method = "measured-static-overlay"
+
     frame_count = 0
     tracked = box
     debug_indices = {0, total // 2, max(0, total - 1)}
@@ -1324,7 +1344,7 @@ def remove_watermark(
                                     resp_fn, pm, ps, _ = hq_state["edge_probe"]
                                     gp_b = cv2.cvtColor(patch_u8, cv2.COLOR_BGR2GRAY)
                                     edge_before_scores.append(float(np.median(np.diff(resp_fn(gp_b), axis=1)[pm] * ps)))
-                                cleaned_u8 = _restore_patch_hq(
+                                cleaned_u8 = overlay.restore(patch_u8) if overlay is not None else _restore_patch_hq(
                                     patch_u8, matte, contour, calibrated_polarity, hq_state, fdn_bundle,
                                     is_opaque=is_opaque_stationary, lama=lama,
                                 )

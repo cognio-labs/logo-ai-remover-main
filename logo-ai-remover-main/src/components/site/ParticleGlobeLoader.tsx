@@ -41,7 +41,7 @@ function computeGridDimensions(imageAspect: number): { cols: number; rows: numbe
 function highResolutionMix(globeAmount: number): number {
   const amount = Math.max(globeAmount, 0);
   const start = 0.004;
-  const end = 0.08;
+  const end = 0.14;
   const t = Math.min(1, Math.max(0, (amount - start) / (end - start)));
   return 1 - t * t * (3 - 2 * t);
 }
@@ -73,9 +73,9 @@ const OCEAN_VERTEX_SHADER = /* glsl */ `
 
     // Staggered ocean-tide morph across the image so particles flow smoothly wave-by-wave
     // When uFlow == 1.0 -> all 1.0; when uFlow == 0.0 -> all 0.0 cleanly together
-    float span = 0.34;
+    float span = 0.7;
     float localFlow = clamp((uFlow * (1.0 + span) - aWaveDelay * span), 0.0, 1.0);
-    localFlow = localFlow * localFlow * (3.0 - 2.0 * localFlow);
+    localFlow = localFlow * localFlow * localFlow * (localFlow * (localFlow * 6.0 - 15.0) + 10.0);
     vLocalFlow = localFlow;
 
     // Smooth continuous ocean orbit
@@ -99,9 +99,9 @@ const OCEAN_VERTEX_SHADER = /* glsl */ `
     float waveC = sin((bloomedGlobe.x + bloomedGlobe.y) * 3.0 - uTime * 1.4);
 
     vec3 oceanCurrent = vec3(
-      waveA * 0.064 + waveC * 0.028,
-      waveB * 0.064 + sin(uTime * 1.25 + bloomedGlobe.x * 3.2) * 0.024,
-      (waveA - waveB) * 0.068
+      waveA * 0.034 + waveC * 0.016,
+      waveB * 0.034 + sin(uTime * 1.25 + bloomedGlobe.x * 3.2) * 0.012,
+      (waveA - waveB) * 0.04
     );
 
     // Subtle mid-flight tidal arc as particles stream back to the photo plane
@@ -109,6 +109,7 @@ const OCEAN_VERTEX_SHADER = /* glsl */ `
     vec3 targetFlowPos = bloomedGlobe + oceanCurrent;
     vec3 center = mix(aImagePos, targetFlowPos, localFlow);
     center.z += arcZ;
+    center.y += 0.13 * localFlow; // float above the status bar
 
     vDepth = clamp(bloomedGlobe.z / max(uGlobeRadius, 0.1), -1.0, 1.0);
     vCrest = 0.5 + 0.5 * sin(bloomedGlobe.y * 4.5 - uTime * 2.2 + bloomedGlobe.x * 2.8);
@@ -141,18 +142,14 @@ const OCEAN_FRAGMENT_SHADER = /* glsl */ `
   }
 
   void main() {
-    // Separate translucent back hemisphere behind sharp HD front hemisphere during 3D flow
-    if (uPass < 0.0) {
-      if (vLocalFlow < 0.06 || vDepth > 0.02) discard;
-    } else {
-      if (vLocalFlow >= 0.06 && vDepth <= -0.01) discard;
-    }
+    // Back hemisphere draws first, front on top; their opacity blends across the rim
+    if (uPass < 0.0 ? vDepth > 0.0 : vDepth <= 0.0) discard;
 
     // Smooth HD rounded liquid-facet profile (eliminates dotted halftone gaps while keeping crisp clarity)
     vec2 centered = vUv - 0.5;
     float circleDist = length(centered) * 2.0;
     float squareDist = max(abs(centered.x), abs(centered.y)) * 2.0;
-    float dist = mix(circleDist, squareDist, 0.42);
+    float dist = mix(circleDist, squareDist, 0.42 * (1.0 - smoothstep(0.0, 0.5, vLocalFlow)));
     float dropletAlpha = 1.0 - smoothstep(0.45, 0.98, dist);
     float tileFactor = 1.0 - smoothstep(0.0, 0.22, vLocalFlow);
     float shapeAlpha = mix(dropletAlpha, 1.0, tileFactor);
@@ -169,9 +166,9 @@ const OCEAN_FRAGMENT_SHADER = /* glsl */ `
     vec3 flowColor = clamp(pureColor * mix(1.0, depthLift * crestSheen, vLocalFlow) + dropletGlint, 0.0, 1.0);
 
     // Back hemisphere forms airy translucent ocean depth; front stays razor-sharp HD
-    float passAlpha = uPass < 0.0
-      ? (0.38 + 0.28 * depthNorm) * vLocalFlow
-      : mix(1.0, 0.88 + 0.12 * clamp(vDepth, 0.0, 1.0), vLocalFlow);
+    float frontness = smoothstep(-0.3, 0.2, vDepth);
+    float sphereAlpha = mix(0.36 + 0.28 * depthNorm, 0.9 + 0.1 * clamp(vDepth, 0.0, 1.0), frontness);
+    float passAlpha = mix(1.0, sphereAlpha, smoothstep(0.0, 0.6, vLocalFlow));
     float finalAlpha = shapeAlpha * passAlpha;
 
     // Exact unmodified image color once settled
@@ -198,7 +195,8 @@ export const ParticleGlobeLoader: React.FC<ParticleGlobeLoaderProps> = ({
   const [fallbackMode, setFallbackMode] = useState(false);
   const [isHoldingGlobe, setIsHoldingGlobe] = useState(false);
   const isHoldingRef = useRef(false);
-  const flowCurrentRef = useRef(1);
+  const flowCurrentRef = useRef(0);
+  const flowVelocityRef = useRef(0);
   const bloomCurrentRef = useRef(0);
   const progressRef = useRef(progress);
   const continuousFlowRef = useRef(continuousFlow);
@@ -418,13 +416,13 @@ export const ParticleGlobeLoader: React.FC<ParticleGlobeLoaderProps> = ({
         const activeGeometry = geometry;
         const activePhotoMaterial = photoMaterial;
         const activeRenderer = renderer;
-        const initialYaw = 0.45;
+        const initialYaw = 0;
 
         const layout = (stageAspect: number) => {
           // Match exact contain bounds of State 4 so final image appears full-size with zero jump
           const imageHalfHeight = Math.min(1.0, stageAspect / imageAspect);
           const imageHalfWidth = imageHalfHeight * imageAspect;
-          const globeRadius = Math.min(0.68, stageAspect * 0.72);
+          const globeRadius = Math.min(0.62, stageAspect * 0.72);
           const posAttr = activeGeometry.getAttribute("aImagePos");
           const sphereAttr = activeGeometry.getAttribute("aGlobePos");
           const yawCos = Math.cos(initialYaw);
@@ -436,12 +434,12 @@ export const ParticleGlobeLoader: React.FC<ParticleGlobeLoaderProps> = ({
             const row = Math.floor(i / cols);
             const x = (col + 0.5) / cols;
             const y = (row + 0.5) / rows;
-            const sphereY = 1 - (i / Math.max(posAttr.count - 1, 1)) * 2;
+            // Wrap the picture around the globe, so it reads as the same image while it turns
+            const sphereY = 1 - y * 2;
             const ringRadius = Math.sqrt(Math.max(0, 1 - sphereY * sphereY));
-            const jitter = (phases[i] - Math.PI) * 0.012;
-            const angle = i * 2.39996323 + jitter;
-            const sx = Math.cos(angle) * ringRadius;
-            const sz = Math.sin(angle) * ringRadius;
+            const angle = (x - 0.5) * Math.PI * 2;
+            const sx = Math.sin(angle) * ringRadius;
+            const sz = Math.cos(angle) * ringRadius;
             const spunX = sx * yawCos + sz * yawSin;
             const spunZ = -sx * yawSin + sz * yawCos;
 
@@ -466,8 +464,7 @@ export const ParticleGlobeLoader: React.FC<ParticleGlobeLoaderProps> = ({
             ((imageHalfWidth * 2) / cols) * 1.04,
             ((imageHalfHeight * 2) / rows) * 1.04,
           );
-          const sphereTile =
-            Math.sqrt((4 * Math.PI * globeRadius * globeRadius) / Math.max(1, posAttr.count)) * 1.56;
+          const sphereTile = ((2 * Math.PI * globeRadius) / cols) * 1.45;
           uFlowParticleSize.value.set(sphereTile, sphereTile);
           photoMesh.scale.set(imageHalfWidth * 2, imageHalfHeight * 2, 1);
         };
@@ -498,7 +495,10 @@ export const ParticleGlobeLoader: React.FC<ParticleGlobeLoaderProps> = ({
 
         const startTime = performance.now();
         let lastTick = startTime;
-        flowCurrentRef.current = 1;
+        // Start from the flat photo and lift off into the globe
+        flowCurrentRef.current = 0;
+        flowVelocityRef.current = 0;
+        let spin = 0;
 
         const tick = (now: number) => {
           if (disposed) return;
@@ -522,38 +522,40 @@ export const ParticleGlobeLoader: React.FC<ParticleGlobeLoaderProps> = ({
             targetFlow = 0;
             targetBloom = 0;
           } else {
+            // Lift into the globe, float, then settle back: one continuous curve over progress
             const p = progressRef.current;
-            if (p <= 38) {
-              targetFlow = 1;
-            } else if (p >= 80) {
-              targetFlow = 0;
-            } else {
-              const t = (p - 38) / (80 - 38);
-              targetFlow = 1 - t * t * (3 - 2 * t);
-            }
+            const ease = (from: number, to: number) => {
+              const t = Math.min(1, Math.max(0, (p - from) / (to - from)));
+              return t * t * t * (t * (t * 6 - 15) + 10);
+            };
+            targetFlow = ease(6, 30) * (1 - ease(46, 86));
           }
 
-          // Frame-rate independent exponential smoothing for buttery zero-drop motion
-          const lerpRate = settlingRef.current ? 10.0 : isHoldingRef.current ? 7.5 : 5.8;
-          const factor = 1 - Math.exp(-lerpRate * dt);
-          flowCurrentRef.current += (targetFlow - flowCurrentRef.current) * factor;
-          if (Math.abs(flowCurrentRef.current - targetFlow) < 0.0015) {
+          // Critically damped spring: speed changes gradually even when progress jumps in steps
+          const stiffness = settlingRef.current ? 90 : isHoldingRef.current ? 70 : 60;
+          flowVelocityRef.current +=
+            (stiffness * (targetFlow - flowCurrentRef.current) -
+              2 * Math.sqrt(stiffness) * flowVelocityRef.current) * dt;
+          flowCurrentRef.current = Math.max(0, Math.min(1, flowCurrentRef.current + flowVelocityRef.current * dt));
+          if (Math.abs(flowCurrentRef.current - targetFlow) < 0.0015 && Math.abs(flowVelocityRef.current) < 0.01) {
             flowCurrentRef.current = targetFlow;
+            flowVelocityRef.current = 0;
           }
-          bloomCurrentRef.current += (targetBloom - bloomCurrentRef.current) * factor;
+          bloomCurrentRef.current += (targetBloom - bloomCurrentRef.current) * (1 - Math.exp(-4 * dt));
 
           const fVal = flowCurrentRef.current;
           uFlow.value = fVal;
           uPetalBloom.value = bloomCurrentRef.current * fVal;
           uTime.value = elapsed;
-          uSpin.value = elapsed * 0.42 * fVal;
+          spin += dt * 0.6 * fVal;
+          uSpin.value = spin;
           const photoOpacity = highResolutionMix(fVal);
           activePhotoMaterial.opacity = photoOpacity;
           photoMesh.visible = photoOpacity > 0.001;
 
           if (hudRef.current) {
             // Hide the processing bar/HUD smoothly as soon as the assembled image appears
-            const hudOpacity = isHoldingRef.current
+            const hudOpacity = isHoldingRef.current || progressRef.current < 46
               ? 1
               : Math.max(0, 1 - Math.min(1, photoOpacity * 2.5));
             hudRef.current.style.opacity = hudOpacity.toFixed(3);
