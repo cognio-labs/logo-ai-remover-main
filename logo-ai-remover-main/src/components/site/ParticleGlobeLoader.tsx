@@ -16,7 +16,23 @@ export interface ParticleGlobeLoaderProps {
   sublabel?: string;
 }
 
-const COLUMNS = 112;
+const BASE_COLUMNS = 200;
+const MAX_HD_PARTICLES = 40000;
+
+function computeGridDimensions(imageAspect: number): { cols: number; rows: number } {
+  const safeAspect = Math.max(0.1, imageAspect);
+  let cols = safeAspect >= 1
+    ? BASE_COLUMNS
+    : Math.max(148, Math.round(BASE_COLUMNS * Math.sqrt(safeAspect)));
+  let rows = Math.min(260, Math.max(64, Math.round(cols / safeAspect)));
+  const total = cols * rows;
+  if (total > MAX_HD_PARTICLES) {
+    const scale = Math.sqrt(MAX_HD_PARTICLES / total);
+    cols = Math.max(120, Math.floor(cols * scale));
+    rows = Math.max(64, Math.floor(rows * scale));
+  }
+  return { cols, rows };
+}
 
 function highResolutionMix(globeAmount: number): number {
   const amount = Math.max(globeAmount, 0);
@@ -36,7 +52,9 @@ const OCEAN_VERTEX_SHADER = /* glsl */ `
   uniform float uFlow;
   uniform float uTime;
   uniform float uSpin;
+  uniform float uGlobeRadius;
   uniform vec2 uParticleSize;
+  uniform vec2 uFlowParticleSize;
 
   varying vec3 vColor;
   varying float vDepth;
@@ -70,30 +88,36 @@ const OCEAN_VERTEX_SHADER = /* glsl */ `
     float waveC = sin((spunGlobe.x + spunGlobe.y) * 3.0 - uTime * 1.4);
 
     vec3 oceanCurrent = vec3(
-      waveA * 0.105 + waveC * 0.045,
-      waveB * 0.075 + sin(uTime * 1.25 + spunGlobe.x * 3.2) * 0.025,
-      (waveA - waveB) * 0.095
+      waveA * 0.064 + waveC * 0.028,
+      waveB * 0.064 + sin(uTime * 1.25 + spunGlobe.x * 3.2) * 0.024,
+      (waveA - waveB) * 0.068
     );
 
     // Subtle mid-flight tidal arc as particles stream back to the photo plane
-    float arcZ = sin(localFlow * 3.14159265) * 0.18 * sin(aWaveDelay * 6.28318 + uTime * 1.6);
+    float arcZ = sin(localFlow * 3.14159265) * 0.16 * sin(aWaveDelay * 6.28318 + uTime * 1.6);
     vec3 targetFlowPos = spunGlobe + oceanCurrent;
     vec3 center = mix(aImagePos, targetFlowPos, localFlow);
     center.z += arcZ;
 
-    vDepth = clamp(spunGlobe.z / 0.72, -1.0, 1.0);
+    vDepth = clamp(spunGlobe.z / max(uGlobeRadius, 0.1), -1.0, 1.0);
     vCrest = 0.5 + 0.5 * sin(spunGlobe.y * 4.5 - uTime * 2.2 + spunGlobe.x * 2.8);
 
-    // Larger overlapping translucent droplets in ocean flow -> exact crisp tile size at rest
-    float dropletScale = mix(1.0, 1.95 + vDepth * 0.45, smoothstep(0.02, 0.55, localFlow));
-    vec2 quadOffset = position.xy * uParticleSize * dropletScale;
-    vec3 finalPos = center + vec3(quadOffset, 0.0);
+    // Surface-calibrated HD rounded-facet droplet size in ocean flow -> exact crisp tile size at rest
+    vec2 flowDim = uFlowParticleSize * (0.96 + clamp(vDepth * 0.5 + 0.5, 0.0, 1.0) * 0.20);
+    vec2 particleDim = mix(uParticleSize, flowDim, smoothstep(0.0, 0.45, localFlow));
+    vec2 quadOffset = position.xy * particleDim;
+
+    // Gentle 3D depth parallax that converges to exact 1.0 orthographic alignment at rest
+    float perspective = 1.0 + clamp(center.z, -0.8, 0.8) * 0.14 * localFlow;
+    vec3 finalPos = vec3(center.xy * perspective + quadOffset, center.z);
 
     gl_Position = projectionMatrix * modelViewMatrix * vec4(finalPos, 1.0);
   }
 `;
 
 const OCEAN_FRAGMENT_SHADER = /* glsl */ `
+  uniform float uPass;
+
   varying vec3 vColor;
   varying float vDepth;
   varying float vCrest;
@@ -106,26 +130,38 @@ const OCEAN_FRAGMENT_SHADER = /* glsl */ `
   }
 
   void main() {
-    // Soft translucent water-droplet circle in flow mode -> crisp opaque tile at rest
+    // Separate translucent back hemisphere behind sharp HD front hemisphere during 3D flow
+    if (uPass < 0.0) {
+      if (vLocalFlow < 0.06 || vDepth > 0.02) discard;
+    } else {
+      if (vLocalFlow >= 0.06 && vDepth <= -0.01) discard;
+    }
+
+    // Smooth HD rounded liquid-facet profile (eliminates dotted halftone gaps while keeping crisp clarity)
     vec2 centered = vUv - 0.5;
-    float dist = length(centered) * 2.0;
-    float dropletAlpha = 1.0 - smoothstep(0.18, 1.0, dist);
-    float tileFactor = 1.0 - smoothstep(0.0, 0.28, vLocalFlow);
+    float circleDist = length(centered) * 2.0;
+    float squareDist = max(abs(centered.x), abs(centered.y)) * 2.0;
+    float dist = mix(circleDist, squareDist, 0.42);
+    float dropletAlpha = 1.0 - smoothstep(0.45, 0.98, dist);
+    float tileFactor = 1.0 - smoothstep(0.0, 0.22, vLocalFlow);
     float shapeAlpha = mix(dropletAlpha, 1.0, tileFactor);
 
-    if (shapeAlpha < 0.02) discard;
+    if (shapeAlpha < 0.04) discard;
 
-    // Preserve 100% of the image's own colors! Only gently lift vibrance & wave crest brightness
-    vec3 pureColor = enhanceImageVibrance(vColor, mix(1.0, 1.22, vLocalFlow));
+    // Preserve 100% of the image's own colors! Gently lift vibrance & wave crest sheen
+    vec3 pureColor = enhanceImageVibrance(vColor, mix(1.0, 1.18, vLocalFlow));
 
-    // Gentle translucent depth modulation using the image's own color (no foreign hue tinting)
-    float depthLift = mix(0.90, 1.16, clamp(vDepth * 0.5 + 0.5, 0.0, 1.0));
-    float crestSheen = 1.0 + vCrest * 0.16 * vLocalFlow;
-    vec3 flowColor = clamp(pureColor * mix(1.0, depthLift * crestSheen, vLocalFlow), 0.0, 1.0);
+    float depthNorm = clamp(vDepth * 0.5 + 0.5, 0.0, 1.0);
+    float depthLift = mix(0.92, 1.12, depthNorm);
+    float crestSheen = 1.0 + vCrest * 0.12 * vLocalFlow;
+    float dropletGlint = (1.0 - smoothstep(0.0, 0.62, dist)) * 0.055 * vCrest * clamp(vDepth, 0.0, 1.0) * vLocalFlow;
+    vec3 flowColor = clamp(pureColor * mix(1.0, depthLift * crestSheen, vLocalFlow) + dropletGlint, 0.0, 1.0);
 
-    // Transparent glassy ocean vibe while flowing (0.58..0.86), locking to solid 1.0 as image forms
-    float flowAlpha = mix(1.0, 0.56 + 0.30 * clamp(vDepth * 0.5 + 0.5, 0.0, 1.0), vLocalFlow);
-    float finalAlpha = shapeAlpha * flowAlpha;
+    // Back hemisphere forms airy translucent ocean depth; front stays razor-sharp HD
+    float passAlpha = uPass < 0.0
+      ? (0.38 + 0.28 * depthNorm) * vLocalFlow
+      : mix(1.0, 0.88 + 0.12 * clamp(vDepth, 0.0, 1.0), vLocalFlow);
+    float finalAlpha = shapeAlpha * passAlpha;
 
     // Exact unmodified image color once settled
     vec3 outColor = mix(vColor, flowColor, smoothstep(0.0, 0.08, vLocalFlow));
@@ -172,7 +208,8 @@ export const ParticleGlobeLoader: React.FC<ParticleGlobeLoaderProps> = ({
     let rafId = 0;
     let renderer: THREE.WebGLRenderer | null = null;
     let geometry: THREE.InstancedBufferGeometry | null = null;
-    let particleMaterial: THREE.ShaderMaterial | null = null;
+    let backMaterial: THREE.ShaderMaterial | null = null;
+    let frontMaterial: THREE.ShaderMaterial | null = null;
     let photoGeometry: THREE.PlaneGeometry | null = null;
     let photoMaterial: THREE.MeshBasicMaterial | null = null;
     let texture: THREE.Texture | null = null;
@@ -203,21 +240,19 @@ export const ParticleGlobeLoader: React.FC<ParticleGlobeLoaderProps> = ({
         if (disposed) return;
 
         const imageAspect = Math.max(0.1, imgW / Math.max(1, imgH));
-        const rows = Math.max(24, Math.round(COLUMNS / imageAspect));
-        const count = COLUMNS * rows;
+        const { cols, rows } = computeGridDimensions(imageAspect);
+        const count = cols * rows;
 
-        // Tiny offscreen sampling canvas (< 2ms, zero main-thread stutter)
+        // High-quality bicubic sampling canvas for accurate particle hues
         const pixelSourceCanvas = document.createElement("canvas");
-        pixelSourceCanvas.width = COLUMNS;
+        pixelSourceCanvas.width = cols;
         pixelSourceCanvas.height = rows;
         const sampleCtx = pixelSourceCanvas.getContext("2d", { willReadFrequently: true });
         if (!sampleCtx) throw new Error("Sampling 2D context unavailable.");
-        sampleCtx.drawImage(fullTextureSource, 0, 0, COLUMNS, rows);
-        const sampledPixels = sampleCtx.getImageData(0, 0, COLUMNS, rows).data;
-
-        texture = new THREE.Texture(fullTextureSource);
-        texture.colorSpace = THREE.LinearSRGBColorSpace;
-        texture.needsUpdate = true;
+        sampleCtx.imageSmoothingEnabled = true;
+        sampleCtx.imageSmoothingQuality = "high";
+        sampleCtx.drawImage(fullTextureSource, 0, 0, cols, rows);
+        const sampledPixels = sampleCtx.getImageData(0, 0, cols, rows).data;
 
         renderer = new THREE.WebGLRenderer({
           canvas,
@@ -225,8 +260,17 @@ export const ParticleGlobeLoader: React.FC<ParticleGlobeLoaderProps> = ({
           alpha: true,
           powerPreference: "high-performance",
         });
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+        const maxDpr = window.innerWidth <= 768 ? 3 : 2.5;
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, maxDpr));
         renderer.outputColorSpace = THREE.LinearSRGBColorSpace;
+
+        texture = new THREE.Texture(fullTextureSource);
+        texture.colorSpace = THREE.LinearSRGBColorSpace;
+        texture.generateMipmaps = true;
+        texture.minFilter = THREE.LinearMipmapLinearFilter;
+        texture.magFilter = THREE.LinearFilter;
+        texture.anisotropy = Math.min(8, renderer.capabilities?.getMaxAnisotropy?.() || 1);
+        texture.needsUpdate = true;
 
         const imagePositions = new Float32Array(count * 3);
         const globePositions = new Float32Array(count * 3);
@@ -235,9 +279,9 @@ export const ParticleGlobeLoader: React.FC<ParticleGlobeLoaderProps> = ({
         const waveDelays = new Float32Array(count);
 
         for (let i = 0; i < count; i++) {
-          const col = i % COLUMNS;
-          const row = Math.floor(i / COLUMNS);
-          const u = (col + 0.5) / COLUMNS;
+          const col = i % cols;
+          const row = Math.floor(i / cols);
+          const u = (col + 0.5) / cols;
           const v = (row + 0.5) / rows;
           const offset = i * 3;
           const p = i * 4;
@@ -266,25 +310,53 @@ export const ParticleGlobeLoader: React.FC<ParticleGlobeLoaderProps> = ({
         const uFlow = { value: 1 };
         const uTime = { value: 0 };
         const uSpin = { value: 0 };
+        const uGlobeRadius = { value: 0.68 };
         const uParticleSize = { value: new THREE.Vector2(0.01, 0.01) };
+        const uFlowParticleSize = { value: new THREE.Vector2(0.014, 0.014) };
 
-        particleMaterial = new THREE.ShaderMaterial({
+        backMaterial = new THREE.ShaderMaterial({
           vertexShader: OCEAN_VERTEX_SHADER,
           fragmentShader: OCEAN_FRAGMENT_SHADER,
           uniforms: {
             uFlow,
             uTime,
             uSpin,
+            uGlobeRadius,
             uParticleSize,
+            uFlowParticleSize,
+            uPass: { value: -1.0 },
           },
           transparent: true,
           depthWrite: false,
-          depthTest: true,
+          depthTest: false,
           toneMapped: false,
         });
 
-        const particleMesh = new THREE.Mesh(geometry, particleMaterial);
-        particleMesh.frustumCulled = false;
+        frontMaterial = new THREE.ShaderMaterial({
+          vertexShader: OCEAN_VERTEX_SHADER,
+          fragmentShader: OCEAN_FRAGMENT_SHADER,
+          uniforms: {
+            uFlow,
+            uTime,
+            uSpin,
+            uGlobeRadius,
+            uParticleSize,
+            uFlowParticleSize,
+            uPass: { value: 1.0 },
+          },
+          transparent: true,
+          depthWrite: false,
+          depthTest: false,
+          toneMapped: false,
+        });
+
+        const backParticleMesh = new THREE.Mesh(geometry, backMaterial);
+        backParticleMesh.frustumCulled = false;
+        backParticleMesh.renderOrder = 0;
+
+        const frontParticleMesh = new THREE.Mesh(geometry, frontMaterial);
+        frontParticleMesh.frustumCulled = false;
+        frontParticleMesh.renderOrder = 1;
 
         photoGeometry = new THREE.PlaneGeometry(1, 1);
         photoMaterial = new THREE.MeshBasicMaterial({
@@ -296,12 +368,13 @@ export const ParticleGlobeLoader: React.FC<ParticleGlobeLoaderProps> = ({
           opacity: 0,
         });
         const photoMesh = new THREE.Mesh(photoGeometry, photoMaterial);
-        photoMesh.renderOrder = 1;
+        photoMesh.renderOrder = 2;
 
         const scene = new THREE.Scene();
         const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 10);
         camera.position.z = 4;
-        scene.add(particleMesh);
+        scene.add(backParticleMesh);
+        scene.add(frontParticleMesh);
         scene.add(photoMesh);
 
         const activeGeometry = geometry;
@@ -321,13 +394,14 @@ export const ParticleGlobeLoader: React.FC<ParticleGlobeLoaderProps> = ({
           const tilt = -0.24;
 
           for (let i = 0; i < posAttr.count; i++) {
-            const col = i % COLUMNS;
-            const row = Math.floor(i / COLUMNS);
-            const x = (col + 0.5) / COLUMNS;
+            const col = i % cols;
+            const row = Math.floor(i / cols);
+            const x = (col + 0.5) / cols;
             const y = (row + 0.5) / rows;
             const sphereY = 1 - (i / Math.max(posAttr.count - 1, 1)) * 2;
             const ringRadius = Math.sqrt(Math.max(0, 1 - sphereY * sphereY));
-            const angle = i * 2.39996323;
+            const jitter = (phases[i] - Math.PI) * 0.012;
+            const angle = i * 2.39996323 + jitter;
             const sx = Math.cos(angle) * ringRadius;
             const sz = Math.sin(angle) * ringRadius;
             const spunX = sx * yawCos + sz * yawSin;
@@ -349,10 +423,14 @@ export const ParticleGlobeLoader: React.FC<ParticleGlobeLoaderProps> = ({
 
           posAttr.needsUpdate = true;
           sphereAttr.needsUpdate = true;
+          uGlobeRadius.value = globeRadius;
           uParticleSize.value.set(
-            ((imageHalfWidth * 2) / COLUMNS) * 1.04,
+            ((imageHalfWidth * 2) / cols) * 1.04,
             ((imageHalfHeight * 2) / rows) * 1.04,
           );
+          const sphereTile =
+            Math.sqrt((4 * Math.PI * globeRadius * globeRadius) / Math.max(1, posAttr.count)) * 1.56;
+          uFlowParticleSize.value.set(sphereTile, sphereTile);
           photoMesh.scale.set(imageHalfWidth * 2, imageHalfHeight * 2, 1);
         };
 
@@ -378,6 +456,7 @@ export const ParticleGlobeLoader: React.FC<ParticleGlobeLoaderProps> = ({
         photoMesh.frustumCulled = false;
         photoMesh.visible = true;
         activeRenderer.compile(scene, camera);
+        photoMesh.visible = false;
 
         const startTime = performance.now();
         let lastTick = startTime;
@@ -451,7 +530,8 @@ export const ParticleGlobeLoader: React.FC<ParticleGlobeLoaderProps> = ({
       cancelAnimationFrame(rafId);
       resizeObserver?.disconnect();
       geometry?.dispose();
-      particleMaterial?.dispose();
+      backMaterial?.dispose();
+      frontMaterial?.dispose();
       photoGeometry?.dispose();
       photoMaterial?.dispose();
       texture?.dispose();
@@ -489,17 +569,9 @@ export const ParticleGlobeLoader: React.FC<ParticleGlobeLoaderProps> = ({
       className="relative size-full overflow-hidden select-none"
       style={{
         background:
-          "radial-gradient(circle at 50% 45%, rgba(215, 244, 255, 0.35) 0%, rgba(247, 245, 238, 0.25) 55%, rgba(255, 255, 255, 0.4) 100%)",
+          "radial-gradient(circle at 50% 45%, rgba(215, 244, 255, 0.42) 0%, rgba(244, 249, 252, 0.35) 55%, rgba(255, 255, 255, 0.72) 100%)",
       }}
     >
-      {/* Faint translucent ghost of the user's photo for airy glass depth */}
-      <img
-        src={imageUrl}
-        alt=""
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 size-full object-contain opacity-15 blur-[2px] scale-[1.01]"
-      />
-
       <canvas
         ref={canvasRef}
         role="button"

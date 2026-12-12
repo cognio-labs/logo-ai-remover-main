@@ -1,6 +1,8 @@
 declare module "three" {
   export const SRGBColorSpace: string;
   export const LinearSRGBColorSpace: string;
+  export const LinearFilter: number;
+  export const LinearMipmapLinearFilter: number;
 
   export class Vector2 {
     x: number;
@@ -11,6 +13,10 @@ declare module "three" {
 
   export class Texture {
     colorSpace: string;
+    generateMipmaps: boolean;
+    minFilter: number;
+    magFilter: number;
+    anisotropy: number;
     needsUpdate: boolean;
     constructor(image?: HTMLImageElement | HTMLCanvasElement);
     dispose(): void;
@@ -91,6 +97,9 @@ declare module "three" {
 
   export class WebGLRenderer {
     outputColorSpace: string;
+    capabilities: {
+      getMaxAnisotropy(): number;
+    };
     constructor(parameters?: {
       canvas?: HTMLCanvasElement;
       antialias?: boolean;
