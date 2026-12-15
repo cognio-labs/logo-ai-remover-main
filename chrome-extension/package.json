@@ -1,0 +1,12 @@
+{
+  "name": "bellix-chrome-extension",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "build:prod": "node scripts/build.mjs --prod",
+    "zip": "node scripts/build.mjs --prod --zip",
+    "test": "node --test tests/validate.test.mjs"
+  }
+}

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bellix – Gemini Watermark Remover</title>
+    <script src="theme-init.js"></script>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="top">
+        <a class="brand" id="brand" href="#" aria-label="Open Bellix.us">
+          <img class="logo logo-light" src="brand/bellix-logo-dark.png" alt="Bellix.us" />
+          <img class="logo logo-dark" src="brand/bellix-logo-white.png" alt="Bellix.us" />
+        </a>
+        <div class="tools">
+          <button class="icon" id="expand" type="button" title="Open in a full tab" aria-label="Open in a full tab">⤢</button>
+          <button class="icon" id="theme" type="button" title="Toggle theme" aria-label="Toggle light or dark theme">◐</button>
+        </div>
+      </header>
+
+      <main class="stage" id="stage" data-state="idle">
+        <!-- idle -->
+        <section class="panel" data-for="idle">
+          <label class="drop" id="drop" for="file">
+            <input id="file" type="file" hidden />
+            <span class="drop-icon" aria-hidden="true">↑</span>
+            <span class="drop-title">Drop an image or video</span>
+            <span class="drop-sub">or click to browse</span>
+            <span class="chips">
+              <span class="chip">PNG · JPG · WebP ≤ 25 MB</span>
+              <span class="chip">MP4 · MOV · WebM ≤ 500 MB</span>
+            </span>
+          </label>
+          <p class="private">Processed on your device. Nothing is uploaded.</p>
+        </section>
+
+        <!-- ready / processing -->
+        <section class="panel" data-for="ready processing">
+          <div class="file-card">
+            <div class="file-meta">
+              <strong id="fname">file</strong>
+              <span id="fsub"></span>
+            </div>
+            <button class="icon" id="remove" type="button" aria-label="Remove file">✕</button>
+          </div>
+          <div class="preview" id="preview"></div>
+          <div class="status" id="status" role="status" aria-live="polite" hidden>
+            <div class="status-row"><span id="stage-label">Working</span><span id="pct">0%</span></div>
+            <div class="bar" id="barwrap"><div class="bar-fill" id="bar"></div></div>
+          </div>
+          <div class="actions">
+            <button class="btn primary" id="run" type="button">Remove watermark</button>
+            <button class="btn ghost" id="cancel" type="button" hidden>Cancel</button>
+          </div>
+        </section>
+
+        <!-- done -->
+        <section class="panel" data-for="done">
+          <div class="compare" id="compare" style="--pos: 50%">
+            <div class="cmp-after" id="cmp-after"></div>
+            <div class="cmp-before" id="cmp-before"></div>
+            <div class="cmp-line"></div>
+            <span class="tag tag-l">Before</span>
+            <span class="tag tag-r">After</span>
+            <input class="cmp-range" id="range" type="range" min="0" max="100" value="50" aria-label="Before and after comparison" />
+          </div>
+          <p class="result-note" id="result-note"></p>
+          <div class="actions">
+            <a class="btn primary" id="download" download>Download</a>
+            <button class="btn ghost" id="again" type="button">Process another</button>
+          </div>
+        </section>
+
+        <!-- nothing found / error -->
+        <section class="panel" data-for="notice">
+          <div class="notice" id="notice" role="alert">
+            <strong id="notice-title"></strong>
+            <p id="notice-body"></p>
+          </div>
+          <div class="actions">
+            <button class="btn primary" id="retry" type="button">Try again</button>
+            <button class="btn ghost" id="another" type="button">Choose another file</button>
+          </div>
+        </section>
+      </main>
+
+      <footer class="foot">
+        <button class="link" id="site" type="button">Open Bellix website ↗</button>
+        <p class="legal">
+          Use only on content you own or are allowed to edit. This removes the <em>visible</em> Gemini
+          sparkle only. It does not remove invisible SynthID marks.
+        </p>
+      </footer>
+    </div>
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

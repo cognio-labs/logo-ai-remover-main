@@ -72,7 +72,9 @@ const children = [
   spawn(pythonExe, args, {
     cwd: backendDir,
     stdio: "inherit",
-    env: { ...process.env, PYTHONUNBUFFERED: "1" },
+    // Local dev only: lets an unauthenticated loopback client use the worker. The worker itself
+    // refuses this for any non-loopback peer or proxied request (see billing_access.py).
+    env: { ...process.env, PYTHONUNBUFFERED: "1", BELLIX_ALLOW_LOCAL_GUEST: "1" },
   }),
 ];
 
