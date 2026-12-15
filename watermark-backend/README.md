@@ -115,3 +115,17 @@ Deletes job workspace and temporary artifacts immediately.
 
 ### `GET /health`
 Returns `{"ok": true, "ffmpeg": true}` verifying server health and the ffmpeg binary.
+
+## Authentication and abuse protection (video/image worker)
+
+The worker **fails closed**: every endpoint except `/health` requires a Supabase session that the worker verifies itself (`SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`). Missing config, a forged/unconfirmed token or an unreachable identity service is refused (401/503); nothing falls back to a guest.
+
+| Variable | Purpose |
+| --- | --- |
+| `BELLIX_ALLOW_LOCAL_GUEST=1` | **Local development only.** Lets an unauthenticated client use the worker, and only when its socket peer is loopback and no proxy header is present. Set by `run_backend.bat` and `scripts/start-worker.js`. Never set in production. |
+| `TRUSTED_PROXY_HOPS` | Number of your own reverse proxies in front of the worker (default 0). Rate limits use the client address those proxies saw; `X-Forwarded-For` is ignored when 0. |
+| `RATE_LIMIT_UPLOADS_PER_HOUR` / `RATE_LIMIT_IMAGES_PER_HOUR` | Per-address hourly limits for video / image requests (defaults 10 / 120). |
+| `MAX_CONCURRENT_VIDEO_JOBS` | Queued + running video jobs before new ones get 503 (default 6). |
+| `MAX_GEMINI_IMAGE_BYTES` | Image upload cap (default 25 MB). Video cap is 500 MB. |
+
+Tests: `python -m unittest test_billing_access test_worker_security`. Rate-limit state is in memory, per process; use an edge/WAF limit as well if you run several instances.

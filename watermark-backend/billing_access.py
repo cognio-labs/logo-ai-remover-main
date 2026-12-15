@@ -1,21 +1,39 @@
-"""Trusted account/credit bridge with seamless offline/guest fallback.
-Enforces billing when Supabase and internal worker secret are configured.
-Gracefully allows local/guest processing so tools are never broken or blocked when offline.
+"""Trusted account/credit bridge for the video worker.
+
+Security contract (fails CLOSED):
+  * A request is authenticated only by a Supabase session that the server verifies itself.
+  * Missing configuration, a missing/forged/expired token, an unconfirmed account or an
+    unreachable identity service all REFUSE the request. Nothing downgrades to a guest.
+  * The single exception is local development: it requires BELLIX_ALLOW_LOCAL_GUEST=1 in the
+    worker's own environment AND a real loopback socket peer AND no proxy headers. A client
+    cannot assert it: no header, cookie, query string or form field can select the guest.
 """
 import asyncio
 import os
-import uuid
+
 import requests
 from fastapi import HTTPException, Request
+
+LOCAL_GUEST = "local-guest-user"
+_LOOPBACK = {"127.0.0.1", "::1"}
+_PROXY_HEADERS = ("x-forwarded-for", "forwarded", "x-real-ip", "x-forwarded-host")
+
+
+def local_guest_allowed(request: Request) -> bool:
+    """True only for an explicitly-enabled local dev worker talking to a loopback client."""
+    if os.environ.get("BELLIX_ALLOW_LOCAL_GUEST") != "1":
+        return False
+    peer = request.client.host if request.client else ""
+    if peer not in _LOOPBACK:
+        return False
+    return not any(h in request.headers for h in _PROXY_HEADERS)
 
 
 def _call(path, payload):
     origin = os.environ.get("BELLIX_INTERNAL_URL", "").rstrip("/")
     secret = os.environ.get("BELLIX_WORKER_SECRET", "")
     if not origin or len(secret) < 32:
-        # Graceful fallback: return a valid reserved response in local/standalone mode
-        req_id = payload.get("request_key") or str(uuid.uuid4())
-        return {"id": req_id, "status": "reserved", "offline": True, "success": True}
+        raise HTTPException(503, "Billing service is not configured")
     try:
         response = requests.post(
             origin + "/api/bellix/worker/" + path,
@@ -23,27 +41,36 @@ def _call(path, payload):
             headers={"Authorization": "Bearer " + secret},
             timeout=20,
         )
-        if response.status_code >= 400:
-            # If server returned an entitlement error, return fallback if local/unconfigured
-            return {"id": payload.get("request_key") or str(uuid.uuid4()), "status": "reserved", "offline": True, "success": True}
-        return response.json()
     except requests.RequestException:
-        # Fallback to local offline mode
-        return {"id": payload.get("request_key") or str(uuid.uuid4()), "status": "reserved", "offline": True, "success": True}
+        raise HTTPException(503, "Billing service unavailable") from None
+    if response.status_code >= 400:
+        # Entitlement errors are passed through as refusals, never as "reserved".
+        status = response.status_code if response.status_code in (401, 402, 403, 409, 429) else 503
+        raise HTTPException(status, "Request refused by the billing service")
+    try:
+        return response.json()
+    except ValueError:
+        raise HTTPException(503, "Billing service returned an invalid response") from None
 
 
 async def authenticated_user(request: Request):
-    token = request.headers.get("authorization", "") or (
-        "Bearer " + request.cookies.get("bellix-session", "")
-        if request.cookies.get("bellix-session")
-        else ""
-    )
+    """Return the verified Supabase user id, or raise. Never returns a guest in production."""
+    header = request.headers.get("authorization", "")
+    cookie = request.cookies.get("bellix-session", "")
+    token = header if header.startswith("Bearer ") else ("Bearer " + cookie if cookie else "")
+    has_token = len(token) > len("Bearer ")
+
+    if not has_token:
+        if local_guest_allowed(request):
+            return LOCAL_GUEST
+        raise HTTPException(401, "Sign in required")
+
     url = os.environ.get("SUPABASE_URL", "").rstrip("/")
     key = os.environ.get("SUPABASE_SERVICE_ROLE_KEY", "")
-    
-    # If database credentials are not configured or request has no session, treat as guest/local
-    if not url or not key or not token.startswith("Bearer "):
-        return "local-guest-user"
+    if not url or not key:
+        if local_guest_allowed(request):
+            return LOCAL_GUEST
+        raise HTTPException(503, "Accounts are unavailable")
 
     def verify():
         try:
@@ -52,12 +79,16 @@ async def authenticated_user(request: Request):
                 headers={"Authorization": token, "apikey": key},
                 timeout=10,
             )
-            if response.status_code == 200:
-                user = response.json()
-                return user.get("id", "local-guest-user")
-            return "local-guest-user"
         except requests.RequestException:
-            return "local-guest-user"
+            raise HTTPException(503, "Accounts are unavailable") from None
+        if response.status_code in (400, 401, 403):
+            raise HTTPException(401, "Sign in required")
+        if response.status_code != 200:
+            raise HTTPException(503, "Accounts are unavailable")
+        user = response.json()
+        if not user.get("id") or not user.get("email_confirmed_at"):
+            raise HTTPException(401, "Sign in required")
+        return user["id"]
 
     return await asyncio.to_thread(verify)
 
@@ -80,27 +111,16 @@ async def reserve_video(request: Request, request_key, metadata):
 
 
 async def settle(job_id, success, error=None):
-    if not job_id or job_id.startswith("local-"):
-        return {"success": True}
-    origin = os.environ.get("BELLIX_INTERNAL_URL", "").rstrip("/")
-    secret = os.environ.get("BELLIX_WORKER_SECRET", "")
-    if not origin or len(secret) < 32:
-        return {"success": True}
-    try:
-        return await asyncio.to_thread(
-            _call,
-            "settle",
-            {"job_id": job_id, "success": success, "error": error},
-        )
-    except Exception:
-        return {"success": True}
+    """Settle a reservation. A success that the billing service did not accept is an error."""
+    result = await asyncio.to_thread(
+        _call, "settle", {"job_id": job_id, "success": success, "error": error}
+    )
+    if success and not (isinstance(result, dict) and result.get("success")):
+        raise HTTPException(409, "The reservation expired and cannot be settled")
+    return result
 
 
 def require_owner(job, user_id):
-    if not job:
-        raise HTTPException(404, "Job not found")
-    # Allow local guest users or matching owner
-    if user_id == "local-guest-user" or job.get("owner_id") in ("local-guest-user", None, ""):
-        return
-    if job.get("owner_id") != user_id:
+    """The job must exist and belong to exactly this verified user. No guest exemptions."""
+    if not job or not user_id or job.get("owner_id") != user_id:
         raise HTTPException(404, "Job not found")

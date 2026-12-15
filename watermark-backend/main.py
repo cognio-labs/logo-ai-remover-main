@@ -116,18 +116,46 @@ def sanitize_filename(filename: str | None) -> str:
     return clean or "video.mp4"
 
 
-def enforce_ip_rate_limit(client_ip: str):
-    """Enforce per-IP rate limit of max uploads per hour."""
+TRUSTED_PROXY_HOPS = max(0, int(os.environ.get("TRUSTED_PROXY_HOPS", "0")))
+MAX_CONCURRENT_VIDEO_JOBS = int(os.environ.get("MAX_CONCURRENT_VIDEO_JOBS", "6"))
+MAX_GEMINI_IMAGE_BYTES = int(os.environ.get("MAX_GEMINI_IMAGE_BYTES", str(25 * 1024 * 1024)))
+RATE_LIMIT_IMAGES_PER_HOUR = int(os.environ.get("RATE_LIMIT_IMAGES_PER_HOUR", 120))
+RATE_LIMIT_MAX_TRACKED_IPS = 50_000
+
+
+def get_client_ip(request: Request) -> str:
+    """The caller's address for rate limiting.
+
+    X-Forwarded-For is client-controlled unless a trusted proxy appends to it, so it is ignored
+    unless TRUSTED_PROXY_HOPS says how many proxies of ours sit in front. With N trusted hops the
+    address N entries from the RIGHT is the one our outermost proxy saw; anything to its left is
+    attacker-supplied and is never used.
+    """
+    peer = request.client.host if request.client else "unknown"
+    if TRUSTED_PROXY_HOPS:
+        parts = [p.strip() for p in request.headers.get("x-forwarded-for", "").split(",") if p.strip()]
+        if len(parts) >= TRUSTED_PROXY_HOPS:
+            return parts[-TRUSTED_PROXY_HOPS]
+    return peer
+
+
+def enforce_ip_rate_limit(client_ip: str, bucket: str = "video", limit: int | None = None):
+    """Per-IP sliding-window limit (one hour) in an independent bucket."""
+    limit = RATE_LIMIT_UPLOADS_PER_HOUR if limit is None else limit
+    key = f"{bucket}:{client_ip}"
     now = time.time()
     cutoff = now - 3600.0
-    history = [t for t in ip_upload_timestamps.get(client_ip, []) if t > cutoff]
-    if len(history) >= RATE_LIMIT_UPLOADS_PER_HOUR:
+    history = [t for t in ip_upload_timestamps.get(key, []) if t > cutoff]
+    if len(history) >= limit:
         raise HTTPException(
             status_code=429,
-            detail=f"Rate limit exceeded: maximum {RATE_LIMIT_UPLOADS_PER_HOUR} uploads per hour. Please try again later.",
+            detail=f"Rate limit exceeded: maximum {limit} requests per hour. Please try again later.",
         )
     history.append(now)
-    ip_upload_timestamps[client_ip] = history
+    ip_upload_timestamps[key] = history
+    if len(ip_upload_timestamps) > RATE_LIMIT_MAX_TRACKED_IPS:  # bound memory under address floods
+        for stale in [k for k, v in ip_upload_timestamps.items() if not v or v[-1] <= cutoff]:
+            ip_upload_timestamps.pop(stale, None)
 
 
 def purge_startup_leftovers():
@@ -588,8 +616,11 @@ async def api_video_process(
             raise HTTPException(422, "Draw a small box around the visible sparkle.") from None
 
     # 1. Enforce per-IP rate limit
-    client_ip = request.headers.get("x-forwarded-for", "").split(",")[0].strip() or (request.client.host if request.client else "127.0.0.1")
-    enforce_ip_rate_limit(client_ip)
+    client_ip = get_client_ip(request)
+    enforce_ip_rate_limit(client_ip, "video")
+    active = sum(1 for j in video_jobs.values() if j.get("state") in ("queued", "processing"))
+    if active >= MAX_CONCURRENT_VIDEO_JOBS:
+        raise HTTPException(status_code=503, detail="The worker is busy. Please retry in a few minutes.")
 
     # 2. File type validation
     filename = file.filename or "uploaded.mp4"
@@ -1164,6 +1195,7 @@ async def api_synthid_verify(
 @app.post("/api/gemini-image/clean")
 @app.post("/api/v1/gemini-image/clean")
 async def api_remove_corner(
+    request: Request,
     file: UploadFile = File(None),
     image: UploadFile = File(None),
     offset_pct: float = Form(0.156),
@@ -1172,14 +1204,18 @@ async def api_remove_corner(
     inpaint_mode: str = Form(None),
 ):
     """Corner sparkle removal for static images."""
+    enforce_ip_rate_limit(get_client_ip(request), "image", RATE_LIMIT_IMAGES_PER_HOUR)
     upload = file or image
     if not upload:
         raise HTTPException(status_code=400, detail="No file or image uploaded")
-    data = await upload.read()
+    # Read one byte past the cap so an oversized upload is refused without buffering all of it.
+    data = await upload.read(MAX_GEMINI_IMAGE_BYTES + 1)
     if not data:
         raise HTTPException(status_code=400, detail="Uploaded image is empty.")
-    if len(data) > 250 * 1024 * 1024:
-        raise HTTPException(status_code=413, detail="File too large (max 250MB)")
+    if len(data) > MAX_GEMINI_IMAGE_BYTES:
+        raise HTTPException(
+            status_code=413, detail=f"File too large (max {MAX_GEMINI_IMAGE_BYTES // (1024 * 1024)} MB)"
+        )
 
     use_method = inpaint_mode or method or "ns"
     from gemini_corner_inpainter import remove_gemini_corner_sparkle, clean_gemini_watermark_precision
