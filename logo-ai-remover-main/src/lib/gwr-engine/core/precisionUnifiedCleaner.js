@@ -57,27 +57,42 @@ function gaussianBlurFloat2D(src, width, height, sigma) {
 
     const tmp = new Float32Array(width * height);
     const out = new Float32Array(width * height);
+    const taps = radius * 2 + 1;
 
+    // Reflected source index for each tap. Interior pixels take the plain
+    // x + k branch; the sums keep the original tap order, so results match
+    // the straightforward per-pixel implementation exactly.
+    const reflect = (pos, size) => {
+        const r = pos < 0 ? -pos : pos >= size ? 2 * size - 2 - pos : pos;
+        return clamp(r, 0, size - 1);
+    };
+
+    const xLo = Math.min(width, radius);
+    const xHi = Math.max(xLo, width - radius);
+    const xIdx = new Int32Array(taps);
     for (let y = 0; y < height; y++) {
         const row = y * width;
         for (let x = 0; x < width; x++) {
             let acc = 0;
-            for (let k = -radius; k <= radius; k++) {
-                const sx = x + k < 0 ? -(x + k) : x + k >= width ? (2 * width - 2 - x - k) : (x + k);
-                acc += src[row + clamp(sx, 0, width - 1)] * kernel[k + radius];
+            if (x >= xLo && x < xHi) {
+                const base = row + x - radius;
+                for (let t = 0; t < taps; t++) acc += src[base + t] * kernel[t];
+            } else {
+                for (let t = 0; t < taps; t++) xIdx[t] = reflect(x + t - radius, width);
+                for (let t = 0; t < taps; t++) acc += src[row + xIdx[t]] * kernel[t];
             }
             tmp[row + x] = acc;
         }
     }
 
+    const rowOffset = new Int32Array(taps);
     for (let y = 0; y < height; y++) {
+        for (let t = 0; t < taps; t++) rowOffset[t] = reflect(y + t - radius, height) * width;
+        const outRow = y * width;
         for (let x = 0; x < width; x++) {
             let acc = 0;
-            for (let k = -radius; k <= radius; k++) {
-                const sy = y + k < 0 ? -(y + k) : y + k >= height ? (2 * height - 2 - y - k) : (y + k);
-                acc += tmp[clamp(sy, 0, height - 1) * width + x] * kernel[k + radius];
-            }
-            out[y * width + x] = acc;
+            for (let t = 0; t < taps; t++) acc += tmp[rowOffset[t] + x] * kernel[t];
+            out[outRow + x] = acc;
         }
     }
     return out;

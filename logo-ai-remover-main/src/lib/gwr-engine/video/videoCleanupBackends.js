@@ -190,6 +190,22 @@ function gaussianBlurPaddedImageData(imageData, sigma, radius, bounds = null) {
     return output;
 }
 
+const bilateralColorTables = new Map();
+
+// exp(-d2 / colorDen) for every integer squared RGB distance. Channel
+// differences of 8-bit pixels are integers, so a table gives the same value
+// Math.exp would, without calling it for every neighbour of every pixel.
+function getBilateralColorTable(colorDen) {
+    let table = bilateralColorTables.get(colorDen);
+    if (!table) {
+        table = new Float64Array(3 * 255 * 255 + 1);
+        for (let i = 0; i < table.length; i++) table[i] = Math.exp(-i / colorDen);
+        if (bilateralColorTables.size > 8) bilateralColorTables.clear();
+        bilateralColorTables.set(colorDen, table);
+    }
+    return table;
+}
+
 function bilateralDenoisePaddedImageData(imageData, weights, radius = 5, colorSigma = 42) {
     const { width, height, data } = imageData;
     const output = new Uint8ClampedArray(data);
@@ -198,49 +214,62 @@ function bilateralDenoisePaddedImageData(imageData, weights, radius = 5, colorSi
     const safeColorSigma = Math.max(1, colorSigma);
     const spatialDen = 2 * spatialSigma * spatialSigma;
     const colorDen = 2 * safeColorSigma * safeColorSigma;
+    const colorTable = getBilateralColorTable(colorDen);
+
+    const span = safeRadius * 2 + 1;
+    const spatial = new Float64Array(span * span);
+    for (let dy = -safeRadius; dy <= safeRadius; dy++) {
+        for (let dx = -safeRadius; dx <= safeRadius; dx++) {
+            spatial[(dy + safeRadius) * span + dx + safeRadius] = Math.exp(-(dx * dx + dy * dy) / spatialDen);
+        }
+    }
 
     for (let y = 0; y < height; y++) {
+        const yStart = Math.max(0, y - safeRadius);
+        const yEnd = Math.min(height - 1, y + safeRadius);
         for (let x = 0; x < width; x++) {
             const pixel = y * width + x;
             const maskWeight = weights[pixel] || 0;
             if (maskWeight <= 0.02) continue;
 
             const centerIdx = pixel * 4;
-            const center = [
-                data[centerIdx],
-                data[centerIdx + 1],
-                data[centerIdx + 2]
-            ];
-            const sum = [0, 0, 0];
+            const cr = data[centerIdx];
+            const cg = data[centerIdx + 1];
+            const cb = data[centerIdx + 2];
+            let sum0 = 0;
+            let sum1 = 0;
+            let sum2 = 0;
             let weightSum = 0;
+            const xStart = Math.max(0, x - safeRadius);
+            const xEnd = Math.min(width - 1, x + safeRadius);
 
-            for (let dy = -safeRadius; dy <= safeRadius; dy++) {
-                const yy = y + dy;
-                if (yy < 0 || yy >= height) continue;
-                for (let dx = -safeRadius; dx <= safeRadius; dx++) {
-                    const xx = x + dx;
-                    if (xx < 0 || xx >= width) continue;
+            for (let yy = yStart; yy <= yEnd; yy++) {
+                const spatialRow = (yy - y + safeRadius) * span + safeRadius - x;
+                const rowBase = yy * width;
+                for (let xx = xStart; xx <= xEnd; xx++) {
+                    const idx = (rowBase + xx) * 4;
+                    const r = data[idx];
+                    const g = data[idx + 1];
+                    const b = data[idx + 2];
+                    const dr = r - cr;
+                    const dg = g - cg;
+                    const db = b - cb;
+                    const color = colorTable[dr * dr + dg * dg + db * db];
+                    const neighbourMask = weights[rowBase + xx] || 0;
+                    const localMask = maskWeight > neighbourMask ? maskWeight : neighbourMask;
+                    const w = spatial[spatialRow + xx] * (0.35 + color * 0.65) * (0.5 + localMask * 0.5);
 
-                    const idx = (yy * width + xx) * 4;
-                    const dr = data[idx] - center[0];
-                    const dg = data[idx + 1] - center[1];
-                    const db = data[idx + 2] - center[2];
-                    const spatial = Math.exp(-(dx * dx + dy * dy) / spatialDen);
-                    const color = Math.exp(-(dr * dr + dg * dg + db * db) / colorDen);
-                    const localMask = Math.max(maskWeight, weights[yy * width + xx] || 0);
-                    const w = spatial * (0.35 + color * 0.65) * (0.5 + localMask * 0.5);
-
-                    sum[0] += data[idx] * w;
-                    sum[1] += data[idx + 1] * w;
-                    sum[2] += data[idx + 2] * w;
+                    sum0 += r * w;
+                    sum1 += g * w;
+                    sum2 += b * w;
                     weightSum += w;
                 }
             }
 
             if (weightSum > 0) {
-                output[centerIdx] = Math.max(0, Math.min(255, Math.round(sum[0] / weightSum)));
-                output[centerIdx + 1] = Math.max(0, Math.min(255, Math.round(sum[1] / weightSum)));
-                output[centerIdx + 2] = Math.max(0, Math.min(255, Math.round(sum[2] / weightSum)));
+                output[centerIdx] = Math.max(0, Math.min(255, Math.round(sum0 / weightSum)));
+                output[centerIdx + 1] = Math.max(0, Math.min(255, Math.round(sum1 / weightSum)));
+                output[centerIdx + 2] = Math.max(0, Math.min(255, Math.round(sum2 / weightSum)));
             }
         }
     }
