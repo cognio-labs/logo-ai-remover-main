@@ -319,7 +319,7 @@ export default function GeminiVideoRemoverPage() {
 
             {/* Landscape Main Heading */}
             <h1 className="text-[22px] sm:text-3xl lg:text-[34px] font-black text-[#0b0f0d] tracking-tight leading-[1.1] text-balance">
-              Remove Gemini &amp; Veo Video Watermarks
+              Gemini Video Watermark Remover – Remove Visible Gemini &amp; Veo Watermarks Online
             </h1>
 
             {/* Subheading */}

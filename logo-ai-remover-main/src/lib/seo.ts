@@ -19,8 +19,12 @@ export function pageMetadata(
   const normalizedPath = path ? (path.startsWith("/") ? path : `/${path}`) : "/";
   const url = `${siteUrl}${normalizedPath === "/" ? "/" : normalizedPath}`;
   const brandedTitle = /\bBellix\b/.test(title) ? title : `${title} | Bellix`;
-  const ogImage = options.ogImage ?? "/og-image.jpg";
-  const ogAlt = options.ogAlt ?? `${brandedTitle} preview`;
+  const ogImage = options.ogImage ?? "/og/home.jpg";
+  const ogAlt =
+    options.ogAlt ??
+    (options.ogImage
+      ? `${brandedTitle} preview`
+      : "Bellix: remove the visible Gemini sparkle watermark from images and videos, shown with a before and after preview");
 
   return {
     title: { absolute: brandedTitle },
@@ -100,6 +104,8 @@ export function buildSoftwareAppSchema(opts: {
   applicationCategory?: string;
   featureList?: string[];
   screenshot?: string;
+  /** Omit the Offer when the price is not a verified fact (default keeps the previous behaviour). */
+  includeOffer?: boolean;
 }) {
   const url = absoluteUrl(opts.path);
   return {
@@ -111,11 +117,15 @@ export function buildSoftwareAppSchema(opts: {
     applicationCategory: opts.applicationCategory ?? "MultimediaApplication",
     operatingSystem: "Any (Web Browser)",
     browserRequirements: "Requires modern HTML5 web browser",
-    offers: {
-      "@type": "Offer",
-      price: "0",
-      priceCurrency: "USD",
-    },
+    ...(opts.includeOffer === false
+      ? {}
+      : {
+          offers: {
+            "@type": "Offer",
+            price: "0",
+            priceCurrency: "USD",
+          },
+        }),
     ...(opts.featureList && opts.featureList.length > 0 ? { featureList: opts.featureList } : {}),
     ...(opts.screenshot ? { screenshot: absoluteUrl(opts.screenshot) } : {}),
     publisher: { "@id": `${siteUrl}/#organization` },

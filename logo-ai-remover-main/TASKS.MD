@@ -86,3 +86,13 @@ Completing this documentation setup does not complete the product backlog.
 - [ ] Fix the hard-coded `bellix_admin_` token in `src/lib/server/bellix.ts` (superadmin bypass).
 - [ ] Enable Supabase OAuth server, set MCP and `NEXT_PUBLIC_SUPABASE_*` variables (docs/BELLIX_MCP_SETUP.md).
 - [ ] Apply database migrations for projects and billing.
+
+## SEO / GEO follow-ups (2026-12-15)
+
+- [ ] **SEO-01:** Deploy, then verify the site in Google Search Console and Bing Webmaster Tools and submit `/sitemap.xml`. Acceptance: 10 of 10 URLs indexed or a listed reason for each.
+- [ ] **SEO-02:** Confirm DataFast shows image and video `processing_completed` and AI crawler traffic, and that `DATAFAST_BOT_TOKEN` is set in production.
+- [ ] **SEO-03:** Owner decision on training crawlers (GPTBot, ClaudeBot, Google-Extended). No change made.
+- [ ] **SEO-04:** Trigger and verify the image `processing_failed` event.
+- [ ] **SEO-05:** Real-phone test of the video tool; the 4x CPU-throttle benchmark is only a proxy.
+
+- SEO-06 (2026-12-15): /image and /video titles, descriptions, H1s, FAQs; OG images wired (public/og/); keyword CSV now 309 rows (11 reordered duplicates removed). External checks (Search Console, Bing, DataFast, deploy) still pending.

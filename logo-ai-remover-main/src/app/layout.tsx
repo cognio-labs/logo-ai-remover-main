@@ -74,10 +74,10 @@ export const metadata: Metadata = {
       "Clean visible AI corner watermarks from images and videos online, with a preview before you download.",
     images: [
       {
-        url: "/og-image.jpg",
+        url: "/og/home.jpg",
         width: 1200,
         height: 630,
-        alt: "Bellix editing tools",
+        alt: "Bellix: remove the visible Gemini sparkle watermark from images and videos, shown with a before and after preview",
       },
     ],
   },
@@ -86,7 +86,7 @@ export const metadata: Metadata = {
     title: "Watermark Remover Online — Image & Video | Bellix",
     description:
       "Clean visible AI corner watermarks from images and videos online, with a preview before you download.",
-    images: ["/og-image.jpg"],
+    images: ["/og/home.jpg"],
   },
   icons: {
     icon: [

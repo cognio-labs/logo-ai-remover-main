@@ -1,3 +1,8 @@
+# Bellix robots policy
+# Section 1 lets search engines and AI search/answer products find and cite Bellix.
+# Section 2 covers crawlers used to train AI models. It is deliberately separate so each can be changed on its own.
+
+# ---- Default ----
 User-agent: *
 Allow: /
 Disallow: /api/
@@ -7,6 +12,7 @@ Disallow: /payment
 Disallow: /account
 Disallow: /history
 
+# ---- 1. Search indexing and user-requested fetches ----
 User-agent: Googlebot
 Allow: /
 Disallow: /api/
@@ -16,11 +22,7 @@ Disallow: /payment
 Disallow: /account
 Disallow: /history
 
-User-agent: Google-Extended
-Allow: /
-Disallow: /api/
-
-User-agent: GPTBot
+User-agent: Bingbot
 Allow: /
 Disallow: /api/
 Disallow: /admin
@@ -39,6 +41,52 @@ Disallow: /account
 Disallow: /history
 
 User-agent: ChatGPT-User
+Allow: /
+Disallow: /api/
+Disallow: /admin
+Disallow: /checkout
+Disallow: /payment
+Disallow: /account
+Disallow: /history
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /api/
+Disallow: /admin
+Disallow: /checkout
+Disallow: /payment
+Disallow: /account
+Disallow: /history
+
+User-agent: Claude-User
+Allow: /
+Disallow: /api/
+Disallow: /admin
+Disallow: /checkout
+Disallow: /payment
+Disallow: /account
+Disallow: /history
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /api/
+Disallow: /admin
+Disallow: /checkout
+Disallow: /payment
+Disallow: /account
+Disallow: /history
+
+User-agent: Perplexity-User
+Allow: /
+Disallow: /api/
+Disallow: /admin
+Disallow: /checkout
+Disallow: /payment
+Disallow: /account
+Disallow: /history
+
+# ---- 2. Model-training crawlers (current policy: allowed; unchanged, pending owner review) ----
+User-agent: GPTBot
 Allow: /
 Disallow: /api/
 Disallow: /admin
@@ -69,32 +117,9 @@ User-agent: anthropic-ai
 Allow: /
 Disallow: /api/
 
-User-agent: PerplexityBot
+User-agent: Google-Extended
 Allow: /
 Disallow: /api/
-Disallow: /admin
-Disallow: /checkout
-Disallow: /payment
-Disallow: /account
-Disallow: /history
-
-User-agent: Perplexity-User
-Allow: /
-Disallow: /api/
-Disallow: /admin
-Disallow: /checkout
-Disallow: /payment
-Disallow: /account
-Disallow: /history
-
-User-agent: Bingbot
-Allow: /
-Disallow: /api/
-Disallow: /admin
-Disallow: /checkout
-Disallow: /payment
-Disallow: /account
-Disallow: /history
 
 User-agent: Applebot-Extended
 Allow: /

@@ -100,3 +100,8 @@ WebGPU when available and WASM otherwise. Cache Storage keeps the versioned
 keep the image local. The direct API requires an explicit header for the
 authorized development Canva path. See [browser benchmarks](TESTING.MD#browser-background-removal).
 
+## 2026-12-15 — SEO/GEO baseline and extension decisions
+
+The Chrome extension is free and unlimited, needs no login and processes on the device; website billing is untouched. The Python worker fails closed (no guest fallback outside loopback with `BELLIX_ALLOW_LOCAL_GUEST=1`). Keyword data (US only, Serpstat and Google Ads, 118 of 192 keywords measured) shows Gemini-specific demand fell sharply after July 2026 while generic watermark and SynthID queries are larger, so supporting guides and product pages state the visible-sparkle-only scope. No hreflang. Training crawlers stay allowed pending owner review. See `docs/seo/SEO_REPORT_2026-12-15.md`.
+
+- 2026-12-15: OG share images live in public/og/ (old public/og-image.jpg is misleading and unused). Canonical product URLs are /image and /video; /gemini-*-watermark-remover redirect to them. Video limit in code is 500 MB; the 15-second limit exists only in UploadZone.tsx, not the video tool.

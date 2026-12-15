@@ -62,12 +62,15 @@ function HeroSection() {
         </div>
         <div className="hero-art-wrap">
           <div className="hero-art">
-            <img
-              src="/hero-trusted-studio.webp"
-              fetchPriority="high"
-              decoding="async"
-              alt="Bellix editor showing a photo with its background removed and a transparent cutout preview"
-            />
+            <picture>
+              <source media="(max-width: 640px)" srcSet="/hero-bellix-before-after-mobile.webp" />
+              <img
+                src="/hero-bellix-before-after.webp"
+                fetchPriority="high"
+                decoding="async"
+                alt="Before and after: a Gemini image with the visible sparkle watermark removed by Bellix"
+              />
+            </picture>
             <div className="hero-art-topline">
               <span>
                 <span className="live-dot" /> BELLIX EDITING TOOLS

@@ -854,6 +854,7 @@ export default function GeminiImageWatermarkRemoverPage() {
         errorMessage = err instanceof Error ? err.message : "Image processing failed.";
         diagnosticReason = errorMessage;
         console.error("[GWR-UI] Processing error:", err);
+        emitToolEvent("processing_failed", "gemini-image-watermark-remover");
       }
 
       // Preserve exact original bytes/URL untouched whenever watermark removal did not apply!
@@ -1278,6 +1279,7 @@ export default function GeminiImageWatermarkRemoverPage() {
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
+    emitToolEvent("download_requested", "gemini-image-watermark-remover");
     toast.success(
       `Downloaded ${baseName}_clean.${format} (${formatFileSize(item.cleanOriginalBytes ?? item.sourceFile.size)}).`,
     );
@@ -1339,6 +1341,8 @@ export default function GeminiImageWatermarkRemoverPage() {
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
+    // Only cleaned results count as a conversion; an untouched original is not one.
+    if (item.cleaned) emitToolEvent("download_requested", "gemini-image-watermark-remover");
     window.setTimeout(() => URL.revokeObjectURL(url), 1500);
 
     const origBytes = item.cleaned
@@ -1407,8 +1411,8 @@ export default function GeminiImageWatermarkRemoverPage() {
               </div>
 
               <h1 className="text-[26px] sm:text-4xl lg:text-[clamp(22px,2.3vw,36px)] lg:pr-4 font-black tracking-tight text-[#0b0f0d] leading-[1.1]">
-                <span className="block">Remove Gemini</span>
-                <span className="block">Image Watermarks</span>
+                <span className="block">Gemini Image Watermark Remover – </span>
+                <span className="block">Remove Visible Gemini Logos Online</span>
               </h1>
 
               <p className="text-sm sm:text-base text-[#26302b] font-semibold leading-relaxed max-w-md">
