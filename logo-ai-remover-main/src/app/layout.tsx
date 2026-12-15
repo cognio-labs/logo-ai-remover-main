@@ -40,11 +40,11 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.bellix.us"),
   title: {
-    default: "Watermark Remover Online — Image & Video | Bellix",
+    default: "AI Watermark Remover – Gemini Image & Video Cleaner | Bellix",
     template: "%s | Bellix",
   },
   description:
-    "Clean visible AI corner watermarks from images and videos online, with a preview before you download.",
+    "Remove the visible Gemini sparkle and Veo watermark from images and videos online. Preview the result before you download. Nothing to install.",
   keywords: [
     "ai watermark remover",
     "remove watermark from image",
@@ -69,9 +69,9 @@ export const metadata: Metadata = {
     siteName: "Bellix",
     type: "website",
     url: "https://www.bellix.us/",
-    title: "Watermark Remover Online — Image & Video | Bellix",
+    title: "AI Watermark Remover – Gemini Image & Video Cleaner | Bellix",
     description:
-      "Clean visible AI corner watermarks from images and videos online, with a preview before you download.",
+      "Remove the visible Gemini sparkle and Veo watermark from images and videos online. Preview the result before you download. Nothing to install.",
     images: [
       {
         url: "/og/home.jpg",
@@ -83,9 +83,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Watermark Remover Online — Image & Video | Bellix",
+    title: "AI Watermark Remover – Gemini Image & Video Cleaner | Bellix",
     description:
-      "Clean visible AI corner watermarks from images and videos online, with a preview before you download.",
+      "Remove the visible Gemini sparkle and Veo watermark from images and videos online. Preview the result before you download. Nothing to install.",
     images: ["/og/home.jpg"],
   },
   icons: {
@@ -93,6 +93,7 @@ export const metadata: Metadata = {
       { url: "/favicon.ico", sizes: "any" },
       { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
       { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
+      { url: "/android-chrome-192x192.png", sizes: "192x192", type: "image/png" },
     ],
     apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }],
   },

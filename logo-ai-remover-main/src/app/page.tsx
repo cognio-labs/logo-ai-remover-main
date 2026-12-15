@@ -3,8 +3,8 @@ import HomePage from "@/routes/index";
 
 export const metadata = pageMetadata(
   "/",
-  "Watermark Remover Online — Image & Video",
-  "Clean visible AI corner watermarks from images and videos online, with a preview before you download.",
+  "AI Watermark Remover – Gemini Image & Video Cleaner",
+  "Remove the visible Gemini sparkle and Veo watermark from images and videos online. Preview the result before you download. Nothing to install.",
   true,
   {
     keywords: ["ai watermark remover", "remove watermark from image", "video watermark remover"],

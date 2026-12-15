@@ -96,3 +96,6 @@ Completing this documentation setup does not complete the product backlog.
 - [ ] **SEO-05:** Real-phone test of the video tool; the 4x CPU-throttle benchmark is only a proxy.
 
 - SEO-06 (2026-12-15): /image and /video titles, descriptions, H1s, FAQs; OG images wired (public/og/); keyword CSV now 309 rows (11 reordered duplicates removed). External checks (Search Console, Bing, DataFast, deploy) still pending.
+
+- 2026-12-15 VIDEO-SPEED-01: browser video cleanup no longer runs the FDnCNN model per frame for relocated Gemini sparkles and Veo text (100-450 ms/frame on integrated GPUs). They use the existing canvas footprint polish (the upstream relocated-review preset's own backend, and what the Chrome extension already uses). Same clips: 61.7 s -> 19.6 s, 37.9 s -> 14.7 s (dev server, Intel Gen9 GPU). Frame count, fps and audio unchanged. AI path is opt-in: `localStorage.bellix_video_quality = "ai"`. Visual check only on 4 sample clips; Veo text texture is slightly grainier than the AI result.
+- 2026-12-15 SEO-07: homepage title/description rewritten, 192px favicon link added, all six /og share images regenerated inside the central safe zone (WhatsApp crops the sides of 1200x630).

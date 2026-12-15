@@ -261,6 +261,28 @@ export async function resolveVideoCleanupPlan(
     };
   }
 
+  // Speed first. The FDnCNN model costs 100-450 ms per frame on integrated GPUs and CPUs (it
+  // runs on every frame), so a short clip takes a minute or more. The upstream "relocated-review"
+  // preset already specifies the mathematical footprint polish, and the same polish is this
+  // file's own fallback for Veo text. Measured on the sample clips it removes the mark as
+  // completely, in roughly a third of the time. The AI model stays available as an opt-in:
+  // localStorage.setItem("bellix_video_quality", "ai").
+  const preferAiDenoise =
+    typeof localStorage !== "undefined" && localStorage.getItem("bellix_video_quality") === "ai";
+  if (!preferAiDenoise && (isVeoText || isRelocatedPreset)) {
+    return {
+      presetId: preset.id,
+      denoiseBackend: VIDEO_DENOISE_BACKENDS.CANVAS_FOOTPRINT_POLISH,
+      edgeDenoiseStrength: isVeoText ? 0.85 : preset.edgeDenoiseStrength,
+      residualCleanupStrength: isVeoText ? 0.45 : preset.residualCleanupStrength,
+      allowLowConfidence: Boolean(preset.allowLowConfidence),
+      allenkFdncnnRuntime: null,
+      allenkFdncnnSigma: undefined,
+      allenkFdncnnPadding: undefined,
+      allenkFdncnnTemporalReuse: null,
+    };
+  }
+
   const runtimeProfile = resolveProfile(detection?.position);
   try {
     const allenkFdncnnRuntime = (await loadAllenkFdncnnRuntime(runtimeProfile, signal)) as {
