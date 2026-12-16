@@ -24,7 +24,8 @@ export async function POST(request: Request) {
   if (!tool) return NextResponse.json({ sent: false }, { status: 400 });
 
   const to = process.env.ACTIVITY_ALERT_EMAIL;
-  const key = process.env.RESEND_API_KEY;
+  // Alerts can use their own Resend account; the contact form keeps RESEND_API_KEY.
+  const key = process.env.ACTIVITY_RESEND_API_KEY || process.env.RESEND_API_KEY;
   if (!to || !key) return NextResponse.json({ sent: false });
 
   // One alert per visitor and tool per minute (per server instance), to protect the mail quota.
