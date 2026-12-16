@@ -70,14 +70,14 @@ export function VideoTrustBadges({ className = "" }: { className?: string }) {
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 items-stretch">
           <TrustBadgeItem
             icon={<ShieldCheck className="size-6 stroke-[2.3] text-[#0b0f0d]" />}
-            line1="Dedicated"
-            line2="Video Worker"
+            line1="In-Browser"
+            line2="Processing"
           />
 
           <TrustBadgeItem
             icon={<Zap className="size-6 stroke-[2.3] text-[#0b0f0d]" />}
-            line1="Temporary"
-            line2="Output Storage"
+            line1="Frame-by-Frame"
+            line2="Cleanup"
           />
 
           {/* Badge 3: Open Source Pipeline */}

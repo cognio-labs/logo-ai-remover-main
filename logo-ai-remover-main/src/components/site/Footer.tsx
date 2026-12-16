@@ -115,6 +115,24 @@ export function Footer() {
                 </Link>
               </li>
             </ul>
+            <h3 className="text-sm uppercase font-black tracking-wider text-[#d0f471] mt-6 mb-4 font-mono">
+              Guides
+            </h3>
+            <ul className="space-y-3 text-sm text-zinc-100 font-semibold">
+              {[
+                ["/guides/remove-gemini-watermark-from-image", "Gemini image watermark"],
+                ["/guides/remove-gemini-watermark-from-video", "Gemini video watermark"],
+                ["/guides/remove-veo-watermark-from-video", "Veo watermark"],
+                ["/guides/gemini-watermark-not-removed", "Watermark not removed?"],
+                ["/guides/gemini-watermark-vs-synthid", "Visible mark vs SynthID"],
+              ].map(([href, label]) => (
+                <li key={href}>
+                  <a href={href} className="hover:text-[#d0f471] transition-colors">
+                    {label}
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
 
           {/* Help & Support */}

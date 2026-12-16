@@ -377,9 +377,9 @@ export default function GeminiVideoRemoverPage() {
               },
               {
                 icon: Monitor,
-                title: "Dedicated video worker",
-                desc: "The worker deletes the upload after processing and keeps the result available for 15 minutes.",
-                badge: "Temporary storage",
+                title: "Runs in your browser",
+                desc: "Standard cleanup can run on your device. If the video worker handles a clip instead, it deletes the upload and keeps the result for 15 minutes.",
+                badge: "Browser processing",
                 accent: "bg-[#a8e6cf]",
               },
               {
