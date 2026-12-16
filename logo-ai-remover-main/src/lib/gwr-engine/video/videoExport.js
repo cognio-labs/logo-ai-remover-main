@@ -137,7 +137,13 @@ export function resolveBestVideoBitrate(metadata = null) {
 
 export function applyVideoExportDecoderColorSpace(_packet, meta) {
     if (!meta?.decoderConfig || typeof meta.decoderConfig !== 'object') return;
-    meta.decoderConfig.colorSpace = { ...DEFAULT_VIDEO_COLOR_SPACE };
+    // Keep what the encoder reports: Chrome emits full-range frames from an RGB
+    // canvas, and labelling them limited-range crushes shadows on playback.
+    // Read each field; VideoColorSpace getters are lost by object spread.
+    const reported = meta.decoderConfig.colorSpace;
+    meta.decoderConfig.colorSpace = Object.fromEntries(
+        Object.entries(DEFAULT_VIDEO_COLOR_SPACE).map(([key, fallback]) => [key, reported?.[key] ?? fallback])
+    );
 }
 
 export function createVideoExportEncodingConfig(videoBitrate, fast = false) {
