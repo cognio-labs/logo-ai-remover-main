@@ -61,7 +61,6 @@ export default function Page() {
           href: "/guides/gemini-watermark-vs-synthid",
           label: "Visible Gemini watermark vs SynthID: what can and cannot be removed",
         },
-        { href: "/pricing", label: "Plans and tool credits" },
       ]}
       sections={[
         {

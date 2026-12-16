@@ -24,7 +24,6 @@
 
 ## Other pages
 
-- [Pricing](https://www.bellix.us/pricing): Published plans and credits.
 - [Contact](https://www.bellix.us/contact): Support and inquiries.
 - [Privacy policy](https://www.bellix.us/privacy-policy): How files and data are handled.
 - [Terms and conditions](https://www.bellix.us/terms-and-conditions)

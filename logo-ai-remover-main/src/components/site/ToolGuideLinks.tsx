@@ -47,11 +47,6 @@ export function ToolGuideLinks({
           </li>
         ))}
         <li>
-          <Link href="/pricing" className="underline font-semibold">
-            Plans and tool credits
-          </Link>
-        </li>
-        <li>
           <a href={absoluteUrl("/privacy-policy")} className="underline font-semibold">
             Privacy policy
           </a>

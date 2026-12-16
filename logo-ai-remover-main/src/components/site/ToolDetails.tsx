@@ -15,7 +15,7 @@ const details = {
   },
   "gemini-video-watermark-remover": {
     path: "/video",
-    cost: "Check the workspace for processing availability and the Plans and Tool Credits page for published plans.",
+    cost: "Bellix is free to use. Check the workspace for processing availability.",
     name: "Gemini and Veo video cleanup",
     navName: "Video watermark cleaner",
     limits:
@@ -129,7 +129,7 @@ const extras: Record<
       {
         question: "Is there a free Gemini image watermark remover?",
         answer:
-          "The Bellix image workspace can be used without signing in. For plans and tool credits, see the pricing page.",
+          "The Bellix image workspace can be used without signing in. It is free to use.",
       },
       {
         question: "How do I clean a Gemini-generated image?",
@@ -252,7 +252,7 @@ export function ToolDetails({ tool }: { tool: keyof typeof details }) {
     },
     {
       question: "What does it cost?",
-      answer: `${d.cost} See https://www.bellix.us/pricing for Plans and Tool Credits.`,
+      answer: d.cost,
     },
     {
       question: "How is my file handled?",

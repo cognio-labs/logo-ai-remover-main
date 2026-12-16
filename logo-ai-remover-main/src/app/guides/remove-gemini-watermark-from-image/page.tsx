@@ -61,7 +61,6 @@ export default function Page() {
           href: "/guides/gemini-watermark-vs-synthid",
           label: "Visible Gemini watermark vs SynthID: what can and cannot be removed",
         },
-        { href: "/pricing", label: "Plans and tool credits" },
       ]}
       sections={[
         {
@@ -148,7 +147,7 @@ export default function Page() {
         {
           question: "Do I need an account?",
           answer:
-            "The current image workspace can be used without signing in. Published plans and credits are on the pricing page.",
+            "The current image workspace can be used without signing in. Bellix is free to use.",
         },
         {
           question: "Why does the result still show a mark?",

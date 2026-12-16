@@ -166,8 +166,8 @@ function HomeSeoContent() {
         <p>
           Bellix is a web-based editing suite with two tools: an image watermark remover for visible
           corner sparkle marks and a video watermark remover for Gemini and Veo clips. It runs in
-          the browser with nothing to install. Each tool lists its supported formats and limits, and
-          published plans and credits are on the Pricing page. Bellix removes visible marks only,
+          the browser with nothing to install. It is free to use, and each tool lists its supported formats
+          and limits. Bellix removes visible marks only,
           not invisible watermarks such as SynthID.
         </p>
         <h3>AI watermark remover for images and videos</h3>

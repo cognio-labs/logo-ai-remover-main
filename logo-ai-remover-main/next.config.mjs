@@ -42,6 +42,12 @@ const nextConfig = {
   },
   async redirects() {
     return [
+      { source: "/pricing", destination: "/", permanent: true },
+      { source: "/checkout", destination: "/", permanent: true },
+      { source: "/payment/:path*", destination: "/", permanent: true },
+      { source: "/affiliate", destination: "/", permanent: true },
+      { source: "/api-reference", destination: "/", permanent: true },
+      { source: "/clear-corner", destination: "/", permanent: true },
       { source: "/refund-policy", destination: "/", permanent: true },
       { source: "/delivery-policy", destination: "/", permanent: true },
       { source: "/gemini-image-watermark-remover", destination: "/image", permanent: true },

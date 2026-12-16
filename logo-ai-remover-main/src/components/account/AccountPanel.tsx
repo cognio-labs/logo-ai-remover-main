@@ -132,7 +132,6 @@ export function AccountPanel({ section = "" }: { section?: string }) {
             {key || "Account"}
           </Link>
         ))}
-        <Link href="/pricing">Plans & top-ups</Link>
       </nav>
       {loading && <p role="status">Loading your account…</p>}
       {error && (

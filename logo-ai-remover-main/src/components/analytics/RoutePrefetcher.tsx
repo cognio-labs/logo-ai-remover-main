@@ -10,7 +10,6 @@ const CORE_ROUTES = [
   "/pdf-watermark-remover",
   "/tools",
   "/contact",
-  "/pricing",
   "/ai-watermark-remover",
 ] as const;
 
