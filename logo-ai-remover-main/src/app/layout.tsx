@@ -119,6 +119,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               "window.dataLayer = window.dataLayer || []; window.dataLayer.push({ event: 'gtm.js', 'gtm.start': Date.now() });",
           }}
         />
+        <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5B49TTKK" />
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date());",
+          }}
+        />
         <script
           id="datafast-queue"
           dangerouslySetInnerHTML={{
