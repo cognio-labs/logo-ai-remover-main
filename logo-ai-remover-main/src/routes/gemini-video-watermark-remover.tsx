@@ -319,13 +319,12 @@ export default function GeminiVideoRemoverPage() {
 
             {/* Landscape Main Heading */}
             <h1 className="text-[22px] sm:text-3xl lg:text-[34px] font-black text-[#0b0f0d] tracking-tight leading-[1.1] text-balance">
-              Gemini Video Watermark Remover – Remove Visible Gemini &amp; Veo Watermarks Online
+              Gemini Video Watermark Remover
             </h1>
 
             {/* Subheading */}
             <p className="text-xs sm:text-sm text-[#26302b] font-semibold leading-snug max-w-2xl mx-auto">
-              Clean supported visible marks from a Gemini or Veo clip you own or have permission to
-              edit. Compare the full clip before exporting.
+              Clean the Gemini or Veo mark from your own clip.
             </p>
           </div>
 

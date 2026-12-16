@@ -1411,8 +1411,7 @@ export default function GeminiImageWatermarkRemoverPage() {
               </div>
 
               <h1 className="text-[26px] sm:text-4xl lg:text-[clamp(22px,2.3vw,36px)] lg:pr-4 font-black tracking-tight text-[#0b0f0d] leading-[1.1]">
-                <span className="block">Gemini Image Watermark Remover – </span>
-                <span className="block">Remove Visible Gemini Logos Online</span>
+                Gemini Image Watermark Remover
               </h1>
 
               <p className="text-sm sm:text-base text-[#26302b] font-semibold leading-relaxed max-w-md">

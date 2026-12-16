@@ -1031,8 +1031,7 @@ export function JobVideoCleaner() {
           </h3>
 
           <p className="mt-2 sm:mt-3 text-xs sm:text-base text-[#26302b] font-semibold max-w-lg">
-            Start with MP4, MOV, WebM or MKV. Formats and large files depend on the browser or
-            worker.
+            MP4, MOV, WebM or MKV.
           </p>
 
           <div className="mt-4 sm:mt-6 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">

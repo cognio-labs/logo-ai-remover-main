@@ -22,6 +22,7 @@ const sections = [
       "Account: when you sign in with Google we receive your email address, name and profile picture.",
       "Activity: usage counts for daily limits, saved projects, sign-in events and your country code.",
       "Messages: what you send through the contact form or the support chat.",
+      "Processing alerts: when an image or video finishes processing, the site owner gets an email with the tool name, time and country. Your file is not attached.",
       "Payments: order and subscription records. Card details are entered with the payment provider, not stored by Bellix.",
       "Technical: cookies and browser storage for sign-in, limits, preferences and local history, plus analytics about pages visited.",
     ],

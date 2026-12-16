@@ -1,102 +1,12 @@
 "use client";
 
+import { FinalCta } from "@/components/site/FinalCta";
+import { HomeAbout } from "@/components/site/HomeAbout";
+import { HomeHero } from "@/components/site/HomeHero";
+import { HomeSphere } from "@/components/site/HomeSphere";
+import { TrustMarquee } from "@/components/site/TrustMarquee";
 import Link from "next/link";
-import {
-  ArrowRight,
-  ArrowUpRight,
-  ArrowDownRight,
-  Check,
-  ShieldCheck,
-  Sparkles,
-} from "lucide-react";
-
-// Brand Star Mark
-function BrandMark() {
-  return (
-    <span className="brand-mark" aria-hidden="true">
-      <svg viewBox="0 0 34 34" fill="none">
-        <path
-          d="M17 2.8 21.25 12.75 31.2 17l-9.95 4.25L17 31.2l-4.25-9.95L2.8 17l9.95-4.25L17 2.8Z"
-          fill="currentColor"
-        />
-        <circle cx="17" cy="17" r="3.1" fill="#10221e" />
-      </svg>
-    </span>
-  );
-}
-
-// 1. HERO SECTION
-function HeroSection() {
-  return (
-    <section className="hero" id="top">
-      <div className="hero-orbit hero-orbit-one" aria-hidden="true" />
-      <div className="hero-orbit hero-orbit-two" aria-hidden="true" />
-      <div className="hero-inner">
-        <div className="hero-copy">
-          <p className="eyebrow eyebrow-light">
-            <span className="eyebrow-pip" /> THE CREATIVE FINISHING STUDIO
-          </p>
-          <h1>
-            Clean Visible <em className="not-italic font-black">Watermarks</em>
-          </h1>
-          <p className="hero-description">
-            Clean a supported visible mark from an image or video you own. Preview the result before
-            exporting.
-          </p>
-          <div className="hero-actions">
-            <Link className="button button-lime cursor-pointer font-bold" href="/#tools">
-              Choose a Tool <ArrowRight size={15} />
-            </Link>
-          </div>
-          <div className="hero-assurances" aria-label="Editing workflow">
-            <span>
-              <Check size={14} /> Start with an original file
-            </span>
-            <span>
-              <ShieldCheck size={14} /> Review results before use
-            </span>
-            <span>
-              <Sparkles size={14} /> Tool-specific formats and limits
-            </span>
-          </div>
-        </div>
-        <div className="hero-art-wrap">
-          <div className="hero-art">
-            <picture>
-              <source media="(max-width: 640px)" srcSet="/hero-bellix-before-after-mobile.webp" />
-              <img
-                src="/hero-bellix-before-after.webp"
-                fetchPriority="high"
-                decoding="async"
-                alt="Before and after: a Gemini image with the visible sparkle watermark removed by Bellix"
-              />
-            </picture>
-            <div className="hero-art-topline">
-              <span>
-                <span className="live-dot" /> BELLIX EDITING TOOLS
-              </span>
-            </div>
-            <div className="hero-art-caption">
-              <div>
-                <h2>Preview before you export</h2>
-              </div>
-              <span className="image-arrow" aria-hidden="true">
-                <ArrowUpRight size={20} />
-              </span>
-            </div>
-            <div className="hero-image-grain" aria-hidden="true" />
-          </div>
-        </div>
-      </div>
-      <div className="hero-bottomline">
-        <span>MAKE EVERY DETAIL FEEL INTENTIONAL</span>
-        <Link href="/image">
-          Open the image cleaner <ArrowDownRight size={15} />
-        </Link>
-      </div>
-    </section>
-  );
-}
+import { ArrowUpRight } from "lucide-react";
 
 const toolGuides = [
   {
@@ -157,109 +67,18 @@ function HomeToolGuides() {
   );
 }
 
-function HomeSeoContent() {
-  return (
-    <section className="home-seo-content" id="about-bellix" aria-labelledby="home-seo-title">
-      <div className="home-seo-inner">
-        <h2 id="home-seo-title">Clean Visible Watermarks Online with Bellix</h2>
-        <h3>What is Bellix?</h3>
-        <p>
-          Bellix is a web-based editing suite with two tools: an image watermark remover for visible
-          corner sparkle marks and a video watermark remover for Gemini and Veo clips. It runs in
-          the browser with nothing to install. It is free to use, and each tool lists its supported formats
-          and limits. Bellix removes visible marks only,
-          not invisible watermarks such as SynthID.
-        </p>
-        <h3>AI watermark remover for images and videos</h3>
-        <p>
-          Bellix cleans the visible corner watermark and sparkle marks left on AI-generated images
-          and on Gemini and Veo videos. The image cleaner works locally in your browser, keeps the
-          original dimensions and supports batch queues. The video watermark remover accepts MP4,
-          MOV, WebM and MKV clips up to 500 MB and gives you Restore and Crop modes, plus a
-          side-by-side player to compare the result before you export.
-        </p>
-        <h3>Why creators choose Bellix</h3>
-        <ul>
-          <li>No software to install: open a tool, add your file and preview the edit online.</li>
-          <li>
-            Fast results: most images are ready in seconds, and cleaning runs privately in your
-            browser where possible.
-          </li>
-          <li>
-            Clear limits: every tool shows its supported file types and size limits before you
-            start.
-          </li>
-          <li>
-            Honest scope: Bellix removes visible watermarks and marks only. It does not remove
-            invisible provenance data such as SynthID, and you should only edit files you own or
-            have permission to change.
-          </li>
-        </ul>
-        <p>
-          Ready to start? Pick a tool above, upload your image or video, and clean the watermark in
-          a few clicks. Read the{" "}
-          <a
-            href="https://developers.google.com/search/docs/fundamentals/seo-starter-guide"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Google SEO starter guide
-          </a>{" "}
-          to learn how clean, well-described images help your pages get found.
-        </p>
-      </div>
-    </section>
-  );
-}
 
-function FinalCTASection() {
-  return (
-    <section className="final-cta" id="final-cta">
-      <div className="cta-orbit cta-orbit-one" aria-hidden="true" />
-      <div className="cta-orbit cta-orbit-two" aria-hidden="true" />
-      <div className="final-cta-inner section-wrap">
-        <div className="cta-side-label">
-          <span className="eyebrow eyebrow-light">YOUR NEXT GREAT FRAME STARTS HERE</span>
-          <span className="cta-vertical-text">BELLIX CREATIVE STUDIO / 2026</span>
-        </div>
-        <div className="cta-copy">
-          <h2>
-            Make something
-            <br />
-            <em>worth a second look.</em>
-          </h2>
-          <p>Choose the tool that fits your file and preview the edit.</p>
-          <Link className="button button-lime" href="/#tools">
-            Find your tool <ArrowUpRight size={17} />
-          </Link>
-          <span className="cta-reassurance">
-            <Check size={14} /> Choose a tool to see its supported files and requirements.
-          </span>
-        </div>
-        <div className="cta-stamp" aria-hidden="true">
-          <BrandMark />
-          <span>
-            MAKE
-            <br />
-            A LITTLE
-            <br />
-            <em>MAGIC</em>
-          </span>
-          <ArrowDownRight size={17} />
-        </div>
-      </div>
-    </section>
-  );
-}
 
 // ROOT HOME PAGE COMPONENT
 export default function HomePage() {
   return (
     <div className="home-page">
-      <HeroSection />
+      <HomeHero />
       <HomeToolGuides />
-      <HomeSeoContent />
-      <FinalCTASection />
+      <HomeAbout />
+      <HomeSphere />
+      <TrustMarquee />
+      <FinalCta />
     </div>
   );
 }
