@@ -128,7 +128,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
         <script
           defer
-          data-website-id="dfid_pGdC3bDrY2YwsvCNsARs5"
+          data-website-id="dfid_V7j5JzvHOdmUgfGYd8ynv"
           data-domain="www.bellix.us"
           src="https://datafa.st/js/script.cookieless.js"
         />

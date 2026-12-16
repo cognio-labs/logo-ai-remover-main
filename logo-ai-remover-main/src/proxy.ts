@@ -1,7 +1,7 @@
 import { NextResponse, type NextFetchEvent, type NextRequest } from "next/server";
 import { trackAICrawlerRequest } from "@datafast/ai-crawl";
 
-const DEFAULT_DATAFAST_WEBSITE_ID = "dfid_pGdC3bDrY2YwsvCNsARs5";
+const DEFAULT_DATAFAST_WEBSITE_ID = "dfid_V7j5JzvHOdmUgfGYd8ynv";
 
 /**
  * Records known AI, search, and training crawler requests with DataFast.
