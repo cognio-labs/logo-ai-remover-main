@@ -40,8 +40,8 @@ export interface TuckPileFooterProps {
   photos?: TuckPhoto[]
   /** The note card's handwritten lines. */
   note?: string[]
-  /** Address the sticker under the note mails. */
-  email?: string
+  /** Where the sticker under the note leads. */
+  contactHref?: string
   columns?: TuckColumn[]
   /** Three tagline lines, bottom left; the last one is muted. */
   tagline?: [string, string, string]
@@ -72,7 +72,6 @@ const DEFAULT_COLUMNS: TuckColumn[] = [
   {
     title: "Support",
     links: [
-      { label: "Email support", href: "mailto:bellixus062@gmail.com" },
       { label: "Privacy Policy", href: "/privacy-policy" },
       { label: "Terms of Service", href: "/terms-and-conditions" },
     ],
@@ -266,7 +265,7 @@ export default function TuckPileFooter({
   intro = "Bellix removes the visible Gemini sparkle from images and the visible Gemini and Veo marks from videos. It is free to use. Invisible watermarks such as SynthID are not removed.",
   photos = DEFAULT_PHOTOS,
   note = ["Bellix.us", "Free to use", "Lift me, there is", "a letter for you"],
-  email = "bellixus062@gmail.com",
+  contactHref = "/contact",
   columns = DEFAULT_COLUMNS,
   tagline = ["Drop a file.", "Clean the mark.", "Download it."],
   height = "640px",
@@ -467,8 +466,8 @@ export default function TuckPileFooter({
           <a
             className={"tpf-sticker" + (noteUp ? " is-up" : "")}
             style={{ "--wcx": PILE[noteIndex].cx, "--ncx": PILE[noteIndex].ncx } as CSSProperties}
-            href={"mailto:" + email}
-            aria-label={"Email Bellix at " + email}
+            href={contactHref}
+            aria-label="Contact Bellix"
             tabIndex={noteUp ? 0 : -1}
             onPointerEnter={enter(noteIndex)}
             onPointerLeave={leave(noteIndex)}

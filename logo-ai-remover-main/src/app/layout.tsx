@@ -163,11 +163,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                   alternateName: "Bellix.us",
                   url: "https://www.bellix.us/",
                   logo: "https://www.bellix.us/android-chrome-512x512.png",
-                  email: "bellixus062@gmail.com",
                   contactPoint: {
                     "@type": "ContactPoint",
                     contactType: "customer support",
-                    email: "bellixus062@gmail.com",
                     url: "https://www.bellix.us/contact",
                   },
                 },

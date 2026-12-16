@@ -4,7 +4,6 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { BrandLogo } from "@/components/site/BrandLogo";
 import {
-  Mail,
   Send,
   Sparkles,
   ShieldCheck,
@@ -28,7 +27,7 @@ export const Route = createFileRoute("/contact")({
       {
         name: "description",
         content:
-          "Have a question, a project idea, or need help with our AI tools? Contact the Bellix.us team 24/7 at bellixus062@gmail.com. We respond within hours.",
+          "Have a question, a project idea, or need help with our AI tools? Contact the Bellix.us team through the contact form.",
       },
       { property: "og:title", content: "Contact Bellix Support" },
       {
@@ -133,7 +132,7 @@ export default function ContactPage() {
     } catch (error) {
       const err = error as Error;
       toast.error(
-        err?.message || "Failed to send message. Please email bellixus062@gmail.com directly.",
+        err?.message || "Failed to send message. Please try again in a few minutes.",
       );
     } finally {
       setIsSubmitting(false);
@@ -184,26 +183,6 @@ export default function ContactPage() {
               <p className="text-sm text-[#26302b] font-medium leading-relaxed">
                 Include the tool name, browser, file type and any error message.
               </p>
-
-              {/* Direct Contact Cards */}
-              <div className="space-y-3 pt-2">
-                <div className="flex items-start gap-3.5 p-4 rounded-lg bg-[#f7f5ee] border-2 border-[#0b0f0d]">
-                  <div className="size-10 rounded-md bg-[#d0f471] border-2 border-[#0b0f0d] text-[#0b0f0d] flex items-center justify-center shrink-0 shadow-[2px_2px_0px_#0b0f0d]">
-                    <Mail className="size-4" />
-                  </div>
-                  <div>
-                    <span className="text-[11px] font-black uppercase tracking-wider text-[#26302b] block font-mono">
-                      Direct Email Support
-                    </span>
-                    <a
-                      href="mailto:bellixus062@gmail.com"
-                      className="text-sm font-black text-[#0b0f0d] hover:underline"
-                    >
-                      bellixus062@gmail.com
-                    </a>
-                  </div>
-                </div>
-              </div>
 
               {/* Trust statement */}
               <div className="p-4 rounded-lg bg-[#d0f471] border-2 border-[#0b0f0d] text-[#0b0f0d] text-xs flex items-center gap-2.5 shadow-[3px_3px_0px_#0b0f0d]">

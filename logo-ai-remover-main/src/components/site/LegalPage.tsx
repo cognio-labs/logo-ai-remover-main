@@ -30,10 +30,7 @@ export function LegalPage({
       ))}
       <p>
         Contact:{" "}
-        <a href="mailto:bellixus062@gmail.com" className="underline">
-          bellixus062@gmail.com
-        </a>{" "}
-        or the{" "}
+        Use the{" "}
         <Link href="/contact" className="underline">
           contact form
         </Link>

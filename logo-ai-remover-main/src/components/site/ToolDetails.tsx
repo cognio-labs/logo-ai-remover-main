@@ -32,7 +32,7 @@ type Card = [LucideIcon, string, string];
 const shared: Card[] = [
   [Gift, "Free to use", "No price, no plan and no checkout."],
   [BadgeCheck, "Independent service", "Bellix is not affiliated with or endorsed by Google."],
-  [Mail, "Real support", "Questions go to bellixus062@gmail.com."],
+  [Mail, "Real support", "Ask us anything through the contact form."],
   [Info, "Honest limit", "Visible sparkle only. Invisible SynthID is not removed."],
 ];
 
