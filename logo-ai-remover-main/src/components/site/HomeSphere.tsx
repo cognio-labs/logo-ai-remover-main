@@ -154,10 +154,10 @@ export function HomeSphere() {
       <div ref={box} className="mx-auto mt-1 flex min-h-0 w-full max-w-[600px] flex-1 items-center justify-center">
         {size > 0 && (
           <SphereImageGrid
-            images={IMAGES}
+            images={IMAGES.slice(0, FRUITS.length)}
             containerSize={size}
-            sphereRadius={size * 0.4}
-            baseImageScale={0.3}
+            sphereRadius={size * 0.44}
+            baseImageScale={0.26}
             dragSensitivity={0.8}
             momentumDecay={0.96}
             maxRotationSpeed={6}
