@@ -306,6 +306,9 @@ const SphereImageGrid: React.FC<SphereImageGridProps> = ({
       let adjustedScale = pos.scale;
       const imageSize = baseImageSize * adjustedScale;
 
+      // Cut-out pictures may overlap, so they are not shrunk to avoid each other.
+      if (bare) continue;
+
       // Check for overlaps with other visible images
       for (let j = 0; j < adjustedPositions.length; j++) {
         if (i === j) continue;
@@ -338,7 +341,7 @@ const SphereImageGrid: React.FC<SphereImageGridProps> = ({
     }
 
     return adjustedPositions;
-  }, [imagePositions, rotation, actualSphereRadius, baseImageSize]);
+  }, [imagePositions, rotation, actualSphereRadius, baseImageSize, bare]);
 
   const clampRotationSpeed = useCallback((speed: number): number => {
     return Math.max(-maxRotationSpeed, Math.min(maxRotationSpeed, speed));

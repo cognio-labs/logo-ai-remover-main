@@ -2,11 +2,83 @@
 
 import { FinalCta } from "@/components/site/FinalCta";
 import { HomeAbout } from "@/components/site/HomeAbout";
-import { HomeHero } from "@/components/site/HomeHero";
 import { HomeSphere } from "@/components/site/HomeSphere";
 import { TrustMarquee } from "@/components/site/TrustMarquee";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight, ArrowDownRight, Check, ShieldCheck, Sparkles } from "lucide-react";
+
+// 1. HERO SECTION
+function HeroSection() {
+  return (
+    <section className="hero" id="top">
+      <div className="hero-orbit hero-orbit-one" aria-hidden="true" />
+      <div className="hero-orbit hero-orbit-two" aria-hidden="true" />
+      <div className="hero-inner">
+        <div className="hero-copy">
+          <p className="eyebrow eyebrow-light">
+            <span className="eyebrow-pip" /> THE CREATIVE FINISHING STUDIO
+          </p>
+          <h1>
+            Clean Visible <em className="not-italic font-black">Watermarks</em>
+          </h1>
+          <p className="hero-description">
+            Clean a supported visible mark from an image or video you own. Preview the result before
+            exporting.
+          </p>
+          <div className="hero-actions">
+            <Link className="button button-lime cursor-pointer font-bold" href="/#tools">
+              Choose a Tool <ArrowRight size={15} />
+            </Link>
+          </div>
+          <div className="hero-assurances" aria-label="Editing workflow">
+            <span>
+              <Check size={14} /> Start with an original file
+            </span>
+            <span>
+              <ShieldCheck size={14} /> Review results before use
+            </span>
+            <span>
+              <Sparkles size={14} /> Tool-specific formats and limits
+            </span>
+          </div>
+        </div>
+        <div className="hero-art-wrap">
+          <div className="hero-art">
+            <picture>
+              <source media="(max-width: 640px)" srcSet="/hero-bellix-before-after-mobile.webp" />
+              <img
+                src="/hero-bellix-before-after.webp"
+                fetchPriority="high"
+                decoding="async"
+                alt="Before and after: a Gemini image with the visible sparkle watermark removed by Bellix"
+              />
+            </picture>
+            <div className="hero-art-topline">
+              <span>
+                <span className="live-dot" /> BELLIX EDITING TOOLS
+              </span>
+            </div>
+            <div className="hero-art-caption">
+              <div>
+                <h2>Preview before you export</h2>
+              </div>
+              <span className="image-arrow" aria-hidden="true">
+                <ArrowUpRight size={20} />
+              </span>
+            </div>
+            <div className="hero-image-grain" aria-hidden="true" />
+          </div>
+        </div>
+      </div>
+      <div className="hero-bottomline">
+        <span>MAKE EVERY DETAIL FEEL INTENTIONAL</span>
+        <Link href="/image">
+          Open the image cleaner <ArrowDownRight size={15} />
+        </Link>
+      </div>
+    </section>
+  );
+}
 
 const toolGuides = [
   {
@@ -73,7 +145,7 @@ function HomeToolGuides() {
 export default function HomePage() {
   return (
     <div className="home-page">
-      <HomeHero />
+      <HeroSection />
       <HomeToolGuides />
       <HomeAbout />
       <HomeSphere />

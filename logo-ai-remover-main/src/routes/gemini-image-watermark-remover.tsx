@@ -20,8 +20,6 @@ import {
   Eye,
   RefreshCw,
   Layers,
-  ChevronLeft,
-  ChevronRight,
   FileImage,
   Lock,
   Zap,
@@ -705,7 +703,7 @@ export default function GeminiImageWatermarkRemoverPage() {
   const [marginPct, setMarginPct] = useState<number>(15.6);
   const [showTargetBox, setShowTargetBox] = useState<boolean>(true);
   const [showCleanOnly, setShowCleanOnly] = useState<boolean>(false);
-  const [sliderPos, setSliderPos] = useState<number>(46);
+  const [sliderPos, setSliderPos] = useState<number>(0);
   const [items, setItems] = useState<ImageItem[]>([]);
   const [currentIndex, setCurrentIndex] = useState<number>(0);
   const [isProcessing, setIsProcessing] = useState<boolean>(false);
@@ -1122,18 +1120,10 @@ export default function GeminiImageWatermarkRemoverPage() {
   }, [handleIncomingFiles]);
 
   // Slider pointer & touch dragging
-  const updateSliderPos = (clientX: number, targetEl?: HTMLElement | null) => {
-    const el = targetEl ?? (fullscreen ? fullscreenSliderRef.current : inlineSliderRef.current);
-    if (!el) return;
-    const rect = el.getBoundingClientRect();
-    if (rect.width <= 0) return;
-    const pct = Math.max(2, Math.min(98, ((clientX - rect.left) / rect.width) * 100));
-    setSliderPos(pct);
-  };
-
   const stopSliderDrag = (el?: HTMLElement | null, pointerId?: number) => {
     isDraggingSlider.current = false;
     activePointerId.current = null;
+    setSliderPos(0);
     if (el && pointerId !== undefined) {
       try {
         if (el.hasPointerCapture(pointerId)) {
@@ -1155,28 +1145,13 @@ export default function GeminiImageWatermarkRemoverPage() {
     } catch {
       // Fallback gracefully if synthetic pointer capture is unsupported
     }
-    updateSliderPos(event.clientX, event.currentTarget);
-  };
-
-  const handleSliderPointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
-    if (!isDraggingSlider.current) return;
-    if (activePointerId.current !== null && event.pointerId !== activePointerId.current) return;
-    updateSliderPos(event.clientX, event.currentTarget);
+    setSliderPos(100);
   };
 
   const handleSliderKeyDown = (event: React.KeyboardEvent<HTMLButtonElement>) => {
-    if (event.key === "ArrowLeft") {
+    if (event.key === " " || event.key === "Enter") {
       event.preventDefault();
-      setSliderPos((prev) => Math.max(2, prev - 3));
-    } else if (event.key === "ArrowRight") {
-      event.preventDefault();
-      setSliderPos((prev) => Math.min(98, prev + 3));
-    } else if (event.key === "Home") {
-      event.preventDefault();
-      setSliderPos(2);
-    } else if (event.key === "End") {
-      event.preventDefault();
-      setSliderPos(98);
+      setSliderPos(100);
     }
   };
 
@@ -1755,13 +1730,12 @@ export default function GeminiImageWatermarkRemoverPage() {
                     <div className="pt-3.5 space-y-3.5">
                       <div
                         ref={inlineSliderRef}
-                        className="gemini-compare relative mx-auto overflow-hidden rounded-2xl bg-white select-none shadow-inner border border-[#0b0f0d]/15 touch-none cursor-ew-resize"
+                        className="gemini-compare relative mx-auto overflow-hidden rounded-2xl bg-white select-none shadow-inner border border-[#0b0f0d]/15 touch-none cursor-pointer"
                         style={{
                           aspectRatio: `${currentItem.width} / ${currentItem.height}`,
                           width: `min(100%, calc(55vh * ${currentItem.width / currentItem.height}))`,
                         }}
                         onPointerDown={handleSliderPointerDown}
-                        onPointerMove={handleSliderPointerMove}
                         onPointerUp={(event) =>
                           stopSliderDrag(event.currentTarget, event.pointerId)
                         }
@@ -1793,34 +1767,26 @@ export default function GeminiImageWatermarkRemoverPage() {
                           />
                         </div>
 
-                        {/* Draggable Divider Line & Full-Height Touch Rail */}
-                        <div
-                          className="absolute inset-y-0 z-10 w-12 -translate-x-1/2 cursor-ew-resize touch-none flex justify-center"
-                          style={{ left: `${sliderPos}%` }}
+                        <button
+                          type="button"
+                          onKeyDown={handleSliderKeyDown}
+                          onKeyUp={() => setSliderPos(0)}
+                          onBlur={() => setSliderPos(0)}
+                          className="absolute bottom-3 left-1/2 z-20 -translate-x-1/2 cursor-pointer whitespace-nowrap rounded-full border-2 border-black bg-white px-4 py-1.5 text-xs font-black text-black shadow-lg touch-none"
                         >
-                          <div className="h-full w-0.5 bg-[#d0f471] shadow-[0_0_16px_#d0f471]" />
-                          <button
-                            type="button"
-                            role="slider"
-                            aria-label="Drag before and after comparison"
-                            aria-valuemin={2}
-                            aria-valuemax={98}
-                            aria-valuenow={Math.round(sliderPos)}
-                            onKeyDown={handleSliderKeyDown}
-                            className="absolute left-1/2 top-1/2 flex size-10 -translate-x-1/2 -translate-y-1/2 cursor-ew-resize items-center justify-center rounded-full border-2 border-black bg-white text-black shadow-[0_8px_25px_rgba(0,0,0,0.6)] transition-transform duration-150 hover:scale-110 active:scale-95 touch-none"
-                          >
-                            <ChevronLeft className="size-4 text-black pointer-events-none" />
-                            <ChevronRight className="-ml-1.5 size-4 text-black pointer-events-none" />
-                          </button>
-                        </div>
+                          Hold to see original
+                        </button>
 
                         {/* Corner Badges */}
+                        {sliderPos > 0 && (
                         <span
                           className="gemini-before-badge absolute left-2.5 top-2.5 sm:left-3.5 sm:top-3.5 z-20 rounded-full bg-black/90 backdrop-blur-md border border-white/40 px-2.5 py-1 sm:px-3 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-white shadow-md select-none pointer-events-none"
                           style={{ color: "#FFFFFF", backgroundColor: "rgba(0, 0, 0, 0.9)" }}
                         >
                           Before · Original
                         </span>
+                        )}
+                        {sliderPos === 0 && (
                         <span
                           className="gemini-after-badge absolute right-2.5 top-2.5 sm:right-3.5 sm:top-3.5 z-20 rounded-full bg-[#d0f471] px-2.5 py-1 sm:px-3 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-black shadow-md select-none pointer-events-none"
                           style={{
@@ -1830,6 +1796,7 @@ export default function GeminiImageWatermarkRemoverPage() {
                         >
                           {currentItem.cleaned ? "After · Result" : "After · Original Preserved"}
                         </span>
+                        )}
 
                         {/* Interactive 4x / 8x Zoom Loupe HUD */}
                         {loupeZoom !== "off" && currentItem.loupe && (
@@ -1892,11 +1859,6 @@ export default function GeminiImageWatermarkRemoverPage() {
                                   }}
                                 />
                               </div>
-                              {/* Divider */}
-                              <div
-                                className="absolute inset-y-0 w-0.5 bg-[#d0f471] shadow-[0_0_8px_#d0f471]"
-                                style={{ left: `${sliderPos}%` }}
-                              />
                               {/* Badges */}
                               <span className="absolute left-2 top-2 rounded bg-black/85 px-1.5 py-0.5 text-[9px] font-mono font-bold text-white border border-white/20 select-none">
                                 Before
@@ -1965,7 +1927,7 @@ export default function GeminiImageWatermarkRemoverPage() {
                             className="inline-flex items-center justify-center size-8 rounded-lg border border-[#0b0f0d]/25 bg-[#f7f5ee] hover:bg-[#e9ece4] text-[#0b0f0d] transition-all cursor-pointer shadow-sm"
                             onClick={() => {
                               setZoom(1);
-                              setSliderPos(50);
+                              setSliderPos(0);
                             }}
                             aria-label="Reset comparison"
                             title="Reset comparison & zoom"
@@ -2299,10 +2261,9 @@ export default function GeminiImageWatermarkRemoverPage() {
           </button>
           <div className="w-full max-w-6xl">
             <div
-              className="gemini-compare relative aspect-[4/5] sm:aspect-video max-h-[85vh] overflow-hidden rounded-2xl bg-black select-none shadow-2xl touch-none cursor-ew-resize"
+              className="gemini-compare relative aspect-[4/5] sm:aspect-video max-h-[85vh] overflow-hidden rounded-2xl bg-black select-none shadow-2xl touch-none cursor-pointer"
               ref={fullscreenSliderRef}
               onPointerDown={handleSliderPointerDown}
-              onPointerMove={handleSliderPointerMove}
               onPointerUp={(event) => stopSliderDrag(event.currentTarget, event.pointerId)}
               onPointerCancel={(event) => stopSliderDrag(event.currentTarget, event.pointerId)}
               onLostPointerCapture={() => stopSliderDrag()}
@@ -2324,37 +2285,31 @@ export default function GeminiImageWatermarkRemoverPage() {
                   className="pointer-events-none absolute inset-0 size-full object-contain"
                 />
               </div>
-              <div
-                className="absolute inset-y-0 z-10 w-12 -translate-x-1/2 cursor-ew-resize touch-none flex justify-center"
-                style={{ left: `${sliderPos}%` }}
+              <button
+                type="button"
+                onKeyDown={handleSliderKeyDown}
+                onKeyUp={() => setSliderPos(0)}
+                onBlur={() => setSliderPos(0)}
+                className="absolute bottom-3 left-1/2 z-20 -translate-x-1/2 cursor-pointer whitespace-nowrap rounded-full border-2 border-black bg-white px-4 py-1.5 text-xs font-black text-black shadow-lg touch-none"
               >
-                <div className="h-full w-0.5 bg-[#d0f471] shadow-[0_0_16px_#d0f471]" />
-                <button
-                  type="button"
-                  role="slider"
-                  aria-label="Drag fullscreen before and after comparison"
-                  aria-valuemin={2}
-                  aria-valuemax={98}
-                  aria-valuenow={Math.round(sliderPos)}
-                  onKeyDown={handleSliderKeyDown}
-                  className="absolute left-1/2 top-1/2 flex size-10 -translate-x-1/2 -translate-y-1/2 cursor-ew-resize items-center justify-center rounded-full border-2 border-[#10241e] bg-white text-[#10241e] shadow-lg touch-none"
-                >
-                  <ChevronLeft className="size-4 text-[#10241e] pointer-events-none" />
-                  <ChevronRight className="-ml-1.5 size-4 text-[#10241e] pointer-events-none" />
-                </button>
-              </div>
+                Hold to see original
+              </button>
+              {sliderPos > 0 && (
               <span
                 className="gemini-before-badge absolute left-3 top-3 sm:left-4 sm:top-4 z-20 rounded-full bg-black/75 backdrop-blur-md border border-white/20 px-2.5 py-1 sm:px-3.5 text-[10px] sm:text-xs font-bold uppercase tracking-wider text-white shadow-md select-none pointer-events-none"
                 style={{ color: "#FFFFFF", backgroundColor: "rgba(0, 0, 0, 0.75)" }}
               >
                 Before · Original
               </span>
+              )}
+              {sliderPos === 0 && (
               <span
                 className="gemini-after-badge absolute right-3 top-3 sm:right-4 sm:top-4 z-20 rounded-full bg-[#d0f471] px-2.5 py-1 sm:px-3.5 text-[10px] sm:text-xs font-bold uppercase tracking-wider text-[#10241e] shadow-md select-none pointer-events-none"
                 style={{ color: "#10241e", backgroundColor: "#d0f471" }}
               >
                 After · Result
               </span>
+              )}
             </div>
           </div>
         </div>
