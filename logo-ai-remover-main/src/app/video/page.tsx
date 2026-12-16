@@ -54,6 +54,8 @@ export default function Page() {
             href: "/guides/gemini-watermark-vs-synthid",
             label: "Visible Gemini watermark vs SynthID",
           },
+          { href: "/guides/remove-veo-watermark-from-video", label: "How to remove the Veo watermark from a video" },
+          { href: "/guides/gemini-watermark-not-removed", label: "Watermark still visible? What to check" },
           { href: "/image", label: "Gemini sparkle image cleaner" },
         ]}
       />

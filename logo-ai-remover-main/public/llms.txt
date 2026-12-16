@@ -12,6 +12,8 @@
 - [Remove the Gemini watermark from an image](https://www.bellix.us/guides/remove-gemini-watermark-from-image): Steps, supported formats, a real before/after example and limits.
 - [Remove the Gemini watermark from a video](https://www.bellix.us/guides/remove-gemini-watermark-from-video): Steps, formats up to 500 MB, audio handling and re-encoding limits.
 - [Visible Gemini watermark vs SynthID](https://www.bellix.us/guides/gemini-watermark-vs-synthid): What each is, what Bellix does and does not remove, and responsible use.
+- [Remove the Veo watermark from a video](https://www.bellix.us/guides/remove-veo-watermark-from-video): The Veo text label and sparkle, steps and limits.
+- [Gemini watermark still visible?](https://www.bellix.us/guides/gemini-watermark-not-removed): Common causes and what to check.
 
 ## Scope and limits
 
