@@ -81,8 +81,6 @@ export function HomeSphere() {
   const nextId = useRef(0);
   const [size, setSize] = useState(0);
   const [pieces, setPieces] = useState<Piece[]>([]);
-  const [counts, setCounts] = useState<Record<string, number>>({});
-  const [last, setLast] = useState<string | null>(null);
 
   useEffect(() => {
     const el = box.current;
@@ -121,8 +119,6 @@ export function HomeSphere() {
       };
     });
     setPieces((current) => [...current, ...fresh].slice(-MAX_ON_SCREEN));
-    setCounts((current) => ({ ...current, [image.alt]: (current[image.alt] ?? 0) + PER_CLICK }));
-    setLast(image.alt);
   }, []);
 
   return (
@@ -154,26 +150,6 @@ export function HomeSphere() {
       </h2>
       <p className="mx-auto mt-3 max-w-xl text-base font-medium text-zinc-600">
         Drag to spin it. Tap a fruit, a nut or a friend and watch them rain down. AI-generated pictures.
-      </p>
-      <p aria-live="polite" className="mt-2 flex min-h-9 items-center justify-center gap-3 text-lg font-black text-[#0b0f0d]">
-        {last && (
-          <span className="rounded-full border-2 border-[#0b0f0d] bg-[#d0f471] px-4 py-1">
-            {last} × {counts[last]}
-          </span>
-        )}
-        {pieces.length > 0 && (
-          <button
-            type="button"
-            onClick={() => {
-              setPieces([]);
-              setCounts({});
-              setLast(null);
-            }}
-            className="relative z-20 rounded-full border-2 border-[#0b0f0d] bg-white px-4 py-1 text-sm font-black"
-          >
-            Clear
-          </button>
-        )}
       </p>
       <div ref={box} className="mx-auto mt-1 flex min-h-0 w-full max-w-[600px] flex-1 items-center justify-center">
         {size > 0 && (
