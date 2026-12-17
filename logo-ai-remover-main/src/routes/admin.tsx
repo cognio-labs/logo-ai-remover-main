@@ -13,6 +13,8 @@ import {
   WandSparkles,
 } from "lucide-react";
 
+import { MarketingCenter } from "@/components/admin/MarketingCenter";
+
 type AdminData = { allowlist: { email: string; created_at: string }[] };
 type CanvaStatus = { connected: boolean; hasBackgroundRemovalCapability: boolean };
 const card = "rounded-xl border-2 border-[#111411] bg-white p-5 shadow-[5px_5px_0_#111411]";
@@ -332,6 +334,7 @@ export default function AdminPage() {
             </div>
           </section>
         )}
+        <MarketingCenter />
         <p className="mt-7 text-center font-mono text-[11px] font-bold uppercase tracking-widest text-[#737a70]">
           Private · server authenticated · database keys never sent to this page
         </p>

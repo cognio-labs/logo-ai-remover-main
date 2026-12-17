@@ -103,12 +103,12 @@ const nextConfig = {
   async headers() {
     const csp = [
       "default-src 'self'",
-      "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' 'unsafe-eval' blob: https://www.googletagmanager.com https://datafa.st https://*.datafa.st https://client.crisp.chat https://checkout.razorpay.com",
+      "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' 'unsafe-eval' blob: https://www.googletagmanager.com https://datafa.st https://*.datafa.st https://client.crisp.chat https://checkout.razorpay.com https://cdn.onesignal.com",
       "style-src 'self' 'unsafe-inline' https://client.crisp.chat",
       "img-src 'self' data: blob: https:",
       "media-src 'self' data: blob: https:",
       "font-src 'self' data: https://client.crisp.chat",
-      "connect-src 'self' data: blob: http://127.0.0.1:5000 http://localhost:5000 https://staticimgly.com https://*.supabase.co wss://*.supabase.co https://www.googletagmanager.com https://www.google-analytics.com https://datafa.st https://*.datafa.st https://client.crisp.chat wss://client.relay.crisp.chat https://api.razorpay.com https://lumberjack.razorpay.com",
+      "connect-src 'self' data: blob: http://127.0.0.1:5000 http://localhost:5000 https://staticimgly.com https://*.supabase.co wss://*.supabase.co https://www.googletagmanager.com https://www.google-analytics.com https://datafa.st https://*.datafa.st https://client.crisp.chat wss://client.relay.crisp.chat https://api.razorpay.com https://lumberjack.razorpay.com https://onesignal.com https://*.onesignal.com",
       "worker-src 'self' blob:",
       "frame-src 'self' https://www.googletagmanager.com https://api.razorpay.com https://checkout.razorpay.com",
       "frame-ancestors 'self'",

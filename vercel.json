@@ -2,5 +2,12 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "nextjs",
   "installCommand": "npm install --prefix logo-ai-remover-main",
-  "buildCommand": "npm --prefix logo-ai-remover-main run build"
+  "buildCommand": "npm --prefix logo-ai-remover-main run build",
+  "schedules": {
+    "marketing-hourly": {
+      "schedule": "5 * * * *",
+      "path": "/api/cron/marketing",
+      "requestMethod": "GET"
+    }
+  }
 }
