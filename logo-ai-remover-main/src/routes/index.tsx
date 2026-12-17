@@ -5,7 +5,15 @@ import { HomeAbout } from "@/components/site/HomeAbout";
 import { HomeSphere } from "@/components/site/HomeSphere";
 import { TrustMarquee } from "@/components/site/TrustMarquee";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, ArrowDownRight, Check, ShieldCheck, Sparkles } from "lucide-react";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  ArrowDownRight,
+  Check,
+  Film,
+  ShieldCheck,
+  Sparkles,
+} from "lucide-react";
 
 // 1. HERO SECTION
 function HeroSection() {
@@ -16,18 +24,22 @@ function HeroSection() {
       <div className="hero-inner">
         <div className="hero-copy">
           <p className="eyebrow eyebrow-light">
-            <span className="eyebrow-pip" /> THE CREATIVE FINISHING STUDIO
+            <span className="eyebrow-pip" /> FREE · NO SIGN-UP · IN YOUR BROWSER
           </p>
           <h1>
-            Clean Visible <em className="not-italic font-black">Watermarks</em>
+            Remove the Gemini <em className="not-italic font-black">watermark</em>
+            <span className="hero-h1-sub"> from images &amp; videos</span>
           </h1>
           <p className="hero-description">
-            Clean a supported visible mark from an image or video you own. Preview the result before
-            exporting.
+            Clean the visible Gemini sparkle or Veo mark from a file you own, compare before and
+            after, then download at the original size.
           </p>
           <div className="hero-actions">
-            <Link className="button button-lime cursor-pointer font-bold" href="/#tools">
-              Choose a Tool <ArrowRight size={15} />
+            <Link className="button button-lime cursor-pointer font-bold" href="/image">
+              <Sparkles size={16} /> Clean an image <ArrowRight size={15} />
+            </Link>
+            <Link className="button button-dark cursor-pointer font-bold" href="/video">
+              <Film size={16} /> Clean a video <ArrowRight size={15} />
             </Link>
           </div>
           <div className="hero-assurances" aria-label="Editing workflow">
@@ -138,8 +150,6 @@ function HomeToolGuides() {
     </section>
   );
 }
-
-
 
 // ROOT HOME PAGE COMPONENT
 export default function HomePage() {
