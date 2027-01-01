@@ -3,11 +3,11 @@ import HomePage from "@/routes/index";
 
 export const metadata = pageMetadata(
   "/",
-  "AI Watermark Remover – Gemini Image & Video Cleaner",
-  "Remove the visible Gemini sparkle and Veo watermark from images and videos online. Preview the result before you download. Nothing to install.",
+  "Bellix.us – Free Gemini Image & Video Watermark Remover",
+  "Clean supported visible Gemini and Veo watermarks from images and videos online. Free browser-based editing with no sign-up required.",
   true,
   {
-    keywords: ["ai watermark remover", "remove watermark from image", "video watermark remover"],
+    keywords: ["gemini watermark remover", "remove watermark from image", "video watermark remover"],
   },
 );
 
@@ -18,13 +18,13 @@ const homeSchema = {
       name: "Online Image & Video Watermark Tools",
       items: [
         {
-          name: "Visible Image Watermark Cleaner",
+          name: "Gemini Image Watermark Remover",
           path: "/image",
           description:
             "Clean visible corner sparkles from PNG, JPEG, and WebP images directly in the browser using HTML5 Canvas.",
         },
         {
-          name: "Video Watermark Remover (Gemini & Veo)",
+          name: "Gemini & Veo Video Watermark Remover",
           path: "/video",
           description:
             "Clean visible corner watermarks on MP4, MOV, WebM, and MKV clips up to 500 MB with Restore or Crop modes.",

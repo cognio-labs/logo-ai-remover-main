@@ -12,6 +12,8 @@ export interface ParticleGlobeLoaderProps {
   width: number;
   height: number;
   progress: number;
+  /** Progress is not measured: animate, but show no percentage. */
+  indeterminate?: boolean;
   label?: string;
   sublabel?: string;
   /** Keep orbiting & blooming smoothly across long jobs (e.g., video processing) until `settling` becomes true. */
@@ -185,6 +187,7 @@ export const ParticleGlobeLoader: React.FC<ParticleGlobeLoaderProps> = ({
   width,
   height,
   progress = 0,
+  indeterminate = false,
   label = "Processing watermark...",
   sublabel = "Ocean flow restoration",
   continuousFlow = false,
@@ -615,7 +618,12 @@ export const ParticleGlobeLoader: React.FC<ParticleGlobeLoaderProps> = ({
             className="absolute inset-0 size-full object-contain opacity-30"
           />
         )}
-        <PulsingLoader progress={safeProgress} label={label} sublabel={sublabel} />
+        <PulsingLoader
+          progress={safeProgress}
+          indeterminate={indeterminate}
+          label={label}
+          sublabel={sublabel}
+        />
       </>
     );
   }
@@ -687,19 +695,21 @@ export const ParticleGlobeLoader: React.FC<ParticleGlobeLoaderProps> = ({
             </div>
           </div>
 
+          {!indeterminate && (
           <span
             className="shrink-0 rounded-full border border-[#0b0f0d]/30 px-2 py-0.5 text-[11px] font-mono font-extrabold"
             style={{ backgroundColor: "#d0f471", color: "#0b0f0d" }}
           >
             {safeProgress}%
           </span>
+          )}
         </div>
 
         <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-[#0b0f0d]/10">
           <div
-            className="h-full rounded-full transition-[width] duration-150 ease-linear"
+            className={`h-full rounded-full ${indeterminate ? "px-indeterminate" : "transition-[width] duration-150 ease-linear"}`}
             style={{
-              width: `${safeProgress}%`,
+              width: indeterminate ? "40%" : `${safeProgress}%`,
               background: "linear-gradient(90deg, #38bdf8 0%, #2dd4bf 50%, #d0f471 100%)",
             }}
           />

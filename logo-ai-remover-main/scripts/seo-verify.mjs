@@ -19,8 +19,12 @@ const aliasDestinations = {
   "/gemini-image-watermark-remover": "/image",
   "/remove/video": "/video",
   "/gemini-video-watermark-remover": "/video",
+  "/faq": "/guides",
+  "/how-it-works": "/guides",
+  "/clear-corner": "/image",
+  "/checkout": "/",
+  "/payment/status": "/",
 };
-const forbiddenCopy = /\b(?:AI|artificial intelligence|neural|machine learning)\b/i;
 const descriptions = new Set();
 const titles = new Set();
 let structuredDataBlocks = 0;
@@ -42,10 +46,9 @@ for (const path of paths) {
     errors.push(`${path}: missing or duplicate title or brand`);
   if (!row.description || descriptions.has(row.description))
     errors.push(`${path}: missing or duplicate description`);
-  if (
-    [row.title, row.description, ...h1s.map((h) => h.text)].some((copy) => forbiddenCopy.test(copy))
-  )
-    errors.push(`${path}: prohibited wording in title, description or H1`);
+  // Bellix does not sell itself as an AI tool (owner decision, 2027-01-01).
+  if ([row.title, ...h1s.map((h) => h.text)].some((copy) => /\bAI\b/i.test(copy)))
+    errors.push(`${path}: "AI" in title or H1`);
   titles.add(row.title);
   descriptions.add(row.description);
   for (const block of row.structuredData || []) {
@@ -87,7 +90,7 @@ for (const [path, destination] of Object.entries(aliasDestinations)) {
 for (const path of ["/seo-missing-page-check", "/upscale", "/video-enhancer"]) {
   if (rows.get(path)?.status !== 404) errors.push(`${path}: expected 404`);
 }
-for (const path of ["/history", "/account", "/checkout", "/payment/status"]) {
+for (const path of ["/history", "/account"]) {
   const row = rows.get(path);
   if (
     !/noindex, nofollow/.test(row?.robots || "") ||

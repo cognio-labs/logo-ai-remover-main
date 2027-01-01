@@ -25,7 +25,6 @@ export function ToolGuideLinks({
       name,
       description,
       featureList: features,
-      includeOffer: false,
     }),
   };
   return (

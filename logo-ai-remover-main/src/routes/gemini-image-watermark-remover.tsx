@@ -65,7 +65,7 @@ export const Route = createFileRoute("/gemini-image-watermark-remover")({
       {
         name: "description",
         content:
-          "Remove the Gemini sparkle watermark from AI images free. Private in-browser cleanup, batch support, no sign-up, and your original resolution is preserved. Compare before and after.",
+          "Remove the visible Gemini sparkle watermark from Gemini images free. Private in-browser cleanup, batch support, no sign-up, and your original resolution is preserved. Compare before and after.",
       },
       {
         name: "keywords",
@@ -82,7 +82,7 @@ export const Route = createFileRoute("/gemini-image-watermark-remover")({
       {
         property: "og:description",
         content:
-          "Remove the Gemini sparkle watermark from AI images free. Private in-browser cleanup, batch support, no sign-up, and your original resolution is preserved. Compare before and after.",
+          "Remove the visible Gemini sparkle watermark from Gemini images free. Private in-browser cleanup, batch support, no sign-up, and your original resolution is preserved. Compare before and after.",
       },
       { property: "og:image", content: "https://www.bellix.us/og-image.jpg" },
       { property: "og:image:width", content: "1200" },
@@ -95,7 +95,7 @@ export const Route = createFileRoute("/gemini-image-watermark-remover")({
       {
         name: "twitter:description",
         content:
-          "Remove the Gemini sparkle watermark from AI images free. Private in-browser cleanup, batch support, no sign-up, and your original resolution is preserved. Compare before and after.",
+          "Remove the visible Gemini sparkle watermark from Gemini images free. Private in-browser cleanup, batch support, no sign-up, and your original resolution is preserved. Compare before and after.",
       },
       { name: "twitter:image", content: "https://www.bellix.us/og-image.jpg" },
     ],
@@ -613,12 +613,12 @@ function GallerySampleCard({ sample, index }: { sample: GallerySample; index: nu
           onPointerMove={handlePointerMove}
           onPointerUp={handlePointerUp}
           onPointerCancel={handlePointerUp}
-          className="relative aspect-[4/3] sm:aspect-[3/4] min-h-[210px] sm:min-h-[380px] rounded-lg border-2 border-[#0b0f0d] overflow-hidden bg-black select-none cursor-ew-resize touch-none"
+          className="relative aspect-[4/3] sm:aspect-[3/4] min-h-[210px] sm:min-h-0 rounded-lg border-2 border-[#0b0f0d] overflow-hidden bg-black select-none cursor-ew-resize touch-none"
         >
           {/* Clean sample (After) */}
           <img
             src={sample.afterURL}
-            alt="Clean sample"
+            alt={`${sample.title}: after the Gemini sparkle is removed`}
             width={sample.width}
             height={sample.height}
             loading="lazy"
@@ -633,7 +633,7 @@ function GallerySampleCard({ sample, index }: { sample: GallerySample; index: nu
           >
             <img
               src={sample.beforeURL}
-              alt="Original with sparkle"
+              alt={`${sample.title}: before, with the visible Gemini sparkle`}
               width={sample.width}
               height={sample.height}
               loading="lazy"
@@ -671,7 +671,7 @@ function GallerySampleCard({ sample, index }: { sample: GallerySample; index: nu
         <div className="flex items-center gap-2">
           <img
             src={sample.loupe[0]}
-            alt="Before"
+            alt={`${sample.title}: corner before cleanup`}
             width={40}
             height={40}
             loading="lazy"
@@ -681,7 +681,7 @@ function GallerySampleCard({ sample, index }: { sample: GallerySample; index: nu
           />
           <img
             src={sample.loupe[1]}
-            alt="After"
+            alt={`${sample.title}: corner after cleanup`}
             width={40}
             height={40}
             loading="lazy"
@@ -709,38 +709,21 @@ export default function GeminiImageWatermarkRemoverPage() {
   const [isProcessing, setIsProcessing] = useState<boolean>(false);
   const [isDraggingOver, setIsDraggingOver] = useState<boolean>(false);
   const [gallerySamples, setGallerySamples] = useState<GallerySample[]>(INITIAL_GALLERY_SAMPLES);
-  const [scanStage, setScanStage] = useState(0);
   const [scanProgress, setScanProgress] = useState(0);
 
   const runWithLiveScanProgress = useCallback(async <T,>(task: Promise<T>): Promise<T> => {
     const start = performance.now();
     const minShowcaseMs = 3100;
-    const stages = [
-      { at: 18, labelIdx: 0 },
-      { at: 40, labelIdx: 1 },
-      { at: 66, labelIdx: 2 },
-      { at: 84, labelIdx: 3 },
-    ];
-    setScanStage(0);
     setScanProgress(6);
     const timer = setInterval(() => {
       const elapsed = performance.now() - start;
       const linear = Math.min(1, elapsed / minShowcaseMs);
       const eased = Math.min(96, Math.round(6 + 90 * linear));
       setScanProgress(eased);
-      const st = stages.findIndex((s) => eased < s.at);
-      setScanStage(st === -1 ? 3 : st);
     }, 90);
     try {
-      const done = await task;
-      const remaining = Math.max(0, minShowcaseMs - (performance.now() - start));
-      if (remaining > 0) {
-        await new Promise((resolve) => setTimeout(resolve, remaining));
-      }
-      setScanStage(4);
-      setScanProgress(100);
-      await new Promise((resolve) => setTimeout(resolve, 450));
-      return done;
+      // Show the result as soon as it is ready. The timer above only drives the animation.
+      return await task;
     } finally {
       clearInterval(timer);
     }
@@ -986,8 +969,7 @@ export default function GeminiImageWatermarkRemoverPage() {
       setItems((prev) => [...prev, ...newItems]);
       setCurrentIndex(initialIdx);
       setIsProcessing(true);
-      setScanStage(0);
-      setScanProgress(10);
+        setScanProgress(10);
 
       // Run inpainting immediately without artificial delay while updating scan stage cleanly
       emitToolEvent("tool_started", "gemini-image-watermark-remover");
@@ -1046,8 +1028,7 @@ export default function GeminiImageWatermarkRemoverPage() {
       if (!pending.length || isProcessing) return;
 
       setIsProcessing(true);
-      setScanStage(0);
-      setScanProgress(10);
+        setScanProgress(10);
 
       try {
         emitToolEvent("tool_started", "gemini-image-watermark-remover");
@@ -1373,7 +1354,7 @@ export default function GeminiImageWatermarkRemoverPage() {
         aria-hidden="true"
       />
       {/* ── 1. HERO SECTION & SINGLE WORKSPACE CONTAINER ── */}
-      <section className="relative pt-5 pb-8 sm:pt-8 sm:pb-12 px-3.5 sm:px-6 lg:px-8 bg-white text-[#0b0f0d] border-b-[3px] border-[#0b0f0d] overflow-hidden">
+      <section className="premium-tool-hero relative pt-5 pb-8 sm:pt-8 sm:pb-12 px-3.5 sm:px-6 lg:px-8 bg-white text-[#0b0f0d] border-b-[3px] border-[#0b0f0d] overflow-hidden">
         <div className="relative mx-auto max-w-7xl z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-12 items-start">
             {/* Left Copy (Constant across all states — never changes or sprouts extra cards) */}
@@ -1504,7 +1485,7 @@ export default function GeminiImageWatermarkRemoverPage() {
                   </button>
 
                   <span className="mt-3.5 sm:mt-5 px-2.5 py-1 rounded bg-[#f7f5ee] border-2 border-[#0b0f0d] text-[10px] sm:text-xs font-mono font-bold text-[#0b0f0d]">
-                    All image sizes &amp; dimensions supported
+                    Original pixel size is kept
                   </span>
 
                   {validationError && (
@@ -1710,15 +1691,8 @@ export default function GeminiImageWatermarkRemoverPage() {
                           width={currentItem.width}
                           height={currentItem.height}
                           progress={scanProgress}
-                          label={
-                            [
-                              "Loading image",
-                              "Detecting corner sparkle",
-                              "Restoring clean background",
-                              "Polishing details",
-                              "Finalizing preview",
-                            ][scanStage] || "Processing..."
-                          }
+                          indeterminate
+                          label="Cleaning your image"
                           sublabel="Ocean flow restoration"
                         />
                       </div>
@@ -1872,9 +1846,9 @@ export default function GeminiImageWatermarkRemoverPage() {
                               {currentItem.cleaned ? (
                                 <>
                                   <span className="text-emerald-400 font-semibold">
-                                    ✓ Zero star outline
+                                    ✓ Sparkle cleanup applied
                                   </span>{" "}
-                                  • 100% clean background
+                                  • compare before you export
                                 </>
                               ) : (
                                 <span className="text-amber-300 font-semibold">
@@ -2337,8 +2311,8 @@ export default function GeminiImageWatermarkRemoverPage() {
           </div>
 
           <p className="text-center text-[11px] sm:text-xs font-mono font-bold text-[#26302b] max-w-2xl mx-auto">
-            These frames demonstrate edge-blend inpainting on diverse scenes (gradients, mountains,
-            skies, dunes). Clean results are achieved without smudging or plastic blur.
+            Sample comparisons on gradients, mountains, skies and dunes. Results vary by file, so
+            check your own before you save.
           </p>
         </div>
       </section>
@@ -2420,8 +2394,8 @@ export default function GeminiImageWatermarkRemoverPage() {
             {[
               {
                 icon: Lock,
-                title: "Nothing is uploaded",
-                desc: "Images are opened and edited in an HTML5 canvas inside this page. No external server receives your private files.",
+                title: "Cleaned in your browser",
+                desc: "Your image is processed on your own device. Only if the in-browser engine fails is it sent to Bellix's processing service.",
                 bg: "bg-[#d0f471]",
               },
               {
@@ -2489,7 +2463,7 @@ export default function GeminiImageWatermarkRemoverPage() {
               Questions people ask first.
             </h2>
             <p className="text-sm sm:text-lg text-[#26302b] font-medium">
-              Clear answers about privacy, output resolution, and inpainting quality.
+              Clear answers about privacy, output resolution and result quality.
             </p>
           </div>
 
@@ -2497,24 +2471,24 @@ export default function GeminiImageWatermarkRemoverPage() {
             {[
               {
                 q: "Do my images get uploaded to a cloud server?",
-                a: "No. Your image file is read by your browser, rendered on an HTML5 canvas in this tab, and cleaned entirely in your device's memory. You can confirm this by checking the Network tab in your browser's Developer Tools — zero bytes leave your machine.",
+                a: "Normally, no. Your image is read by your browser and cleaned in this tab. If the in-browser engine fails, the tool sends that image to Bellix's processing service to finish the job.",
                 open: true,
               },
               {
                 q: "What exactly does this tool remove?",
-                a: "The four-point white sparkle logo that Google Gemini places in the bottom-right corner of generated artwork and photos. It fills that square patch from the surrounding pixels with matching grain.",
+                a: "The four-point white sparkle logo that Google Gemini places in the bottom-right corner of generated artwork and photos. It works on that corner only, mainly by reversing the way the logo was blended over your picture.",
               },
               {
                 q: "Does it remove SynthID or invisible watermarks?",
-                a: "No. SynthID and similar imperceptible cryptographic watermarks exist across the latent frequency domain of the entire image. This tool only reconstructs the visible corner pixels.",
+                a: "No. SynthID is an invisible watermark embedded in the image itself. This tool only edits the visible corner pixels.",
               },
               {
                 q: "How good is the restored corner quality?",
-                a: "Smooth gradients, skies, out-of-focus bokeh, and solid backdrops restore seamlessly. For intricate textures or edges, tuning the Box Size and Distance from Corner sliders ensures the patch fits tightly around the mark.",
+                a: "Smooth gradients, skies, out-of-focus backgrounds and solid backdrops usually come out cleanest. For intricate textures or edges, tuning the Box Size and Distance from Corner sliders ensures the patch fits tightly around the mark.",
               },
               {
                 q: "Which file formats are supported?",
-                a: "PNG, JPEG and WebP are good starting formats. Export as PNG or JPEG.",
+                a: "PNG, JPEG and WebP are good starting formats. You can export as PNG, JPEG, WebP or Compressed PNG.",
               },
               {
                 q: "Can I clean multiple Gemini images at the same time?",

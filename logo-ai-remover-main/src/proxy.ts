@@ -1,21 +1,19 @@
 import { NextResponse, type NextFetchEvent, type NextRequest } from "next/server";
 import { trackAICrawlerRequest } from "@datafast/ai-crawl";
-
-const DEFAULT_DATAFAST_WEBSITE_ID = "dfid_V7j5JzvHOdmUgfGYd8ynv";
+import { crawlerReporting } from "@/lib/server/bot-tracking";
 
 /**
  * Records known AI, search, and training crawler requests with DataFast.
+ * Setup guide: https://datafa.st/docs/bot-traffic-tracking
  *
  * Placed inside src/ so Next.js 16 runs it alongside src/app/.
- * DataFast uses event.waitUntil internally, so this stays non-awaited.
  */
 export function proxy(request: NextRequest, event: NextFetchEvent) {
-  const websiteId = process.env.DATAFAST_WEBSITE_ID || DEFAULT_DATAFAST_WEBSITE_ID;
-  const authToken = process.env.DATAFAST_BOT_TOKEN;
-
+  // Do not await this: DataFast finishes in the background through event.waitUntil.
   trackAICrawlerRequest(request, event, {
-    websiteId,
-    ...(authToken ? { authToken } : {}),
+    websiteId: process.env.DATAFAST_WEBSITE_ID?.trim() || "dfid_V7j5JzvHOdmUgfGYd8ynv",
+    authToken: process.env.DATAFAST_BOT_TOKEN?.trim(),
+    ...crawlerReporting,
   });
 
   return NextResponse.next();

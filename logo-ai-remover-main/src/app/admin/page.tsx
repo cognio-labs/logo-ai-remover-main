@@ -1,7 +1,7 @@
 import AdminPage from "@/routes/admin";
 
 export const metadata = {
-  title: "Private Admin | Bellix",
+  title: "Private Admin",
   robots: { index: false, follow: false },
 };
 

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { GuideCtaLink } from "@/components/site/GuideCtaLink";
 import {
   absoluteUrl,
   buildBreadcrumbSchema,
@@ -25,6 +26,7 @@ export interface GuideProps {
   path: string;
   title: string;
   summary: string;
+  image?: string;
   published: string;
   updated: string;
   sections: GuideSection[];
@@ -33,6 +35,7 @@ export interface GuideProps {
   faqs: Array<{ question: string; answer: string }>;
   related: Array<{ href: string; label: string }>;
   cta: { href: string; label: string };
+  sources?: Array<{ href: string; label: string }>;
 }
 
 /**
@@ -48,6 +51,7 @@ export function GuidePage(props: GuideProps) {
       "@id": `${url}#article`,
       headline: props.title,
       description: props.summary,
+      ...(props.image ? { image: absoluteUrl(props.image) } : {}),
       mainEntityOfPage: url,
       datePublished: props.published,
       dateModified: props.updated,
@@ -56,6 +60,7 @@ export function GuidePage(props: GuideProps) {
     },
     buildBreadcrumbSchema([
       { name: "Home", path: "/" },
+      { name: "Guides", path: "/guides" },
       { name: props.title, path: props.path },
     ]),
     buildFaqSchema(props.faqs),
@@ -67,19 +72,22 @@ export function GuidePage(props: GuideProps) {
   }
 
   return (
-    <main className="mx-auto max-w-3xl space-y-8 px-5 py-16 leading-relaxed">
+    <article className="premium-page mx-auto max-w-3xl space-y-8 px-5 py-16 leading-relaxed">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: serializeJsonLd({ "@context": "https://schema.org", "@graph": graph }),
         }}
       />
-      <header className="space-y-3">
+      <header className="premium-head premium-head--guides space-y-3">
         <nav aria-label="Breadcrumb" className="text-sm">
           <Link href="/" className="underline">
             Bellix.us
           </Link>{" "}
-          / Guide
+          /{" "}
+          <Link href="/guides" className="underline">
+            Guides
+          </Link>
         </nav>
         <h1 className="text-4xl font-semibold">{props.title}</h1>
         <p className="text-lg">{props.summary}</p>
@@ -150,12 +158,25 @@ export function GuidePage(props: GuideProps) {
         ))}
       </section>
 
+      {props.sources && (
+        <section id="sources" className="space-y-3">
+          <h2 className="text-2xl font-semibold">Sources</h2>
+          <ul className="list-disc space-y-1 pl-6">
+            {props.sources.map((source) => (
+              <li key={source.href}>
+                <a href={source.href} className="underline" rel="noopener">
+                  {source.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
       <aside className="space-y-3 rounded-xl border p-5">
         <p className="text-lg font-semibold">Try it on your own file</p>
         <p>
-          <Link href={props.cta.href} className="underline font-semibold">
-            {props.cta.label}
-          </Link>
+          <GuideCtaLink href={props.cta.href}>{props.cta.label}</GuideCtaLink>
         </p>
         <p className="text-sm">Related:</p>
         <ul className="list-disc space-y-1 pl-6 text-sm">
@@ -168,6 +189,6 @@ export function GuidePage(props: GuideProps) {
           ))}
         </ul>
       </aside>
-    </main>
+    </article>
   );
 }

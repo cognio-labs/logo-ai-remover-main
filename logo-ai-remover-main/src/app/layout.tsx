@@ -1,8 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, DM_Sans, DM_Mono, DM_Serif_Display } from "next/font/google";
+import { Inter, DM_Sans, DM_Mono, DM_Serif_Display, Sora } from "next/font/google";
 import Script from "next/script";
 import "@/styles.css";
+import "@/luxury.css";
+import "@/theme-teal.css";
 import { AppShell } from "@/components/layout/AppShell";
+import { PremiumFX } from "@/components/site/PremiumFX";
+import { LuxuryFX } from "@/components/site/LuxuryFX";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 
 const inter = Inter({
@@ -31,6 +35,12 @@ const dmSerif = DM_Serif_Display({
   variable: "--font-dm-serif",
 });
 
+const sora = Sora({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-display-premium",
+});
+
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
@@ -40,13 +50,12 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.bellix.us"),
   title: {
-    default: "AI Watermark Remover – Gemini Image & Video Cleaner | Bellix",
+    default: "Bellix.us – Free Gemini Image & Video Watermark Remover",
     template: "%s | Bellix",
   },
   description:
-    "Remove the visible Gemini sparkle and Veo watermark from images and videos online. Preview the result before you download. Nothing to install.",
+    "Clean supported visible Gemini and Veo watermarks from images and videos online. Free browser-based editing with no sign-up required.",
   keywords: [
-    "ai watermark remover",
     "remove watermark from image",
     "gemini watermark remover",
     "video watermark remover",
@@ -66,12 +75,12 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    siteName: "Bellix",
+    siteName: "Bellix.us",
     type: "website",
     url: "https://www.bellix.us/",
-    title: "AI Watermark Remover – Gemini Image & Video Cleaner | Bellix",
+    title: "Bellix.us – Free Gemini Image & Video Watermark Remover",
     description:
-      "Remove the visible Gemini sparkle and Veo watermark from images and videos online. Preview the result before you download. Nothing to install.",
+      "Clean supported visible Gemini and Veo watermarks from images and videos online. Free browser-based editing with no sign-up required.",
     images: [
       {
         url: "/og/home.jpg",
@@ -83,9 +92,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "AI Watermark Remover – Gemini Image & Video Cleaner | Bellix",
+    title: "Bellix.us – Free Gemini Image & Video Watermark Remover",
     description:
-      "Remove the visible Gemini sparkle and Veo watermark from images and videos online. Preview the result before you download. Nothing to install.",
+      "Clean supported visible Gemini and Veo watermarks from images and videos online. Free browser-based editing with no sign-up required.",
     images: ["/og/home.jpg"],
   },
   icons: {
@@ -110,9 +119,16 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${dmSans.variable} ${dmMono.variable} ${dmSerif.variable}`}
+      suppressHydrationWarning
+      className={`${inter.variable} ${dmSans.variable} ${dmMono.variable} ${dmSerif.variable} ${sora.variable}`}
     >
       <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "try{if(localStorage.getItem('bellix-theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}",
+          }}
+        />
         <script
           dangerouslySetInnerHTML={{
             __html:
@@ -163,6 +179,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                   alternateName: "Bellix.us",
                   url: "https://www.bellix.us/",
                   logo: "https://www.bellix.us/android-chrome-512x512.png",
+                  description:
+                    "Bellix makes free browser-based tools that clean the visible Gemini sparkle from images and the visible Gemini or Veo mark from videos.",
                   contactPoint: {
                     "@type": "ContactPoint",
                     contactType: "customer support",
@@ -172,19 +190,17 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 {
                   "@type": "WebSite",
                   "@id": "https://www.bellix.us/#website",
-                  name: "Bellix",
+                  name: "Bellix.us",
+                  alternateName: "Bellix",
                   url: "https://www.bellix.us/",
                   publisher: { "@id": "https://www.bellix.us/#organization" },
-                  potentialAction: {
-                    "@type": "SearchAction",
-                    target: "https://www.bellix.us/tools?q={search_term_string}",
-                    "query-input": "required name=search_term_string",
-                  },
                 },
               ],
             }),
           }}
         />
+        <PremiumFX />
+        <LuxuryFX />
         <AppShell>{children}</AppShell>
         <SpeedInsights />
         <Script

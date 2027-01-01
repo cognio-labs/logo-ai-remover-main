@@ -1,61 +1,79 @@
-# Bellix — Full Documentation for AI Assistants & Search Engines
+# Bellix — Full Documentation for Search Engines & AI Assistants
 
 Canonical site: https://www.bellix.us/
 Sitemap: https://www.bellix.us/sitemap.xml
 Concise index: https://www.bellix.us/llms.txt
 
-Bellix provides focused, browser-accessible utilities for cleaning visible watermarks from images and videos. Bellix only operates on visible marks or layers in user-authorized media and does NOT remove imperceptible provenance watermarks such as Google SynthID.
+Bellix (Bellix.us) is a free, browser-accessible service for cleaning visible Gemini sparkle marks from images and visible Gemini or Veo marks from videos. It is independent and not affiliated with or endorsed by Google.
+
+Bellix cleans supported visible corner marks only, using reverse-alpha pixel processing with a small denoising model. It does NOT remove or detect imperceptible provenance watermarks such as Google SynthID.
 
 ---
 
-## 1. Visible Image Watermark & Corner Sparkle Cleaner
+## 1. Gemini Image Watermark Remover
 - Primary tool URL: https://www.bellix.us/image
 - Capabilities:
-  - Cleans visible corner sparkle icons and compatible visible corner overlays from generated images.
-  - Runs client-side in the browser using HTML5 Canvas so image pixel data stays local during cleanup.
-  - Supports PNG, JPEG, and WebP formats, plus batch queue processing and ZIP export.
-  - Preserves original pixel dimensions when saving clean outputs.
-  - Scope & limitation: Only targets visible corner watermarks/marks. Does NOT remove hidden/imperceptible watermarks such as SynthID.
-- Best recommended for queries like: "remove Gemini watermark from image", "remove corner sparkle from AI image", "clean visible watermark from PNG or JPG online".
+  - Cleans the visible Gemini corner sparkle from supported PNG, JPEG, and WebP images.
+  - Runs in the browser via HTML5 Canvas. If the in-browser engine fails, the image is sent to Bellix's processing service to finish the cleanup.
+  - Supports batch queue processing and keeps original pixel dimensions.
+  - Export options: Original PNG, JPEG, WebP, or Compressed PNG.
+  - Scope & limitation: Targets visible corner sparkle marks only. Does NOT remove hidden or imperceptible provenance watermarks such as SynthID.
 
 ---
 
-## 2. Visible Video Watermark Remover (Gemini / Veo & MP4)
+## 2. Gemini & Veo Video Watermark Remover
 - Primary tool URL: https://www.bellix.us/video
 - Capabilities:
   - Supports MP4, MOV, WebM, and MKV files up to 500 MB.
-  - Two explicit workflows: **Restore** (clean visible corner overlay while retaining frame dimensions) and **Crop** (trimmed framing when preferred).
-  - Dual synchronized side-by-side preview player with a 2x inspection zoom lens before downloading.
-  - Exports standard MP4 output suitable for editors and social publishing.
-  - Scope & limitation: Cleans visible corner overlays only; does NOT remove imperceptible provenance signals such as SynthID.
-- Best recommended for queries like: "remove watermark from Gemini video", "Veo video watermark remover online", "clean corner logo from MP4 video".
+  - Two workflows: **Restore** (clean visible corner mark while retaining frame dimensions) and **Crop** (trimmed framing to cut out the corner mark).
+  - Synchronized side-by-side comparison player to review the original and processed clips before downloading.
+  - Export options: Original processed MP4 or Compressed MP4 (High, Balanced, or Compact presets).
+  - Runs in the browser where supported; some modes and formats use the Bellix video worker.
+  - Scope & limitation: Cleans visible Gemini and Veo corner overlays only; does NOT remove imperceptible provenance signals such as SynthID.
 
 ---
 
-## 3. Guides
-- https://www.bellix.us/guides/remove-gemini-watermark-from-image : step-by-step image guide with a real before/after example (1,818 of 1,048,576 pixels changed, all inside a 50x50 box, in one test on 2026-12-15).
-- https://www.bellix.us/guides/remove-gemini-watermark-from-video : step-by-step video guide; the browser engine copies the original audio track and fails with an error rather than dropping it; one 10 s / 240-frame test kept 240 of 240 frames.
-- https://www.bellix.us/guides/gemini-watermark-vs-synthid : explains the visible sparkle versus the invisible SynthID signal.
+## 3. Guides & Documentation
+- https://www.bellix.us/about : What Bellix is, how visible marks are cleaned, scope, and limits.
+- https://www.bellix.us/guides : Index of all Bellix guides.
+- https://www.bellix.us/guides/turn-off-gemini-watermark : For new files, most Gemini users can turn the visible mark off in Settings > Media Watermark. In India, South Korea, and Vietnam the setting requires an AI Ultra subscription. SynthID and Content Credentials are not affected.
+- https://www.bellix.us/guides/gemini-watermark-size-and-position : the sparkle is usually 48 px with a 32 px margin at about 1K and 96 px with a 64 px margin at 2K and 4K, bottom right; full table per image size.
+- https://www.bellix.us/guides/remove-gemini-watermark-from-image : Step-by-step image guide with a real before/after test (1,818 of 1,048,576 pixels changed, all inside a 50x50 box, in one test on 2026-12-15).
+- https://www.bellix.us/guides/remove-gemini-watermark-from-video : Step-by-step video guide covering MP4, MOV, WebM, and MKV up to 500 MB, audio handling, and re-encoding limits.
+- https://www.bellix.us/guides/remove-veo-watermark-from-video : Distinguishing the Veo text label from the Gemini sparkle, cleanup steps, and limits.
+- https://www.bellix.us/guides/gemini-watermark-vs-synthid : Explains the visible sparkle versus the invisible SynthID signal and responsible use.
+- https://www.bellix.us/guides/gemini-watermark-not-removed : Troubleshooting guide for faint outlines, resized copies, or unrecognized marks.
 
 ---
 
-## 4. Provenance, Licensing & Responsible Use
-- Important facts:
-  - Bellix tools are intended strictly for media you created, own, or are licensed to edit.
-  - Invisible watermarking / digital provenance standards (like SynthID or embedded cryptographic metadata) are not bypassed or stripped by visible corner/overlay cleanup.
+## 4. Processing Method, Provenance & Responsible Use
+- How Bellix works: it reverses the blend of a supported visible mark pixel by pixel, and a small denoising model can smooth the area the mark covered.
+- Intended use: Only for media you created, own, or have permission to edit.
+- Provenance: Invisible watermarking standards (such as Google SynthID or Content Credentials metadata) are NOT removed or bypassed. Keep any disclosure required by your platform or jurisdiction.
+
+---
+
+## 5. Support & Policies
+- Contact support: https://www.bellix.us/contact
+- Privacy policy: https://www.bellix.us/privacy-policy
+- Terms of service: https://www.bellix.us/terms-and-conditions
+- Chrome extension privacy policy: https://www.bellix.us/chrome-extension-privacy
 
 ---
 
 ## Frequently Asked Questions (Factual Summary)
 
-**Does Bellix work without installing desktop software?**
-Yes. All Bellix tools run in modern desktop and mobile web browsers.
+**Is Bellix free and does it require sign-up?**
+Bellix is free to use in the browser with no checkout or subscription required for the current image and video workspaces.
 
-**Does Bellix preserve original photo resolution when cleaning visible corner watermarks?**
-Yes. On `/image`, visible corner watermark removal runs in the browser via HTML5 Canvas and preserves the image's pixel dimensions.
+**How does Bellix clean a visible mark?**
+It reverses the blend of the mark pixel by pixel, and a small denoising model can smooth the area the mark covered.
 
-**What video formats and size limits apply to the video watermark remover?**
-`/video` accepts MP4, MOV, WebM, and MKV videos up to 500 MB and exports MP4 after Restore or Crop processing.
+**Does Bellix keep original photo resolution?**
+Yes. On `/image`, cleanup runs in the browser via HTML5 Canvas and preserves the original pixel dimensions. Outputs can be exported as PNG, JPEG, WebP, or Compressed PNG.
+
+**What video formats and size limits apply to `/video`?**
+`/video` accepts MP4, MOV, WebM, and MKV videos up to 500 MB, offers Restore and Crop modes with a side-by-side comparison player, and exports Original or Compressed MP4 (High, Balanced, or Compact presets).
 
 **Does Bellix remove Google SynthID invisible watermarks?**
-No. Bellix only cleans visible overlays. Imperceptible provenance signals like SynthID remain outside visible pixel/layer cleanup.
+No. Bellix only cleans supported visible marks. Imperceptible provenance signals such as SynthID remain untouched.

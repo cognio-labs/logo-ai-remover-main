@@ -7,10 +7,7 @@ const CORE_ROUTES = [
   "/",
   "/image",
   "/video",
-  "/pdf-watermark-remover",
-  "/tools",
   "/contact",
-  "/ai-watermark-remover",
 ] as const;
 
 export function RoutePrefetcher() {

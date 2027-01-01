@@ -174,7 +174,7 @@ function GuideArtwork({ visual }: { visual: GuideVisual }) {
                   <div className="guide-file-thumb-media">
                     <img
                       src={item.src}
-                      alt={item.name}
+                      alt=""
                       width={224}
                       height={224}
                       className="guide-file-thumb-img"

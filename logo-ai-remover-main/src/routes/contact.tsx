@@ -27,7 +27,7 @@ export const Route = createFileRoute("/contact")({
       {
         name: "description",
         content:
-          "Have a question, a project idea, or need help with our AI tools? Contact the Bellix.us team through the contact form.",
+          "Have a question, a project idea, or need help with our tools? Contact the Bellix.us team through the contact form.",
       },
       { property: "og:title", content: "Contact Bellix Support" },
       {
@@ -48,7 +48,6 @@ export default function ContactPage() {
     lastName: "",
     email: "",
     phone: "",
-    subject: "General Inquiry",
     message: "",
     honeypot: "", // Anti-bot spam honeypot
   });
@@ -56,9 +55,7 @@ export default function ContactPage() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
 
-  const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>,
-  ) => {
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
@@ -105,7 +102,8 @@ export default function ContactPage() {
       }
 
       setIsSubmitted(true);
-      sendDataFastGoal("contact_submitted", { subject: formData.subject });
+      window.dispatchEvent(new Event("bellix:celebrate"));
+      sendDataFastGoal("contact_submitted");
       toast.success("Message Sent Successfully! We'll be in touch soon.");
 
       try {
@@ -125,7 +123,6 @@ export default function ContactPage() {
         lastName: "",
         email: "",
         phone: "",
-        subject: "General Inquiry",
         message: "",
         honeypot: "",
       });
@@ -140,10 +137,10 @@ export default function ContactPage() {
   };
 
   return (
-    <main className="min-h-screen bg-[#f3f4ee] text-[#10241e] font-sans py-12 sm:py-20 px-4 sm:px-6 lg:px-8 pb-28">
+    <div className="min-h-screen text-[#10241e] font-sans py-12 sm:py-20 px-4 sm:px-6 lg:px-8 pb-28">
       <div className="max-w-6xl mx-auto space-y-12">
         {/* Top Header Badge */}
-        <div className="text-center space-y-4">
+        <div className="premium-head premium-head--light text-center space-y-4">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-md bg-[#ffe500] border-2 border-[#0b0f0d] shadow-[3px_3px_0px_#0b0f0d] text-xs sm:text-sm font-black text-[#0b0f0d] font-mono uppercase">
             <Sparkles className="size-4 text-[#0b0f0d]" />
             <span>Bellix support</span>
@@ -295,26 +292,6 @@ export default function ContactPage() {
                     </div>
                   </div>
 
-                  {/* Subject selector */}
-                  <div className="space-y-1.5">
-                    <label className="text-xs font-black text-[#0b0f0d] uppercase font-mono">
-                      Subject
-                    </label>
-                    <select
-                      name="subject"
-                      value={formData.subject}
-                      onChange={handleChange}
-                      className="w-full px-4 py-3 rounded-lg border-2 border-[#0b0f0d] bg-[#f7f5ee] text-base font-bold text-[#0b0f0d] shadow-[2px_2px_0px_#0b0f0d]"
-                    >
-                      <option value="General Inquiry">General Inquiry</option>
-                      <option value="Video Watermark Remover">Video Watermark Remover</option>
-                      <option value="API & Business Enterprise">
-                        API &amp; Business Enterprise
-                      </option>
-                      <option value="Bug Report or Feedback">Bug Report or Feedback</option>
-                    </select>
-                  </div>
-
                   {/* Message field */}
                   <div className="space-y-1.5">
                     <label className="text-xs font-black text-[#0b0f0d] uppercase font-mono">
@@ -353,6 +330,6 @@ export default function ContactPage() {
           </div>
         </div>
       </div>
-    </main>
+    </div>
   );
 }

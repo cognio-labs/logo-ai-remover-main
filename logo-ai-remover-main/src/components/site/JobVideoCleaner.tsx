@@ -1026,7 +1026,10 @@ export function JobVideoCleaner() {
             </span>
           </div>
 
-          <h3 className="mt-3 sm:mt-3 text-xl sm:text-3xl font-black tracking-tight text-[#0b0f0d]">
+          <h3
+            aria-level={2}
+            className="mt-3 sm:mt-3 text-xl sm:text-3xl font-black tracking-tight text-[#0b0f0d]"
+          >
             Drop a Gemini or Veo video
           </h3>
 

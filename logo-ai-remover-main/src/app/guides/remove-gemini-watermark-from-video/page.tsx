@@ -2,14 +2,14 @@ import { GuidePage } from "@/components/site/GuidePage";
 import { pageMetadata } from "@/lib/seo";
 
 const path = "/guides/remove-gemini-watermark-from-video";
-const title = "How to remove the Gemini watermark from a video";
+const title = "How to Remove a Visible Gemini Watermark from a Video";
 const summary =
   "A step-by-step guide to cleaning the visible Gemini or Veo sparkle from your own MP4, MOV, WebM or MKV video, with notes on audio, file size and what changes when the video is re-encoded.";
 
 export const metadata = pageMetadata(
   path,
-  "Remove Gemini or Veo Watermark from Video: Guide",
-  "Clean the visible Gemini or Veo sparkle from your own MP4, MOV, WebM or MKV video up to 500 MB. Steps, audio handling, re-encoding limits and FAQs.",
+  "How to Remove Gemini Watermarks from Video",
+  "Learn about supported Gemini video cleanup, MP4 exports, audio handling and re-encoding limits, with practical checks for videos you have permission to edit.",
   true,
   {
     type: "article",
@@ -34,7 +34,7 @@ const steps = [
   },
   {
     name: "Compare",
-    text: "Use the side-by-side view and zoom on the corner while the clip plays to check motion.",
+    text: "Use the side-by-side view while the clip plays to check the corner and motion.",
   },
   {
     name: "Export and review the whole clip",
@@ -48,8 +48,9 @@ export default function Page() {
       path={path}
       title={title}
       summary={summary}
+      image="/og/guide-video.jpg"
       published="2026-12-15"
-      updated="2026-12-15"
+      updated="2027-01-01"
       steps={steps}
       cta={{ href: "/video", label: "Open the Bellix video watermark cleaner" }}
       related={[
@@ -61,6 +62,11 @@ export default function Page() {
           href: "/guides/gemini-watermark-vs-synthid",
           label: "Visible Gemini watermark vs SynthID: what can and cannot be removed",
         },
+        {
+          href: "/guides/remove-veo-watermark-from-video",
+          label: "Remove the Veo watermark from a video",
+        },
+        { href: "/guides/gemini-watermark-not-removed", label: "Watermark still visible?" },
       ]}
       sections={[
         {

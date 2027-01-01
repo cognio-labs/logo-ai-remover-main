@@ -117,7 +117,7 @@ export function AccountPanel({ section = "" }: { section?: string }) {
           Account access is currently unavailable. You can still open the editing tools and use
           private History in this tab.
         </p>
-        <Link href="/tools" className="font-bold underline">
+        <Link href="/#tools" className="font-bold underline">
           Browse editing tools
         </Link>
       </section>

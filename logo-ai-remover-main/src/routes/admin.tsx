@@ -261,9 +261,6 @@ export default function AdminPage() {
               </p>
             </div>
             <div className="flex flex-wrap gap-3">
-              <a href="/background-remover" className={btn}>
-                Open Background Remover
-              </a>
               <a
                 href="/api/canva/oauth/start"
                 className="inline-flex items-center justify-center rounded-lg border-2 border-[#111411] bg-white px-4 py-2.5 text-sm font-black shadow-[3px_3px_0_#111411] transition hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-[1px_1px_0_#111411]"

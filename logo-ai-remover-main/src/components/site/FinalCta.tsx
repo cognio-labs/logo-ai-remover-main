@@ -55,14 +55,18 @@ export function FinalCta() {
         <figure className="mx-auto w-full max-w-md rotate-1">
           <div className="relative aspect-square overflow-hidden rounded-2xl border-[3px] border-[#0b0f0d] bg-white shadow-[6px_6px_0px_#0b0f0d]">
             <img
-              src="/gemini-samples/sample_2_before.webp"
-              alt="Sample picture with the Gemini sparkle mark"
+              src="/gemini-samples/cta_showcase_before.webp"
+              alt="Alpine lake and mountain peak at golden hour with a visible Gemini sparkle watermark in the bottom-right corner"
+              width={1024}
+              height={1024}
               loading="lazy"
               className="absolute inset-0 size-full object-cover"
             />
             <img
-              src="/gemini-samples/sample_2_after.webp"
-              alt="The same sample picture after the mark is removed"
+              src="/gemini-samples/cta_showcase_after.webp"
+              alt="The same alpine lake and mountain peak after the visible corner sparkle mark is cleanly removed"
+              width={1024}
+              height={1024}
               loading="lazy"
               className="absolute inset-0 size-full object-cover"
               style={{ clipPath: `inset(0 ${100 - split}% 0 0)` }}

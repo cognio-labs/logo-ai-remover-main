@@ -25,38 +25,38 @@ import { howItWorksGuides } from "@/data/howItWorksGuides";
 export const Route = createFileRoute("/gemini-video-watermark-remover")({
   head: () => ({
     meta: [
-      { title: "AI Video Watermark Remover — Remove Gemini & Veo Watermarks | Bellix.us" },
+      { title: "Gemini & Veo Video Watermark Remover | Bellix.us" },
       {
         name: "description",
         content:
-          "Remove Google Gemini stars and Veo video watermarks frame by frame with AI. Restore clean video with consistent motion and no blur — supports MP4 and MOV.",
+          "Remove Google Gemini stars and Veo video watermarks frame by frame. Restore clean video with consistent motion and no blur — supports MP4 and MOV.",
       },
       { rel: "canonical", href: "https://www.bellix.us/video" },
       { property: "og:url", content: "https://www.bellix.us/video" },
       {
         property: "og:title",
-        content: "AI Video Watermark Remover — Remove Gemini & Veo Watermarks",
+        content: "Gemini & Veo Video Watermark Remover",
       },
       {
         property: "og:description",
         content:
-          "Remove Google Gemini stars and Veo video watermarks with AI. Supports MP4 and MOV. Clean, flicker-free results.",
+          "Remove Google Gemini stars and Veo video watermarks. Supports MP4 and MOV. Clean, flicker-free results.",
       },
       { property: "og:image", content: "https://www.bellix.us/og-image.jpg" },
       { property: "og:image:secure_url", content: "https://www.bellix.us/og-image.jpg" },
       { property: "og:image:type", content: "image/jpeg" },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
-      { property: "og:image:alt", content: "Bellix.us — AI Video Watermark Remover" },
+      { property: "og:image:alt", content: "Bellix.us — Gemini & Veo Video Watermark Remover" },
       { name: "twitter:card", content: "summary_large_image" },
       {
         name: "twitter:title",
-        content: "AI Video Watermark Remover — Remove Gemini & Veo Watermarks",
+        content: "Gemini & Veo Video Watermark Remover",
       },
       {
         name: "twitter:description",
         content:
-          "Remove Google Gemini stars and Veo video watermarks with AI. Supports MP4 and MOV. Clean, flicker-free results.",
+          "Remove Google Gemini stars and Veo video watermarks. Supports MP4 and MOV. Clean, flicker-free results.",
       },
       { name: "twitter:image", content: "https://www.bellix.us/og-image.jpg" },
     ],
@@ -66,12 +66,12 @@ export const Route = createFileRoute("/gemini-video-watermark-remover")({
         children: JSON.stringify({
           "@context": "https://schema.org",
           "@type": "SoftwareApplication",
-          name: "AI Video Watermark Remover",
+          name: "Gemini & Veo Video Watermark Remover",
           url: "https://www.bellix.us/video",
           applicationCategory: "VideoEditor",
           operatingSystem: "Web",
           description:
-            "Remove Google Gemini and Veo video watermarks online using AI frame reconstruction. Supports MP4 and MOV formats.",
+            "Remove Google Gemini and Veo video watermarks online with frame-by-frame reconstruction. Supports MP4 and MOV formats.",
           offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
           provider: { "@type": "Organization", name: "Bellix.us", url: "https://www.bellix.us/" },
         }),
@@ -125,130 +125,126 @@ const INSPIRATION_ITEMS = [
   {
     id: 6,
     img: "/inspirations/insp_6.webp",
-    title: "Pop Art Mouth Logo",
-    category: "Brand Design",
+    title: "Classic Flower Still Life",
+    category: "Illustration",
     prompt:
-      "Bold minimalist vector illustration of an open smiling mouth with teeth and red tongue, sticker art style",
+      "Oil painting still life of lilies, peonies, tulips and fruit in a glass vase against a dark backdrop",
   },
   {
     id: 7,
     img: "/inspirations/insp_7.webp",
-    title: "Neon Studio Headphones",
-    category: "UI Design",
+    title: "Black and White Portrait",
+    category: "Poster Advertising",
     prompt:
-      "Woman with closed eyes enjoying music with wireless headphones, split green and magenta neon gel lighting",
+      "Editorial black and white portrait with short tousled hair and a raised collar, soft side light",
   },
   {
     id: 8,
     img: "/inspirations/insp_8.webp",
-    title: "Classic B&W Editorial",
-    category: "Poster Advertising",
+    title: "Neon Motion Blur",
+    category: "Video Storyboard",
     prompt:
-      "High fashion black and white studio portrait with dramatic textured concrete backdrop and soft directional light",
+      "Silhouette of a person with flowing hair moving through streaks of neon city light, long exposure look",
   },
   {
     id: 9,
     img: "/inspirations/insp_9.webp",
-    title: "Futuristic Sports Car",
-    category: "Product Design",
+    title: "Plush Chick with Heart Shades",
+    category: "Character Design",
     prompt:
-      "Sleek aerodynamic concept hypercar glowing with red rear LED lightbars parked in a reflective wet hangar",
+      "Fluffy yellow plush chick in pink heart sunglasses and a pink hair wrap, holding a pink toy water gun",
   },
   {
     id: 10,
     img: "/inspirations/insp_10.webp",
-    title: "Glassmorphism UI Concept",
-    category: "UI Design",
+    title: "Profile Line-up",
+    category: "Poster Advertising",
     prompt:
-      "Ultra-modern iOS and web dashboard with transparent frosted glass widgets, pink accents and smooth charts",
+      "Five people of different ages standing in a row in side profile, plain light studio background",
   },
   {
     id: 11,
     img: "/inspirations/insp_11.webp",
-    title: "Architectural Villa Sunset",
-    category: "Architecture Design",
-    prompt:
-      "Minimalist concrete desert villa with infinity pool reflecting warm orange sunset and silhouette palms",
+    title: "Neon Bokeh Portrait",
+    category: "Video Storyboard",
+    prompt: "Portrait looking over one shoulder, surrounded by pink and blue bokeh lights",
   },
   {
     id: 12,
     img: "/inspirations/insp_12.webp",
-    title: "Anime City Sunset",
-    category: "Illustration",
+    title: "Red Gown Fashion Sketch",
+    category: "Product Design",
     prompt:
-      "Makoto Shinkai style anime rooftop overlooking Tokyo metropolis during golden dusk with fluffy clouds",
+      "Fashion illustration of a layered red and black ruffled gown, ink and watercolour on white",
   },
   {
     id: 13,
     img: "/inspirations/insp_13.webp",
-    title: "Liquid Splash Cosmetics",
-    category: "Product Design",
+    title: "Plush Lamb with Lily",
+    category: "Character Design",
     prompt:
-      "Luxury glass perfume bottle emerging from crystal clear aqua water ripples with floating rose petals",
+      "Soft plush lamb in yellow sunglasses and yellow dungarees holding a pink lily under a blue sky",
   },
   {
     id: 14,
     img: "/inspirations/insp_14.webp",
-    title: "Fantasy Dragon Castle",
-    category: "Video Storyboard",
-    prompt:
-      "Cinematic drone shot flying through jagged mountain peaks towards a glowing mystical medieval citadel",
+    title: "Low Key Portrait",
+    category: "Other",
+    prompt: "Close portrait in warm low light with loose dark hair and a deep shadow background",
   },
   {
     id: 15,
     img: "/inspirations/insp_15.webp",
-    title: "Vibrant Typography Poster",
+    title: "Doodle Selfie",
     category: "Poster Advertising",
     prompt:
-      "Swiss style typography poster with overlapping 3D gradient letters, geometric shapes and chromatic aberration",
+      "Sunny selfie with an iced drink, decorated with hand drawn white doodles of headphones and music notes",
   },
   {
     id: 16,
     img: "/inspirations/insp_16.webp",
-    title: "Vintage Cinema Color Grading",
-    category: "Video Storyboard",
+    title: "Colourful Group Portrait",
+    category: "Brand Design",
     prompt:
-      "35mm film still with warm nostalgic amber tones of a couple sitting in an American diner at midnight",
+      "Four smiling friends in bright patterned clothes posing together on a white background",
   },
   {
     id: 17,
     img: "/inspirations/insp_17.webp",
-    title: "Isometric Smart Home",
-    category: "Architecture Design",
-    prompt:
-      "3D isometric cutaway diagram of an eco-friendly modern smart home with solar panels and rooftop garden",
+    title: "Eyes Above the Water",
+    category: "Other",
+    prompt: "Extreme close up of blue eyes and wet hair just above rippling water",
   },
   {
     id: 18,
     img: "/inspirations/insp_18.webp",
-    title: "Geometric Brand Identity",
-    category: "Brand Design",
+    title: "Cartoon Mirror Selfie",
+    category: "Illustration",
     prompt:
-      "Stationery mockup showcasing minimalist embossed business cards, copper foil logo and linen paper textures",
+      "Cute illustrated mirror selfie in a blue college sweatshirt, surrounded by teddy bear stickers",
   },
   {
     id: 19,
     img: "/inspirations/insp_19.webp",
-    title: "Cybernetic Android Robot",
-    category: "Character Design",
+    title: "Watercolor Café Moment",
+    category: "Illustration",
     prompt:
-      "Close up portrait of an elegant white ceramic humanoid android with glowing blue optical sensors",
+      "Watercolor drawing of a person enjoying cake and coffee at a small table, with handwritten notes",
   },
   {
     id: 20,
     img: "/inspirations/insp_20.webp",
-    title: "Bioluminescent Jellyfish",
-    category: "Illustration",
-    prompt:
-      "Deep ocean underwater shot of translucent glowing jellyfish emitting soft cyan and violet light pulses",
+    title: "Wet Skin Close Up",
+    category: "Video Storyboard",
+    prompt: "Cinematic close up of a face with wet hair and water droplets on the skin, warm light",
   },
   {
     id: 21,
     img: "/inspirations/insp_21.webp",
-    title: "Claymation Retro Drive",
-    category: "Character Design",
+    title: "Black Cat Painting",
+    category: "Illustration",
     prompt:
-      "Stop-motion claymation animated scene of a girl with wavy clay hair driving a vintage teal convertible at sunset",
+      "Painted portrait of a black cat with amber eyes beside a golden leaf branch on a textured backdrop",
   },
 ];
 
@@ -260,7 +256,7 @@ const VIDEO_FAQS = [
   {
     question: "Will the output keep the original quality?",
     answer:
-      "The MP4 export keeps the source dimensions and frame timing. H.264 re-encodes the picture, and incompatible audio tracks are converted to AAC.",
+      "The MP4 export keeps the source dimensions and frame timing. H.264 re-encodes the picture. In your browser the original audio track is copied, and processing stops with an error if it cannot be kept. If the video worker handles a clip, audio is converted to AAC.",
   },
   {
     question: "Where is the Gemini mark shown?",
@@ -285,7 +281,7 @@ const CATEGORIES = [
   "Video Storyboard",
   "Architecture Design",
   "Other",
-];
+].filter((name) => name === "All" || INSPIRATION_ITEMS.some((item) => item.category === name));
 
 export default function GeminiVideoRemoverPage() {
   const [selectedCategory, setSelectedCategory] = useState("All");
@@ -301,7 +297,7 @@ export default function GeminiVideoRemoverPage() {
   return (
     <div className="min-h-screen bg-[#f7f5ee] text-[#0b0f0d] font-sans pb-24">
       {/* 1. HERO & UPLOAD SECTION (Landscape Header + Wide Dual-View Card Below) */}
-      <section className="relative pt-3 pb-8 sm:pt-4 sm:pb-10 px-3.5 sm:px-6 lg:px-8 bg-white text-[#0b0f0d] border-b-[3px] border-[#0b0f0d] overflow-hidden">
+      <section className="premium-tool-hero relative pt-3 pb-8 sm:pt-4 sm:pb-10 px-3.5 sm:px-6 lg:px-8 bg-white text-[#0b0f0d] border-b-[3px] border-[#0b0f0d] overflow-hidden">
         <div className="relative mx-auto max-w-6xl z-10 space-y-3 sm:space-y-4">
           {/* Top Landscape Hero Copy & CTAs */}
           <div className="max-w-4xl mx-auto text-center space-y-1.5 sm:space-y-2">
@@ -319,7 +315,7 @@ export default function GeminiVideoRemoverPage() {
 
             {/* Landscape Main Heading */}
             <h1 className="text-[22px] sm:text-3xl lg:text-[34px] font-black text-[#0b0f0d] tracking-tight leading-[1.1] text-balance">
-              Gemini Video Watermark Remover
+              Gemini &amp; Veo Video Watermark Remover
             </h1>
 
             {/* Subheading */}
@@ -507,7 +503,7 @@ export default function GeminiVideoRemoverPage() {
         </div>
       </section>
 
-      {/* 7. "DISCOVER INSPIRATIONS" GALLERY SECTION (21 High-Definition AI Images) */}
+      {/* 7. "DISCOVER INSPIRATIONS" GALLERY SECTION (21 High-Definition images) */}
       <section className="py-10 sm:py-24 px-3.5 sm:px-6 lg:px-8 bg-white" id="inspirations">
         <div className="mx-auto max-w-7xl">
           <div className="text-center max-w-3xl mx-auto mb-6 sm:mb-10 space-y-2.5 sm:space-y-3">
@@ -519,7 +515,7 @@ export default function GeminiVideoRemoverPage() {
               Discover Inspirations
             </h2>
             <p className="text-sm sm:text-lg font-medium text-[#26302b]">
-              Pick a prompt you love and start creating high-definition videos &amp; imagery
+              Example prompts to try in your own video or image generator
             </p>
           </div>
 
@@ -628,7 +624,7 @@ export default function GeminiVideoRemoverPage() {
                 Close
               </button>
               <Link
-                href="/remove/video"
+                href="/video"
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-black bg-[#d0f471] text-[#0b0f0d] border-2 border-[#0b0f0d] shadow-[3px_3px_0px_#0b0f0d] hover:bg-[#ffe500] transition-all"
               >
                 <span>Clean Similar Video</span>

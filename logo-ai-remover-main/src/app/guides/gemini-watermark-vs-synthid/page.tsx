@@ -2,14 +2,14 @@ import { GuidePage } from "@/components/site/GuidePage";
 import { pageMetadata } from "@/lib/seo";
 
 const path = "/guides/gemini-watermark-vs-synthid";
-const title = "Visible Gemini watermark vs SynthID: what can and cannot be removed";
+const title = "Visible Gemini Watermark vs Invisible SynthID";
 const summary =
   "Gemini images and videos can carry a visible sparkle mark and an invisible SynthID signal. This guide explains the difference, what Bellix does and does not remove, and how to use editing tools responsibly.";
 
 export const metadata = pageMetadata(
   path,
-  "Gemini Watermark vs SynthID: What Can Be Removed",
-  "The visible Gemini sparkle and the invisible SynthID signal are different. What each is, what Bellix removes, and how to edit your own AI media responsibly.",
+  "Gemini Watermark vs SynthID: Key Differences",
+  "Understand the difference between the visible Gemini sparkle and invisible SynthID, what Bellix can edit, and why provenance signals should be respected.",
   true,
   {
     type: "article",
@@ -25,8 +25,9 @@ export default function Page() {
       path={path}
       title={title}
       summary={summary}
+      image="/og/guide-synthid.jpg"
       published="2026-12-15"
-      updated="2026-12-15"
+      updated="2027-01-01"
       cta={{ href: "/image", label: "Open the Bellix image cleaner" }}
       related={[
         {
@@ -36,6 +37,10 @@ export default function Page() {
         {
           href: "/guides/remove-gemini-watermark-from-video",
           label: "Remove the Gemini watermark from a video",
+        },
+        {
+          href: "/guides/turn-off-gemini-watermark",
+          label: "How to turn off the Gemini watermark",
         },
         { href: "/privacy-policy", label: "Privacy policy" },
       ]}
@@ -68,7 +73,7 @@ export default function Page() {
         },
         {
           id: "next-steps",
-          heading: "How to clean the visible mark",
+          heading: "How to remove the visible mark",
           body: [
             "If you own the image or video, the step-by-step guides for images and for videos explain formats, limits and what to check before you publish.",
           ],
@@ -93,7 +98,7 @@ export default function Page() {
         {
           question: "Does Gemini add a watermark to every image?",
           answer:
-            "Gemini can add a visible sparkle mark to generated media and may also embed invisible signals. What appears depends on the product and settings, so check the tool you used.",
+            "Not always. Gemini has a Media Watermark setting that turns the visible mark off for new files, although in India, South Korea and Vietnam it needs an AI Ultra subscription. SynthID is added either way.",
         },
       ]}
     />

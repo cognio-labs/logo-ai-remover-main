@@ -60,7 +60,7 @@ export function HomeAbout() {
           </article>
           <article className={`${card} p-7`}>
             <h3 className="text-2xl font-black text-[#0b0f0d]">
-              AI watermark remover for images and videos
+              Watermark remover for images and videos
             </h3>
             <p className="mt-3 text-base leading-relaxed text-zinc-700">
               The image cleaner works in your browser, keeps the original dimensions and supports

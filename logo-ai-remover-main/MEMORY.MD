@@ -107,3 +107,13 @@ The Chrome extension is free and unlimited, needs no login and processes on the 
 - 2026-12-15: OG share images live in public/og/ (old public/og-image.jpg is misleading and unused). Canonical product URLs are /image and /video; /gemini-*-watermark-remover redirect to them. Video limit in code is 500 MB; the 15-second limit exists only in UploadZone.tsx, not the video tool.
 
 - Video speed (2026-12-15): `resolveVideoCleanupPlan` in `src/lib/gwrFdncnnRuntime.ts` defaults relocated sparkles and Veo text to footprint polish; the FDnCNN path is opt-in via `localStorage.bellix_video_quality="ai"`. Production `VIDEO_WORKER_URL` is invalid, so visitors always use the browser engine.
+
+- Crawler tracking (2027-01-01): DataFast replies HTTP 200 with `tracked:false` when it drops an event, and `@datafast/ai-crawl` reads only the status. `crawlerReporting` (passed to DataFast's call in `src/proxy.ts`) reads the reply and logs the reason. DataFast drops crawlers whose IP is not in the published ranges, so a faked user agent never shows on the dashboard. Test: `node scripts/test-bot-tracking.mjs`.
+
+- Design layer (2027-01-01): `src/premium.css` + `PremiumFX`, `ThemeToggle`, `src/app/template.tsx`. Headings in `styles.css` use `!important` inside `@layer base`, so overrides must also sit in `@layer base`. Dark mode remaps the hard-coded light colours in premium.css; check new sections in both themes. Owner asked for a plain white, centred home hero with no photo, video card or tinted background (`HeroTrust` cards instead). Image progress shows no percentage because it is not measured.
+
+- Music (2027-01-01): `public/music/` holds "Sneaky Snitch" and "Inspired" by Kevin MacLeod, CC BY 4.0. Keep the credit (button label while playing and the About page) or remove the song.
+
+## Motion layer (2027-01-01)
+- Effects live in src/components/site/LuxuryFX.tsx, src/lib/fx.ts (lazy canvas + glass reveal) and src/luxury.css. No new libraries. Reduced motion turns movement off. Do not add z-index to main/footer (tool popups) and keep effects pointer-events: none.
+- contact form success dispatches the "bellix:celebrate" event.

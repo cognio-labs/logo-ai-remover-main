@@ -407,7 +407,7 @@ export default function HistoryPage() {
             )}
 
             <Link
-              to="/background-remover"
+              to="/image"
               className="inline-flex items-center gap-2 px-6 py-2.5 rounded-lg text-xs sm:text-sm font-black bg-[#d0f471] hover:bg-[#ffe500] text-[#0b0f0d] border-2 border-[#0b0f0d] shadow-[3px_3px_0px_#0b0f0d] transition-all cursor-pointer"
             >
               <Sparkles className="size-4 text-[#0b0f0d]" />
@@ -476,16 +476,16 @@ export default function HistoryPage() {
               <p className="text-sm font-medium text-[#26302b]">
                 {search
                   ? `No assets match "${search}". Try clearing your search query.`
-                  : "Upload an image or video to create your first clean transparent cutout or watermark-free media."}
+                  : "Clean an image or video and it will show up here."}
               </p>
             </div>
             <div className="pt-2">
               <Link
-                to="/background-remover"
+                to="/image"
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-lg text-sm font-black bg-[#d0f471] hover:bg-[#ffe500] text-[#0b0f0d] border-2 border-[#0b0f0d] shadow-[4px_4px_0px_#0b0f0d] transition-all cursor-pointer"
               >
                 <Sparkles className="size-4 text-[#0b0f0d]" />
-                <span>Open Background Remover</span>
+                <span>Open Image Cleaner</span>
               </Link>
             </div>
           </div>

@@ -7,8 +7,8 @@ import GeminiVideoRemoverPage from "@/routes/gemini-video-watermark-remover";
 
 export const metadata = pageMetadata(
   "/video",
-  "Gemini Video Watermark Remover – Remove Gemini & Veo Logo | Bellix",
-  "Remove supported visible Gemini and Veo sparkle watermarks from videos online with Bellix. Clean your video, preview the result and download the edited MP4.",
+  "Free Gemini & Veo Video Watermark Remover | Bellix",
+  "Clean supported visible Gemini and Veo marks from your own videos. Compare the original and processed clips, then export MP4. Supports files up to 500 MB.",
   true,
   {
     ogImage: "/og/video.jpg",
@@ -19,7 +19,6 @@ export const metadata = pageMetadata(
       "remove gemini watermark from video",
       "veo watermark remover",
       "google gemini video watermark remover",
-      "gemini ai video watermark remover",
       "remove gemini logo from video",
       "gemini video logo remover",
       "remove veo watermark from video",
@@ -36,14 +35,14 @@ export default function Page() {
       <VideoDemo />
       <ToolGuideLinks
         path="/video"
-        name="Bellix Gemini Video Watermark Remover"
-        description="Cleanup of the visible Gemini and Veo sparkle watermark from MP4, MOV, WebM and MKV videos up to 500 MB, exported as MP4. It does not remove invisible watermarks such as SynthID."
+        name="Bellix Gemini & Veo Video Watermark Remover"
+        description="Cleanup of the visible Gemini and Veo sparkle watermark from MP4, MOV, WebM and MKV videos up to 500 MB, exported as Original or Compressed MP4. It does not remove invisible watermarks such as SynthID."
         features={[
           "Cleans the visible Gemini and Veo sparkle mark",
           "MP4, MOV, WebM and MKV input up to 500 MB",
           "Restore or Crop modes",
           "Side-by-side comparison",
-          "Exports a re-encoded MP4",
+          "Exports Original or Compressed MP4 (High, Balanced, Compact)",
         ]}
         guides={[
           {
@@ -54,8 +53,18 @@ export default function Page() {
             href: "/guides/gemini-watermark-vs-synthid",
             label: "Visible Gemini watermark vs SynthID",
           },
-          { href: "/guides/remove-veo-watermark-from-video", label: "How to remove the Veo watermark from a video" },
-          { href: "/guides/gemini-watermark-not-removed", label: "Watermark still visible? What to check" },
+          {
+            href: "/guides/remove-veo-watermark-from-video",
+            label: "How to remove the Veo watermark from a video",
+          },
+          {
+            href: "/guides/gemini-watermark-not-removed",
+            label: "Watermark still visible? What to check",
+          },
+          {
+            href: "/guides/turn-off-gemini-watermark",
+            label: "How to turn off the Gemini watermark",
+          },
           { href: "/image", label: "Gemini sparkle image cleaner" },
         ]}
       />

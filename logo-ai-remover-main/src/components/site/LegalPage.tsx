@@ -7,11 +7,11 @@ export function LegalPage({
 }: {
   title: string;
   updated: string;
-  sections: Array<{ heading: string; body: string[] }>;
+  sections: Array<{ heading: string; body: string[]; link?: { href: string; label: string } }>;
 }) {
   return (
-    <main className="mx-auto max-w-3xl space-y-8 px-5 py-16 leading-relaxed">
-      <header className="space-y-2">
+    <article className="premium-page mx-auto max-w-3xl space-y-8 px-5 py-16 leading-relaxed">
+      <header className="premium-head premium-head--light space-y-2">
         <p>
           <Link href="/" className="underline">
             Bellix.us
@@ -26,6 +26,13 @@ export function LegalPage({
           {section.body.map((paragraph) => (
             <p key={paragraph}>{paragraph}</p>
           ))}
+          {section.link && (
+            <p>
+              <Link href={section.link.href} className="underline">
+                {section.link.label}
+              </Link>
+            </p>
+          )}
         </section>
       ))}
       <p>
@@ -36,6 +43,6 @@ export function LegalPage({
         </Link>
         .
       </p>
-    </main>
+    </article>
   );
 }

@@ -91,6 +91,8 @@ Completing this documentation setup does not complete the product backlog.
 
 - [ ] **SEO-01:** Deploy, then verify the site in Google Search Console and Bing Webmaster Tools and submit `/sitemap.xml`. Acceptance: 10 of 10 URLs indexed or a listed reason for each.
 - [ ] **SEO-02:** Confirm DataFast shows image and video `processing_completed` and AI crawler traffic, and that `DATAFAST_BOT_TOKEN` is set in production.
+  - 2027-01-01: the token is set in production. `src/lib/server/bot-tracking.ts` now logs every crawler event DataFast does not record as `[bot-traffic]` in the Vercel logs. After the deploy, compare those logs with the DataFast Bot traffic card.
+  - After the deploy, run `node scripts/indexnow-submit.mjs --send` once.
 - [ ] **SEO-03:** Owner decision on training crawlers (GPTBot, ClaudeBot, Google-Extended). No change made.
 - [ ] **SEO-04:** Trigger and verify the image `processing_failed` event.
 - [ ] **SEO-05:** Real-phone test of the video tool; the 4x CPU-throttle benchmark is only a proxy.
@@ -99,3 +101,8 @@ Completing this documentation setup does not complete the product backlog.
 
 - 2026-12-15 VIDEO-SPEED-01: browser video cleanup no longer runs the FDnCNN model per frame for relocated Gemini sparkles and Veo text (100-450 ms/frame on integrated GPUs). They use the existing canvas footprint polish (the upstream relocated-review preset's own backend, and what the Chrome extension already uses). Same clips: 61.7 s -> 19.6 s, 37.9 s -> 14.7 s (dev server, Intel Gen9 GPU). Frame count, fps and audio unchanged. AI path is opt-in: `localStorage.bellix_video_quality = "ai"`. Visual check only on 4 sample clips; Veo text texture is slightly grainier than the AI result.
 - 2026-12-15 SEO-07: homepage title/description rewritten, 192px favicon link added, all six /og share images regenerated inside the central safe zone (WhatsApp crops the sides of 1200x630).
+
+## Frontend redesign (2027-01-01)
+
+- [x] Premium styling, light/dark toggle, new home hero with trust cards. Checked: build, type-check, phone and desktop widths in both themes, image and video download on a test server. Nothing committed or deployed.
+- [ ] Owner to check the design on a real phone, then decide on commit and deploy.

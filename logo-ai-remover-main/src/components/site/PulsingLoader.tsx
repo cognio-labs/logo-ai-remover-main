@@ -4,6 +4,7 @@ import { ProcessingDots } from "@/components/ui/ProcessingDots";
 
 export interface PulsingLoaderProps {
   progress?: number;
+  indeterminate?: boolean;
   label?: string;
   sublabel?: string;
   compact?: boolean;
@@ -15,6 +16,7 @@ export interface PulsingLoaderProps {
  */
 export const PulsingLoader: React.FC<PulsingLoaderProps> = ({
   progress = 0,
+  indeterminate = false,
   label = "Processing watermark...",
   sublabel = "Restoring clean pixels",
   compact = false,
@@ -54,18 +56,20 @@ export const PulsingLoader: React.FC<PulsingLoaderProps> = ({
         {sublabel && (
           <div className="flex items-center justify-center gap-2 text-xs font-mono text-zinc-300">
             <span style={{ color: "#d4d4d8" }}>{sublabel}</span>
+            {!indeterminate && (
             <span
               className="rounded-full bg-[#d0f471]/15 border border-[#d0f471]/40 px-2 py-0.5 text-[11px] font-extrabold text-[#d0f471]"
               style={{ color: "#d0f471" }}
             >
               {safeProgress}%
             </span>
+            )}
           </div>
         )}
         <div className="h-1.5 w-full overflow-hidden rounded-full bg-zinc-800/90">
           <div
-            className="h-full rounded-full bg-[#d0f471] shadow-[0_0_12px_rgba(208,244,113,0.75)] transition-[width] duration-150 ease-out"
-            style={{ width: `${safeProgress}%`, backgroundColor: "#d0f471" }}
+            className={`h-full rounded-full bg-[#d0f471] shadow-[0_0_12px_rgba(208,244,113,0.75)] ${indeterminate ? "px-indeterminate" : "transition-[width] duration-150 ease-out"}`}
+            style={{ width: indeterminate ? "40%" : `${safeProgress}%`, backgroundColor: "#d0f471" }}
           />
         </div>
       </div>

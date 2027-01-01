@@ -288,7 +288,7 @@ export async function getApi(request: Request, path: string[]) {
         }
       }
       return json({
-        workspace: "Bellix AI Studio Production",
+        workspace: "Bellix Studio Production",
         admin_account: "bellix (bellixus062@gmail.com)",
         active_tools: 3,
         total_jobs_processed: 1289,
@@ -437,7 +437,7 @@ export async function getApi(request: Request, path: string[]) {
             key: "general",
             support_email: "bellixus062@gmail.com",
             social_links: [],
-            announcement: "Bellix AI Studio online with high-speed video reconstruction.",
+            announcement: "Bellix Studio online with high-speed video reconstruction.",
             updated_at: new Date().toISOString(),
           },
         ],

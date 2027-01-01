@@ -40,9 +40,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <ScrollToTop />
       <AttributionTracker />
       <RoutePrefetcher />
-      <div className="flex min-h-screen flex-col bg-[#f7f5ee] text-[#0b0f0d] relative overflow-x-hidden w-full max-w-full">
+      <div className="flex min-h-screen flex-col bg-transparent text-[#0b0f0d] relative overflow-x-hidden w-full max-w-full">
         <Navbar />
-        <main className="flex-1 w-full overflow-x-hidden bg-[#f7f5ee] text-[#0b0f0d]">
+        <main className="flex-1 w-full overflow-x-hidden bg-transparent text-[#0b0f0d]">
           {children}
         </main>
         <Footer />

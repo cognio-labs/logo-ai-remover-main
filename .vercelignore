@@ -27,3 +27,7 @@ bun.lock
 *.mp4
 *.mkv
 test_*.png
+# Demo videos the site links to; without these they return 404.
+!logo-ai-remover-main/public/gemini-example-before.mp4
+!logo-ai-remover-main/public/gemini-example-after.mp4
+!logo-ai-remover-main/public/showcase/clean-corner.mp4

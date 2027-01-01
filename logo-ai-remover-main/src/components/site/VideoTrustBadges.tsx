@@ -70,8 +70,8 @@ export function VideoTrustBadges({ className = "" }: { className?: string }) {
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 items-stretch">
           <TrustBadgeItem
             icon={<ShieldCheck className="size-6 stroke-[2.3] text-[#0b0f0d]" />}
-            line1="In-Browser"
-            line2="Processing"
+            line1="Browser or"
+            line2="Video Worker"
           />
 
           <TrustBadgeItem
@@ -80,11 +80,11 @@ export function VideoTrustBadges({ className = "" }: { className?: string }) {
             line2="Cleanup"
           />
 
-          {/* Badge 3: Open Source Pipeline */}
+          {/* Badge 3: Before and after preview */}
           <TrustBadgeItem
             icon={<CheckCircle2 className="size-6 stroke-[2.3] text-[#0b0f0d]" />}
-            line1="Open Source"
-            line2="Pipeline"
+            line1="Before & After"
+            line2="Preview"
           />
         </div>
       </div>

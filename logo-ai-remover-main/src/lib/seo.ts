@@ -53,7 +53,7 @@ export function pageMetadata(
         },
     openGraph: {
       type: options.type ?? "website",
-      siteName: "Bellix",
+      siteName: "Bellix.us",
       url,
       title: brandedTitle,
       description,

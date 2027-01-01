@@ -147,7 +147,7 @@ export const howItWorksGuides = {
         "Keep the tab open until processing finishes",
         "Longer or larger videos can take more time",
       ],
-      note: "This tool removes the visible corner sparkle only.",
+      note: "This tool removes the visible Gemini sparkle or Veo label only.",
     },
   },
 } as const satisfies Record<string, Record<string, HowItWorksGuideData>>;

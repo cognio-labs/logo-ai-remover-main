@@ -6,6 +6,7 @@
 @import "./surface-contrast.css";
 @import "./brutalism.css";
 @import "./polish.css";
+@import "./premium.css";
 
 @custom-variant hover (&:not(*));
 

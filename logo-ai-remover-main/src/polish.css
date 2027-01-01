@@ -373,3 +373,7 @@ header.sticky nav a:hover {
   .home-page .hero-art { transform: none; }
   .home-tool-guide { border-radius: 26px !important; }
 }
+
+/* home-editorial.css sets "a { text-decoration: none }" outside any layer, which beats
+   Tailwind's "underline" class. Without this, text links look like plain text. */
+a.underline { text-decoration: underline; text-underline-offset: 3px; }

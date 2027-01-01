@@ -2,14 +2,14 @@ import { GuidePage } from "@/components/site/GuidePage";
 import { pageMetadata } from "@/lib/seo";
 
 const path = "/guides/gemini-watermark-not-removed";
-const title = "Gemini watermark still visible? What to check";
+const title = "Gemini Watermark Still Visible? What to Check";
 const summary =
   "If a cleaned image or video still shows the sparkle, or the corner looks wrong, the cause is often the source file. Here is what to check before trying again.";
 
 export const metadata = pageMetadata(
   path,
-  "Gemini Watermark Not Removed? Causes and Fixes",
-  "Sparkle still visible, a faint outline or a smudged corner after cleaning? Check the source file, size, format and mode, and learn when it cannot be fixed.",
+  "Gemini Watermark Still Visible? Troubleshooting",
+  "Troubleshoot faint marks, smudges, unsupported sources and export issues with Bellix. Learn how to check the original file and when cleanup is not possible.",
   true,
   { type: "article", ogImage: "/og/guide-image.jpg", ogAlt: "Guide: what to check when a Gemini watermark is not removed" },
 );
@@ -20,10 +20,15 @@ export default function Page() {
       path={path}
       title={title}
       summary={summary}
+      image="/og/guide-image.jpg"
       published="2026-12-16"
-      updated="2026-12-16"
+      updated="2027-01-01"
       cta={{ href: "/image", label: "Try the image cleaner again with the original file" }}
       related={[
+        {
+          href: "/guides/gemini-watermark-size-and-position",
+          label: "Gemini watermark size and position by image size",
+        },
         { href: "/guides/remove-gemini-watermark-from-image", label: "Remove the Gemini watermark from an image" },
         { href: "/guides/remove-veo-watermark-from-video", label: "Remove the Veo watermark from a video" },
         { href: "/contact", label: "Contact support" },

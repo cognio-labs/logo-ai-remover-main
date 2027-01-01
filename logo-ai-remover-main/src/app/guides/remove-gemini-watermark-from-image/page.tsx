@@ -2,14 +2,14 @@ import { GuidePage } from "@/components/site/GuidePage";
 import { pageMetadata } from "@/lib/seo";
 
 const path = "/guides/remove-gemini-watermark-from-image";
-const title = "How to remove the Gemini sparkle watermark from an image";
+const title = "How to Remove the Visible Gemini Watermark from an Image";
 const summary =
   "A step-by-step guide to cleaning the visible Gemini sparkle from your own PNG, JPEG or WebP images in the browser, with a real before-and-after example and the limits you should know.";
 
 export const metadata = pageMetadata(
   path,
-  "Remove Gemini Watermark from Image: Step-by-Step",
-  "Clean the visible Gemini sparkle from your own PNG, JPEG or WebP image in your browser. Steps, a real before/after test, supported formats and honest limits.",
+  "How to Remove a Gemini Image Watermark",
+  "A practical guide to editing supported Gemini images you own. See file requirements, a real before-and-after example, export options and cleanup limits.",
   true,
   {
     type: "article",
@@ -38,7 +38,7 @@ const steps = [
   },
   {
     name: "Export",
-    text: "Download the result as PNG or JPEG.",
+    text: "Download the result as PNG, JPEG, WebP, or Compressed PNG.",
   },
 ];
 
@@ -48,11 +48,20 @@ export default function Page() {
       path={path}
       title={title}
       summary={summary}
+      image="/og/guide-image.jpg"
       published="2026-12-15"
-      updated="2026-12-15"
+      updated="2027-01-01"
       steps={steps}
       cta={{ href: "/image", label: "Open the Bellix image watermark cleaner" }}
       related={[
+        {
+          href: "/guides/gemini-watermark-size-and-position",
+          label: "Gemini watermark size and position by image size",
+        },
+        {
+          href: "/guides/turn-off-gemini-watermark",
+          label: "How to turn off the Gemini watermark",
+        },
         {
           href: "/guides/remove-gemini-watermark-from-video",
           label: "Remove the Gemini watermark from a video",
@@ -69,6 +78,7 @@ export default function Page() {
           body: [
             "Open the Bellix image cleaner, add the original image Gemini gave you, check the corner in the preview and download the result. The tool targets the visible Gemini sparkle mark only.",
             "Use it only on images you created or are allowed to edit.",
+            "Making a new image? Most Gemini users can turn the visible mark off first, in Settings, then Media Watermark. That is better than cleaning it afterwards.",
           ],
         },
         {
@@ -116,7 +126,7 @@ export default function Page() {
           heading: "Quality and limits",
           list: [
             "Original pixel dimensions are kept.",
-            "Export as PNG for the least change. JPEG export recompresses the whole image.",
+            "Export as PNG for lossless quality. WebP, JPEG and Compressed PNG options let you trade size for compression.",
             "If the mark was resized, cropped, blended with other content or the file was recompressed, the match can fail and the corner may look wrong. Review every result before you use it.",
             "Results depend on the source image. Some files will not clean well.",
           ],
@@ -133,7 +143,7 @@ export default function Page() {
         {
           question: "Which image formats can I use?",
           answer:
-            "Use an original PNG, JPEG or WebP. You can clean one image or a batch queue and export PNG or JPEG.",
+            "Use an original PNG, JPEG or WebP. You can clean one image or a batch queue and export PNG, JPEG, WebP or Compressed PNG.",
         },
         {
           question: "Does this remove SynthID?",

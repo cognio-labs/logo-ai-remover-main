@@ -58,7 +58,7 @@ const DEFAULT_PHOTOS: TuckPhoto[] = [
   { src: "/gemini-samples/gallery_16_after.webp", alt: "Painting of a black cat, a Bellix sample image" },
 ]
 
-// Same pages as the top navigation.
+// The top navigation pages, plus the guides hub.
 const DEFAULT_COLUMNS: TuckColumn[] = [
   {
     title: "Bellix",
@@ -66,6 +66,8 @@ const DEFAULT_COLUMNS: TuckColumn[] = [
       { label: "Home", href: "/" },
       { label: "Image", href: "/image" },
       { label: "Video", href: "/video" },
+      { label: "Guides", href: "/guides" },
+      { label: "About", href: "/about" },
       { label: "Contact", href: "/contact" },
     ],
   },
@@ -481,7 +483,7 @@ export default function TuckPileFooter({
 
       <div className="tpf-bottom">
         <div className="tpf-brand" style={{ "--i": 0 } as CSSProperties}>
-          <a className="tpf-mark" href="#" aria-label="Bellix, back to top">
+          <a className="tpf-mark" href="/" aria-label="Bellix home">
             <img src="/brand/bellix-ribbon-120.webp" alt="" width={44} height={44} />
           </a>
           <p className="tpf-tag">

@@ -1,0 +1,294 @@
+/* ---------- Light theme (owner's palette) ----------
+   Background  Deep Teal Green  #0F4C4A   every page and section
+   Cards       Golden Yellow    #F7B538   cards in every section
+   Text        Warm Ivory       #FCFDF4   text on the teal background
+   Text on golden cards is deep teal, because ivory on golden yellow cannot be read.
+
+   Every rule is scoped to light mode, so the black night theme is unchanged.
+   Delete this file and its import in app/layout.tsx to go back to the old colours.
+   The theme layer beats the !important rules in later layers; the repeated :not(#_)
+   only raises priority: 1 = page, 3 = cards, 5 = buttons, 7 = buttons inside cards. */
+@layer theme {
+  html:not([data-theme="dark"]):not(#_) {
+    --teal: #0f4c4a !important;
+    --teal-deep: #0a3a38 !important;
+    --gold: #f7b538 !important;
+    --gold-light: #fbc963 !important;
+    --cream: #fcfdf4 !important;
+    --lime-grad: none !important;
+    --px-lime: #f7b538 !important;
+    --px-violet: #f7b538 !important;
+    --paper: #0f4c4a !important;
+    --paper-warm: #0f4c4a !important;
+    --background: #0f4c4a !important;
+    --color-background: #0f4c4a !important;
+    --foreground: #fcfdf4 !important;
+    --color-foreground: #fcfdf4 !important;
+    background-color: var(--teal) !important;
+  }
+
+  /* ---- Background: one teal colour behind every page and section ---- */
+  html:not([data-theme="dark"]) .lux-sunset:not(#_) {
+    background: var(--teal) !important;
+  }
+  html:not([data-theme="dark"]) :is(.lux-sunset-glow, .lux-sunset-sun, .lux-sunset-horizon, .px-aurora):not(#_) {
+    display: none !important;
+  }
+  html:not([data-theme="dark"]) body :is(section, .hero, .hero.px-home-hero, .premium-tool-hero, .how-it-works-guide, .home-tool-guides, .premium-head, .gemini-page):not(#_) {
+    background: transparent !important;
+  }
+  html:not([data-theme="dark"]) body header.sticky:not(#_) {
+    background: var(--teal-deep) !important;
+    border-color: rgb(247 181 56 / 0.45) !important;
+  }
+  html:not([data-theme="dark"]) body header.sticky nav:not(#_) {
+    background: transparent !important;
+  }
+  html:not([data-theme="dark"]) body [data-mobile-drawer="true"]:not(#_):not(#_):not(#_) {
+    background: var(--teal-deep) !important;
+    border-bottom: 2px solid rgb(247 181 56 / 0.5) !important;
+    box-shadow: 0 22px 48px rgb(0 0 0 / 0.45) !important;
+  }
+  html:not([data-theme="dark"]) body [data-mobile-drawer="true"] a[data-active="false"]:not(#_):not(#_):not(#_) {
+    background: rgb(252 253 244 / 0.1) !important;
+    border: 1.5px solid rgb(252 253 244 / 0.32) !important;
+    color: var(--cream) !important;
+  }
+  html:not([data-theme="dark"]) body [data-mobile-drawer="true"] a[data-active="false"] *:not(#_):not(#_):not(#_) {
+    color: var(--cream) !important;
+  }
+  html:not([data-theme="dark"]) body [data-mobile-drawer="true"] a[data-active="true"]:not(#_):not(#_):not(#_) {
+    background: var(--gold) !important;
+    border: 1.5px solid var(--gold) !important;
+    color: var(--teal) !important;
+  }
+  html:not([data-theme="dark"]) body [data-mobile-drawer="true"] a[data-active="true"] *:not(#_):not(#_):not(#_) {
+    color: var(--teal) !important;
+  }
+  html:not([data-theme="dark"]) body [data-mobile-backdrop="true"]:not(#_):not(#_):not(#_) {
+    background: rgb(6 32 30 / 0.68) !important;
+    backdrop-filter: blur(4px) !important;
+    -webkit-backdrop-filter: blur(4px) !important;
+  }
+
+  /* ---- Text on the teal background: warm ivory ---- */
+  html:not([data-theme="dark"]) body:not(#_),
+  html:not([data-theme="dark"]) body :is(h1, h2, h3, h4, h5, h6, p, li, ul, ol, a, span, label, summary, figcaption, td, th, strong, b, em, small, [class*="text-[#"]):not(#_) {
+    color: var(--cream) !important;
+  }
+  html:not([data-theme="dark"]) body :is([class*="border-[#"], [class*="divide-[#"] > *, header.premium-head, .hero-assurances span):not(#_) {
+    border-color: rgb(252 253 244 / 0.35) !important;
+  }
+
+  /* ---- Cards: golden yellow with deep teal text ---- */
+  html:not([data-theme="dark"]) body :is(div, li, article)[class*="rounded-"]:not([class*="inline-"]):not([class*="size-"]):is([class~="bg-white"], [class~="bg-[#f7f5ee]"], [class~="bg-[#d0f471]"], [class~="bg-[#ffe500]"], [class~="bg-[#a8e6cf]"], [class~="bg-[#bae6fd]"]):not(#_):not(#_):not(#_),
+  html:not([data-theme="dark"]) body :is(.px-card, .px-trust li, .home-tool-guide, .guide-step-copy, figure.guide-visual, .guide-tips, .premium-page aside, a.group[class*="rounded-["][class*="bg-white"], div[class*="rounded-"][class*="divide-y"], div[class*="rounded-"][class*="min-h-"][class*="border-[3px]"], div[class*="rounded-"][class*="min-h-"][class*="cursor-pointer"]):not(#_):not(#_):not(#_) {
+    background: var(--gold) !important;
+    border-color: var(--gold) !important;
+    color: var(--teal) !important;
+  }
+  html:not([data-theme="dark"]) body :is(div, li, article)[class*="rounded-"]:not([class*="inline-"]):not([class*="size-"]):is([class~="bg-white"], [class~="bg-[#f7f5ee]"], [class~="bg-[#d0f471]"], [class~="bg-[#ffe500]"], [class~="bg-[#a8e6cf]"], [class~="bg-[#bae6fd]"]) :is(h1, h2, h3, h4, h5, h6, p, li, ul, ol, a, span, div, label, summary, figcaption, strong, b, em, small, kbd):not(#_):not(#_):not(#_),
+  html:not([data-theme="dark"]) body :is(.px-card, .px-trust li, .home-tool-guide, .guide-step-copy, figure.guide-visual, .guide-tips, .premium-page aside, a.group[class*="rounded-["][class*="bg-white"], div[class*="rounded-"][class*="divide-y"], div[class*="rounded-"][class*="min-h-"][class*="border-[3px]"], div[class*="rounded-"][class*="min-h-"][class*="cursor-pointer"]) :is(h1, h2, h3, h4, h5, h6, p, li, ul, ol, a, span, div, label, summary, figcaption, strong, b, em, small, kbd):not(#_):not(#_):not(#_) {
+    color: var(--teal) !important;
+  }
+  /* Design inside the cards: soft corner rings, a fine dot pattern and an inner frame */
+  html:not([data-theme="dark"]) body :is(div, li, article)[class*="rounded-"]:not([class*="inline-"]):not([class*="size-"]):is([class~="bg-white"], [class~="bg-[#f7f5ee]"], [class~="bg-[#d0f471]"], [class~="bg-[#ffe500]"], [class~="bg-[#a8e6cf]"], [class~="bg-[#bae6fd]"]):not(#_):not(#_):not(#_):not(#_),
+  html:not([data-theme="dark"]) body :is(.px-card, .px-trust li, .home-tool-guide, .guide-step-copy, figure.guide-visual, .guide-tips, .premium-page aside, a.group[class*="rounded-["][class*="bg-white"], div[class*="rounded-"][class*="divide-y"], div[class*="rounded-"][class*="min-h-"][class*="border-[3px]"], div[class*="rounded-"][class*="min-h-"][class*="cursor-pointer"]):not(#_):not(#_):not(#_):not(#_) {
+    background-color: var(--gold) !important;
+    background-image:
+      radial-gradient(circle at 100% 0, rgb(252 253 244 / 0.42) 0 44px, transparent 45px),
+      radial-gradient(circle at 100% 0, rgb(252 253 244 / 0.24) 0 82px, transparent 83px),
+      radial-gradient(rgb(15 76 74 / 0.11) 1.2px, transparent 1.6px) !important;
+    background-size: auto, auto, 18px 18px !important;
+    box-shadow:
+      inset 0 0 0 5px var(--gold),
+      inset 0 0 0 6px rgb(15 76 74 / 0.38) !important;
+  }
+  /* Guide cards have a picture on top, so their rings sit at the bottom */
+  html:not([data-theme="dark"]) body a.group[class*="rounded-["][class*="bg-white"]:not(#_):not(#_):not(#_):not(#_):not(#_) {
+    background-image:
+      radial-gradient(circle at 100% 100%, rgb(252 253 244 / 0.46) 0 44px, transparent 45px),
+      radial-gradient(circle at 100% 100%, rgb(252 253 244 / 0.26) 0 82px, transparent 83px),
+      radial-gradient(rgb(15 76 74 / 0.11) 1.2px, transparent 1.6px) !important;
+    box-shadow: 0 0 0 2px var(--gold) !important;
+  }
+  html:not([data-theme="dark"]) body a.group[class*="rounded-["][class*="bg-white"] h2:not(#_):not(#_):not(#_):not(#_)::before {
+    background: var(--teal) !important;
+  }
+
+  /* Plain boxes inside a card take the card colour; small boxes become ivory */
+  html:not([data-theme="dark"]) body :is(div, li, article)[class*="rounded-"] div:is([class~="bg-white"], [class~="bg-[#f7f5ee]"]):not([class*="rounded-"]):not(#_):not(#_):not(#_) {
+    background: transparent !important;
+  }
+  html:not([data-theme="dark"]) body :is(div, li, article)[class*="rounded-"] :is(span, p)[class*="rounded"]:is([class~="bg-white"], [class~="bg-[#f7f5ee]"]):not(#_):not(#_):not(#_):not(#_) {
+    background: var(--cream) !important;
+    border-color: var(--teal) !important;
+    color: var(--teal) !important;
+  }
+
+  /* ---- Buttons, chips and highlights on the teal background ---- */
+  html:not([data-theme="dark"]) body :is(a, button, span):is([class~="bg-[#d0f471]"], [class~="bg-[#ffe500]"], [class~="bg-[#a8e6cf]"], [class~="bg-[#0b0f0d]"]):not(#_):not(#_):not(#_):not(#_):not(#_),
+  html:not([data-theme="dark"]) body :is(.button-lime, .hero h1 em, .hero .eyebrow, .hero-assurances span, .hero-float-tag, .hero-bottomline a, .home-tool-guide-link, .section-heading h2 em, #final-cta h2 span, nav [aria-current="page"], .px-nav-music[aria-pressed="true"]):not(#_):not(#_):not(#_):not(#_):not(#_) {
+    background: var(--gold) !important;
+    border-color: var(--gold) !important;
+    color: var(--teal) !important;
+  }
+  html:not([data-theme="dark"]) body :is(a, button, span):is([class~="bg-[#d0f471]"], [class~="bg-[#ffe500]"], [class~="bg-[#a8e6cf]"], [class~="bg-[#0b0f0d]"]) *:not(#_):not(#_):not(#_):not(#_):not(#_),
+  html:not([data-theme="dark"]) body :is(.button-lime, .hero h1 em, .hero .eyebrow, .hero-assurances span, .hero-float-tag, .hero-bottomline a, .home-tool-guide-link, .section-heading h2 em, #final-cta h2 span, nav [aria-current="page"]) *:not(#_):not(#_):not(#_):not(#_):not(#_) {
+    color: var(--teal) !important;
+  }
+  html:not([data-theme="dark"]) body :is(.button-dark, a[class~="bg-white"]:not([class*="rounded-["]), button[class~="bg-white"]):not(#_):not(#_):not(#_):not(#_):not(#_) {
+    background: transparent !important;
+    border: 2px solid var(--cream) !important;
+    color: var(--cream) !important;
+  }
+  html:not([data-theme="dark"]) body :is(.button-dark, a[class~="bg-white"]:not([class*="rounded-["]), button[class~="bg-white"]) *:not(#_):not(#_):not(#_):not(#_):not(#_) {
+    color: var(--cream) !important;
+  }
+  html:not([data-theme="dark"]) body :is(a, button):is(.button-lime, [class~="bg-[#d0f471]"]):hover:not(#_):not(#_):not(#_):not(#_):not(#_) {
+    background: var(--gold-light) !important;
+  }
+
+  /* ---- The same controls inside a golden card turn teal with ivory text ---- */
+  html:not([data-theme="dark"]) body :is(:is(div, li, article)[class*="rounded-"]:not([class*="inline-"]):not([class*="size-"]):is([class~="bg-white"], [class~="bg-[#f7f5ee]"], [class~="bg-[#d0f471]"], [class~="bg-[#ffe500]"], [class~="bg-[#a8e6cf]"], [class~="bg-[#bae6fd]"]), .px-card, .px-trust li, .home-tool-guide, .guide-step-copy, figure.guide-visual, .guide-tips, .premium-page aside, a.group[class*="rounded-["][class*="bg-white"], div[class*="rounded-"][class*="divide-y"], div[class*="rounded-"][class*="min-h-"][class*="border-[3px]"], div[class*="rounded-"][class*="min-h-"][class*="cursor-pointer"]) :is(a, button, span):is([class~="bg-[#d0f471]"], [class~="bg-[#ffe500]"], [class~="bg-[#0b0f0d]"], .button-lime, .home-tool-guide-link):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) {
+    background: var(--teal) !important;
+    border-color: var(--teal) !important;
+    color: var(--cream) !important;
+  }
+  html:not([data-theme="dark"]) body :is(:is(div, li, article)[class*="rounded-"]:not([class*="inline-"]):not([class*="size-"]):is([class~="bg-white"], [class~="bg-[#f7f5ee]"], [class~="bg-[#d0f471]"], [class~="bg-[#ffe500]"], [class~="bg-[#a8e6cf]"], [class~="bg-[#bae6fd]"]), .px-card, .px-trust li, .home-tool-guide, .guide-step-copy, figure.guide-visual, .guide-tips, .premium-page aside, a.group[class*="rounded-["][class*="bg-white"], div[class*="rounded-"][class*="divide-y"], div[class*="rounded-"][class*="min-h-"][class*="border-[3px]"], div[class*="rounded-"][class*="min-h-"][class*="cursor-pointer"]) :is(a, button, span):is([class~="bg-[#d0f471]"], [class~="bg-[#ffe500]"], [class~="bg-[#0b0f0d]"], .button-lime, .home-tool-guide-link) *:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) {
+    color: var(--cream) !important;
+  }
+  html:not([data-theme="dark"]) body :is(:is(div, li, article)[class*="rounded-"]:not([class*="inline-"]):not([class*="size-"]):is([class~="bg-white"], [class~="bg-[#f7f5ee]"], [class~="bg-[#d0f471]"], [class~="bg-[#ffe500]"], [class~="bg-[#a8e6cf]"], [class~="bg-[#bae6fd]"]), .px-card, .px-trust li, .home-tool-guide, .guide-step-copy, figure.guide-visual, .guide-tips, .premium-page aside, a.group[class*="rounded-["][class*="bg-white"], div[class*="rounded-"][class*="divide-y"], div[class*="rounded-"][class*="min-h-"][class*="border-[3px]"], div[class*="rounded-"][class*="min-h-"][class*="cursor-pointer"]) :is(a, button):is(.button-dark, [class~="bg-white"]):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) {
+    background: transparent !important;
+    border: 2px solid var(--teal) !important;
+    color: var(--teal) !important;
+  }
+  html:not([data-theme="dark"]) body :is(:is(div, li, article)[class*="rounded-"]:not([class*="inline-"]):not([class*="size-"]):is([class~="bg-white"], [class~="bg-[#f7f5ee]"], [class~="bg-[#d0f471]"], [class~="bg-[#ffe500]"], [class~="bg-[#a8e6cf]"], [class~="bg-[#bae6fd]"]), .px-card, .px-trust li, .home-tool-guide, .guide-step-copy, figure.guide-visual, .guide-tips, .premium-page aside, a.group[class*="rounded-["][class*="bg-white"], div[class*="rounded-"][class*="divide-y"], div[class*="rounded-"][class*="min-h-"][class*="border-[3px]"], div[class*="rounded-"][class*="min-h-"][class*="cursor-pointer"]) :is(a, button):is(.button-dark, [class~="bg-white"]) *:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) {
+    color: var(--teal) !important;
+  }
+
+  /* ---- Small light chips stay ivory with teal text wherever they sit ---- */
+  html:not([data-theme="dark"]) body :is(span, p)[class*="rounded"]:is([class~="bg-white"], [class~="bg-[#f7f5ee]"], [class~="bg-[#f2f4ee]"], [class~="bg-[#eef4e3]"], [class~="bg-[#f3f4ee]"], [class~="bg-[#eef1ea]"], [class~="bg-[#fbfaf6]"], [class~="bg-[#e9ece4]"]):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) {
+    background: var(--cream) !important;
+    border-color: var(--teal) !important;
+    color: var(--teal) !important;
+  }
+  html:not([data-theme="dark"]) body :is(span, p)[class*="rounded"]:is([class~="bg-white"], [class~="bg-[#f7f5ee]"], [class~="bg-[#f2f4ee]"], [class~="bg-[#eef4e3]"], [class~="bg-[#f3f4ee]"], [class~="bg-[#eef1ea]"], [class~="bg-[#fbfaf6]"], [class~="bg-[#e9ece4]"]) *:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) {
+    color: var(--teal) !important;
+  }
+  /* Hero assurance pills stay golden yellow with deep teal text */
+  html:not([data-theme="dark"]) body .hero-assurances span:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) {
+    background: var(--gold) !important;
+    border-color: var(--gold) !important;
+    color: var(--teal) !important;
+  }
+  html:not([data-theme="dark"]) body .hero-assurances span *:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) {
+    color: var(--teal) !important;
+  }
+
+  /* ---- "How it works" illustrations, icons and FAQ buttons ---- */
+  html:not([data-theme="dark"]) body .how-it-works-guide :is(.guide-step-number, .guide-download-button, .guide-dropping-badge, .guide-faux-button:not(.is-secondary), .guide-file-thumb-check, .guide-label-after, .guide-upload-icon, .guide-compare-handle > span, .guide-mini-progress > span):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) {
+    background: var(--teal) !important;
+    border-color: var(--teal) !important;
+    color: var(--cream) !important;
+    box-shadow: none !important;
+  }
+  html:not([data-theme="dark"]) body .how-it-works-guide :is(.guide-download-button, .guide-faux-button:not(.is-secondary)) *:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) {
+    color: var(--cream) !important;
+  }
+  html:not([data-theme="dark"]) body .how-it-works-guide .guide-cta-wrap button:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) {
+    background: var(--gold) !important;
+    border-color: var(--gold) !important;
+    color: var(--teal) !important;
+  }
+  html:not([data-theme="dark"]) body .how-it-works-guide .guide-heading p:not(#_):not(#_):not(#_):not(#_):not(#_) {
+    background: var(--gold) !important;
+    border-color: var(--gold) !important;
+    color: var(--teal) !important;
+  }
+  html:not([data-theme="dark"]) body :is(.px-trust li > span, summary > span[class*="size-8"]):not(#_):not(#_):not(#_):not(#_):not(#_) {
+    background: var(--teal) !important;
+    border-color: var(--teal) !important;
+    color: var(--cream) !important;
+  }
+  html:not([data-theme="dark"]) body .home-tool-guide-copy ol li::before {
+    background: var(--teal) !important;
+    color: var(--cream) !important;
+  }
+  html:not([data-theme="dark"]) body :is(input:not([type="range"]), textarea, select):not(#_):not(#_):not(#_) {
+    background: var(--cream) !important;
+    border-color: var(--teal) !important;
+    color: var(--teal) !important;
+  }
+
+  /* ---- Lines, shadows and selection ---- */
+  html:not([data-theme="dark"]) body [class*="shadow-["]:not(#_) {
+    --tw-shadow-color: var(--teal-deep);
+  }
+  html:not([data-theme="dark"]) body .premium-page h2::before,
+  html:not([data-theme="dark"]) body .px-progress {
+    background: var(--gold) !important;
+  }
+  html:not([data-theme="dark"]) body ::selection {
+    background: var(--gold);
+    color: var(--teal);
+  }
+  html:not([data-theme="dark"]) :is(.lux-light, .lux-silk-curtain):not(#_) {
+    display: none !important;
+  }
+  html:not([data-theme="dark"]) body *:not(:focus-visible):not(#_),
+  html:not([data-theme="dark"]) body *:not(#_)::before,
+  html:not([data-theme="dark"]) body *:not(#_)::after {
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  /* ---- Footer ---- */
+  html:not([data-theme="dark"]) body .tpf-root:not(#_),
+  html:not([data-theme="dark"]) body .tpf-root .tpf-bottom:not(#_) {
+    background: var(--teal-deep) !important;
+  }
+  html:not([data-theme="dark"]) body .tpf-root :is(h2, h3, h4, p, li, a, .tpf-h span, .tpf-tag span):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) {
+    color: var(--cream) !important;
+  }
+  html:not([data-theme="dark"]) body .tpf-root :is(.tpf-h span:last-child, .tpf-tag span:last-child, .tpf-ct):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) {
+    color: var(--gold) !important;
+  }
+
+  /* Small headings pills that were lime or yellow */
+  html:not([data-theme="dark"]) body p[class*="rounded"]:is([class~="bg-[#d0f471]"], [class~="bg-[#ffe500]"]):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_),
+  html:not([data-theme="dark"]) body p[class*="rounded"]:is([class~="bg-[#d0f471]"], [class~="bg-[#ffe500]"]) *:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) {
+    background: var(--gold) !important;
+    border-color: var(--gold) !important;
+    color: var(--teal) !important;
+  }
+  /* Labels on dark pictures and video players stay light */
+  html:not([data-theme="dark"]) body :is([class*="bg-black"], [class*="bg-[#0b0f0d]/"]):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_),
+  html:not([data-theme="dark"]) body :is([class*="bg-black"], [class*="bg-[#0b0f0d]/"]) *:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_),
+  html:not([data-theme="dark"]) body :is([class*="text-white"], [class*="text-gray-2"], [class*="text-gray-3"]):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_),
+  html:not([data-theme="dark"]) body :is([class*="text-gray-2"], [class*="text-gray-3"]) *:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) {
+    color: var(--cream) !important;
+  }
+
+  /* Compare slider handle and the video badges */
+  html:not([data-theme="dark"]) body div[class*="size-7"][class*="rounded-full"][class*="-translate-x-1/2"]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) {
+    color: var(--teal) !important;
+  }
+  html:not([data-theme="dark"]) body [class*="pointer-events-none"][class*="top-3.5"] span:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) {
+    color: var(--cream) !important;
+  }
+
+  /* Small labels and icon tiles are not cards */
+  html:not([data-theme="dark"]) body div[class*="inline-flex"]:is([class~="bg-[#d0f471]"], [class~="bg-[#ffe500]"]):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_),
+  html:not([data-theme="dark"]) body div[class*="inline-flex"]:is([class~="bg-[#d0f471]"], [class~="bg-[#ffe500]"]) *:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) {
+    background: var(--gold) !important;
+    border-color: var(--gold) !important;
+    color: var(--teal) !important;
+  }
+  html:not([data-theme="dark"]) body div[class*="size-"]:is([class~="bg-[#d0f471]"], [class~="bg-[#ffe500]"]):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_),
+  html:not([data-theme="dark"]) body div[class*="size-"]:is([class~="bg-[#d0f471]"], [class~="bg-[#ffe500]"]) *:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) {
+    background: var(--teal) !important;
+    border-color: var(--teal) !important;
+    color: var(--cream) !important;
+  }
+}

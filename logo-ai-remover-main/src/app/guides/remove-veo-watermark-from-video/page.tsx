@@ -2,14 +2,14 @@ import { GuidePage } from "@/components/site/GuidePage";
 import { pageMetadata } from "@/lib/seo";
 
 const path = "/guides/remove-veo-watermark-from-video";
-const title = "How to remove the Veo watermark from a video";
+const title = "How to Remove a Visible Veo Mark from a Video";
 const summary =
   "Veo exports can carry a small “Veo” text label or the Gemini sparkle in a corner. This guide shows how to clean either mark from a video you are allowed to edit, and how to check the result.";
 
 export const metadata = pageMetadata(
   path,
-  "Veo Watermark Remover: Clean the Veo Mark from a Video",
-  "Clean the visible Veo text label or sparkle from your own MP4, MOV, WebM or MKV video. Which mark you have, the steps, what to check and the limits.",
+  "How to Remove Visible Veo Video Watermarks",
+  "Learn which visible Veo marks are supported, what the browser video tool accepts and how to review edited MP4 output when you have permission to edit.",
   true,
   { type: "article", ogImage: "/og/guide-video.jpg", ogAlt: "Guide: remove the visible Veo watermark from a video" },
 );
@@ -28,8 +28,9 @@ export default function Page() {
       path={path}
       title={title}
       summary={summary}
+      image="/og/guide-video.jpg"
       published="2026-12-16"
-      updated="2026-12-16"
+      updated="2027-01-01"
       steps={steps}
       cta={{ href: "/video", label: "Open the Bellix video watermark cleaner" }}
       related={[

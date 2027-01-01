@@ -3,8 +3,10 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Menu, X, Home, ScanLine, Mail, Sparkles } from "lucide-react";
+import { Menu, X, Home, ScanLine, Mail, Sparkles, BookOpen } from "lucide-react";
 import { BrandLogo } from "./BrandLogo";
+import { MusicToggle } from "./MusicToggle";
+import { ThemeToggle } from "./ThemeToggle";
 
 export interface NavItem {
   name: string;
@@ -39,6 +41,13 @@ export const NAVBAR_NAV_ITEMS: NavItem[] = [
     desc: "Clean a supported visible video mark",
   },
   {
+    name: "Guides",
+    shortName: "Guides",
+    path: "/guides",
+    icon: BookOpen,
+    desc: "Gemini and Veo watermark guides",
+  },
+  {
     name: "Contact",
     shortName: "Contact",
     path: "/contact",
@@ -71,16 +80,16 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-50 bg-white border-b-[3px] border-[#0b0f0d] select-none">
       <nav
-        className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 h-18 sm:h-[78px] flex items-center justify-between gap-2 lg:gap-4 xl:gap-6"
+        className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 h-18 sm:h-[78px] flex items-center justify-between lg:grid lg:grid-cols-[1fr_auto_1fr] gap-2 lg:gap-4 xl:gap-6"
         aria-label="Main navigation"
       >
         {/* 1. BRAND LOGO */}
-        <div className="shrink-0 flex items-center z-10" onClick={handleNavClick}>
+        <div className="shrink-0 flex items-center justify-self-start z-10" onClick={handleNavClick}>
           <BrandLogo href="/" variant="dark" />
         </div>
 
-        {/* 2. DESKTOP NAV LINKS (Neo-Brutalism tabs — crisp #0b0f0d text, fits cleanly inside 1280px) */}
-        <div className="hidden lg:flex flex-1 items-center justify-end gap-1.5 2xl:gap-2 min-w-0 px-2 overflow-x-auto no-scrollbar">
+        {/* 2. DESKTOP NAV LINKS (Centered horizontally in the navbar) */}
+        <div className="hidden lg:flex items-center justify-center justify-self-center gap-1.5 2xl:gap-2 min-w-0 px-2 overflow-x-auto no-scrollbar">
           {NAVBAR_NAV_ITEMS.map((item) => {
             const active = isItemActive(item.path, item.exact);
             const isContact = item.name === "Contact";
@@ -108,8 +117,10 @@ export function Navbar() {
           })}
         </div>
 
-        {/* 3. RIGHT SIDE: ACTIONS */}
-        <div className="flex items-center gap-2 shrink-0 z-10">
+        {/* 3. RIGHT SIDE: MUSIC + THEME TOGGLES + MOBILE MENU */}
+        <div className="flex items-center justify-end justify-self-end gap-1.5 sm:gap-2 shrink-0 z-10">
+          <MusicToggle />
+          <ThemeToggle />
           {/* Mobile hamburger menu toggle */}
           <button
             type="button"
@@ -129,26 +140,41 @@ export function Navbar() {
 
       {/* MOBILE DRAWER */}
       {open && (
-        <div className="lg:hidden fixed inset-x-0 top-[75px] bg-[#f7f5ee] border-b-[3px] border-[#0b0f0d] p-4 shadow-[0_8px_0px_#0b0f0d] flex flex-col gap-2.5 z-50">
-          {NAVBAR_NAV_ITEMS.map((item) => {
-            const active = isItemActive(item.path, item.exact);
-            return (
-              <Link
-                key={item.name}
-                href={item.path}
-                onClick={handleNavClick}
-                className={`flex items-center gap-3 px-4 py-3 rounded-lg border-2 border-[#0b0f0d] text-sm font-extrabold shadow-[3px_3px_0px_#0b0f0d] ${
-                  active
-                    ? "bg-[#d0f471] text-[#0b0f0d]"
-                    : "bg-white text-[#0b0f0d] hover:bg-[#ffe500]"
-                }`}
-              >
-                <item.icon size={18} className="text-[#0b0f0d] stroke-[2.4] shrink-0" />
-                <span className="text-[#0b0f0d]">{item.name}</span>
-              </Link>
-            );
-          })}
-        </div>
+        <>
+          <div
+            data-mobile-backdrop="true"
+            aria-hidden="true"
+            onClick={handleNavClick}
+            className="lg:hidden fixed inset-0 top-0 bg-black/55 backdrop-blur-xs -z-10"
+          />
+          <div
+            data-mobile-drawer="true"
+            className="lg:hidden absolute inset-x-0 top-full bg-[#0a3a38] border-b-2 border-[#f7b538]/50 p-4 shadow-[0_18px_40px_rgba(0,0,0,0.45)] flex flex-col gap-2.5 z-50"
+          >
+            {NAVBAR_NAV_ITEMS.map((item) => {
+              const active = isItemActive(item.path, item.exact);
+              return (
+                <Link
+                  key={item.name}
+                  href={item.path}
+                  onClick={handleNavClick}
+                  data-active={active ? "true" : "false"}
+                  className={`flex items-center gap-3 px-4 py-3 rounded-xl border text-sm font-bold transition-colors ${
+                    active
+                      ? "bg-[#f7b538] border-[#f7b538] text-[#0f4c4a]"
+                      : "bg-white/10 border-white/25 text-[#fcfdf4] hover:bg-white/20"
+                  }`}
+                >
+                  <item.icon
+                    size={18}
+                    className={`stroke-[2.3] shrink-0 ${active ? "text-[#0f4c4a]" : "text-[#fcfdf4]"}`}
+                  />
+                  <span>{item.name}</span>
+                </Link>
+              );
+            })}
+          </div>
+        </>
       )}
     </header>
   );

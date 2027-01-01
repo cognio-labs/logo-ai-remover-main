@@ -15,6 +15,7 @@ const sections = [
       "Most editing runs in your browser, and those files stay on your device. Some features, such as text detection or removal, background processing and integrations you choose to connect, send the file to a processing service so the result can be produced.",
       "Do not upload files you are not allowed to share with such a service.",
     ],
+    link: { href: "/chrome-extension-privacy", label: "Privacy policy for the Chrome extension" },
   },
   {
     heading: "Information we collect",

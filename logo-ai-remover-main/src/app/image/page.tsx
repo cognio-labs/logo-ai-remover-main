@@ -6,8 +6,8 @@ import GeminiImageWatermarkRemoverPage from "@/routes/gemini-image-watermark-rem
 
 export const metadata = pageMetadata(
   "/image",
-  "Gemini Watermark Remover – Remove Gemini Logo from Images | Bellix",
-  "Remove visible Gemini sparkle watermarks and logos from images online with Bellix. Clean supported Gemini-generated images and download your edited photo.",
+  "Free Gemini Image Watermark Remover Online | Bellix",
+  "Clean supported visible Gemini sparkle marks from your PNG, JPG or WebP images. Preview your edits in the browser and download at the original dimensions.",
   true,
   {
     ogImage: "/og/image.jpg",
@@ -15,7 +15,6 @@ export const metadata = pageMetadata(
     keywords: [
       "gemini watermark remover",
       "gemini image watermark remover",
-      "gemini ai image watermark remover",
       "remove gemini watermark",
       "gemini watermark remover online",
       "remove gemini logo from image",
@@ -35,11 +34,11 @@ export default function Page() {
       <ToolDetails tool="gemini-image-watermark-remover" />
       <ToolGuideLinks
         path="/image"
-        name="Bellix Gemini Sparkle Image Cleaner"
-        description="Browser-based cleanup of the visible Gemini sparkle watermark from PNG, JPEG and WebP images. It does not remove invisible watermarks such as SynthID."
+        name="Bellix Gemini Image Watermark Remover"
+        description="Browser-based reverse-alpha pixel cleanup of the visible Gemini sparkle watermark from PNG, JPEG and WebP images. It does not remove invisible watermarks such as SynthID."
         features={[
           "Cleans the visible Gemini sparkle mark",
-          "PNG, JPEG and WebP input",
+          "PNG, JPEG and WebP input; PNG, JPEG, WebP and Compressed PNG export",
           "Batch queue",
           "Original pixel dimensions kept",
           "Runs in the browser",
@@ -52,6 +51,18 @@ export default function Page() {
           {
             href: "/guides/gemini-watermark-vs-synthid",
             label: "Visible Gemini watermark vs SynthID",
+          },
+          {
+            href: "/guides/turn-off-gemini-watermark",
+            label: "How to turn off the Gemini watermark",
+          },
+          {
+            href: "/guides/gemini-watermark-size-and-position",
+            label: "Gemini watermark size and position",
+          },
+          {
+            href: "/guides/gemini-watermark-not-removed",
+            label: "Watermark still visible? What to check",
           },
           { href: "/video", label: "Gemini video watermark remover" },
         ]}

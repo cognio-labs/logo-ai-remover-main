@@ -17,6 +17,13 @@ const knownAliases = [
   "/remove/video",
   "/upscale",
   "/video-enhancer",
+  "/faq",
+  "/how-it-works",
+  "/clear-corner",
+  "/checkout",
+  "/payment/status",
+  // A catch-all route, so the page.tsx scan above skips it.
+  "/account",
 ];
 const queue = [
     ...new Set(["/", ...routes, ...sitemapRoutes, ...knownAliases, "/seo-missing-page-check"]),
