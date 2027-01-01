@@ -1,0 +1,136 @@
+{
+  "category": "backlinks",
+  "score": null,
+  "score_status": "INSUFFICIENT DATA",
+  "tier": 0,
+  "referring_domains": {
+    "known": 0,
+    "source": "Common Crawl cc-main-2026-oct-nov-dec",
+    "confidence": 0.5,
+    "meaning": "none known in this source; total not measured"
+  },
+  "mentions_found": [
+    "https://www.youtube.com/watch?v=_ZDNv25chf4",
+    "https://www.youtube.com/watch?v=vO4bTalv8eE"
+  ],
+  "findings": [
+    {
+      "severity": "High",
+      "title": "No referring domain is known from Common Crawl",
+      "evidence": "Common Crawl domain web graph cc-main-2026-oct-nov-dec (crawls 2026-43, 47, 51), confidence 0.50: us.bellix is not in the domain list (122,174,142 rows read, past its sorted position). CC-MAIN-2026-51, 47, 43, 39 and 21 URL index: no captures. This is not proof that no link exists anywhere: Common Crawl samples the web.",
+      "fix": "Earn free, genuine listings and mentions (see the list in backlinks.md). Recheck Search Console > Links monthly and the CC graph after new releases.",
+      "local_status": "still open"
+    },
+    {
+      "severity": "Medium",
+      "title": "No first-party link data is available",
+      "evidence": "Tier 0 only: no Search Console, Bing Webmaster or DataForSEO access. Referring-domain count, anchors, toxicity, velocity and geography could not be measured.",
+      "fix": "Owner verifies the domain in Google Search Console and Bing Webmaster Tools (both free) and reads the Links / Backlinks reports.",
+      "local_status": "still open"
+    },
+    {
+      "severity": "Medium",
+      "title": "Only two third-party mentions found, both YouTube videos",
+      "evidence": "DuckDuckGo exact query \"bellix.us\" returned youtube.com/watch?v=_ZDNv25chf4 (published 2026-12-12, 21 views, description link to /image is clickable) and watch?v=vO4bTalv8eE (2026-12-10, 3 views, URL found as text, no clickable redirect link seen). Same description text on both. Verifier status: unverifiable_js. Titles/description brand Bellix as an AI remover. Who runs the channels is not known.",
+      "fix": "If the owner controls these channels: drop the 'AI' branding, and make sure the link is clickable. Do not post further copies of the same text. YouTube description links should not be counted on to pass ranking value.",
+      "local_status": "still open"
+    },
+    {
+      "severity": "Medium",
+      "title": "Public GitHub repository points to the vercel.app address, not bellix.us",
+      "evidence": "github.com/cognio-labs/logo-ai-remover-main is public (GitHub API). Its homepage field is https://logo-ai-remover-main.vercel.app (rel=nofollow). The verifier found no bellix.us link on the repository page.",
+      "fix": "Owner changes the repository website field to https://www.bellix.us/ (also confirm that the repository is meant to be public).",
+      "local_status": "still open"
+    },
+    {
+      "severity": "Low",
+      "title": "vercel.app alias serves the site with status 200",
+      "evidence": "https://logo-ai-remover-main.vercel.app/ returns 200, meta robots index, follow, canonical https://www.bellix.us. next.config.mjs redirects only the bare bellix.us host.",
+      "fix": "The canonical already points to the right host. Optionally add a permanent host redirect for the alias, after checking that no API, OAuth or extension flow uses it.",
+      "local_status": "still open"
+    },
+    {
+      "severity": "Info",
+      "title": "Domain is about 100 days old",
+      "evidence": "RDAP (rdap.nic.us): registered 2026-09-23, expires 2027-09-23.",
+      "fix": "Expect few links at this age; keep auto-renew on.",
+      "local_status": "not checked"
+    },
+    {
+      "severity": "Info",
+      "title": "Other businesses use the Bellix name",
+      "evidence": "https://www.bellix.co/ is titled 'Bellix Aesthetics | Skin & Cosmetic Clinic, New Farm'; the exact-domain search also returned a 'Derma-Bellix' page. bellix.dev is in the CC graph but did not respond. Brand-query rankings could not be measured (search challenged the script).",
+      "fix": "Use the same name, URL and description in every listing so the web tool is distinguishable.",
+      "local_status": "not checked"
+    }
+  ],
+  "listing_opportunities": [
+    {
+      "name": "Chrome Web Store",
+      "url": "https://chrome.google.com/webstore/devconsole",
+      "check": "opens at sign-in",
+      "note": "Extension source and STORE_LISTING.md exist in D:/logo-ai-remover-main/chrome-extension; privacy page live (200). Publication status not determined."
+    },
+    {
+      "name": "Microsoft Edge Add-ons",
+      "url": "https://partner.microsoft.com/en-us/dashboard/microsoftedge/public/login",
+      "check": "opens at sign-in",
+      "note": "Same extension; compatibility not tested."
+    },
+    {
+      "name": "SaaSHub",
+      "url": "https://www.saashub.com/services/submit",
+      "check": "200"
+    },
+    {
+      "name": "AlternativeTo",
+      "url": "https://alternativeto.net/",
+      "check": "403 to script; open in browser"
+    },
+    {
+      "name": "Product Hunt",
+      "url": "https://www.producthunt.com/posts/new",
+      "check": "403 to script; open in browser"
+    },
+    {
+      "name": "Launching Next",
+      "url": "https://www.launchingnext.com/submit/",
+      "check": "200"
+    },
+    {
+      "name": "BetaList",
+      "url": "https://betalist.com/submissions/new",
+      "check": "200; early-stage fit to confirm"
+    },
+    {
+      "name": "Indie Hackers",
+      "url": "https://www.indiehackers.com/products/new",
+      "check": "sign-in"
+    },
+    {
+      "name": "Uneed",
+      "url": "https://www.uneed.best/",
+      "check": "home page 200; terms not checked"
+    },
+    {
+      "name": "Peerlist",
+      "url": "https://peerlist.io/",
+      "check": "home page 200; terms not checked"
+    },
+    {
+      "name": "Fazier",
+      "url": "https://fazier.com/",
+      "check": "home page 200; terms not checked"
+    },
+    {
+      "name": "Microlaunch",
+      "url": "https://microlaunch.net/",
+      "check": "home page 200; terms not checked"
+    },
+    {
+      "name": "Hacker News Show HN",
+      "url": "https://news.ycombinator.com/showhn.html",
+      "check": "rules page 200"
+    }
+  ]
+}

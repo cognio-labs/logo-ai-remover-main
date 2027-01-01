@@ -1,0 +1,758 @@
+[
+ {
+  "url": "https://www.bellix.us/",
+  "status": 200,
+  "location": null,
+  "x_robots": null,
+  "meta_robots": [
+   "index, follow",
+   "index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1"
+  ],
+  "canonical": [
+   "https://www.bellix.us"
+  ],
+  "title": [
+   "AI Watermark Remover \u2013 Gemini Image &amp; Video Cleaner | Bellix"
+  ],
+  "last_modified": null
+ },
+ {
+  "url": "https://www.bellix.us/image",
+  "status": 200,
+  "location": null,
+  "x_robots": null,
+  "meta_robots": [
+   "index, follow",
+   "index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1"
+  ],
+  "canonical": [
+   "https://www.bellix.us/image"
+  ],
+  "title": [
+   "Gemini Watermark Remover \u2013 Remove Gemini Logo from Images | Bellix"
+  ],
+  "last_modified": null
+ },
+ {
+  "url": "https://www.bellix.us/video",
+  "status": 200,
+  "location": null,
+  "x_robots": null,
+  "meta_robots": [
+   "index, follow",
+   "index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1"
+  ],
+  "canonical": [
+   "https://www.bellix.us/video"
+  ],
+  "title": [
+   "Gemini Video Watermark Remover \u2013 Remove Gemini &amp; Veo Logo | Bellix"
+  ],
+  "last_modified": null
+ },
+ {
+  "url": "https://www.bellix.us/contact",
+  "status": 200,
+  "location": null,
+  "x_robots": null,
+  "meta_robots": [
+   "index, follow",
+   "index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1"
+  ],
+  "canonical": [
+   "https://www.bellix.us/contact"
+  ],
+  "title": [
+   "Contact Support \u2014 File Formats, Exports &amp; Account Help | Bellix"
+  ],
+  "last_modified": null
+ },
+ {
+  "url": "https://www.bellix.us/guides/remove-gemini-watermark-from-image",
+  "status": 200,
+  "location": null,
+  "x_robots": null,
+  "meta_robots": [
+   "index, follow",
+   "index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1"
+  ],
+  "canonical": [
+   "https://www.bellix.us/guides/remove-gemini-watermark-from-image"
+  ],
+  "title": [
+   "Remove Gemini Watermark from Image: Step-by-Step | Bellix"
+  ],
+  "last_modified": null
+ },
+ {
+  "url": "https://www.bellix.us/guides/remove-gemini-watermark-from-video",
+  "status": 200,
+  "location": null,
+  "x_robots": null,
+  "meta_robots": [
+   "index, follow",
+   "index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1"
+  ],
+  "canonical": [
+   "https://www.bellix.us/guides/remove-gemini-watermark-from-video"
+  ],
+  "title": [
+   "Remove Gemini or Veo Watermark from Video: Guide | Bellix"
+  ],
+  "last_modified": null
+ },
+ {
+  "url": "https://www.bellix.us/guides/gemini-watermark-vs-synthid",
+  "status": 200,
+  "location": null,
+  "x_robots": null,
+  "meta_robots": [
+   "index, follow",
+   "index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1"
+  ],
+  "canonical": [
+   "https://www.bellix.us/guides/gemini-watermark-vs-synthid"
+  ],
+  "title": [
+   "Gemini Watermark vs SynthID: What Can Be Removed | Bellix"
+  ],
+  "last_modified": null
+ },
+ {
+  "url": "https://www.bellix.us/privacy-policy",
+  "status": 200,
+  "location": null,
+  "x_robots": null,
+  "meta_robots": [
+   "index, follow",
+   "index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1"
+  ],
+  "canonical": [
+   "https://www.bellix.us/privacy-policy"
+  ],
+  "title": [
+   "Privacy Policy | Bellix"
+  ],
+  "last_modified": null
+ },
+ {
+  "url": "https://www.bellix.us/terms-and-conditions",
+  "status": 200,
+  "location": null,
+  "x_robots": null,
+  "meta_robots": [
+   "index, follow",
+   "index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1"
+  ],
+  "canonical": [
+   "https://www.bellix.us/terms-and-conditions"
+  ],
+  "title": [
+   "Terms of Service | Bellix"
+  ],
+  "last_modified": null
+ },
+ {
+  "url": "https://www.bellix.us/guides/remove-veo-watermark-from-video",
+  "status": 200,
+  "location": null,
+  "x_robots": null,
+  "meta_robots": [
+   "index, follow",
+   "index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1"
+  ],
+  "canonical": [
+   "https://www.bellix.us/guides/remove-veo-watermark-from-video"
+  ],
+  "title": [
+   "Veo Watermark Remover: Clean the Veo Mark from a Video | Bellix"
+  ],
+  "last_modified": null
+ },
+ {
+  "url": "https://www.bellix.us/guides/gemini-watermark-not-removed",
+  "status": 200,
+  "location": null,
+  "x_robots": null,
+  "meta_robots": [
+   "index, follow",
+   "index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1"
+  ],
+  "canonical": [
+   "https://www.bellix.us/guides/gemini-watermark-not-removed"
+  ],
+  "title": [
+   "Gemini Watermark Not Removed? Causes and Fixes | Bellix"
+  ],
+  "last_modified": null
+ },
+ {
+  "url": "https://www.bellix.us/guides",
+  "status": 404,
+  "location": null,
+  "x_robots": null,
+  "meta_robots": [
+   "noindex",
+   "index, follow",
+   "index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1"
+  ],
+  "canonical": [],
+  "title": [
+   "AI Watermark Remover \u2013 Gemini Image &amp; Video Cleaner | Bellix"
+  ],
+  "last_modified": "Fri, 01 Jan 2027 08:53:10 GMT"
+ },
+ {
+  "url": "https://www.bellix.us/guides/turn-off-gemini-watermark",
+  "status": 404,
+  "location": null,
+  "x_robots": null,
+  "meta_robots": [
+   "noindex",
+   "index, follow",
+   "index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1"
+  ],
+  "canonical": [],
+  "title": [
+   "AI Watermark Remover \u2013 Gemini Image &amp; Video Cleaner | Bellix"
+  ],
+  "last_modified": "Fri, 01 Jan 2027 08:53:10 GMT"
+ },
+ {
+  "url": "https://www.bellix.us/guides/gemini-watermark-size-and-position",
+  "status": 404,
+  "location": null,
+  "x_robots": null,
+  "meta_robots": [
+   "noindex",
+   "index, follow",
+   "index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1"
+  ],
+  "canonical": [],
+  "title": [
+   "AI Watermark Remover \u2013 Gemini Image &amp; Video Cleaner | Bellix"
+  ],
+  "last_modified": "Fri, 01 Jan 2027 08:53:10 GMT"
+ },
+ {
+  "url": "https://www.bellix.us/about",
+  "status": 308,
+  "location": "/",
+  "x_robots": null,
+  "meta_robots": [],
+  "canonical": [],
+  "title": [],
+  "last_modified": null
+ },
+ {
+  "url": "https://www.bellix.us/chrome-extension-privacy",
+  "status": 200,
+  "location": null,
+  "x_robots": null,
+  "meta_robots": [
+   "index, follow",
+   "index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1"
+  ],
+  "canonical": [
+   "https://www.bellix.us/chrome-extension-privacy"
+  ],
+  "title": [
+   "Bellix Chrome Extension Privacy Policy"
+  ],
+  "last_modified": null
+ },
+ {
+  "url": "https://www.bellix.us/history",
+  "status": 200,
+  "location": null,
+  "x_robots": "noindex, nofollow",
+  "meta_robots": [
+   "noindex, nofollow",
+   "noindex, nofollow"
+  ],
+  "canonical": [
+   "https://www.bellix.us/history"
+  ],
+  "title": [
+   "Private Project History | Bellix"
+  ],
+  "last_modified": null
+ },
+ {
+  "url": "https://www.bellix.us/account",
+  "status": 200,
+  "location": null,
+  "x_robots": "noindex, nofollow",
+  "meta_robots": [
+   "noindex, nofollow"
+  ],
+  "canonical": [],
+  "title": [
+   "Your Account | Bellix"
+  ],
+  "last_modified": null
+ },
+ {
+  "url": "https://www.bellix.us/admin",
+  "status": 200,
+  "location": null,
+  "x_robots": null,
+  "meta_robots": [
+   "noindex, nofollow"
+  ],
+  "canonical": [],
+  "title": [
+   "Private Admin | Bellix | Bellix"
+  ],
+  "last_modified": null
+ },
+ {
+  "url": "https://www.bellix.us/blocked",
+  "status": 200,
+  "location": null,
+  "x_robots": null,
+  "meta_robots": [
+   "index, follow",
+   "index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1"
+  ],
+  "canonical": [],
+  "title": [
+   "AI Watermark Remover \u2013 Gemini Image &amp; Video Cleaner | Bellix"
+  ],
+  "last_modified": null
+ },
+ {
+  "url": "https://www.bellix.us/profile",
+  "status": 200,
+  "location": null,
+  "x_robots": null,
+  "meta_robots": [
+   "index, follow",
+   "index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1"
+  ],
+  "canonical": [],
+  "title": [
+   "AI Watermark Remover \u2013 Gemini Image &amp; Video Cleaner | Bellix"
+  ],
+  "last_modified": null
+ },
+ {
+  "url": "https://www.bellix.us/onboarding",
+  "status": 200,
+  "location": null,
+  "x_robots": null,
+  "meta_robots": [
+   "index, follow",
+   "index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1"
+  ],
+  "canonical": [],
+  "title": [
+   "AI Watermark Remover \u2013 Gemini Image &amp; Video Cleaner | Bellix"
+  ],
+  "last_modified": null
+ },
+ {
+  "url": "https://www.bellix.us/my-items",
+  "status": 200,
+  "location": null,
+  "x_robots": null,
+  "meta_robots": [
+   "index, follow",
+   "index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1"
+  ],
+  "canonical": [],
+  "title": [
+   "AI Watermark Remover \u2013 Gemini Image &amp; Video Cleaner | Bellix"
+  ],
+  "last_modified": null
+ },
+ {
+  "url": "https://www.bellix.us/subscription",
+  "status": 200,
+  "location": null,
+  "x_robots": null,
+  "meta_robots": [
+   "noindex, nofollow"
+  ],
+  "canonical": [],
+  "title": [
+   "Email preferences | Bellix"
+  ],
+  "last_modified": null
+ },
+ {
+  "url": "https://www.bellix.us/auth/callback",
+  "status": 200,
+  "location": null,
+  "x_robots": null,
+  "meta_robots": [
+   "index, follow",
+   "index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1"
+  ],
+  "canonical": [],
+  "title": [
+   "AI Watermark Remover \u2013 Gemini Image &amp; Video Cleaner | Bellix"
+  ],
+  "last_modified": null
+ },
+ {
+  "url": "https://www.bellix.us/oauth/consent",
+  "status": 200,
+  "location": null,
+  "x_robots": null,
+  "meta_robots": [
+   "noindex, nofollow"
+  ],
+  "canonical": [],
+  "title": [
+   "Connect to Bellix | Bellix"
+  ],
+  "last_modified": null
+ },
+ {
+  "url": "https://www.bellix.us/checkout",
+  "status": 308,
+  "location": "/",
+  "x_robots": "noindex, nofollow",
+  "meta_robots": [],
+  "canonical": [],
+  "title": [],
+  "last_modified": null
+ },
+ {
+  "url": "https://www.bellix.us/pricing",
+  "status": 308,
+  "location": "/",
+  "x_robots": null,
+  "meta_robots": [],
+  "canonical": [],
+  "title": [],
+  "last_modified": null
+ },
+ {
+  "url": "https://www.bellix.us/payment",
+  "status": 308,
+  "location": "/",
+  "x_robots": "noindex, nofollow",
+  "meta_robots": [],
+  "canonical": [],
+  "title": [],
+  "last_modified": null
+ },
+ {
+  "url": "https://www.bellix.us/faq",
+  "status": 308,
+  "location": "/",
+  "x_robots": null,
+  "meta_robots": [],
+  "canonical": [],
+  "title": [],
+  "last_modified": null
+ },
+ {
+  "url": "https://www.bellix.us/how-it-works",
+  "status": 308,
+  "location": "/",
+  "x_robots": null,
+  "meta_robots": [],
+  "canonical": [],
+  "title": [],
+  "last_modified": null
+ },
+ {
+  "url": "https://www.bellix.us/clear-corner",
+  "status": 308,
+  "location": "/",
+  "x_robots": null,
+  "meta_robots": [],
+  "canonical": [],
+  "title": [],
+  "last_modified": null
+ },
+ {
+  "url": "https://www.bellix.us/tools/x",
+  "status": 308,
+  "location": "/",
+  "x_robots": null,
+  "meta_robots": [],
+  "canonical": [],
+  "title": [],
+  "last_modified": null
+ },
+ {
+  "url": "https://www.bellix.us/blog/x",
+  "status": 308,
+  "location": "/",
+  "x_robots": null,
+  "meta_robots": [],
+  "canonical": [],
+  "title": [],
+  "last_modified": null
+ },
+ {
+  "url": "https://www.bellix.us/pdf-watermark-remover",
+  "status": 308,
+  "location": "/",
+  "x_robots": null,
+  "meta_robots": [],
+  "canonical": [],
+  "title": [],
+  "last_modified": null
+ },
+ {
+  "url": "https://www.bellix.us/background-remover",
+  "status": 308,
+  "location": "/",
+  "x_robots": null,
+  "meta_robots": [],
+  "canonical": [],
+  "title": [],
+  "last_modified": null
+ },
+ {
+  "url": "https://www.bellix.us/ai-watermark-remover",
+  "status": 308,
+  "location": "/",
+  "x_robots": null,
+  "meta_robots": [],
+  "canonical": [],
+  "title": [],
+  "last_modified": null
+ },
+ {
+  "url": "https://www.bellix.us/gemini-image-watermark-remover",
+  "status": 308,
+  "location": "/image",
+  "x_robots": null,
+  "meta_robots": [],
+  "canonical": [],
+  "title": [],
+  "last_modified": null
+ },
+ {
+  "url": "https://www.bellix.us/gemini-video-watermark-remover",
+  "status": 308,
+  "location": "/video",
+  "x_robots": null,
+  "meta_robots": [],
+  "canonical": [],
+  "title": [],
+  "last_modified": null
+ },
+ {
+  "url": "https://www.bellix.us/remove/image",
+  "status": 308,
+  "location": "/image",
+  "x_robots": null,
+  "meta_robots": [],
+  "canonical": [],
+  "title": [],
+  "last_modified": null
+ },
+ {
+  "url": "https://www.bellix.us/remove/video",
+  "status": 308,
+  "location": "/video",
+  "x_robots": null,
+  "meta_robots": [],
+  "canonical": [],
+  "title": [],
+  "last_modified": null
+ },
+ {
+  "url": "https://www.bellix.us/features",
+  "status": 308,
+  "location": "/",
+  "x_robots": null,
+  "meta_robots": [],
+  "canonical": [],
+  "title": [],
+  "last_modified": null
+ },
+ {
+  "url": "https://www.bellix.us/badge",
+  "status": 308,
+  "location": "/",
+  "x_robots": null,
+  "meta_robots": [],
+  "canonical": [],
+  "title": [],
+  "last_modified": null
+ },
+ {
+  "url": "https://www.bellix.us/nonexistent-zz",
+  "status": 404,
+  "location": null,
+  "x_robots": null,
+  "meta_robots": [
+   "noindex",
+   "index, follow",
+   "index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1"
+  ],
+  "canonical": [],
+  "title": [
+   "AI Watermark Remover \u2013 Gemini Image &amp; Video Cleaner | Bellix"
+  ],
+  "last_modified": "Fri, 01 Jan 2027 08:53:10 GMT"
+ },
+ {
+  "url": "https://www.bellix.us/image/",
+  "status": 308,
+  "location": "/image",
+  "x_robots": null,
+  "meta_robots": [],
+  "canonical": [],
+  "title": [],
+  "last_modified": null
+ },
+ {
+  "url": "https://www.bellix.us/Image",
+  "status": 404,
+  "location": null,
+  "x_robots": null,
+  "meta_robots": [
+   "noindex",
+   "index, follow",
+   "index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1"
+  ],
+  "canonical": [],
+  "title": [
+   "AI Watermark Remover \u2013 Gemini Image &amp; Video Cleaner | Bellix"
+  ],
+  "last_modified": "Fri, 01 Jan 2027 08:53:10 GMT"
+ },
+ {
+  "url": "https://www.bellix.us/index.html",
+  "status": 404,
+  "location": null,
+  "x_robots": null,
+  "meta_robots": [
+   "noindex",
+   "index, follow",
+   "index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1"
+  ],
+  "canonical": [],
+  "title": [
+   "AI Watermark Remover \u2013 Gemini Image &amp; Video Cleaner | Bellix"
+  ],
+  "last_modified": "Fri, 01 Jan 2027 08:53:10 GMT"
+ },
+ {
+  "url": "https://www.bellix.us/architecture.html",
+  "status": 200,
+  "location": null,
+  "x_robots": "noindex, nofollow",
+  "meta_robots": [],
+  "canonical": [],
+  "title": [
+   "Bellix AI Studio \u2014 Reverse Engineered Architecture & Engineering Specification"
+  ],
+  "last_modified": "Fri, 01 Jan 2027 11:57:54 GMT"
+ },
+ {
+  "url": "https://www.bellix.us/gwr-engine/video-preview.html",
+  "status": 200,
+  "location": null,
+  "x_robots": "noindex, nofollow",
+  "meta_robots": [
+   "noindex, nofollow"
+  ],
+  "canonical": [],
+  "title": [
+   "Gemini \u89c6\u9891\u6c34\u5370\u672c\u5730\u5904\u7406 MVP"
+  ],
+  "last_modified": "Fri, 01 Jan 2027 11:57:54 GMT"
+ },
+ {
+  "url": "https://www.bellix.us/landing-pages/meng-to-sketchbook.html",
+  "status": 200,
+  "location": null,
+  "x_robots": "noindex, nofollow",
+  "meta_robots": [],
+  "canonical": [],
+  "title": [
+   "Bellix.us \u2014 Singapore Sketchbook &amp; 4K Inpainting"
+  ],
+  "last_modified": "Fri, 01 Jan 2027 11:57:55 GMT"
+ },
+ {
+  "url": "https://www.bellix.us/sitemap.xml",
+  "status": 200,
+  "location": null,
+  "x_robots": null,
+  "meta_robots": [],
+  "canonical": [],
+  "title": [],
+  "last_modified": "Fri, 01 Jan 2027 08:46:03 GMT"
+ },
+ {
+  "url": "https://www.bellix.us/llms.txt",
+  "status": 200,
+  "location": null,
+  "x_robots": null,
+  "meta_robots": [],
+  "canonical": [],
+  "title": [],
+  "last_modified": "Fri, 01 Jan 2027 08:46:03 GMT"
+ },
+ {
+  "url": "https://www.bellix.us/llms-full.txt",
+  "status": 200,
+  "location": null,
+  "x_robots": null,
+  "meta_robots": [],
+  "canonical": [],
+  "title": [],
+  "last_modified": "Fri, 01 Jan 2027 09:59:17 GMT"
+ },
+ {
+  "url": "http://bellix.us/",
+  "status": 308,
+  "location": "https://bellix.us/",
+  "x_robots": null,
+  "meta_robots": [],
+  "canonical": [],
+  "title": [],
+  "last_modified": null
+ },
+ {
+  "url": "http://www.bellix.us/",
+  "status": 308,
+  "location": "https://www.bellix.us/",
+  "x_robots": null,
+  "meta_robots": [],
+  "canonical": [],
+  "title": [],
+  "last_modified": null
+ },
+ {
+  "url": "https://bellix.us/",
+  "status": 301,
+  "location": "https://www.bellix.us/",
+  "x_robots": null,
+  "meta_robots": [],
+  "canonical": [],
+  "title": [],
+  "last_modified": null
+ },
+ {
+  "url": "https://bellix.us/image",
+  "status": 301,
+  "location": "https://www.bellix.us/image",
+  "x_robots": null,
+  "meta_robots": [],
+  "canonical": [],
+  "title": [],
+  "last_modified": null
+ },
+ {
+  "url": "http://bellix.us/image",
+  "status": 308,
+  "location": "https://bellix.us/image",
+  "x_robots": null,
+  "meta_robots": [],
+  "canonical": [],
+  "title": [],
+  "last_modified": null
+ }
+]

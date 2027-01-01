@@ -1,0 +1,90 @@
+{
+ "category": "Sitemap",
+ "score": 78,
+ "findings": [
+  {
+   "severity": "High",
+   "title": "New content pages are not live",
+   "evidence": "Live: /guides, /guides/turn-off-gemini-watermark, /guides/gemini-watermark-size-and-position return 404; /about returns 308 to /. All four are in the local public/sitemap.xml (16 URLs vs 11 live) and prerendered with index, follow and self-canonicals.",
+   "fix": "Deploy pages and sitemap together, then resubmit the sitemap in Search Console and Bing. The implementation report lists 14 URLs; the current file has 16.",
+   "local_status": "fixed locally"
+  },
+  {
+   "severity": "Medium",
+   "title": "Removed URLs 308-redirect to the home page",
+   "evidence": "Live 308 to /: /tools/x, /blog/x, /background-remover, /pdf-watermark-remover, /ai-watermark-remover, /features, /badge. Google may treat irrelevant home redirects as soft 404.",
+   "fix": "After a Search Console export, return 404/410 for removed URLs with no equivalent; keep redirects only to a relevant page.",
+   "local_status": "still open"
+  },
+  {
+   "severity": "Low",
+   "title": "Account-state pages are indexable on live",
+   "evidence": "/blocked, /profile, /onboarding, /my-items, /auth/callback return 200 with 'index, follow', no canonical, no X-Robots-Tag and no robots.txt block. Not in the sitemap. Index status not checked.",
+   "fix": "Deploy the local noindex tags and headers.",
+   "local_status": "fixed locally"
+  },
+  {
+   "severity": "Low",
+   "title": "robots.txt Disallow hides noindex from crawlers",
+   "evidence": "Private paths are both disallowed and noindexed (live: /history, /account; local: also /blocked, /profile, /onboarding, /my-items, /auth/). A disallowed URL is not fetched, so its noindex is not seen.",
+   "fix": "Check Search Console for indexed private URLs. If any exist, lift their Disallow until recrawled with noindex; otherwise leave as is.",
+   "local_status": "still open"
+  },
+  {
+   "severity": "Low",
+   "title": "Live lastmod is older than the real page changes",
+   "evidence": "Git: /contact changed 12-16 (lastmod 12-10); home redesign, /video, image and video guides, privacy policy changed 12-16 (lastmod 12-15). Assumes the live site matches committed HEAD.",
+   "fix": "Deploy the local sitemap.",
+   "local_status": "fixed locally"
+  },
+  {
+   "severity": "Low",
+   "title": "Local lastmod for /privacy-policy is one day stale",
+   "evidence": "public/sitemap.xml says 2026-12-15; commit 7c1a341 (12-16) added the 'Processing alerts' paragraph and cd7f83f (12-16) changed the shared legal layout.",
+   "fix": "Set lastmod to 2026-12-16, or later if the page changes again.",
+   "local_status": "still open"
+  },
+  {
+   "severity": "Low",
+   "title": "/chrome-extension-privacy is missing from the live sitemap and has no internal links",
+   "evidence": "Live: 200, index, follow, self-canonical, not in sitemap.xml. Local: in sitemap, but 0 of the other 15 prerendered pages link to it.",
+   "fix": "Deploy the sitemap; optionally link it from the privacy policy.",
+   "local_status": "still open"
+  },
+  {
+   "severity": "Low",
+   "title": "http apex deep links take two redirect hops",
+   "evidence": "http://bellix.us/image -> 308 https://bellix.us/image -> 301 https://www.bellix.us/image.",
+   "fix": "Vercel domain settings; cosmetic, no sitemap URL affected.",
+   "local_status": "still open"
+  },
+  {
+   "severity": "Info",
+   "title": "priority and changefreq are ignored by Google",
+   "evidence": "All entries in both sitemaps carry both tags.",
+   "fix": "Can be removed.",
+   "local_status": "still open"
+  },
+  {
+   "severity": "Info",
+   "title": "Unused image and video namespaces in live sitemap",
+   "evidence": "Declared on urlset with no image: or video: entries.",
+   "fix": "No action beyond deploying.",
+   "local_status": "fixed locally"
+  },
+  {
+   "severity": "Info",
+   "title": "/about had a permanent redirect on live",
+   "evidence": "/about -> 308 / . Browsers that cached it may keep redirecting after the new page ships.",
+   "fix": "After deploy, confirm /about returns 200 and request indexing.",
+   "local_status": "fixed locally"
+  },
+  {
+   "severity": "Info",
+   "title": "Sitemap is hand-maintained",
+   "evidence": "public/sitemap.xml is a static file; src/lib/guides.ts already lists the guides.",
+   "fix": "Optionally generate it from src/app/sitemap.ts, with real per-page dates (not build time).",
+   "local_status": "still open"
+  }
+ ]
+}

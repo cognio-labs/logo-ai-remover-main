@@ -1,0 +1,114 @@
+{
+ "category": "SXO",
+ "score": 62,
+ "score_label": "SXO Gap Score",
+ "findings": [
+  {
+   "severity": "High",
+   "title": "Guides link to the tool only at the end of the text",
+   "evidence": "Local build: tool link after 646/686 (image), 608/633 (video), 381/405 (Veo), 526/551 (turn-off) words. Live video guide has no button on the first mobile screen.",
+   "fix": "Add one existing-style button after 'The short answer' (needs owner approval as a visible change).",
+   "local_status": "still open"
+  },
+  {
+   "severity": "High",
+   "title": "Brand search does not surface bellix.us",
+   "evidence": "WebSearch for 'Bellix.us' and 'Bellix Gemini watermark remover' returned no bellix.us page. Not a Google index check.",
+   "fix": "Verify in Search Console and Bing, deploy, submit sitemap, genuine directory listings.",
+   "local_status": "not checked"
+  },
+  {
+   "severity": "High",
+   "title": "Home page is a landing page while head-term results are tools",
+   "evidence": "'gemini watermark remover': 8/10 results are tool pages; / has two buttons and no upload.",
+   "fix": "Aim tool queries at /image and /video with descriptive internal anchors; add the existing uploader to / only with owner approval.",
+   "local_status": "still open"
+  },
+  {
+   "severity": "Medium",
+   "title": "Local build uses 'Clean' where searchers say 'remove'",
+   "evidence": "Guide H1s changed from 'How to remove ...' to 'How to Clean ...'; descriptions of /, /image, /video start 'Clean supported visible ...'.",
+   "fix": "Use 'Remove' once in each guide H1 and description before deploy; keep owner-chosen home title and H1.",
+   "local_status": "still open"
+  },
+  {
+   "severity": "Medium",
+   "title": "Veo guide competed with /video for 'veo watermark remover'",
+   "evidence": "Live guide title begins 'Veo Watermark Remover'; live /video H1 omits Veo; 7/9 results are tool pages.",
+   "fix": "Deploy the local retitle and /video H1.",
+   "local_status": "fixed locally"
+  },
+  {
+   "severity": "Medium",
+   "title": "No live page for the 'turn off Gemini watermark' intent",
+   "evidence": "News results and competitor FAQs cover the setting; live sitemap has no such page.",
+   "fix": "Deploy /guides/turn-off-gemini-watermark.",
+   "local_status": "fixed locally"
+  },
+  {
+   "severity": "Medium",
+   "title": "Supported marks, versions and resolutions under-specified",
+   "evidence": "Several competitors list them; /image says 'All image sizes & dimensions supported' (untested by this audit).",
+   "fix": "Publish only tested support with a real before/after per mark type.",
+   "local_status": "still open"
+  },
+  {
+   "severity": "Low",
+   "title": "/video has two step sections and an off-task inspirations block",
+   "evidence": "Live H2s repeat the 3-step flow and include 'Discover Inspirations' (heading also in local HTML).",
+   "fix": "Merge the steps; move or drop inspirations with owner approval.",
+   "local_status": "still open"
+  },
+  {
+   "severity": "Low",
+   "title": "Second product name 'ClearCorner' on /image",
+   "evidence": "Label above the H1 in the live screenshot; string present in local /image HTML.",
+   "fix": "Use 'Bellix' in that label.",
+   "local_status": "still open"
+  },
+  {
+   "severity": "Info",
+   "title": "Do not copy competitor rating schema",
+   "evidence": "Several ranking pages declare AggregateRating.",
+   "fix": "Add ratings only if real reviews are collected.",
+   "local_status": "not checked"
+  }
+ ],
+ "serp": {
+  "source": "WebSearch (US), not live Google; 10/9/9 results",
+  "consensus": {
+   "gemini watermark remover": "Tool 8/10",
+   "remove gemini watermark": "Tool 6/9",
+   "veo watermark remover": "Tool 7/9"
+  },
+  "features_observed": [
+   "forum thread",
+   "extension and GitHub results",
+   "editorial articles for turn-off query"
+  ],
+  "not_observable": [
+   "AI Overview",
+   "featured snippet",
+   "PAA",
+   "video/image packs",
+   "ads",
+   "related searches"
+  ]
+ },
+ "question_signals_fallback": [
+  "Can I turn off the Gemini watermark?",
+  "Does removal also remove SynthID?",
+  "Are my files uploaded?",
+  "Will quality drop / do I need to crop?",
+  "Which formats and mark versions are supported?",
+  "Is it legal; do I still need an AI label?"
+ ],
+ "persona_scores": {
+  "setting seeker": 26,
+  "how-to searcher": 65,
+  "home visitor": 71,
+  "veo clip owner": 72,
+  "cautious user": 74,
+  "image cleaner": 87
+ }
+}

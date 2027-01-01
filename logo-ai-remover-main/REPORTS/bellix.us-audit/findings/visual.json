@@ -1,0 +1,156 @@
+{
+  "category": "visual",
+  "score": 76,
+  "findings": [
+    {
+      "severity": "High",
+      "title": "/video step 3 demo is broken live: both demo videos return 404",
+      "evidence": "curl on 1 Jan 2027: /gemini-example-before.mp4 and /gemini-example-after.mp4 return 404 text/html. Mobile and desktop show a black player with 'This browser cannot ... processed video preview' text behind the controls (screenshots/live_video_mobile-demo.png). Cause: *.mp4 in the repo-root .vercelignore.",
+      "fix": "Deploy the existing uncommitted .vercelignore change that re-includes the three demo MP4s. public/showcase/clean-corner.mp4 and clean-corner-poster.webp are untracked in git, so commit them too if deploying from git. After deploy, confirm all three MP4s return 200.",
+      "local_status": "fixed locally"
+    },
+    {
+      "severity": "Medium",
+      "title": "15 of 21 'Discover Inspirations' images on /video have a title and alt text that describe something else",
+      "evidence": "Viewed all 21 files. Items 6-14 and 16-21 do not match. Examples: insp_9 'Futuristic Sports Car' is a toy duckling; insp_13 'Liquid Splash Cosmetics' is a toy lamb; insp_17 'Isometric Smart Home' is a woman's face in water; insp_21 'Claymation Retro Drive' is a black cat. The titles are visible on the cards. Live files match the local files for the 4 sampled.",
+      "fix": "Rewrite each title, alt and shown prompt to describe the actual picture, or swap in the pictures the titles describe. No layout change.",
+      "local_status": "still open"
+    },
+    {
+      "severity": "Medium",
+      "title": "Before/after gallery on /image uses the same generic alt text on 32 images",
+      "evidence": "'Clean sample', 'Original with sparkle', 'Before' and 'After' each repeat 8 times (gallery_9 to gallery_16). The card titles (for example 'Golden Hour Black Cat') are not in the alt.",
+      "fix": "Build alt from the card title and state, for example 'Golden Hour Black Cat image before cleanup, Gemini sparkle in the bottom-right corner'. Mark the two tiny corner crops as decorative (alt='') or describe the corner. Do not repeat keywords across all of them.",
+      "local_status": "still open"
+    },
+    {
+      "severity": "Low",
+      "title": "Video comparison demo is crowded on mobile",
+      "evidence": "At 375px the demo frame is 313x190: the toolbar wraps to two rows and covers much of the preview, and the AFTER (CLEAN) badge covers the end of 'BEFORE (WATERMARKED)'. Seen in the local build with the video playing (screenshots/local_video_mobile-demo.png).",
+      "fix": "Shorter badge labels on narrow screens ('Before' / 'After') and hide the view-mode toolbar in this illustrative demo on mobile.",
+      "local_status": "still open"
+    },
+    {
+      "severity": "Low",
+      "title": "Video seek bar is 6px high on top of the full-frame comparison slider",
+      "evidence": "'Seek video position' is 505x6 (desktop) and 289x6 (mobile) and overlaps 'Before and after comparison position', so it does not meet WCAG 2.5.8 24px. Player buttons are 24-28px: they pass AA but are under the 48px guideline.",
+      "fix": "Enlarge the seek input's hit area to at least 24px (padding; visible track unchanged).",
+      "local_status": "still open"
+    },
+    {
+      "severity": "Low",
+      "title": "Footer and related-guide links are small tap targets",
+      "evidence": "Footer links 22px high; 'Guides and related pages' links 17px high on mobile (20px desktop). By spacing these appear to meet WCAG 2.2 AA (hit test showed a gap around footer links), but are well under 48px.",
+      "fix": "Add vertical padding to increase the hit area without changing type size.",
+      "local_status": "still open"
+    },
+    {
+      "severity": "Low",
+      "title": "Very small text on mobile",
+      "evidence": "Live home: 'Open the image cleaner' renders at 7px. Characters under 12px at 375px: home 7%, /image 18%, /video 35% (much of it inside illustrative UI mock-ups, down to 8.3px).",
+      "fix": "Raise real links and labels to at least 12px. Mock-up text is decorative and can be hidden from assistive tech.",
+      "local_status": "still open (the 7px home link is gone in the local build; tool pages unchanged)"
+    },
+    {
+      "severity": "Info",
+      "title": "Step-illustration thumbnails use file names as alt text",
+      "evidence": "/image: 'cyberpunk_neon_samurai.webp' etc. /video: 'veo_motion_01.mp4' etc. These are parts of a mock file picker.",
+      "fix": "Use alt='' on the mock-up images.",
+      "local_status": "still open"
+    },
+    {
+      "severity": "Info",
+      "title": "Client prefetcher requests three removed tool URLs",
+      "evidence": "src/components/analytics/RoutePrefetcher.tsx lists /tools, /ai-watermark-remover and /pdf-watermark-remover; live these return 308 to /. Not visible to users.",
+      "fix": "Remove those entries from the prefetch list.",
+      "local_status": "still open"
+    },
+    {
+      "severity": "Info",
+      "title": "Some images have no width/height attributes",
+      "evidence": "Live: 15 of 37 on /, 23 of 40 on /video, 0 of 47 on /image (mobile probe; / varies slightly). Measured CLS was 0 on all 12 page/viewport runs, so no current layout shift was seen.",
+      "fix": "Optional: add dimensions when these components are next edited.",
+      "local_status": "not checked"
+    },
+    {
+      "severity": "Info",
+      "title": "Passed: above the fold, overflow, broken images, mobile menu",
+      "evidence": "H1 and the primary action are in the first screen on /, /image, /video at 1366x768 and 375x812 (Clean an image / Choose image / Browse Video). No horizontal page scroll at 1920, 1366, 768 or 375. No broken <img> found. Menu button is 40x40 and opens 52px-high links. Empty alt on the home globe and footer photo pile is decorative and acceptable. The local build also keeps CTAs above the fold and has no horizontal overflow.",
+      "fix": "None.",
+      "local_status": "not checked"
+    }
+  ],
+  "visual_mobile": {
+    "viewports": [
+      "1920x1080",
+      "1366x768",
+      "768x1024",
+      "375x812"
+    ],
+    "pages": [
+      "/",
+      "/image",
+      "/video"
+    ],
+    "horizontal_overflow": false,
+    "broken_img_elements": 0,
+    "cls_lab": 0,
+    "h1_and_primary_cta_above_fold": true,
+    "screenshots_dir": "REPORTS/bellix.us-audit/screenshots",
+    "screenshots": [
+      "live_home_desktop-atf.png",
+      "live_home_desktop-full.png",
+      "live_home_desktop-globe.png",
+      "live_home_laptop-atf.png",
+      "live_home_mobile-atf.png",
+      "live_home_mobile-footer.png",
+      "live_home_mobile-full.png",
+      "live_home_mobile-globe.png",
+      "live_home_mobile-herocard.png",
+      "live_home_mobile-menu.png",
+      "live_home_tablet-atf.png",
+      "live_image_desktop-atf.png",
+      "live_image_desktop-full.png",
+      "live_image_desktop-gallery-row1.png",
+      "live_image_desktop-gallery.png",
+      "live_image_laptop-atf.png",
+      "live_image_mobile-atf.png",
+      "live_image_mobile-full.png",
+      "live_image_mobile-gallery.png",
+      "live_image_mobile-menu.png",
+      "live_image_tablet-atf.png",
+      "live_video_desktop-atf.png",
+      "live_video_desktop-demo.png",
+      "live_video_desktop-full.png",
+      "live_video_laptop-atf.png",
+      "live_video_mobile-atf.png",
+      "live_video_mobile-demo.png",
+      "live_video_mobile-full.png",
+      "live_video_mobile-inspirations.png",
+      "live_video_mobile-menu.png",
+      "live_video_tablet-atf.png",
+      "local_home_desktop-atf.png",
+      "local_home_desktop-full.png",
+      "local_home_laptop-atf.png",
+      "local_home_mobile-atf.png",
+      "local_home_mobile-full.png",
+      "local_home_mobile-menu.png",
+      "local_home_tablet-atf.png",
+      "local_image_desktop-atf.png",
+      "local_image_desktop-full.png",
+      "local_image_laptop-atf.png",
+      "local_image_mobile-atf.png",
+      "local_image_mobile-full.png",
+      "local_image_mobile-menu.png",
+      "local_image_tablet-atf.png",
+      "local_video_desktop-atf.png",
+      "local_video_desktop-full.png",
+      "local_video_laptop-atf.png",
+      "local_video_mobile-atf.png",
+      "local_video_mobile-demo.png",
+      "local_video_mobile-full.png",
+      "local_video_mobile-menu.png",
+      "local_video_tablet-atf.png"
+    ]
+  }
+}

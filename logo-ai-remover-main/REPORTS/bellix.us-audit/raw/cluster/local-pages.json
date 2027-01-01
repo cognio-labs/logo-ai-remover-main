@@ -1,0 +1,1004 @@
+{
+ "/about": {
+  "title": "About Bellix – Gemini Watermark Cleaner & Limits",
+  "desc": "What Bellix is, how it removes visible Gemini and Veo marks using deterministic pixel processing (no AI APIs or models), what it cannot remove, and support.",
+  "h": {
+   "h1": [
+    "About Bellix"
+   ],
+   "h2": [
+    "The two tools",
+    "What Bellix does not do",
+    "How your files are processed",
+    "Support",
+    "Clean the mark.Keep the picture."
+   ],
+   "h3": []
+  },
+  "words": 339,
+  "main_words": 256,
+  "main_links": [
+   "/",
+   "/contact",
+   "/guides",
+   "/image",
+   "/privacy-policy",
+   "/terms-and-conditions",
+   "/video"
+  ],
+  "all_links": [
+   "/",
+   "/about",
+   "/contact",
+   "/guides",
+   "/image",
+   "/privacy-policy",
+   "/terms-and-conditions",
+   "/video"
+  ],
+  "text": "Bellix.us / About About Bellix Bellix (bellix.us) is a free, browser-based service for cleaning the visible Gemini sparkle from images and the visible Gemini or Veo mark from videos. It is independent and not affiliated with or endorsed by Google. The two tools Gemini image watermark remover : PNG, JPEG and WebP, kept at the original dimensions. Gemini and Veo video watermark remover : MP4, MOV, WebM and MKV up to 500 MB, exported as MP4. What Bellix does not do It does not remove SynthID or any other invisible provenance signal. It does not remove other logos, captions, stock-photo marks or text. Results depend on the source file, so check every export before you use it. Edit only media you created or have permission to edit, and keep any AI disclosure that your platform or country requires. Do not use a cleaned file to mislead anyone about how it was made. How your files are processed Bellix does not use AI models or AI APIs to process your media. It applies deterministic pixel and reverse-alpha cleanup for supported visible marks. Image cleanup runs in your browser. Video cleanup can run in your browser too, but some modes and formats send the file to a Bellix video worker. The privacy policy lists what is collected and which services process it, and the terms cover permitted use. Support Use the contact form for questions, or read the guides . Background music: “Sneaky Snitch” and “Inspired” by Kevin MacLeod ( incompetech.com ), licensed under CC BY 4.0 ."
+ },
+ "/admin": {
+  "title": "Private Admin | Bellix",
+  "desc": "Clean supported visible Gemini and Veo watermarks from images and videos online. Free browser-based editing with no sign-up required.",
+  "h": {
+   "h1": [
+    "Admin sign in"
+   ],
+   "h2": [
+    "Clean the mark.Keep the picture."
+   ],
+   "h3": []
+  },
+  "words": 108,
+  "main_words": 25,
+  "main_links": [],
+  "all_links": [
+   "/",
+   "/about",
+   "/contact",
+   "/guides",
+   "/image",
+   "/privacy-policy",
+   "/terms-and-conditions",
+   "/video"
+  ],
+  "text": "Bellix private Admin sign in Username Password Sign in privately Credentials are configured by the site owner on the server. No Google sign-in is used."
+ },
+ "/blocked": {
+  "title": "Account Paused | Bellix",
+  "desc": "Clean supported visible Gemini and Veo watermarks from images and videos online. Free browser-based editing with no sign-up required.",
+  "h": {
+   "h1": [
+    "Account access paused"
+   ],
+   "h2": [
+    "Clean the mark.Keep the picture."
+   ],
+   "h3": []
+  },
+  "words": 104,
+  "main_words": 21,
+  "main_links": [
+   "/"
+  ],
+  "all_links": [
+   "/",
+   "/about",
+   "/contact",
+   "/guides",
+   "/image",
+   "/privacy-policy",
+   "/terms-and-conditions",
+   "/video"
+  ],
+  "text": "Account access paused This Bellix account is temporarily blocked. If you think this is a mistake, contact support@bellix.us . Return home"
+ },
+ "/chrome-extension-privacy": {
+  "title": "Bellix Chrome Extension Privacy Policy",
+  "desc": "How the Bellix Chrome extension handles your files: processed on your device, never uploaded, with no accounts and no tracking.",
+  "h": {
+   "h1": [
+    "Chrome Extension Privacy Policy"
+   ],
+   "h2": [
+    "What the extension does",
+    "File uploads and processing",
+    "Storage and retention",
+    "Information we collect",
+    "Links to Bellix.us",
+    "Responsible use",
+    "Changes and questions",
+    "Clean the mark.Keep the picture."
+   ],
+   "h3": []
+  },
+  "words": 506,
+  "main_words": 423,
+  "main_links": [
+   "/",
+   "/contact"
+  ],
+  "all_links": [
+   "/",
+   "/about",
+   "/contact",
+   "/guides",
+   "/image",
+   "/privacy-policy",
+   "/terms-and-conditions",
+   "/video"
+  ],
+  "text": "Bellix.us Chrome Extension Privacy Policy Last updated: 15 December 2026 What the extension does The Bellix Chrome extension removes the visible Gemini sparkle watermark from an image or video that you choose. It is free to use, needs no account or sign-in, and has no credits, plans or usage limits. File uploads and processing Your files are not uploaded. The extension reads the file you pick, removes the watermark and creates the result entirely inside your browser, using code that ships inside the extension. No image, video, file name or file detail is sent to Bellix or to any other server. Because nothing is sent, the extension does not use Bellix servers or any third-party processing service. Storage and retention While you work, the original and the result are held in your browser's memory. They are discarded when you choose another file, press Process another, or close the extension page. Nothing is kept on Bellix servers, because nothing reaches them. Videos open in a full browser tab, because the small popup closes when it loses focus. To pass your video to that tab, the extension briefly stores one copy in its own local browser storage (IndexedDB). It is deleted as soon as the tab has read it, and any copy left behind is removed after 5 minutes at the latest. The extension saves one preference, your light or dark theme, in local browser storage. Uninstalling the extension removes its stored data. The result is saved to your computer only when you press Download. Information we collect The extension does not collect, transmit or sell personal information, usage data, analytics or device information. It makes no network requests of its own and requests no browser permissions. Links to Bellix.us The Open Bellix website button and the logo open bellix.us in a new tab. The address includes campaign tags (utm_source=chrome_extension and similar) that say only which button was used. They never include file information. Once you are on bellix.us, the main Bellix privacy policy applies, including its use of analytics. Responsible use Use the extension only on content you own or are allowed to edit. It removes the visible Gemini sparkle only. It does not remove invisible SynthID or other provenance marks, and Bellix does not claim that it does. Changes and questions If the extension ever starts collecting data or contacting a server, this policy will be updated first and the change will appear in the extension's Chrome Web Store listing. The main site policy is at bellix.us/privacy-policy. Contact: Use the contact form ."
+ },
+ "/contact": {
+  "title": "Contact Bellix – Tool & Export Support",
+  "desc": "Get help with Bellix image and video cleanup, supported formats, file requirements and export issues. Share your browser and error details if relevant.",
+  "h": {
+   "h1": [
+    "Contact Bellix Support"
+   ],
+   "h2": [
+    "Send us a Message",
+    "Clean the mark.Keep the picture."
+   ],
+   "h3": []
+  },
+  "words": 175,
+  "main_words": 92,
+  "main_links": [
+   "/"
+  ],
+  "all_links": [
+   "/",
+   "/about",
+   "/contact",
+   "/guides",
+   "/image",
+   "/privacy-policy",
+   "/terms-and-conditions",
+   "/video"
+  ],
+  "text": "Bellix support Contact Bellix Support Ask a question about a Bellix tool, file format or export. Tool support Account questions Quick Response Time (< 2h) Bellix .us Include the tool name, browser, file type and any error message. Keep private media and passwords out of support messages. Send us a Message Fill out the form below and we'll reply right away. First Name * Last Name * Email Address * Phone Number (Optional) Subject General Inquiry Video Watermark Remover API & Business Enterprise Bug Report or Feedback Message * Send Message 🚀"
+ },
+ "/guides": {
+  "title": "Gemini and Veo Watermark Guides | Bellix",
+  "desc": "Plain guides to the visible Gemini and Veo watermark: how to turn it off in Gemini, how to clean it from your own files, and what SynthID means.",
+  "h": {
+   "h1": [
+    "Gemini and Veo watermark guides"
+   ],
+   "h2": [
+    "How to turn off the Gemini watermark",
+    "Gemini watermark size and position",
+    "Remove the Gemini watermark from an image",
+    "Remove the Gemini watermark from a video",
+    "Remove the Veo watermark from a video",
+    "Visible Gemini watermark vs SynthID",
+    "Gemini watermark still visible?",
+    "Clean the mark.Keep the picture."
+   ],
+   "h3": []
+  },
+  "words": 262,
+  "main_words": 179,
+  "main_links": [
+   "/",
+   "/guides/gemini-watermark-not-removed",
+   "/guides/gemini-watermark-size-and-position",
+   "/guides/gemini-watermark-vs-synthid",
+   "/guides/remove-gemini-watermark-from-image",
+   "/guides/remove-gemini-watermark-from-video",
+   "/guides/remove-veo-watermark-from-video",
+   "/guides/turn-off-gemini-watermark"
+  ],
+  "all_links": [
+   "/",
+   "/about",
+   "/contact",
+   "/guides",
+   "/guides/gemini-watermark-not-removed",
+   "/guides/gemini-watermark-size-and-position",
+   "/guides/gemini-watermark-vs-synthid",
+   "/guides/remove-gemini-watermark-from-image",
+   "/guides/remove-gemini-watermark-from-video",
+   "/guides/remove-veo-watermark-from-video",
+   "/guides/turn-off-gemini-watermark",
+   "/image",
+   "/privacy-policy",
+   "/terms-and-conditions",
+   "/video"
+  ],
+  "text": "Bellix.us / Guides Gemini and Veo watermark guides How the visible mark works, how to avoid it, and how to clean it from files you made or are allowed to edit. Setting How to turn off the Gemini watermark Google's own Media Watermark setting, where to find it, who gets it and what it does not change. Reference Gemini watermark size and position A table of the mark's pixel size and margin for each 1K, 2K and 4K image size. Image Remove the Gemini watermark from an image Steps, supported formats, a real before and after test, and the limits. Video Remove the Gemini watermark from a video Steps for MP4, MOV, WebM and MKV up to 500 MB, with notes on audio. Veo Remove the Veo watermark from a video Tell the Veo text label from the sparkle, then clean it and check the result. Provenance Visible Gemini watermark vs SynthID What each one is, and what Bellix does and does not remove. Troubleshooting Gemini watermark still visible? Common causes and what to check before you try again."
+ },
+ "/history": {
+  "title": "Private Project History | Bellix",
+  "desc": "Review your Bellix editing history in this browser tab.",
+  "h": {
+   "h1": [
+    "Private Project History"
+   ],
+   "h2": [
+    "Clean the mark.Keep the picture."
+   ],
+   "h3": [
+    "No files in project history"
+   ]
+  },
+  "words": 145,
+  "main_words": 62,
+  "main_links": [
+   "/image"
+  ],
+  "all_links": [
+   "/",
+   "/about",
+   "/contact",
+   "/guides",
+   "/image",
+   "/privacy-policy",
+   "/terms-and-conditions",
+   "/video"
+  ],
+  "text": "This tab only Private Project History Review and download edits made in this tab. History clears when you reload or close the tab. Download anything you want to keep. Clean New File All Assets Background Remover Image Cleaner Video Cleaner 0 assets found No files in project history Clean an image or video and it will show up here. Open Image Cleaner"
+ },
+ "/image": {
+  "title": "Free Gemini Image Watermark Remover Online | Bellix",
+  "desc": "Clean supported visible Gemini sparkle marks from your PNG, JPG or WebP images. Preview your edits in the browser and download at the original dimensions.",
+  "h": {
+   "h1": [
+    "Gemini Image Watermark Remover"
+   ],
+   "h2": [
+    "Drop Gemini images here",
+    "Remove the Gemini sparkle in 3 simple steps",
+    "See every watermark disappear.",
+    "Three moves, no account.",
+    "What stays on your side.",
+    "Questions people ask first.",
+    "Got an image with the corner mark?",
+    "Clear about your file, and our limits",
+    "Guides and related pages",
+    "Clean the mark.Keep the picture."
+   ],
+   "h3": [
+    "Add your image",
+    "Pick the file from your device",
+    "Aim the box, process, download",
+    "Sunglasses Pup Portrait",
+    "Home Run Swing",
+    "Blue Sky Bouquet",
+    "Monochrome Studio Portrait",
+    "Heart-Shades Duckling",
+    "Bokeh Neon Portrait",
+    "Sunny Lamb Lily",
+    "Golden Hour Black Cat",
+    "Add your images",
+    "Aim the box",
+    "Save the clean copy",
+    "Nothing is uploaded",
+    "Same pixels out",
+    "No account, no stamp",
+    "Clear about limits"
+   ]
+  },
+  "words": 1156,
+  "main_words": 1073,
+  "main_links": [
+   "/guides/gemini-watermark-vs-synthid",
+   "/guides/remove-gemini-watermark-from-image",
+   "/privacy-policy",
+   "/video"
+  ],
+  "all_links": [
+   "/",
+   "/about",
+   "/contact",
+   "/guides",
+   "/guides/gemini-watermark-vs-synthid",
+   "/guides/remove-gemini-watermark-from-image",
+   "/image",
+   "/privacy-policy",
+   "/terms-and-conditions",
+   "/video"
+  ],
+  "text": "ClearCorner • Gemini image cleaner Gemini Image Watermark Remover Drop in a picture, aim the box at the corner mark, and get a clean copy at the exact same resolution. No sign-up required Batch process Original resolution How it works Drop Gemini images here Ctrl+V / Cmd+V Choose image All image sizes & dimensions supported How it works Remove the Gemini sparkle in 3 simple steps New here? No problem. Follow these steps and get a clean copy of your image at the exact same resolution—no editing skills needed. 01 Add your image Drop your Gemini image into the upload box, or paste it straight from your clipboard with Ctrl+V (Cmd+V on Mac). PNG, JPG and WebP are supported, and you can add several images to process in a batch. Drop your Gemini image Ctrl+V / Cmd+V Choose image Paste PNG, JPG, WebP and AVIF · Batch processing WEBP 02 Pick the file from your device Click Choose image. Your computer's file window opens. Browse your folders, select the picture and press Open. It appears in the preview right away. Pictures > Gemini Creations Favorites Gemini Downloads Desktop cyberpunk_neon_samurai.webp celestial_dragon_art.webp ethereal_crystal_goddess.webp cosmic_astronaut_crystals.webp luxury_hypercar_coastal.webp macro_jewelry_diamond.webp 1 file selected: cyberpunk_neon_samurai.webp Open 03 Aim the box, process, download Place the box over the visible corner sparkle, then press Remove Watermark. Your copy keeps the same pixel dimensions. Compare before and after, then download it. After Before ↔ Original Resolution Preserved Download PNG Quick tips Place the box tightly around the visible sparkle Add several images, then process the batch Your exported image keeps its original pixel dimensions This tool removes the visible corner sparkle only. Try it now ↑ Contact Sheet See every watermark disappear. Drag the slider on any card to compare the original with the clean result. Watermark removed 1170 × 1280 px ↔ Clean Sparkle Sunglasses Pup Portrait Target box 96 px Restored Watermark removed 958 × 1280 px ↔ Clean Sparkle Home Run Swing Target box 96 px Restored Watermark removed 960 × 1280 px ↔ Clean Sparkle Blue Sky Bouquet Target box 96 px Restored Watermark removed 959 × 1280 px ↔ Clean Sparkle Monochrome Studio Portrait Target box 96 px Restored Watermark removed 958 × 1280 px ↔ Clean Sparkle Heart-Shades Duckling Target box 96 px Restored Watermark removed 958 × 1280 px ↔ Clean Sparkle Bokeh Neon Portrait Target box 96 px Restored Watermark removed 958 × 1280 px ↔ Clean Sparkle Sunny Lamb Lily Target box 96 px Restored Watermark removed 853 × 1280 px ↔ Clean Sparkle Golden Hour Black Cat Target box 96 px Restored These frames demonstrate edge-blend inpainting on diverse scenes (gradients, mountains, skies, dunes). Clean results are achieved without smudging or plastic blur. How It Works Three moves, no account. 01 Add your images Drop one or multiple Gemini pictures. Images from the same source carry the sparkle mark in the exact same bottom-right spot. 02 Aim the box Turn on the target box outline and adjust the box size and distance sliders until the dashed line squarely covers the sparkle. 03 Save the clean copy Compare with the slider, inspect the zoomed loupe, and save your clean PNG at the original pixel resolution. Trust & Guarantees What stays on your side. Nothing is uploaded Images are opened and edited in an HTML5 canvas inside this page. No external server receives your private files. Same pixels out A successful export keeps the source dimensions. Compare the edited corner with the original. No account, no stamp There is no sign-in, subscription, or watermark added to your picture. Review the result before exporting. Clear about limits It removes the visible corner sparkle only. Invisible provenance data such as Google SynthID is not altered. Use it on images you created or have the legal right to edit. If a platform or client requires you to label generated media, continue to follow their guidelines. The media retains its provenance after visible cleanup. FAQ Questions people ask first. Clear answers about privacy, output resolution, and inpainting quality. Do my images get uploaded to a cloud server? + No. Your image file is read by your browser, rendered on an HTML5 canvas in this tab, and cleaned entirely in your device's memory. You can confirm this by checking the Network tab in your browser's Developer Tools — zero bytes leave your machine. What exactly does this tool remove? + The four-point white sparkle logo that Google Gemini places in the bottom-right corner of generated artwork and photos. It fills that square patch from the surrounding pixels with matching grain. Does it remove SynthID or invisible watermarks? + No. SynthID and similar imperceptible cryptographic watermarks exist across the latent frequency domain of the entire image. This tool only reconstructs the visible corner pixels. How good is the restored corner quality? + Smooth gradients, skies, out-of-focus bokeh, and solid backdrops restore seamlessly. For intricate textures or edges, tuning the Box Size and Distance from Corner sliders ensures the patch fits tightly around the mark. Which file formats are supported? + PNG, JPEG and WebP are good starting formats. Export as PNG or JPEG. Can I clean multiple Gemini images at the same time? + Yes! You can drop 10, 20, or 50 images at once. They share the calibrated box coordinates and you can click Download All to save every cleaned file in one batch. CLEAN YOUR GEMINI IMAGES NOW Got an image with the corner mark? Add it now and review the locally restored corner before exporting. No sign-up required. Add Images Free The image cleanup engine processes your file in the browser. Bellix is independent of Google. Why trust Bellix Clear about your file, and our limits Stays in your browser The image cleanup engine runs on your own device. Same size out Your image keeps its original pixel dimensions. Check before you save Compare the result with your original, then download. Common formats PNG, JPEG and WebP in. PNG, JPEG, WebP or Compressed PNG out. Free to use No price, no plan and no checkout. Independent service Bellix is not affiliated with or endorsed by Google. Real support Ask us anything through the contact form. Honest limit Visible sparkle only. Invisible SynthID is not removed. Video watermark cleaner → Read the privacy policy Guides and related pages How to remove the Gemini sparkle watermark from an image Visible Gemini watermark vs SynthID Gemini video watermark remover Privacy policy"
+ },
+ "/": {
+  "title": "Bellix.us – Free Gemini Image & Video Watermark Remover",
+  "desc": "Clean supported visible Gemini and Veo watermarks from images and videos online. Free browser-based editing with no sign-up required.",
+  "h": {
+   "h1": [
+    "Free Gemini Image & Video Watermark Remover"
+   ],
+   "h2": [
+    "Preview before you export",
+    "Choose your editing tool",
+    "Remove visible watermarks. Keep your picture.",
+    "Gemini and Veo watermark guides",
+    "A little world of fruity fun",
+    "Trust what you can check yourself",
+    "Lose the sparkle.Keep the shot.",
+    "Clean the mark.Keep the picture."
+   ],
+   "h3": [
+    "Free, no sign-up",
+    "Images stay with you",
+    "Original size",
+    "Honest limits",
+    "Clean a visible image mark",
+    "Clean a visible video mark",
+    "What is Bellix?",
+    "Watermark remover for images and videos",
+    "What makes it easy",
+    "How to turn off the Gemini watermark",
+    "Gemini watermark size and position",
+    "Remove the Gemini watermark from an image",
+    "Remove the Gemini watermark from a video",
+    "Remove the Veo watermark from a video",
+    "Visible Gemini watermark vs SynthID",
+    "Gemini watermark still visible?"
+   ]
+  },
+  "words": 896,
+  "main_words": 813,
+  "main_links": [
+   "/guides/gemini-watermark-not-removed",
+   "/guides/gemini-watermark-size-and-position",
+   "/guides/gemini-watermark-vs-synthid",
+   "/guides/remove-gemini-watermark-from-image",
+   "/guides/remove-gemini-watermark-from-video",
+   "/guides/remove-veo-watermark-from-video",
+   "/guides/turn-off-gemini-watermark",
+   "/image",
+   "/video"
+  ],
+  "all_links": [
+   "/",
+   "/about",
+   "/contact",
+   "/guides",
+   "/guides/gemini-watermark-not-removed",
+   "/guides/gemini-watermark-size-and-position",
+   "/guides/gemini-watermark-vs-synthid",
+   "/guides/remove-gemini-watermark-from-image",
+   "/guides/remove-gemini-watermark-from-video",
+   "/guides/remove-veo-watermark-from-video",
+   "/guides/turn-off-gemini-watermark",
+   "/image",
+   "/privacy-policy",
+   "/terms-and-conditions",
+   "/video"
+  ],
+  "text": "FREE · NO SIGN-UP · IN YOUR BROWSER Free Gemini Image & Video Watermark Remover Clean the visible Gemini sparkle or Veo mark from a file you own, compare before and after, then download at the original size. Bellix is independent of Google and does not remove invisible SynthID. Clean an image Clean a video Start with an original file Review results before use Tool-specific formats and limits An illustration, not a before-and-after from the tool. Preview before you export Compare before and after, and download only when you are happy with it. Free, no sign-up Open a tool and add your file. No account, plan or checkout. Images stay with you Image cleanup runs in your browser on your own device. Original size Your cleaned image keeps the same pixel dimensions. Honest limits Visible marks only. Invisible SynthID is not removed. Choose your editing tool Clean a visible image mark Clean a supported corner mark from an image you own or have permission to edit. Upload the original image. Run cleanup and inspect the corner. Download the processed image. Open Image Cleaner Clean a visible video mark Remove a supported visible sparkle and compare both videos at the same playback position. Upload the original video. Review the original and processed sides in the player. Download the processed MP4. Open Video Cleaner About Bellix Remove visible watermarks. Keep your picture. What is Bellix? Bellix is a web-based editing suite with two tools: an image watermark remover for visible corner sparkle marks and a video watermark remover for Gemini and Veo clips. It is free to use and runs in the browser with nothing to install. It removes visible marks only, not invisible watermarks such as SynthID. Watermark remover for images and videos The image cleaner works in your browser, keeps the original dimensions and supports batch queues. The video cleaner accepts MP4, MOV, WebM and MKV clips up to 500 MB and gives you Restore and Crop modes, with a side-by-side player to compare before you export. What makes it easy Nothing to install Open a tool, add your file and preview the edit online. Quick results Most images are ready in seconds, and cleaning runs in your browser where possible. Clear limits Every tool shows its supported file types and size limits before you start. Honest scope Visible marks only. Invisible data such as SynthID stays. Edit only files you own or may change. Guides & tips Gemini and Veo watermark guides Practical walkthroughs on settings, corner sizes, supported formats, and honest limits. Featured · Setting How to turn off the Gemini watermark Google's own Media Watermark setting, where to find it, who gets it and what it does not change. Read guide Reference Gemini watermark size and position A table of the mark's pixel size and margin for each 1K, 2K and 4K image size. Read guide Image Remove the Gemini watermark from an image Steps, supported formats, a real before and after test, and the limits. Read guide Video Remove the Gemini watermark from a video Steps for MP4, MOV, WebM and MKV up to 500 MB, with notes on audio. Read guide Veo Remove the Veo watermark from a video Tell the Veo text label from the sparkle, then clean it and check the result. Read guide Provenance Visible Gemini watermark vs SynthID What each one is, and what Bellix does and does not remove. Read guide Troubleshooting Gemini watermark still visible? Common causes and what to check before you try again. Read guide A little world of fruity fun Drag to spin it. Tap a fruit, a nut or a friend and watch them rain down. AI-generated pictures. Trust what you can check yourself Clear about what Bellix does, and what it does not. Free to use No paid plan and no checkout. No sign-up Open a tool, add your file and start. Stays in your browser Images are cleaned on your own device. Same size out Your image keeps its pixel dimensions. Check before you save Compare before and after, then download. Video too MP4, MOV, WebM and MKV in, MP4 out. Honest limits Visible marks only. SynthID is not removed. Free to use No paid plan and no checkout. No sign-up Open a tool, add your file and start. Stays in your browser Images are cleaned on your own device. Same size out Your image keeps its pixel dimensions. Check before you save Compare before and after, then download. Video too MP4, MOV, WebM and MKV in, MP4 out. Honest limits Visible marks only. SynthID is not removed. Your turn Lose the sparkle. Keep the shot. Clean the visible Gemini mark from a picture, or the Gemini and Veo mark from a video. Clean an image Clean a video Free to use No sign-up Preview before you download After Before Slide across the picture to compare."
+ },
+ "/my-items": {
+  "title": "My Items | Bellix",
+  "desc": "Clean supported visible Gemini and Veo watermarks from images and videos online. Free browser-based editing with no sign-up required.",
+  "h": {
+   "h1": [
+    "My items"
+   ],
+   "h2": [
+    "Clean the mark.Keep the picture."
+   ],
+   "h3": []
+  },
+  "words": 97,
+  "main_words": 14,
+  "main_links": [],
+  "all_links": [
+   "/",
+   "/about",
+   "/contact",
+   "/guides",
+   "/image",
+   "/privacy-policy",
+   "/terms-and-conditions",
+   "/video"
+  ],
+  "text": "Private workspace My items Your workspace is ready. Items you save will appear here."
+ },
+ "/onboarding": {
+  "title": "Finish Sign-up | Bellix",
+  "desc": "Clean supported visible Gemini and Veo watermarks from images and videos online. Free browser-based editing with no sign-up required.",
+  "h": {
+   "h1": [
+    "Make your account yours."
+   ],
+   "h2": [
+    "Clean the mark.Keep the picture."
+   ],
+   "h3": []
+  },
+  "words": 145,
+  "main_words": 62,
+  "main_links": [],
+  "all_links": [
+   "/",
+   "/about",
+   "/contact",
+   "/guides",
+   "/image",
+   "/privacy-policy",
+   "/terms-and-conditions",
+   "/video"
+  ],
+  "text": "One last detail Make your account yours. Add a phone number with its country code. We use it for account support. It is not verified by Google or Bellix. Country code India (+91) United States (+1) United Kingdom (+44) Canada (+1) Australia (+61) Germany (+49) France (+33) UAE (+971) Singapore (+65) Phone number I agree to Bellix storing this information. Finish setup"
+ },
+ "/privacy-policy": {
+  "title": "Privacy Policy | Bellix",
+  "desc": "What Bellix collects, how it is used, which services process it and how to ask for deletion.",
+  "h": {
+   "h1": [
+    "Privacy Policy"
+   ],
+   "h2": [
+    "Files you edit",
+    "Information we collect",
+    "How we use it",
+    "Services that process data for us",
+    "Connected apps, including ChatGPT and Claude",
+    "Keeping and deleting data",
+    "Changes",
+    "Clean the mark.Keep the picture."
+   ],
+   "h3": []
+  },
+  "words": 453,
+  "main_words": 370,
+  "main_links": [
+   "/",
+   "/contact"
+  ],
+  "all_links": [
+   "/",
+   "/about",
+   "/contact",
+   "/guides",
+   "/image",
+   "/privacy-policy",
+   "/terms-and-conditions",
+   "/video"
+  ],
+  "text": "Bellix.us Privacy Policy Last updated: 12 December 2026 Files you edit Most editing runs in your browser, and those files stay on your device. Some features, such as text detection or removal, background processing and integrations you choose to connect, send the file to a processing service so the result can be produced. Do not upload files you are not allowed to share with such a service. Information we collect Account: when you sign in with Google we receive your email address, name and profile picture. Activity: usage counts for daily limits, saved projects, sign-in events and your country code. Messages: what you send through the contact form or the support chat. Processing alerts: when an image or video finishes processing, the site owner gets an email with the tool name, time and country. Your file is not attached. Payments: order and subscription records. Card details are entered with the payment provider, not stored by Bellix. Technical: cookies and browser storage for sign-in, limits, preferences and local history, plus analytics about pages visited. How we use it To run the service, apply usage limits, keep accounts secure, answer you, handle payments and understand which features are used. Services that process data for us Vercel (hosting), Supabase (accounts and database), Google (sign-in, Analytics and Tag Manager), DataFast (analytics), Crisp (support chat), Resend (email), Razorpay (payments) and, only if you connect it, Canva. These providers may process data outside your country. Connected apps, including ChatGPT and Claude You can connect an app such as ChatGPT or Claude to your Bellix account. It can act on your account with your permission, for example to read your profile, projects and subscription or to create a project. What you type into that app is handled under that app's own privacy policy. You can disconnect an app at any time at bellix.us/oauth/consent. Keeping and deleting data Account data is kept while your account exists. Records needed for payments, security or legal duties may be kept longer. To get a copy of your data, correct it or delete your account, write to us from the email address on the account. Changes We will update the date above when this policy changes. Contact: Use the contact form ."
+ },
+ "/profile": {
+  "title": "Your Profile | Bellix",
+  "desc": "Clean supported visible Gemini and Veo watermarks from images and videos online. Free browser-based editing with no sign-up required.",
+  "h": {
+   "h1": [
+    "My profile"
+   ],
+   "h2": [
+    "Clean the mark.Keep the picture."
+   ],
+   "h3": []
+  },
+  "words": 87,
+  "main_words": 4,
+  "main_links": [],
+  "all_links": [
+   "/",
+   "/about",
+   "/contact",
+   "/guides",
+   "/image",
+   "/privacy-policy",
+   "/terms-and-conditions",
+   "/video"
+  ],
+  "text": "Your account My profile"
+ },
+ "/subscription": {
+  "title": "Email preferences | Bellix",
+  "desc": "Clean supported visible Gemini and Veo watermarks from images and videos online. Free browser-based editing with no sign-up required.",
+  "h": {
+   "h1": [
+    "Email preferences"
+   ],
+   "h2": [
+    "Clean the mark.Keep the picture."
+   ],
+   "h3": []
+  },
+  "words": 109,
+  "main_words": 26,
+  "main_links": [],
+  "all_links": [
+   "/",
+   "/about",
+   "/contact",
+   "/guides",
+   "/image",
+   "/privacy-policy",
+   "/terms-and-conditions",
+   "/video"
+  ],
+  "text": "Email preferences Open this page from the link in a Bellix message to confirm or cancel a subscription. Every Bellix email also has an unsubscribe link."
+ },
+ "/terms-and-conditions": {
+  "title": "Terms of Service | Bellix",
+  "desc": "The rules for using Bellix: permitted use, your content, accounts, payments and availability.",
+  "h": {
+   "h1": [
+    "Terms of Service"
+   ],
+   "h2": [
+    "Using Bellix",
+    "Your files and permitted use",
+    "Accounts and connected apps",
+    "Plans and payments",
+    "Availability and liability",
+    "Privacy and changes",
+    "Clean the mark.Keep the picture."
+   ],
+   "h3": []
+  },
+  "words": 320,
+  "main_words": 237,
+  "main_links": [
+   "/",
+   "/contact"
+  ],
+  "all_links": [
+   "/",
+   "/about",
+   "/contact",
+   "/guides",
+   "/image",
+   "/privacy-policy",
+   "/terms-and-conditions",
+   "/video"
+  ],
+  "text": "Bellix.us Terms of Service Last updated: 12 December 2026 Using Bellix By using Bellix you agree to these terms. If you do not agree, do not use the service. Your files and permitted use You keep the rights to your files. Only edit content that you own or have permission to change. Do not use Bellix to remove watermarks, credits or ownership marks from other people's work without their permission, to infringe any right, to deceive others or to break the law. Accounts and connected apps Keep your sign-in secure. You are responsible for what happens through your account, including through apps you connect to it. Do not bypass usage limits, attack the service or access other people's data. Accounts that do may be limited or closed. Plans and payments Free use is subject to daily limits. Where paid plans are offered, the price, limits and renewal terms are shown before you pay. Availability and liability The service is provided as is. Results vary with the file, features may change or be unavailable, and you should keep your original files and check every result. To the extent the law allows, Bellix is not liable for indirect losses from using or being unable to use the service. Privacy and changes Our Privacy Policy at bellix.us/privacy-policy explains how data is handled. We may update these terms; the date above shows the latest version. Contact: Use the contact form ."
+ },
+ "/video": {
+  "title": "Free Gemini & Veo Video Watermark Remover | Bellix",
+  "desc": "Clean supported visible Gemini and Veo marks from your own videos. Compare the original and processed clips, then export MP4. Supports files up to 500 MB.",
+  "h": {
+   "h1": [
+    "Gemini & Veo Video Watermark Remover"
+   ],
+   "h2": [
+    "Clean your Gemini or Veo video in 3 simple steps",
+    "Keep the full frame and smooth motion",
+    "Remove a Gemini video watermark in 3 steps",
+    "Questions before you start",
+    "Discover Inspirations",
+    "Clear about your file, and our limits",
+    "A real before and after from the video tool",
+    "Guides and related pages",
+    "Clean the mark.Keep the picture."
+   ],
+   "h3": [
+    "Drop a Gemini or Veo video",
+    "Add your video",
+    "Pick the file from your device",
+    "Wait a moment, then download",
+    "Restore the marked area frame by frame",
+    "Full-length video processing",
+    "Runs in your browser",
+    "Full-frame aware cleanup",
+    "Upload your clip",
+    "Mark and clean the logo",
+    "Download the result"
+   ]
+  },
+  "words": 1489,
+  "main_words": 1406,
+  "main_links": [
+   "/",
+   "/guides/gemini-watermark-not-removed",
+   "/guides/gemini-watermark-vs-synthid",
+   "/guides/remove-gemini-watermark-from-video",
+   "/guides/remove-veo-watermark-from-video",
+   "/image",
+   "/privacy-policy"
+  ],
+  "all_links": [
+   "/",
+   "/about",
+   "/contact",
+   "/guides",
+   "/guides/gemini-watermark-not-removed",
+   "/guides/gemini-watermark-vs-synthid",
+   "/guides/remove-gemini-watermark-from-video",
+   "/guides/remove-veo-watermark-from-video",
+   "/image",
+   "/privacy-policy",
+   "/terms-and-conditions",
+   "/video"
+  ],
+  "text": "Gemini & Veo Video Cleaner Gemini & Veo Video Watermark Remover Clean the Gemini or Veo mark from your own clip. Drop a Gemini or Veo video MP4, MOV, WebM or MKV. Browse Video Paste from Clipboard Reverse-alpha cleanup with MP4 export Browser or Video Worker Frame-by-Frame Cleanup Before & After Preview How it works Clean your Gemini or Veo video in 3 simple steps New here? No problem. Follow these steps and get a cleaned MP4 without the visible sparkle mark—no editing skills needed. 01 Add your video Drop your original Gemini or Veo video into the upload box, or paste it from your clipboard. MP4, MOV, WebM and MKV are supported, up to 500 MB. Drop a Gemini or Veo video Ctrl+V / Cmd+V Browse Video Paste MP4, MOV, WebM or MKV · up to 500 MB MP4 02 Pick the file from your device Click Browse Video. Your computer's file window opens. Browse your folders, select the video and press Open. Processing starts automatically after you choose it. Videos > Camera Roll Favorites Videos Downloads Desktop veo_motion_01.mp4 gemini_clip_02.mp4 veo_pets_03.mp4 gemini_stage_04.mp4 veo_sports_05.mp4 gemini_dark_06.mp4 1 file selected: gemini_stage_04.mp4 Open 03 Wait a moment, then download A progress bar shows how far processing has reached. When it is done, compare before and after and download your cleaned MP4. 1080p · 60 FPS Clean MP4 Download Clean MP4 Quick tips Use the original export from Gemini or Veo Keep the tab open until processing finishes Longer or larger videos can take more time This tool removes the visible corner sparkle only. Try it now ↑ Fixed sparkle matte Keep the full frame and smooth motion Reverse alpha blending Restore the marked area frame by frame Detect visible Gemini and Veo marks across adjacent frames while aiming to keep motion, color, and texture consistent. 4 upload formats Full-length video processing Import a supported clip and review the MP4 export. Crop mode changes the framing. Browser processing Runs in your browser Standard cleanup can run on your device. If the video worker handles a clip instead, it deletes the upload and keeps the result for 15 minutes. Zero crop Full-frame aware cleanup Cleans the watermark area directly instead of cutting away the edges, so the original frame stays intact at full resolution. Remove a Gemini video watermark in 3 steps Step 01 Upload your clip Choose an MP4, MOV, WebM or MKV file up to 500 MB. Step 02 Mark and clean the logo The sparkle is detected and cleaned automatically as soon as your video loads. Step 03 Download the result When processing finishes, download the cleaned MP4 from the task result. Clear answers Questions before you start A simple workflow, an easy-to-read comparison, and clear expectations about processing and downloads. Can I upload my own video? + Choose an MP4, MOV, WebM or MKV clip up to 500 MB. Will the output keep the original quality? + The MP4 export keeps the source dimensions and frame timing. H.264 re-encodes the picture, and incompatible audio tracks are converted to AAC. Where is the Gemini mark shown? + In the demonstration, the Gemini mark is shown only on the Before frame. The After frame stays clean so the comparison is easy to inspect. Can I download the result? + Yes. Video downloads as MP4 and images download as full-resolution PNG. JPG uploads also get a quality-95 JPG option. Prompt Inspiration Library Discover Inspirations Pick a prompt you love and start creating high-definition videos & imagery All UI Design Poster Advertising Product Design Brand Design Illustration Character Design Video Storyboard Architecture Design Other Character Design Cool Puppy Sunglasses Prompt \" A stylish cute golden puppy wearing sunglasses and yellow turtleneck knitted sweater, soft lighting, 8k \" Inspect Illustration Astronaut in Floral Cave Prompt \" An astronaut standing in a surreal blooming orange flower cavern tunnel, golden hour glow, volumetric rays \" Inspect Video Storyboard Baseball Batter Motion Prompt \" Dynamic slow motion shot of a professional baseball player hitting a fastball under stadium floodlights \" Inspect Product Design Cyberpunk VR Visor Prompt \" Futuristic VR headset eyewear worn by a model in a neon purple cyber room, photorealistic reflections \" Inspect Poster Advertising Pastel Flower Portrait Prompt \" Editorial beauty portrait of a Korean woman holding pink wildflowers against vivid sky blue background \" Inspect Brand Design Pop Art Mouth Logo Prompt \" Bold minimalist vector illustration of an open smiling mouth with teeth and red tongue, sticker art style \" Inspect UI Design Neon Studio Headphones Prompt \" Woman with closed eyes enjoying music with wireless headphones, split green and magenta neon gel lighting \" Inspect Poster Advertising Classic B&W Editorial Prompt \" High fashion black and white studio portrait with dramatic textured concrete backdrop and soft directional light \" Inspect Product Design Futuristic Sports Car Prompt \" Sleek aerodynamic concept hypercar glowing with red rear LED lightbars parked in a reflective wet hangar \" Inspect UI Design Glassmorphism UI Concept Prompt \" Ultra-modern iOS and web dashboard with transparent frosted glass widgets, pink accents and smooth charts \" Inspect Architecture Design Architectural Villa Sunset Prompt \" Minimalist concrete desert villa with infinity pool reflecting warm orange sunset and silhouette palms \" Inspect Illustration Anime City Sunset Prompt \" Makoto Shinkai style anime rooftop overlooking Tokyo metropolis during golden dusk with fluffy clouds \" Inspect Product Design Liquid Splash Cosmetics Prompt \" Luxury glass perfume bottle emerging from crystal clear aqua water ripples with floating rose petals \" Inspect Video Storyboard Fantasy Dragon Castle Prompt \" Cinematic drone shot flying through jagged mountain peaks towards a glowing mystical medieval citadel \" Inspect Poster Advertising Vibrant Typography Poster Prompt \" Swiss style typography poster with overlapping 3D gradient letters, geometric shapes and chromatic aberration \" Inspect Video Storyboard Vintage Cinema Color Grading Prompt \" 35mm film still with warm nostalgic amber tones of a couple sitting in an American diner at midnight \" Inspect Architecture Design Isometric Smart Home Prompt \" 3D isometric cutaway diagram of an eco-friendly modern smart home with solar panels and rooftop garden \" Inspect Brand Design Geometric Brand Identity Prompt \" Stationery mockup showcasing minimalist embossed business cards, copper foil logo and linen paper textures \" Inspect Character Design Cybernetic Android Robot Prompt \" Close up portrait of an elegant white ceramic humanoid android with glowing blue optical sensors \" Inspect Illustration Bioluminescent Jellyfish Prompt \" Deep ocean underwater shot of translucent glowing jellyfish emitting soft cyan and violet light pulses \" Inspect Character Design Claymation Retro Drive Prompt \" Stop-motion claymation animated scene of a girl with wavy clay hair driving a vintage teal convertible at sunset \" Inspect Why trust Bellix Clear about your file, and our limits Where it runs In your browser. Some modes and formats use Bellix's video worker. Original untouched You get a new MP4. Your own file is not changed. Check before you save Watch the whole clip, including motion and audio. Common formats MP4, MOV, WebM and MKV up to 500 MB. Free to use No price, no plan and no checkout. Independent service Bellix is not affiliated with or endorsed by Google. Real support Ask us anything through the contact form. Honest limit Visible sparkle only. Invisible SynthID is not removed. Image watermark cleaner → Read the privacy policy A real before and after from the video tool This is one frame of an 8-second Veo test clip (720 by 1280, 192 frames) cleaned with the same engine as the tool above. The output kept the same size, the same 192 frames and an AAC audio track of the same length. One clip is not a guarantee: results depend on your source video, so compare the original and the cleaned file before you use it. Zoomed bottom-right corner: the small Veo mark before cleanup and after. The full cleaned frame, uncropped. The upload screen of the video tool. Before and after of the Gemini sparkle on another test video. Also see the Gemini Image Watermark Remover or go back to the Bellix homepage . Only edit videos you own or have permission to edit. Bellix is not affiliated with Google and does not remove invisible SynthID marks. Guides and related pages How to remove the Gemini watermark from a video Visible Gemini watermark vs SynthID How to remove the Veo watermark from a video Watermark still visible? What to check Gemini sparkle image cleaner Privacy policy"
+ },
+ "/auth/callback": {
+  "title": "Signing In | Bellix",
+  "desc": "Clean supported visible Gemini and Veo watermarks from images and videos online. Free browser-based editing with no sign-up required.",
+  "h": {
+   "h1": [
+    "Finishing your sign-in"
+   ],
+   "h2": [
+    "Clean the mark.Keep the picture."
+   ],
+   "h3": []
+  },
+  "words": 86,
+  "main_words": 3,
+  "main_links": [],
+  "all_links": [
+   "/",
+   "/about",
+   "/contact",
+   "/guides",
+   "/image",
+   "/privacy-policy",
+   "/terms-and-conditions",
+   "/video"
+  ],
+  "text": "Finishing your sign-in"
+ },
+ "/guides/gemini-watermark-not-removed": {
+  "title": "Gemini Watermark Still Visible? Troubleshooting | Bellix",
+  "desc": "Troubleshoot faint marks, smudges, unsupported sources and export issues with Bellix. Learn how to check the original file and when cleanup is not possible.",
+  "h": {
+   "h1": [
+    "Gemini Watermark Still Visible? What to Check"
+   ],
+   "h2": [
+    "Start from the original download",
+    "Quick checklist",
+    "Faint outline or smudge",
+    "Frequently asked questions",
+    "Clean the mark.Keep the picture."
+   ],
+   "h3": [
+    "Why is nothing detected?",
+    "Can SynthID be removed by trying again?",
+    "How do I report a file that fails?"
+   ]
+  },
+  "words": 395,
+  "main_words": 312,
+  "main_links": [
+   "/",
+   "/contact",
+   "/guides",
+   "/guides/gemini-watermark-size-and-position",
+   "/guides/remove-gemini-watermark-from-image",
+   "/guides/remove-veo-watermark-from-video",
+   "/image"
+  ],
+  "all_links": [
+   "/",
+   "/about",
+   "/contact",
+   "/guides",
+   "/guides/gemini-watermark-size-and-position",
+   "/guides/remove-gemini-watermark-from-image",
+   "/guides/remove-veo-watermark-from-video",
+   "/image",
+   "/privacy-policy",
+   "/terms-and-conditions",
+   "/video"
+  ],
+  "text": "Bellix.us / Guides Gemini Watermark Still Visible? What to Check If a cleaned image or video still shows the sparkle, or the corner looks wrong, the cause is often the source file. Here is what to check before trying again. Published 2026-12-16 . Last updated 2027-01-01 . Start from the original download Screenshots, messaging apps and editors often resize or recompress a file. That can move the mark or change its pixels, which makes it harder to detect. Download the file again from where you made it and clean that copy. Quick checklist The mark is the Gemini sparkle or the Veo label. Other logos and stock-photo watermarks are not supported. Images are PNG, JPEG or WebP. Videos are MP4, MOV, WebM or MKV up to 500 MB. The file has not been cropped, resized or screenshotted. For video, try Crop mode if Restore leaves a visible patch and a tighter frame is acceptable. Faint outline or smudge Busy textures, gradients and bright backgrounds are harder to rebuild. Zoom in on the result and compare it with the original. If it is not good enough for your use, keep the original rather than publishing a damaged corner. Frequently asked questions Why is nothing detected? The file may have been resized or recompressed, or the mark may be one Bellix does not support. Try the original download. Can SynthID be removed by trying again? No. Bellix does not remove or detect SynthID or other invisible provenance marks. How do I report a file that fails? Use the contact page and describe the browser, format and dimensions. Do not post private media in public. Try it on your own file Try the image cleaner again with the original file Related: Gemini watermark size and position by image size Remove the Gemini watermark from an image Remove the Veo watermark from a video Contact support"
+ },
+ "/guides/gemini-watermark-size-and-position": {
+  "title": "Gemini Watermark Size and Position (1K, 2K, 4K Table) | Bellix",
+  "desc": "Pixel size and margin of the visible Gemini sparkle for each 1K, 2K and 4K image size, with the formula to find its corner and the layouts that differ.",
+  "h": {
+   "h1": [
+    "Gemini watermark size and position by image size"
+   ],
+   "h2": [
+    "Find the mark in your image",
+    "1K images",
+    "2K images",
+    "4K images",
+    "When your file does not match",
+    "Frequently asked questions",
+    "Sources",
+    "Clean the mark.Keep the picture."
+   ],
+   "h3": [
+    "Which corner is the Gemini watermark in?",
+    "How big is the Gemini watermark?",
+    "Does this describe SynthID too?"
+   ]
+  },
+  "words": 1097,
+  "main_words": 1014,
+  "main_links": [
+   "/",
+   "/guides",
+   "/guides/gemini-watermark-not-removed",
+   "/guides/remove-gemini-watermark-from-image",
+   "/guides/turn-off-gemini-watermark",
+   "/image"
+  ],
+  "all_links": [
+   "/",
+   "/about",
+   "/contact",
+   "/guides",
+   "/guides/gemini-watermark-not-removed",
+   "/guides/remove-gemini-watermark-from-image",
+   "/guides/turn-off-gemini-watermark",
+   "/image",
+   "/privacy-policy",
+   "/terms-and-conditions",
+   "/video"
+  ],
+  "text": "Bellix.us / Guides Gemini watermark size and position by image size Where the visible Gemini sparkle sits and how big it is: usually 48 px with a 32 px margin at about 1K, and 96 px with a 64 px margin at 2K and 4K, in the bottom right corner. Published 2027-01-01 . Last updated 2027-01-01 . Find the mark in your image The sparkle is measured from the bottom right corner. Its left edge is the image width minus the margin minus the mark size, and its top edge is the image height minus the margin minus the mark size. Example: in a 1024 × 1024 image with a 48 px mark and a 32 px margin, the mark starts at x 944, y 944. 1K images 1024 × 1024 (1:1): 48 px mark, 32 px margin, starts at x 944, y 944 512 × 2048 (1:4): 48 px mark, 32 px margin, starts at x 432, y 1968 384 × 3072 (1:8): 48 px mark, 32 px margin, starts at x 304, y 2992 848 × 1264 (2:3): 48 px mark, 32 px margin, starts at x 768, y 1184 1264 × 848 (3:2): 48 px mark, 32 px margin, starts at x 1184, y 768 896 × 1200 (3:4): 48 px mark, 32 px margin, starts at x 816, y 1120 2048 × 512 (4:1): 48 px mark, 32 px margin, starts at x 1968, y 432 1200 × 896 (4:3): 48 px mark, 32 px margin, starts at x 1120, y 816 928 × 1152 (4:5): 48 px mark, 32 px margin, starts at x 848, y 1072 1152 × 928 (5:4): 48 px mark, 32 px margin, starts at x 1072, y 848 3072 × 384 (8:1): 48 px mark, 32 px margin, starts at x 2992, y 304 768 × 1376 (9:16): 48 px mark, 32 px margin, starts at x 688, y 1296 1376 × 768 (16:9): 48 px mark, 32 px margin, starts at x 1296, y 688 1408 × 768 (16:9): 48 px mark, 32 px margin, starts at x 1328, y 688 1584 × 672 (21:9): 48 px mark, 32 px margin, starts at x 1504, y 592 2K images 2048 × 2048 (1:1): 96 px mark, 64 px margin, starts at x 1888, y 1888 1024 × 4096 (1:4): 96 px mark, 64 px margin, starts at x 864, y 3936 768 × 6144 (1:8): 96 px mark, 64 px margin, starts at x 608, y 5984 1696 × 2528 (2:3): 96 px mark, 64 px margin, starts at x 1536, y 2368 2528 × 1696 (3:2): 96 px mark, 64 px margin, starts at x 2368, y 1536 1792 × 2400 (3:4): 96 px mark, 64 px margin, starts at x 1632, y 2240 4096 × 1024 (4:1): 96 px mark, 64 px margin, starts at x 3936, y 864 2400 × 1792 (4:3): 96 px mark, 64 px margin, starts at x 2240, y 1632 1856 × 2304 (4:5): 96 px mark, 64 px margin, starts at x 1696, y 2144 2304 × 1856 (5:4): 96 px mark, 64 px margin, starts at x 2144, y 1696 6144 × 768 (8:1): 96 px mark, 64 px margin, starts at x 5984, y 608 1536 × 2752 (9:16): 96 px mark, 64 px margin, starts at x 1376, y 2592 2752 × 1536 (16:9): 96 px mark, 64 px margin, starts at x 2592, y 1376 3168 × 1344 (21:9): 96 px mark, 64 px margin, starts at x 3008, y 1184 4K images 4096 × 4096 (1:1): 96 px mark, 64 px margin, starts at x 3936, y 3936 2048 × 8192 (1:4): 96 px mark, 64 px margin, starts at x 1888, y 8032 1536 × 12288 (1:8): 96 px mark, 64 px margin, starts at x 1376, y 12128 3392 × 5056 (2:3): 96 px mark, 64 px margin, starts at x 3232, y 4896 5056 × 3392 (3:2): 96 px mark, 64 px margin, starts at x 4896, y 3232 3584 × 4800 (3:4): 96 px mark, 64 px margin, starts at x 3424, y 4640 8192 × 2048 (4:1): 96 px mark, 64 px margin, starts at x 8032, y 1888 4800 × 3584 (4:3): 96 px mark, 64 px margin, starts at x 4640, y 3424 3712 × 4608 (4:5): 96 px mark, 64 px margin, starts at x 3552, y 4448 4608 × 3712 (5:4): 96 px mark, 64 px margin, starts at x 4448, y 3552 12288 × 1536 (8:1): 96 px mark, 64 px margin, starts at x 12128, y 1376 3072 × 5504 (9:16): 96 px mark, 64 px margin, starts at x 2912, y 5344 5504 × 3072 (16:9): 96 px mark, 64 px margin, starts at x 5344, y 2912 6336 × 2688 (21:9): 96 px mark, 64 px margin, starts at x 6176, y 2528 When your file does not match These values are the first match the cleaner tries for each size. It also checks other layouts, such as a 96 px mark on older 1K images and wider margins on some exports. A screenshot, crop or resized copy moves the mark and changes its size, so use the original download where you can. The values come from the size catalog of the open-source engine that Bellix builds on. Bellix did not measure every size itself, and Google can change the layout at any time. Frequently asked questions Which corner is the Gemini watermark in? The bottom right corner. How big is the Gemini watermark? Usually 48 × 48 px at about 1K and 96 × 96 px at 2K and 4K. Some layouts differ. Does this describe SynthID too? No. SynthID is invisible and is not a mark in one corner. These values are only for the visible sparkle. Sources gemini-watermark-remover, the open-source (MIT) engine and size catalog Try it on your own file Clean an image you own Related: How to turn off the Gemini watermark Remove the Gemini watermark from an image Watermark still visible?"
+ },
+ "/guides/gemini-watermark-vs-synthid": {
+  "title": "Gemini Watermark vs SynthID: Key Differences | Bellix",
+  "desc": "Understand the difference between the visible Gemini sparkle and invisible SynthID, what Bellix can edit, and why provenance signals should be respected.",
+  "h": {
+   "h1": [
+    "Visible Gemini Watermark vs Invisible SynthID"
+   ],
+   "h2": [
+    "Two different things",
+    "What Bellix does and does not do",
+    "Use editing tools responsibly",
+    "How to clean the visible mark",
+    "Frequently asked questions",
+    "Clean the mark.Keep the picture."
+   ],
+   "h3": [
+    "Does Bellix remove SynthID?",
+    "If I remove the sparkle, is the image no longer marked as AI?",
+    "Is it legal to remove a watermark?",
+    "Does Gemini add a watermark to every image?"
+   ]
+  },
+  "words": 559,
+  "main_words": 476,
+  "main_links": [
+   "/",
+   "/guides",
+   "/guides/remove-gemini-watermark-from-image",
+   "/guides/remove-gemini-watermark-from-video",
+   "/guides/turn-off-gemini-watermark",
+   "/image",
+   "/privacy-policy"
+  ],
+  "all_links": [
+   "/",
+   "/about",
+   "/contact",
+   "/guides",
+   "/guides/remove-gemini-watermark-from-image",
+   "/guides/remove-gemini-watermark-from-video",
+   "/guides/turn-off-gemini-watermark",
+   "/image",
+   "/privacy-policy",
+   "/terms-and-conditions",
+   "/video"
+  ],
+  "text": "Bellix.us / Guides Visible Gemini Watermark vs Invisible SynthID Gemini images and videos can carry a visible sparkle mark and an invisible SynthID signal. This guide explains the difference, what Bellix does and does not remove, and how to use editing tools responsibly. Published 2026-12-15 . Last updated 2027-01-01 . Two different things The visible Gemini watermark is the small sparkle mark you can see in the corner of generated images and videos. It is part of the picture's pixels, so an editing tool can work on it. SynthID is a separate, invisible signal that Google describes as embedded in AI-generated content so it can later be identified. You cannot see it, and it is not the sparkle. What Bellix does and does not do Bellix cleans the visible Gemini sparkle from supported images and videos. Bellix does not remove SynthID or any other invisible provenance signal, and it does not claim to. Bellix does not detect SynthID. Cleaning the visible mark does not tell you whether an invisible signal is present. Bellix does not remove other logos, captions, stock-photo marks or text. Use editing tools responsibly Only clean media you created or have permission to edit. Removing a mark from someone else's work, or from material whose terms forbid it, can infringe copyright or breach a platform's rules. If you publish AI-generated media, follow the disclosure rules of the platform and your country. Removing the visible mark does not change whether your content is AI-generated, and you should not use cleaned media to mislead people. This page is general information, not legal advice. How to clean the visible mark If you own the image or video, the step-by-step guides for images and for videos explain formats, limits and what to check before you publish. Frequently asked questions Does Bellix remove SynthID? No. Bellix removes only the visible Gemini sparkle mark and does not remove invisible watermarks such as SynthID. If I remove the sparkle, is the image no longer marked as AI? Not necessarily. Removing the visible mark does not change how the content was made, and an invisible signal may still be present. Bellix cannot tell you either way. Is it legal to remove a watermark? It depends on who owns the work and the terms attached to it. Clean only media you created or are allowed to edit. This is general information, not legal advice. Does Gemini add a watermark to every image? Not always. Gemini has a Media Watermark setting that turns the visible mark off for new files, although in India, South Korea and Vietnam it needs an AI Ultra subscription. SynthID is added either way. Try it on your own file Open the Bellix image cleaner Related: Remove the Gemini watermark from an image Remove the Gemini watermark from a video How to turn off the Gemini watermark Privacy policy"
+ },
+ "/guides/remove-gemini-watermark-from-image": {
+  "title": "How to Remove a Gemini Image Watermark | Bellix",
+  "desc": "A practical guide to editing supported Gemini images you own. See file requirements, a real before-and-after example, export options and cleanup limits.",
+  "h": {
+   "h1": [
+    "How to Clean the Visible Gemini Watermark from an Image"
+   ],
+   "h2": [
+    "The short answer",
+    "What it removes, and what it does not",
+    "Before you start",
+    "Step by step",
+    "A real example from our own test",
+    "Quality and limits",
+    "Privacy",
+    "Frequently asked questions",
+    "Clean the mark.Keep the picture."
+   ],
+   "h3": [
+    "Which image formats can I use?",
+    "Does this remove SynthID?",
+    "Does cleaning reduce the size or resolution of my image?",
+    "Do I need an account?",
+    "Why does the result still show a mark?"
+   ]
+  },
+  "words": 769,
+  "main_words": 686,
+  "main_links": [
+   "/",
+   "/guides",
+   "/guides/gemini-watermark-size-and-position",
+   "/guides/gemini-watermark-vs-synthid",
+   "/guides/remove-gemini-watermark-from-video",
+   "/guides/turn-off-gemini-watermark",
+   "/image"
+  ],
+  "all_links": [
+   "/",
+   "/about",
+   "/contact",
+   "/guides",
+   "/guides/gemini-watermark-size-and-position",
+   "/guides/gemini-watermark-vs-synthid",
+   "/guides/remove-gemini-watermark-from-video",
+   "/guides/turn-off-gemini-watermark",
+   "/image",
+   "/privacy-policy",
+   "/terms-and-conditions",
+   "/video"
+  ],
+  "text": "Bellix.us / Guides How to Clean the Visible Gemini Watermark from an Image A step-by-step guide to cleaning the visible Gemini sparkle from your own PNG, JPEG or WebP images in the browser, with a real before-and-after example and the limits you should know. Published 2026-12-15 . Last updated 2027-01-01 . The short answer Open the Bellix image cleaner, add the original image Gemini gave you, check the corner in the preview and download the result. The tool targets the visible Gemini sparkle mark only. Use it only on images you created or are allowed to edit. Making a new image? Most Gemini users can turn the visible mark off first, in Settings, then Media Watermark. That is better than cleaning it afterwards. What it removes, and what it does not It removes the visible sparkle mark that Gemini places in the corner of generated images. It does not remove invisible provenance signals such as SynthID, and it does not remove other kinds of watermark, logos or text. Before you start Use the original PNG, JPEG or WebP export. Screenshots, resized, cropped or heavily recompressed copies often do not match the mark the tool looks for. Keep your original file. Cleaning produces a new file and never replaces the source. Other still-image formats depend on your browser's decoding and available memory. Step by step Open the image cleaner . Go to bellix.us/image. The image workspace can be used without signing in. Add your original file . Drop a PNG, JPEG or WebP that you created or have permission to edit. You can add several files to the batch queue. Wait for the preview . The cleanup engine runs in your browser and keeps the original pixel dimensions. Check the corner . Zoom into the corner where the sparkle was. If the result is not clean, keep your original and try the unedited export from Gemini. Export . Download the result as PNG, JPEG, WebP, or Compressed PNG. A real example from our own test We ran the same cleanup engine on a 1024 by 1024 PNG that contains the Gemini sparkle in the bottom-right corner. Of 1,048,576 pixels, 1,818 changed, and all of them were inside a 50 by 50 pixel box around the mark. Every other pixel was identical to the original. This is one image from one test on 15 December 2026, not a promise about every image. Before After Same corner, enlarged 3 times. Left: original. Right: after cleanup. Only the area around the mark was changed. Quality and limits Original pixel dimensions are kept. Export as PNG for lossless quality. WebP, JPEG and Compressed PNG options let you trade size for compression. If the mark was resized, cropped, blended with other content or the file was recompressed, the match can fail and the corner may look wrong. Review every result before you use it. Results depend on the source image. Some files will not clean well. Privacy The image cleanup engine runs in your browser. See the Bellix privacy policy for what the site collects. Frequently asked questions Which image formats can I use? Use an original PNG, JPEG or WebP. You can clean one image or a batch queue and export PNG, JPEG, WebP or Compressed PNG. Does this remove SynthID? No. Bellix removes only the visible Gemini sparkle mark. It does not remove invisible watermarks such as SynthID. Does cleaning reduce the size or resolution of my image? No. The cleanup keeps the original pixel dimensions. Do I need an account? The current image workspace can be used without signing in. Bellix is free to use. Why does the result still show a mark? The source may have been resized, cropped or recompressed, or the mark may not be the supported Gemini sparkle. Try the original export, and keep your original file either way. Try it on your own file Open the Bellix image watermark cleaner Related: Gemini watermark size and position by image size How to turn off the Gemini watermark Remove the Gemini watermark from a video Visible Gemini watermark vs SynthID: what can and cannot be removed"
+ },
+ "/guides/remove-gemini-watermark-from-video": {
+  "title": "How to Remove Gemini Watermarks from Video | Bellix",
+  "desc": "Learn about supported Gemini video cleanup, MP4 exports, audio handling and re-encoding limits, with practical checks for videos you have permission to edit.",
+  "h": {
+   "h1": [
+    "How to Clean a Visible Gemini Watermark from a Video"
+   ],
+   "h2": [
+    "The short answer",
+    "What it removes, and what it does not",
+    "Step by step",
+    "Audio and frame count",
+    "Limits you should know",
+    "Privacy",
+    "Frequently asked questions",
+    "Clean the mark.Keep the picture."
+   ],
+   "h3": [
+    "Which video formats and sizes are supported?",
+    "Will my audio be kept?",
+    "Does this remove SynthID?",
+    "Does it work on Veo videos?",
+    "Why is processing slow on my phone?"
+   ]
+  },
+  "words": 716,
+  "main_words": 633,
+  "main_links": [
+   "/",
+   "/guides",
+   "/guides/gemini-watermark-vs-synthid",
+   "/guides/remove-gemini-watermark-from-image",
+   "/video"
+  ],
+  "all_links": [
+   "/",
+   "/about",
+   "/contact",
+   "/guides",
+   "/guides/gemini-watermark-vs-synthid",
+   "/guides/remove-gemini-watermark-from-image",
+   "/image",
+   "/privacy-policy",
+   "/terms-and-conditions",
+   "/video"
+  ],
+  "text": "Bellix.us / Guides How to Clean a Visible Gemini Watermark from a Video A step-by-step guide to cleaning the visible Gemini or Veo sparkle from your own MP4, MOV, WebM or MKV video, with notes on audio, file size and what changes when the video is re-encoded. Published 2026-12-15 . Last updated 2027-01-01 . The short answer Open the Bellix video cleaner, add your original Gemini or Veo video, choose a mode, compare the result and export an MP4. The tool targets the visible sparkle mark only, and you should review the full clip before using it. Use it only on videos you created or are allowed to edit. What it removes, and what it does not It cleans the visible sparkle mark that Gemini and Veo place in a corner of generated video. It does not remove invisible provenance signals such as SynthID, and it does not remove other logos, captions or burned-in text. Step by step Open the video cleaner . Go to bellix.us/video. Add your original video . Choose an MP4, MOV, WebM or MKV up to 500 MB that you created or have permission to edit. Pick a mode . Restore tries to rebuild the pixels under the mark. Crop removes the corner by changing the framing. Compare . Use the side-by-side view while the clip plays to check the corner and motion. Export and review the whole clip . Download the MP4 and watch it through, including audio, before you publish. Audio and frame count In the browser engine, Bellix copies the original audio track into the exported file and stops with an error if it cannot preserve that audio, for example for an unsupported audio codec or a file with several audio tracks. It does not silently drop sound. We tested the same engine on a 10 second, 24 frames-per-second sample on 15 December 2026. The export had all 240 of 240 frames, the same frame rate, and the same AAC audio track as the source. That is one test, so always check your own export. Limits you should know Supported inputs are MP4, MOV, WebM and MKV up to 500 MB. Codec support depends on your browser or the video worker. The output is a re-encoded MP4. Re-encoding can change pixels outside the mark, so check the whole clip, not just the corner. Crop mode changes the framing of the video. Long or high-resolution clips take longer on phones and older computers because the work happens on your device. Results depend on the source. Some clips will not clean well. Privacy The tool can process video in your browser. Some modes and formats send the file to Bellix's video worker. Download your result before leaving the tab. See the Bellix privacy policy for details. Frequently asked questions Which video formats and sizes are supported? MP4, MOV, WebM and MKV up to 500 MB. Codec support depends on your browser or the video worker, and the output is a re-encoded MP4. Will my audio be kept? The browser engine copies the original audio track and stops with an error if it cannot preserve it. Always play your exported file to confirm. Does this remove SynthID? No. Bellix removes only the visible sparkle mark. It does not remove invisible watermarks such as SynthID. Does it work on Veo videos? It targets the visible sparkle on supported Gemini and Veo exports. Results depend on the individual file. Why is processing slow on my phone? Much of the work runs on your device, so long, high-resolution clips take longer on phones. Try a shorter clip or a desktop browser. Try it on your own file Open the Bellix video watermark cleaner Related: Remove the Gemini watermark from an image Visible Gemini watermark vs SynthID: what can and cannot be removed"
+ },
+ "/guides/remove-veo-watermark-from-video": {
+  "title": "How to Clean Visible Veo Video Watermarks | Bellix",
+  "desc": "Learn which visible Veo marks are supported, what the browser video tool accepts and how to review edited MP4 output when you have permission to edit.",
+  "h": {
+   "h1": [
+    "How to Clean a Visible Veo Mark from a Video"
+   ],
+   "h2": [
+    "Which mark does your video have?",
+    "Step by step",
+    "Limits you should know",
+    "Frequently asked questions",
+    "Clean the mark.Keep the picture."
+   ],
+   "h3": [
+    "Does this work on every Veo video?",
+    "Does removing the label hide that the video is AI-generated?",
+    "Which formats are supported?"
+   ]
+  },
+  "words": 488,
+  "main_words": 405,
+  "main_links": [
+   "/",
+   "/guides",
+   "/guides/gemini-watermark-not-removed",
+   "/guides/gemini-watermark-vs-synthid",
+   "/guides/remove-gemini-watermark-from-video",
+   "/video"
+  ],
+  "all_links": [
+   "/",
+   "/about",
+   "/contact",
+   "/guides",
+   "/guides/gemini-watermark-not-removed",
+   "/guides/gemini-watermark-vs-synthid",
+   "/guides/remove-gemini-watermark-from-video",
+   "/image",
+   "/privacy-policy",
+   "/terms-and-conditions",
+   "/video"
+  ],
+  "text": "Bellix.us / Guides How to Clean a Visible Veo Mark from a Video Veo exports can carry a small “Veo” text label or the Gemini sparkle in a corner. This guide shows how to clean either mark from a video you are allowed to edit, and how to check the result. Published 2026-12-16 . Last updated 2027-01-01 . Which mark does your video have? Look at the corners of a paused frame. Depending on where and when the video was made, you may see the word “Veo” as a small semi-transparent label, or the four-pointed Gemini sparkle. Bellix looks for both. A different logo, caption or channel bug is not something this tool removes. Step by step Keep the original export . Work from the file you downloaded, before any resizing, cropping or recompression. Open the video cleaner . Go to bellix.us/video and add your MP4, MOV, WebM or MKV, up to 500 MB. Pick a mode . Restore tries to rebuild the pixels under the mark. Crop removes the corner by changing the framing. Compare the corner . Play the side-by-side view and watch the corner through cuts, pans and dark scenes. Export and watch it through . Download the MP4 and play the whole clip with sound before you publish. Limits you should know Detection depends on the size and position of the mark. A resized or heavily compressed copy may not be recognised. The output is a re-encoded MP4, so check the whole frame, not only the corner. Crop mode changes the framing of the video. Invisible provenance signals such as SynthID are not removed. Edit only videos you created or have permission to edit, and keep any AI disclosure your platform requires. Frequently asked questions Does this work on every Veo video? No. It targets the visible Veo label and sparkle on supported exports, and results depend on the file. Review the output before you use it. Does removing the label hide that the video is AI-generated? No. Only the visible mark is cleaned. SynthID and other provenance signals are not removed, and platform disclosure rules still apply. Which formats are supported? MP4, MOV, WebM and MKV up to 500 MB. Codec support depends on your browser or the video worker. Try it on your own file Open the Bellix video watermark cleaner Related: Watermark still visible? Things to check Visible watermark vs SynthID Remove the Gemini watermark from a video"
+ },
+ "/guides/turn-off-gemini-watermark": {
+  "title": "How to Turn Off the Gemini Watermark (Official Setting) | Bellix",
+  "desc": "Turn off the visible Gemini watermark in Settings > Media Watermark. Who gets the setting, how Google Flow differs, and what to do with files you already saved.",
+  "h": {
+   "h1": [
+    "How to turn off the Gemini watermark"
+   ],
+   "h2": [
+    "The short answer",
+    "Turn it off in Gemini",
+    "Google Flow has its own switch",
+    "Why you may not see the setting",
+    "What the setting does not change",
+    "Which option fits your file",
+    "Frequently asked questions",
+    "Sources",
+    "Clean the mark.Keep the picture."
+   ],
+   "h3": [
+    "Can I turn off the Gemini watermark for free?",
+    "Does turning it off remove SynthID?",
+    "Will it clean pictures I already downloaded?"
+   ]
+  },
+  "words": 634,
+  "main_words": 551,
+  "main_links": [
+   "/",
+   "/guides",
+   "/guides/gemini-watermark-vs-synthid",
+   "/guides/remove-gemini-watermark-from-image",
+   "/guides/remove-gemini-watermark-from-video",
+   "/image"
+  ],
+  "all_links": [
+   "/",
+   "/about",
+   "/contact",
+   "/guides",
+   "/guides/gemini-watermark-vs-synthid",
+   "/guides/remove-gemini-watermark-from-image",
+   "/guides/remove-gemini-watermark-from-video",
+   "/image",
+   "/privacy-policy",
+   "/terms-and-conditions",
+   "/video"
+  ],
+  "text": "Bellix.us / Guides How to turn off the Gemini watermark Gemini has a Media Watermark setting that stops the visible sparkle from being added to new images, videos and music. Here is where to find it, who gets it, and what to do with files you already have. Published 2027-01-01 . Last updated 2027-01-01 . The short answer For new files, use Google's own setting: Settings, then Media Watermark, then off. You do not need Bellix or any other tool for that. For a file you already saved with the sparkle on it, create it again with the setting off. If you cannot create the same image or video again, a cleaner such as Bellix can work on the visible mark. Turn it off in Gemini Open Gemini on your computer . Go to gemini.google.com and sign in. Open the setting . At the bottom left, choose Settings, then Media Watermark. Turn it off . Switch the visible watermark setting off. Create the file again . The setting applies to media you make after the change, so generate and download a new copy. Google Flow has its own switch The Gemini setting covers Gemini Apps only. In Google Flow, open the menu under your profile picture and use the Visible watermarking toggle. Why you may not see the setting Google says that in India, South Korea and Vietnam the Gemini setting appears only with an AI Ultra subscription. Flow names the AI Ultra 20x plan. For everyone else in those countries the visible mark is applied automatically. Some countries require a visible label on AI-generated media. If that applies to you, keep the mark. Do not use Bellix or another editor to get around a labelling rule. What the setting does not change Invisible SynthID watermarks are still added. Content Credentials, the metadata that records how a file was made, are still added. Files you have already downloaded stay as they are. Which option fits your file New image or video: turn the setting off before you create it. This gives the best quality because nothing has to be repaired. Old image you cannot create again: use the Bellix image cleaner on the original PNG, JPEG or WebP. Old video you cannot create again: use the Bellix video cleaner on the original file, up to 500 MB. The result is a re-encoded MP4. A file someone else made: ask the owner. Edit only media you created or have permission to edit. Frequently asked questions Can I turn off the Gemini watermark for free? Google's help page limits the setting by plan only in India, South Korea and Vietnam, where it needs an AI Ultra subscription. Does turning it off remove SynthID? No. Google says the setting controls only the visible watermark. SynthID and Content Credentials are not affected, and Bellix does not remove SynthID either. Will it clean pictures I already downloaded? No. It applies to media you create after changing it. Create the file again, or clean the visible mark on a copy you own. Sources Google: Manage watermark settings in Gemini Apps Google: Get started with Google Flow Try it on your own file Clean an image you already saved Related: Remove the Gemini watermark from an image Remove the Gemini watermark from a video Visible watermark vs SynthID"
+ },
+ "/oauth/consent": {
+  "title": "Connect to Bellix | Bellix",
+  "desc": "Clean supported visible Gemini and Veo watermarks from images and videos online. Free browser-based editing with no sign-up required.",
+  "h": {
+   "h1": [],
+   "h2": [
+    "Clean the mark.Keep the picture."
+   ],
+   "h3": []
+  },
+  "words": 84,
+  "main_words": 1,
+  "main_links": [],
+  "all_links": [
+   "/",
+   "/about",
+   "/contact",
+   "/guides",
+   "/image",
+   "/privacy-policy",
+   "/terms-and-conditions",
+   "/video"
+  ],
+  "text": "Loading…"
+ }
+}

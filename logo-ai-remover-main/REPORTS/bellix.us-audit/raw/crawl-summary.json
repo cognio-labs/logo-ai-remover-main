@@ -1,0 +1,460 @@
+{
+  "meta": {
+    "start_url": "https://www.bellix.us/",
+    "canonical_host": "www.bellix.us",
+    "pages_crawled": 11,
+    "max_pages": 100,
+    "robots_skipped": 0,
+    "robots_status": "ok",
+    "robots_http_status": 200,
+    "robots_error": null,
+    "crawl_blocked_reason": null,
+    "errors_count": 0,
+    "sitemap_urls_count": 11,
+    "depth_limited": false,
+    "rate_limited": false,
+    "truncated": false,
+    "crawl_complete": true
+  },
+  "summary": {
+    "status_counts": {
+      "200": 11
+    },
+    "duplicate_titles": [],
+    "duplicate_descriptions": [],
+    "duplicate_h1s": [],
+    "missing_titles": [],
+    "missing_descriptions": [],
+    "thin_pages_under_300w": [
+      "https://www.bellix.us/contact",
+      "https://www.bellix.us/guides/gemini-watermark-not-removed",
+      "https://www.bellix.us/terms-and-conditions"
+    ],
+    "redirect_chains": [],
+    "broken_internal_links": [],
+    "orphan_urls": [],
+    "orphans_verified": true,
+    "unverified_orphan_candidates": [],
+    "uncrawled_sitemap_urls": [],
+    "ai_directive_pages": [],
+    "top_linked_pages": [
+      {
+        "url": "https://www.bellix.us/",
+        "inlinks": 10
+      },
+      {
+        "url": "https://www.bellix.us/contact",
+        "inlinks": 10
+      },
+      {
+        "url": "https://www.bellix.us/image",
+        "inlinks": 10
+      },
+      {
+        "url": "https://www.bellix.us/privacy-policy",
+        "inlinks": 10
+      },
+      {
+        "url": "https://www.bellix.us/terms-and-conditions",
+        "inlinks": 10
+      },
+      {
+        "url": "https://www.bellix.us/video",
+        "inlinks": 10
+      },
+      {
+        "url": "https://www.bellix.us/guides/gemini-watermark-vs-synthid",
+        "inlinks": 5
+      },
+      {
+        "url": "https://www.bellix.us/guides/remove-gemini-watermark-from-image",
+        "inlinks": 4
+      },
+      {
+        "url": "https://www.bellix.us/guides/remove-gemini-watermark-from-video",
+        "inlinks": 4
+      },
+      {
+        "url": "https://www.bellix.us/guides/gemini-watermark-not-removed",
+        "inlinks": 2
+      }
+    ],
+    "least_linked_pages": [
+      {
+        "url": "https://www.bellix.us/guides/gemini-watermark-not-removed",
+        "inlinks": 2
+      },
+      {
+        "url": "https://www.bellix.us/guides/remove-veo-watermark-from-video",
+        "inlinks": 2
+      },
+      {
+        "url": "https://www.bellix.us/guides/remove-gemini-watermark-from-image",
+        "inlinks": 4
+      },
+      {
+        "url": "https://www.bellix.us/guides/remove-gemini-watermark-from-video",
+        "inlinks": 4
+      },
+      {
+        "url": "https://www.bellix.us/guides/gemini-watermark-vs-synthid",
+        "inlinks": 5
+      },
+      {
+        "url": "https://www.bellix.us/",
+        "inlinks": 10
+      },
+      {
+        "url": "https://www.bellix.us/contact",
+        "inlinks": 10
+      },
+      {
+        "url": "https://www.bellix.us/image",
+        "inlinks": 10
+      },
+      {
+        "url": "https://www.bellix.us/privacy-policy",
+        "inlinks": 10
+      },
+      {
+        "url": "https://www.bellix.us/terms-and-conditions",
+        "inlinks": 10
+      }
+    ]
+  },
+  "pages": [
+    {
+      "url": "https://www.bellix.us/",
+      "final_url": "https://www.bellix.us/",
+      "status": 200,
+      "depth": 0,
+      "redirect_hops": 0,
+      "title": "AI Watermark Remover \u2013 Gemini Image & Video Cleaner | Bellix",
+      "title_len": 60,
+      "meta_description": "Remove the visible Gemini sparkle and Veo watermark from images and videos online. Preview the result before you download. Nothing to install.",
+      "desc_len": 142,
+      "h1": [
+        "Remove the Gemini watermark from images & videos"
+      ],
+      "h1_count": 1,
+      "word_count": 569,
+      "canonical": "https://www.bellix.us",
+      "inlinks": 10,
+      "outlinks": 5,
+      "images_total": 31,
+      "images_content_total": 17,
+      "images_missing_alt": 0,
+      "images_control_missing_alt": 0,
+      "schema_types": [
+        "ItemList",
+        "Organization",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://www.bellix.us/contact",
+      "final_url": "https://www.bellix.us/contact",
+      "status": 200,
+      "depth": 1,
+      "redirect_hops": 0,
+      "title": "Contact Support \u2014 File Formats, Exports & Account Help | Bellix",
+      "title_len": 63,
+      "meta_description": "Contact Bellix support for questions about image and video cleanup formats and exports.",
+      "desc_len": 87,
+      "h1": [
+        "Contact Bellix Support"
+      ],
+      "h1_count": 1,
+      "word_count": 94,
+      "canonical": "https://www.bellix.us/contact",
+      "inlinks": 10,
+      "outlinks": 5,
+      "images_total": 7,
+      "images_content_total": 6,
+      "images_missing_alt": 0,
+      "images_control_missing_alt": 0,
+      "schema_types": [
+        "Organization",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://www.bellix.us/guides/gemini-watermark-not-removed",
+      "final_url": "https://www.bellix.us/guides/gemini-watermark-not-removed",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "Gemini Watermark Not Removed? Causes and Fixes | Bellix",
+      "title_len": 55,
+      "meta_description": "Sparkle still visible, a faint outline or a smudged corner after cleaning? Check the source file, size, format and mode, and learn when it cannot be fixed.",
+      "desc_len": 155,
+      "h1": [
+        "Gemini watermark still visible? What to check"
+      ],
+      "h1_count": 1,
+      "word_count": 266,
+      "canonical": "https://www.bellix.us/guides/gemini-watermark-not-removed",
+      "inlinks": 2,
+      "outlinks": 8,
+      "images_total": 6,
+      "images_content_total": 5,
+      "images_missing_alt": 0,
+      "images_control_missing_alt": 0,
+      "schema_types": [
+        "Article",
+        "BreadcrumbList",
+        "FAQPage",
+        "Organization",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://www.bellix.us/guides/gemini-watermark-vs-synthid",
+      "final_url": "https://www.bellix.us/guides/gemini-watermark-vs-synthid",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "Gemini Watermark vs SynthID: What Can Be Removed | Bellix",
+      "title_len": 57,
+      "meta_description": "The visible Gemini sparkle and the invisible SynthID signal are different. What each is, what Bellix removes, and how to edit your own AI media responsibly.",
+      "desc_len": 156,
+      "h1": [
+        "Visible Gemini watermark vs SynthID: what can and cannot be removed"
+      ],
+      "h1_count": 1,
+      "word_count": 432,
+      "canonical": "https://www.bellix.us/guides/gemini-watermark-vs-synthid",
+      "inlinks": 5,
+      "outlinks": 8,
+      "images_total": 6,
+      "images_content_total": 5,
+      "images_missing_alt": 0,
+      "images_control_missing_alt": 0,
+      "schema_types": [
+        "Article",
+        "BreadcrumbList",
+        "FAQPage",
+        "Organization",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://www.bellix.us/guides/remove-gemini-watermark-from-image",
+      "final_url": "https://www.bellix.us/guides/remove-gemini-watermark-from-image",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "Remove Gemini Watermark from Image: Step-by-Step | Bellix",
+      "title_len": 57,
+      "meta_description": "Clean the visible Gemini sparkle from your own PNG, JPEG or WebP image in your browser. Steps, a real before/after test, supported formats and honest limits.",
+      "desc_len": 157,
+      "h1": [
+        "How to remove the Gemini sparkle watermark from an image"
+      ],
+      "h1_count": 1,
+      "word_count": 595,
+      "canonical": "https://www.bellix.us/guides/remove-gemini-watermark-from-image",
+      "inlinks": 4,
+      "outlinks": 8,
+      "images_total": 8,
+      "images_content_total": 7,
+      "images_missing_alt": 0,
+      "images_control_missing_alt": 0,
+      "schema_types": [
+        "Article",
+        "BreadcrumbList",
+        "FAQPage",
+        "HowTo",
+        "Organization",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://www.bellix.us/guides/remove-gemini-watermark-from-video",
+      "final_url": "https://www.bellix.us/guides/remove-gemini-watermark-from-video",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "Remove Gemini or Veo Watermark from Video: Guide | Bellix",
+      "title_len": 57,
+      "meta_description": "Clean the visible Gemini or Veo sparkle from your own MP4, MOV, WebM or MKV video up to 500 MB. Steps, audio handling, re-encoding limits and FAQs.",
+      "desc_len": 147,
+      "h1": [
+        "How to remove the Gemini watermark from a video"
+      ],
+      "h1_count": 1,
+      "word_count": 598,
+      "canonical": "https://www.bellix.us/guides/remove-gemini-watermark-from-video",
+      "inlinks": 4,
+      "outlinks": 8,
+      "images_total": 6,
+      "images_content_total": 5,
+      "images_missing_alt": 0,
+      "images_control_missing_alt": 0,
+      "schema_types": [
+        "Article",
+        "BreadcrumbList",
+        "FAQPage",
+        "HowTo",
+        "Organization",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://www.bellix.us/guides/remove-veo-watermark-from-video",
+      "final_url": "https://www.bellix.us/guides/remove-veo-watermark-from-video",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "Veo Watermark Remover: Clean the Veo Mark from a Video | Bellix",
+      "title_len": 63,
+      "meta_description": "Clean the visible Veo text label or sparkle from your own MP4, MOV, WebM or MKV video. Which mark you have, the steps, what to check and the limits.",
+      "desc_len": 148,
+      "h1": [
+        "How to remove the Veo watermark from a video"
+      ],
+      "h1_count": 1,
+      "word_count": 361,
+      "canonical": "https://www.bellix.us/guides/remove-veo-watermark-from-video",
+      "inlinks": 2,
+      "outlinks": 9,
+      "images_total": 6,
+      "images_content_total": 5,
+      "images_missing_alt": 0,
+      "images_control_missing_alt": 0,
+      "schema_types": [
+        "Article",
+        "BreadcrumbList",
+        "FAQPage",
+        "HowTo",
+        "Organization",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://www.bellix.us/image",
+      "final_url": "https://www.bellix.us/image",
+      "status": 200,
+      "depth": 1,
+      "redirect_hops": 0,
+      "title": "Gemini Watermark Remover \u2013 Remove Gemini Logo from Images | Bellix",
+      "title_len": 66,
+      "meta_description": "Remove visible Gemini sparkle watermarks and logos from images online with Bellix. Clean supported Gemini-generated images and download your edited photo.",
+      "desc_len": 154,
+      "h1": [
+        "Gemini Image Watermark Remover"
+      ],
+      "h1_count": 1,
+      "word_count": 1073,
+      "canonical": "https://www.bellix.us/image",
+      "inlinks": 10,
+      "outlinks": 7,
+      "images_total": 47,
+      "images_content_total": 30,
+      "images_missing_alt": 0,
+      "images_control_missing_alt": 0,
+      "schema_types": [
+        "BreadcrumbList",
+        "HowTo",
+        "Organization",
+        "SoftwareApplication",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://www.bellix.us/privacy-policy",
+      "final_url": "https://www.bellix.us/privacy-policy",
+      "status": 200,
+      "depth": 1,
+      "redirect_hops": 0,
+      "title": "Privacy Policy | Bellix",
+      "title_len": 23,
+      "meta_description": "What Bellix collects, how it is used, which services process it and how to ask for deletion.",
+      "desc_len": 92,
+      "h1": [
+        "Privacy Policy"
+      ],
+      "h1_count": 1,
+      "word_count": 371,
+      "canonical": "https://www.bellix.us/privacy-policy",
+      "inlinks": 10,
+      "outlinks": 5,
+      "images_total": 6,
+      "images_content_total": 5,
+      "images_missing_alt": 0,
+      "images_control_missing_alt": 0,
+      "schema_types": [
+        "Organization",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://www.bellix.us/terms-and-conditions",
+      "final_url": "https://www.bellix.us/terms-and-conditions",
+      "status": 200,
+      "depth": 1,
+      "redirect_hops": 0,
+      "title": "Terms of Service | Bellix",
+      "title_len": 25,
+      "meta_description": "The rules for using Bellix: permitted use, your content, accounts, payments and availability.",
+      "desc_len": 93,
+      "h1": [
+        "Terms of Service"
+      ],
+      "h1_count": 1,
+      "word_count": 237,
+      "canonical": "https://www.bellix.us/terms-and-conditions",
+      "inlinks": 10,
+      "outlinks": 5,
+      "images_total": 6,
+      "images_content_total": 5,
+      "images_missing_alt": 0,
+      "images_control_missing_alt": 0,
+      "schema_types": [
+        "Organization",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "https://www.bellix.us/video",
+      "final_url": "https://www.bellix.us/video",
+      "status": 200,
+      "depth": 1,
+      "redirect_hops": 0,
+      "title": "Gemini Video Watermark Remover \u2013 Remove Gemini & Veo Logo | Bellix",
+      "title_len": 66,
+      "meta_description": "Remove supported visible Gemini and Veo sparkle watermarks from videos online with Bellix. Clean your video, preview the result and download the edited MP4.",
+      "desc_len": 156,
+      "h1": [
+        "Gemini Video Watermark Remover"
+      ],
+      "h1_count": 1,
+      "word_count": 1386,
+      "canonical": "https://www.bellix.us/video",
+      "inlinks": 10,
+      "outlinks": 9,
+      "images_total": 40,
+      "images_content_total": 39,
+      "images_missing_alt": 0,
+      "images_control_missing_alt": 0,
+      "schema_types": [
+        "BreadcrumbList",
+        "HowTo",
+        "Organization",
+        "SoftwareApplication",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    }
+  ]
+}

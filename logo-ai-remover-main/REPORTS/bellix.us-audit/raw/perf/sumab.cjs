@@ -1,0 +1,2 @@
+const d=JSON.parse(require('fs').readFileSync('ab.json'));const med=a=>{a=a.slice().sort((x,y)=>x-y);return a[Math.floor((a.length-1)/2)]};
+for(const p of [...new Set(d.map(x=>x.path))])for(const m of [...new Set(d.map(x=>x.mode))]){const r=d.filter(x=>x.path===p&&x.mode===m);const f=k=>Math.round(med(r.map(k)));console.log(p,m,'n='+r.length,'FCP',f(x=>x.fcp),'LCP',f(x=>x.lcp),'TBT',f(x=>x.tbt),'KB',f(x=>Object.values(x.bytes).reduce((a,b)=>a+b,0)/1024),'lcpEl',r[0].lcpEl.slice(0,12))}

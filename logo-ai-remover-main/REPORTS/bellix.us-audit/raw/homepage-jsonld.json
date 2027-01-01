@@ -1,0 +1,88 @@
+{
+  "block_count": 2,
+  "processed_count": 2,
+  "total_bytes": 1297,
+  "truncated": false,
+  "blocks": [
+    {
+      "index": 1,
+      "size_bytes": 675,
+      "valid": true,
+      "types": [
+        "ContactPoint",
+        "Organization",
+        "SearchAction",
+        "WebSite"
+      ],
+      "types_truncated": false,
+      "data": {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://www.bellix.us/#organization",
+            "name": "Bellix",
+            "alternateName": "Bellix.us",
+            "url": "https://www.bellix.us/",
+            "logo": "https://www.bellix.us/android-chrome-512x512.png",
+            "contactPoint": {
+              "@type": "ContactPoint",
+              "contactType": "customer support",
+              "url": "https://www.bellix.us/contact"
+            }
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://www.bellix.us/#website",
+            "name": "Bellix",
+            "url": "https://www.bellix.us/",
+            "publisher": {
+              "@id": "https://www.bellix.us/#organization"
+            },
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": "https://www.bellix.us/tools?q={search_term_string}",
+              "query-input": "required name=search_term_string"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "size_bytes": 622,
+      "valid": true,
+      "types": [
+        "ItemList",
+        "ListItem"
+      ],
+      "types_truncated": false,
+      "data": {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "ItemList",
+            "name": "Online Image & Video Watermark Tools",
+            "numberOfItems": 2,
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Visible Image Watermark Cleaner",
+                "url": "https://www.bellix.us/image",
+                "description": "Clean visible corner sparkles from PNG, JPEG, and WebP images directly in the browser using HTML5 Canvas."
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Video Watermark Remover (Gemini & Veo)",
+                "url": "https://www.bellix.us/video",
+                "description": "Clean visible corner watermarks on MP4, MOV, WebM, and MKV clips up to 500 MB with Restore or Crop modes."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

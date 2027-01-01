@@ -1,0 +1,1762 @@
+{
+  "data_source": "unmeasured_discovery",
+  "note": "Free discovery (on-site n-grams + optional autocomplete). Search volume and difficulty are unmeasured; connect GSC or DataForSEO for measured metrics.",
+  "autocomplete_status": "ok",
+  "keywords": [
+    {
+      "keyword": "gemini watermark",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 12,
+      "doc_frequency": 6,
+      "relevance_score": 75.0,
+      "cluster": "watermark",
+      "urls": [
+        "https://www.bellix.us/",
+        "https://www.bellix.us/guides/gemini-watermark-not-removed",
+        "https://www.bellix.us/guides/gemini-watermark-vs-synthid",
+        "https://www.bellix.us/guides/remove-gemini-watermark-from-image",
+        "https://www.bellix.us/guides/remove-gemini-watermark-from-video",
+        "https://www.bellix.us/image"
+      ]
+    },
+    {
+      "keyword": "watermark remover",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 6,
+      "doc_frequency": 4,
+      "relevance_score": 34.0,
+      "cluster": "watermark",
+      "urls": [
+        "https://www.bellix.us/",
+        "https://www.bellix.us/guides/remove-veo-watermark-from-video",
+        "https://www.bellix.us/image",
+        "https://www.bellix.us/video"
+      ]
+    },
+    {
+      "keyword": "remove gemini",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 6,
+      "doc_frequency": 4,
+      "relevance_score": 32.0,
+      "cluster": "gemini",
+      "urls": [
+        "https://www.bellix.us/guides/remove-gemini-watermark-from-image",
+        "https://www.bellix.us/guides/remove-gemini-watermark-from-video",
+        "https://www.bellix.us/image",
+        "https://www.bellix.us/video"
+      ]
+    },
+    {
+      "keyword": "visible gemini",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 7,
+      "doc_frequency": 6,
+      "relevance_score": 28.75,
+      "cluster": "visible",
+      "urls": [
+        "https://www.bellix.us/",
+        "https://www.bellix.us/guides/gemini-watermark-vs-synthid",
+        "https://www.bellix.us/guides/remove-gemini-watermark-from-image",
+        "https://www.bellix.us/guides/remove-gemini-watermark-from-video",
+        "https://www.bellix.us/image",
+        "https://www.bellix.us/video"
+      ]
+    },
+    {
+      "keyword": "veo watermark",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 5,
+      "doc_frequency": 3,
+      "relevance_score": 21.0,
+      "cluster": "watermark",
+      "urls": [
+        "https://www.bellix.us/",
+        "https://www.bellix.us/guides/remove-gemini-watermark-from-video",
+        "https://www.bellix.us/guides/remove-veo-watermark-from-video"
+      ]
+    },
+    {
+      "keyword": "watermark from video",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 5,
+      "doc_frequency": 2,
+      "relevance_score": 20.7,
+      "cluster": "watermark",
+      "urls": [
+        "https://www.bellix.us/guides/remove-gemini-watermark-from-video",
+        "https://www.bellix.us/guides/remove-veo-watermark-from-video"
+      ]
+    },
+    {
+      "keyword": "gemini sparkle",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 5,
+      "doc_frequency": 4,
+      "relevance_score": 17.0,
+      "cluster": "sparkle",
+      "urls": [
+        "https://www.bellix.us/",
+        "https://www.bellix.us/guides/gemini-watermark-vs-synthid",
+        "https://www.bellix.us/guides/remove-gemini-watermark-from-image",
+        "https://www.bellix.us/image"
+      ]
+    },
+    {
+      "keyword": "remove the gemini",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 3,
+      "doc_frequency": 3,
+      "relevance_score": 15.09,
+      "cluster": "gemini",
+      "urls": [
+        "https://www.bellix.us/",
+        "https://www.bellix.us/guides/remove-gemini-watermark-from-image",
+        "https://www.bellix.us/guides/remove-gemini-watermark-from-video"
+      ]
+    },
+    {
+      "keyword": "visible gemini sparkle",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 4,
+      "doc_frequency": 4,
+      "relevance_score": 13.8,
+      "cluster": "visible",
+      "urls": [
+        "https://www.bellix.us/",
+        "https://www.bellix.us/guides/gemini-watermark-vs-synthid",
+        "https://www.bellix.us/guides/remove-gemini-watermark-from-image",
+        "https://www.bellix.us/image"
+      ]
+    },
+    {
+      "keyword": "remove gemini watermark",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 3,
+      "doc_frequency": 2,
+      "relevance_score": 12.08,
+      "cluster": "watermark",
+      "urls": [
+        "https://www.bellix.us/guides/remove-gemini-watermark-from-image",
+        "https://www.bellix.us/guides/remove-gemini-watermark-from-video"
+      ]
+    },
+    {
+      "keyword": "gemini watermark vs",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 3,
+      "doc_frequency": 1,
+      "relevance_score": 10.78,
+      "cluster": "watermark",
+      "urls": [
+        "https://www.bellix.us/guides/gemini-watermark-vs-synthid"
+      ]
+    },
+    {
+      "keyword": "watermark vs synthid",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 3,
+      "doc_frequency": 1,
+      "relevance_score": 10.78,
+      "cluster": "watermark",
+      "urls": [
+        "https://www.bellix.us/guides/gemini-watermark-vs-synthid"
+      ]
+    },
+    {
+      "keyword": "remover remove gemini",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 2,
+      "doc_frequency": 2,
+      "relevance_score": 10.35,
+      "cluster": "gemini",
+      "urls": [
+        "https://www.bellix.us/image",
+        "https://www.bellix.us/video"
+      ]
+    },
+    {
+      "keyword": "watermark remover remove",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 2,
+      "doc_frequency": 2,
+      "relevance_score": 10.35,
+      "cluster": "watermark",
+      "urls": [
+        "https://www.bellix.us/image",
+        "https://www.bellix.us/video"
+      ]
+    },
+    {
+      "keyword": "privacy policy",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 3,
+      "doc_frequency": 1,
+      "relevance_score": 9.38,
+      "cluster": "privacy",
+      "urls": [
+        "https://www.bellix.us/privacy-policy"
+      ]
+    },
+    {
+      "keyword": "vs synthid",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 3,
+      "doc_frequency": 1,
+      "relevance_score": 9.38,
+      "cluster": "vs",
+      "urls": [
+        "https://www.bellix.us/guides/gemini-watermark-vs-synthid"
+      ]
+    },
+    {
+      "keyword": "watermark vs",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 3,
+      "doc_frequency": 1,
+      "relevance_score": 9.38,
+      "cluster": "watermark",
+      "urls": [
+        "https://www.bellix.us/guides/gemini-watermark-vs-synthid"
+      ]
+    },
+    {
+      "keyword": "clean the visible",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 3,
+      "doc_frequency": 3,
+      "relevance_score": 9.06,
+      "cluster": "visible",
+      "urls": [
+        "https://www.bellix.us/guides/remove-gemini-watermark-from-image",
+        "https://www.bellix.us/guides/remove-gemini-watermark-from-video",
+        "https://www.bellix.us/guides/remove-veo-watermark-from-video"
+      ]
+    },
+    {
+      "keyword": "remover remove",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 2,
+      "doc_frequency": 2,
+      "relevance_score": 9.0,
+      "cluster": "remove",
+      "urls": [
+        "https://www.bellix.us/image",
+        "https://www.bellix.us/video"
+      ]
+    },
+    {
+      "keyword": "gemini image",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 2,
+      "doc_frequency": 2,
+      "relevance_score": 8.25,
+      "cluster": "gemini",
+      "urls": [
+        "https://www.bellix.us/",
+        "https://www.bellix.us/image"
+      ]
+    },
+    {
+      "keyword": "gemini video watermark",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 2,
+      "doc_frequency": 1,
+      "relevance_score": 7.91,
+      "cluster": "watermark",
+      "urls": [
+        "https://www.bellix.us/video"
+      ]
+    },
+    {
+      "keyword": "terms of service",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 2,
+      "doc_frequency": 1,
+      "relevance_score": 7.91,
+      "cluster": "terms",
+      "urls": [
+        "https://www.bellix.us/terms-and-conditions"
+      ]
+    },
+    {
+      "keyword": "video watermark remover",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 2,
+      "doc_frequency": 1,
+      "relevance_score": 7.91,
+      "cluster": "watermark",
+      "urls": [
+        "https://www.bellix.us/video"
+      ]
+    },
+    {
+      "keyword": "watermark from image",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 2,
+      "doc_frequency": 1,
+      "relevance_score": 7.19,
+      "cluster": "watermark",
+      "urls": [
+        "https://www.bellix.us/guides/remove-gemini-watermark-from-image"
+      ]
+    },
+    {
+      "keyword": "watermark not removed",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 2,
+      "doc_frequency": 1,
+      "relevance_score": 7.19,
+      "cluster": "watermark",
+      "urls": [
+        "https://www.bellix.us/guides/gemini-watermark-not-removed"
+      ]
+    },
+    {
+      "keyword": "gemini video",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 2,
+      "doc_frequency": 1,
+      "relevance_score": 6.88,
+      "cluster": "gemini",
+      "urls": [
+        "https://www.bellix.us/video"
+      ]
+    },
+    {
+      "keyword": "video watermark",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 2,
+      "doc_frequency": 1,
+      "relevance_score": 6.88,
+      "cluster": "watermark",
+      "urls": [
+        "https://www.bellix.us/video"
+      ]
+    },
+    {
+      "keyword": "gemini or veo",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 2,
+      "doc_frequency": 1,
+      "relevance_score": 6.47,
+      "cluster": "gemini",
+      "urls": [
+        "https://www.bellix.us/guides/remove-gemini-watermark-from-video"
+      ]
+    },
+    {
+      "keyword": "contact bellix support",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 2,
+      "doc_frequency": 1,
+      "relevance_score": 5.75,
+      "cluster": "bellix",
+      "urls": [
+        "https://www.bellix.us/contact"
+      ]
+    },
+    {
+      "keyword": "watermark from images",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 2,
+      "doc_frequency": 1,
+      "relevance_score": 5.75,
+      "cluster": "watermark",
+      "urls": [
+        "https://www.bellix.us/"
+      ]
+    },
+    {
+      "keyword": "online with bellix",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 2,
+      "doc_frequency": 2,
+      "relevance_score": 5.17,
+      "cluster": "bellix",
+      "urls": [
+        "https://www.bellix.us/image",
+        "https://www.bellix.us/video"
+      ]
+    },
+    {
+      "keyword": "preview the result",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 2,
+      "doc_frequency": 2,
+      "relevance_score": 5.17,
+      "cluster": "result",
+      "urls": [
+        "https://www.bellix.us/",
+        "https://www.bellix.us/video"
+      ]
+    },
+    {
+      "keyword": "webm or mkv",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 2,
+      "doc_frequency": 2,
+      "relevance_score": 5.17,
+      "cluster": "webm",
+      "urls": [
+        "https://www.bellix.us/guides/remove-gemini-watermark-from-video",
+        "https://www.bellix.us/guides/remove-veo-watermark-from-video"
+      ]
+    },
+    {
+      "keyword": "bellix support",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 2,
+      "doc_frequency": 1,
+      "relevance_score": 5.0,
+      "cluster": "bellix",
+      "urls": [
+        "https://www.bellix.us/contact"
+      ]
+    },
+    {
+      "keyword": "contact bellix",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 2,
+      "doc_frequency": 1,
+      "relevance_score": 5.0,
+      "cluster": "bellix",
+      "urls": [
+        "https://www.bellix.us/contact"
+      ]
+    },
+    {
+      "keyword": "still visible",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 2,
+      "doc_frequency": 1,
+      "relevance_score": 5.0,
+      "cluster": "visible",
+      "urls": [
+        "https://www.bellix.us/guides/gemini-watermark-not-removed"
+      ]
+    },
+    {
+      "keyword": "mkv video",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 2,
+      "doc_frequency": 2,
+      "relevance_score": 4.5,
+      "cluster": "video",
+      "urls": [
+        "https://www.bellix.us/guides/remove-gemini-watermark-from-video",
+        "https://www.bellix.us/guides/remove-veo-watermark-from-video"
+      ]
+    },
+    {
+      "keyword": "sparkle watermarks",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 2,
+      "doc_frequency": 2,
+      "relevance_score": 4.5,
+      "cluster": "sparkle",
+      "urls": [
+        "https://www.bellix.us/image",
+        "https://www.bellix.us/video"
+      ]
+    },
+    {
+      "keyword": "veo sparkle",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 2,
+      "doc_frequency": 2,
+      "relevance_score": 4.5,
+      "cluster": "sparkle",
+      "urls": [
+        "https://www.bellix.us/guides/remove-gemini-watermark-from-video",
+        "https://www.bellix.us/video"
+      ]
+    },
+    {
+      "keyword": "videos online",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 2,
+      "doc_frequency": 2,
+      "relevance_score": 4.5,
+      "cluster": "online",
+      "urls": [
+        "https://www.bellix.us/",
+        "https://www.bellix.us/video"
+      ]
+    },
+    {
+      "keyword": "ai watermark remover",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 1,
+      "doc_frequency": 1,
+      "relevance_score": 4.31,
+      "cluster": "watermark",
+      "urls": [
+        "https://www.bellix.us/"
+      ]
+    },
+    {
+      "keyword": "causes and fixes",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 1,
+      "doc_frequency": 1,
+      "relevance_score": 4.31,
+      "cluster": "fixes",
+      "urls": [
+        "https://www.bellix.us/guides/gemini-watermark-not-removed"
+      ]
+    },
+    {
+      "keyword": "clean the veo",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 1,
+      "doc_frequency": 1,
+      "relevance_score": 4.31,
+      "cluster": "clean",
+      "urls": [
+        "https://www.bellix.us/guides/remove-veo-watermark-from-video"
+      ]
+    },
+    {
+      "keyword": "contact support file",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 1,
+      "doc_frequency": 1,
+      "relevance_score": 4.31,
+      "cluster": "file",
+      "urls": [
+        "https://www.bellix.us/contact"
+      ]
+    },
+    {
+      "keyword": "exports account help",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 1,
+      "doc_frequency": 1,
+      "relevance_score": 4.31,
+      "cluster": "help",
+      "urls": [
+        "https://www.bellix.us/contact"
+      ]
+    },
+    {
+      "keyword": "gemini image video",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 1,
+      "doc_frequency": 1,
+      "relevance_score": 4.31,
+      "cluster": "gemini",
+      "urls": [
+        "https://www.bellix.us/"
+      ]
+    },
+    {
+      "keyword": "gemini veo logo",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 1,
+      "doc_frequency": 1,
+      "relevance_score": 4.31,
+      "cluster": "gemini",
+      "urls": [
+        "https://www.bellix.us/video"
+      ]
+    },
+    {
+      "keyword": "gemini watermark remover",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 1,
+      "doc_frequency": 1,
+      "relevance_score": 4.31,
+      "cluster": "watermark",
+      "urls": [
+        "https://www.bellix.us/image"
+      ]
+    },
+    {
+      "keyword": "image video cleaner",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 1,
+      "doc_frequency": 1,
+      "relevance_score": 4.31,
+      "cluster": "video",
+      "urls": [
+        "https://www.bellix.us/"
+      ]
+    },
+    {
+      "keyword": "logo from images",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 1,
+      "doc_frequency": 1,
+      "relevance_score": 4.31,
+      "cluster": "logo",
+      "urls": [
+        "https://www.bellix.us/image"
+      ]
+    },
+    {
+      "keyword": "bellix",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "bellix 20 mg",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "bellix cena",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "bellix chpl",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "bellix lek",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "bellix mp",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "bellix na co",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "bellix zamienniki",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "best gemini watermark remover",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "best gemini watermark remover extension",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "best gemini watermark remover free",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "best gemini watermark remover online",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "best gemini watermark remover reddit",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "best gemini watermark remover video",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "can gemini remove watermark from video",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "can we remove gemini watermark from image",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "can you remove the veo watermark",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "does vsdc have a watermark",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "free veo 3 watermark remover",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "gemini ai remove watermark",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "gemini and veo watermark remover",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "gemini image remove watermark",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "gemini veo watermark remover",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "gemini watermark cleaner",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "gemini watermark cleaner extension",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "gemini watermark cleaner the best gemini watermark remover",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "gemini watermark remover ai",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "gemini watermark remover extension",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "gemini watermark remover free",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "gemini watermark remover free from video",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "gemini watermark remover from video",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "gemini watermark remover image",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "gemini watermark remover io",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "gemini watermark remover online",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "gemini watermark remover video",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "gemini watermark remover video online free",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "gemini watermark remover.io",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "how to delete gemini watermark",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "how to get rid of gemini watermark",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "how to remove gemini watermark from image",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "how to remove watermark easily",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "how to remove watermark from gemini images",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "how to remove watermark in gemini",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "how to take watermark off",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "how to use watermark remover",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "remove gemini watermark from image",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "remove gemini watermark from image free",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "remove gemini watermark from image online free",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "remove gemini watermark from pdf",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "remove gemini watermark from photo",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "remove gemini watermark from video",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "remove gemini watermark from video free",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "remove gemini watermark from video free online",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "remove gemini watermark online",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "remove google veo watermark",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "remove the gemini watermark",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "take off watermark free",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "take watermark off video",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "take watermark off video free",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "veo 3 watermark remover",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "veo 3.1 watermark remover",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "veo video watermark remover",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "video watermark remover for pc",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "video watermark remover free",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "watermark remover best app",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "watermark remover io reviews",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "watermark remover video free",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "why does gemini add a watermark",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    },
+    {
+      "keyword": "why does gemini watermark images",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_suggestion",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null
+    }
+  ],
+  "questions": [
+    {
+      "question": "How does gemini watermark work?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://www.bellix.us/",
+        "https://www.bellix.us/guides/gemini-watermark-not-removed",
+        "https://www.bellix.us/guides/gemini-watermark-vs-synthid",
+        "https://www.bellix.us/guides/remove-gemini-watermark-from-image",
+        "https://www.bellix.us/guides/remove-gemini-watermark-from-video",
+        "https://www.bellix.us/image"
+      ]
+    },
+    {
+      "question": "How does visible gemini work?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://www.bellix.us/",
+        "https://www.bellix.us/guides/gemini-watermark-vs-synthid",
+        "https://www.bellix.us/guides/remove-gemini-watermark-from-image",
+        "https://www.bellix.us/guides/remove-gemini-watermark-from-video",
+        "https://www.bellix.us/image",
+        "https://www.bellix.us/video"
+      ]
+    },
+    {
+      "question": "What is gemini watermark?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://www.bellix.us/",
+        "https://www.bellix.us/guides/gemini-watermark-not-removed",
+        "https://www.bellix.us/guides/gemini-watermark-vs-synthid",
+        "https://www.bellix.us/guides/remove-gemini-watermark-from-image",
+        "https://www.bellix.us/guides/remove-gemini-watermark-from-video",
+        "https://www.bellix.us/image"
+      ]
+    },
+    {
+      "question": "What is visible gemini?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://www.bellix.us/",
+        "https://www.bellix.us/guides/gemini-watermark-vs-synthid",
+        "https://www.bellix.us/guides/remove-gemini-watermark-from-image",
+        "https://www.bellix.us/guides/remove-gemini-watermark-from-video",
+        "https://www.bellix.us/image",
+        "https://www.bellix.us/video"
+      ]
+    },
+    {
+      "question": "How does gemini sparkle work?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://www.bellix.us/",
+        "https://www.bellix.us/guides/gemini-watermark-vs-synthid",
+        "https://www.bellix.us/guides/remove-gemini-watermark-from-image",
+        "https://www.bellix.us/image"
+      ]
+    },
+    {
+      "question": "How does remove gemini work?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://www.bellix.us/guides/remove-gemini-watermark-from-image",
+        "https://www.bellix.us/guides/remove-gemini-watermark-from-video",
+        "https://www.bellix.us/image",
+        "https://www.bellix.us/video"
+      ]
+    },
+    {
+      "question": "How does watermark remover work?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://www.bellix.us/",
+        "https://www.bellix.us/guides/remove-veo-watermark-from-video",
+        "https://www.bellix.us/image",
+        "https://www.bellix.us/video"
+      ]
+    },
+    {
+      "question": "What is gemini sparkle?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://www.bellix.us/",
+        "https://www.bellix.us/guides/gemini-watermark-vs-synthid",
+        "https://www.bellix.us/guides/remove-gemini-watermark-from-image",
+        "https://www.bellix.us/image"
+      ]
+    },
+    {
+      "question": "What is remove gemini?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://www.bellix.us/guides/remove-gemini-watermark-from-image",
+        "https://www.bellix.us/guides/remove-gemini-watermark-from-video",
+        "https://www.bellix.us/image",
+        "https://www.bellix.us/video"
+      ]
+    },
+    {
+      "question": "What is watermark remover?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://www.bellix.us/",
+        "https://www.bellix.us/guides/remove-veo-watermark-from-video",
+        "https://www.bellix.us/image",
+        "https://www.bellix.us/video"
+      ]
+    },
+    {
+      "question": "How does remove the gemini work?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://www.bellix.us/",
+        "https://www.bellix.us/guides/remove-gemini-watermark-from-image",
+        "https://www.bellix.us/guides/remove-gemini-watermark-from-video"
+      ]
+    },
+    {
+      "question": "How does veo watermark work?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://www.bellix.us/",
+        "https://www.bellix.us/guides/remove-gemini-watermark-from-video",
+        "https://www.bellix.us/guides/remove-veo-watermark-from-video"
+      ]
+    },
+    {
+      "question": "What is remove the gemini?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://www.bellix.us/",
+        "https://www.bellix.us/guides/remove-gemini-watermark-from-image",
+        "https://www.bellix.us/guides/remove-gemini-watermark-from-video"
+      ]
+    },
+    {
+      "question": "What is veo watermark?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://www.bellix.us/",
+        "https://www.bellix.us/guides/remove-gemini-watermark-from-video",
+        "https://www.bellix.us/guides/remove-veo-watermark-from-video"
+      ]
+    },
+    {
+      "question": "How does watermark from video work?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://www.bellix.us/guides/remove-gemini-watermark-from-video",
+        "https://www.bellix.us/guides/remove-veo-watermark-from-video"
+      ]
+    },
+    {
+      "question": "What is watermark from video?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://www.bellix.us/guides/remove-gemini-watermark-from-video",
+        "https://www.bellix.us/guides/remove-veo-watermark-from-video"
+      ]
+    },
+    {
+      "question": "How to remove the Gemini sparkle watermark from an image?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://www.bellix.us/guides/remove-gemini-watermark-from-image"
+      ]
+    },
+    {
+      "question": "How to remove the Gemini watermark from a video?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://www.bellix.us/guides/remove-gemini-watermark-from-video"
+      ]
+    },
+    {
+      "question": "How to remove the Veo watermark from a video?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://www.bellix.us/guides/remove-veo-watermark-from-video"
+      ]
+    },
+    {
+      "question": "can gemini remove watermark from video?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_or_forum",
+      "related_urls": []
+    },
+    {
+      "question": "can we remove gemini watermark from image?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_or_forum",
+      "related_urls": []
+    },
+    {
+      "question": "can you remove the veo watermark?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_or_forum",
+      "related_urls": []
+    },
+    {
+      "question": "does vsdc have a watermark?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_or_forum",
+      "related_urls": []
+    },
+    {
+      "question": "how to delete gemini watermark?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_or_forum",
+      "related_urls": []
+    },
+    {
+      "question": "how to get rid of gemini watermark?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_or_forum",
+      "related_urls": []
+    },
+    {
+      "question": "how to remove gemini watermark from image?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_or_forum",
+      "related_urls": []
+    },
+    {
+      "question": "how to remove watermark easily?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_or_forum",
+      "related_urls": []
+    },
+    {
+      "question": "how to remove watermark from gemini images?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_or_forum",
+      "related_urls": []
+    },
+    {
+      "question": "how to remove watermark in gemini?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_or_forum",
+      "related_urls": []
+    },
+    {
+      "question": "how to take watermark off?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_or_forum",
+      "related_urls": []
+    },
+    {
+      "question": "how to use watermark remover?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_or_forum",
+      "related_urls": []
+    },
+    {
+      "question": "why does gemini add a watermark?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_or_forum",
+      "related_urls": []
+    },
+    {
+      "question": "why does gemini watermark images?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "autocomplete_or_forum",
+      "related_urls": []
+    }
+  ],
+  "cannibalization_candidates": [
+    {
+      "phrase": "gemini watermark",
+      "page_count": 6,
+      "urls": [
+        "https://www.bellix.us/",
+        "https://www.bellix.us/guides/gemini-watermark-not-removed",
+        "https://www.bellix.us/guides/gemini-watermark-vs-synthid",
+        "https://www.bellix.us/guides/remove-gemini-watermark-from-image",
+        "https://www.bellix.us/guides/remove-gemini-watermark-from-video",
+        "https://www.bellix.us/image"
+      ],
+      "matched_in": [
+        "h1",
+        "title"
+      ]
+    },
+    {
+      "phrase": "remove gemini",
+      "page_count": 4,
+      "urls": [
+        "https://www.bellix.us/guides/remove-gemini-watermark-from-image",
+        "https://www.bellix.us/guides/remove-gemini-watermark-from-video",
+        "https://www.bellix.us/image",
+        "https://www.bellix.us/video"
+      ],
+      "matched_in": [
+        "title"
+      ]
+    },
+    {
+      "phrase": "watermark remover",
+      "page_count": 4,
+      "urls": [
+        "https://www.bellix.us/",
+        "https://www.bellix.us/guides/remove-veo-watermark-from-video",
+        "https://www.bellix.us/image",
+        "https://www.bellix.us/video"
+      ],
+      "matched_in": [
+        "h1",
+        "title"
+      ]
+    },
+    {
+      "phrase": "remove the gemini",
+      "page_count": 3,
+      "urls": [
+        "https://www.bellix.us/",
+        "https://www.bellix.us/guides/remove-gemini-watermark-from-image",
+        "https://www.bellix.us/guides/remove-gemini-watermark-from-video"
+      ],
+      "matched_in": [
+        "h1"
+      ]
+    },
+    {
+      "phrase": "gemini image",
+      "page_count": 2,
+      "urls": [
+        "https://www.bellix.us/",
+        "https://www.bellix.us/image"
+      ],
+      "matched_in": [
+        "h1",
+        "title"
+      ]
+    },
+    {
+      "phrase": "remover remove",
+      "page_count": 2,
+      "urls": [
+        "https://www.bellix.us/image",
+        "https://www.bellix.us/video"
+      ],
+      "matched_in": [
+        "title"
+      ]
+    },
+    {
+      "phrase": "remover remove gemini",
+      "page_count": 2,
+      "urls": [
+        "https://www.bellix.us/image",
+        "https://www.bellix.us/video"
+      ],
+      "matched_in": [
+        "title"
+      ]
+    },
+    {
+      "phrase": "veo watermark",
+      "page_count": 2,
+      "urls": [
+        "https://www.bellix.us/guides/remove-gemini-watermark-from-video",
+        "https://www.bellix.us/guides/remove-veo-watermark-from-video"
+      ],
+      "matched_in": [
+        "h1",
+        "title"
+      ]
+    },
+    {
+      "phrase": "watermark from video",
+      "page_count": 2,
+      "urls": [
+        "https://www.bellix.us/guides/remove-gemini-watermark-from-video",
+        "https://www.bellix.us/guides/remove-veo-watermark-from-video"
+      ],
+      "matched_in": [
+        "h1",
+        "title"
+      ]
+    },
+    {
+      "phrase": "watermark remover remove",
+      "page_count": 2,
+      "urls": [
+        "https://www.bellix.us/image",
+        "https://www.bellix.us/video"
+      ],
+      "matched_in": [
+        "title"
+      ]
+    }
+  ]
+}

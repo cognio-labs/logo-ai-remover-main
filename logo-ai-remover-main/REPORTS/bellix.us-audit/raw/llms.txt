@@ -1,0 +1,29 @@
+# Bellix
+
+> [Bellix](https://www.bellix.us) offers two tools: a browser-based cleaner for the visible Gemini sparkle watermark on images, and a cleaner for the visible Gemini and Veo watermark on videos. Bellix removes only these visible marks. It does not remove or detect invisible provenance watermarks such as SynthID, and it is meant for content you created or are allowed to edit.
+
+## Tools
+
+- [Gemini Sparkle Image Cleaner](https://www.bellix.us/image): Cleans the visible Gemini sparkle from PNG, JPEG and WebP images in the browser. Supports a batch queue, keeps the original dimensions, and exports PNG or JPEG.
+- [Gemini Video Watermark Remover](https://www.bellix.us/video): Cleans the visible Gemini and Veo watermark from MP4, MOV, WebM and MKV videos up to 500 MB. Offers Restore and Crop modes with a side-by-side comparison. The result is re-encoded to MP4.
+
+## Guides
+
+- [Remove the Gemini watermark from an image](https://www.bellix.us/guides/remove-gemini-watermark-from-image): Steps, supported formats, a real before/after example and limits.
+- [Remove the Gemini watermark from a video](https://www.bellix.us/guides/remove-gemini-watermark-from-video): Steps, formats up to 500 MB, audio handling and re-encoding limits.
+- [Visible Gemini watermark vs SynthID](https://www.bellix.us/guides/gemini-watermark-vs-synthid): What each is, what Bellix does and does not remove, and responsible use.
+- [Remove the Veo watermark from a video](https://www.bellix.us/guides/remove-veo-watermark-from-video): The Veo text label and sparkle, steps and limits.
+- [Gemini watermark still visible?](https://www.bellix.us/guides/gemini-watermark-not-removed): Common causes and what to check.
+
+## Scope and limits
+
+- Targets the visible Gemini sparkle (images) and the visible Gemini or Veo watermark (videos). It is not a general watermark, logo or stock-photo watermark remover.
+- Does not remove SynthID or other invisible provenance marks.
+- Results depend on the source file. Review the corner of every output before you use it.
+- Use it only on images and videos you created or have permission to edit.
+
+## Other pages
+
+- [Contact](https://www.bellix.us/contact): Support and inquiries.
+- [Privacy policy](https://www.bellix.us/privacy-policy): How files and data are handled.
+- [Terms and conditions](https://www.bellix.us/terms-and-conditions)

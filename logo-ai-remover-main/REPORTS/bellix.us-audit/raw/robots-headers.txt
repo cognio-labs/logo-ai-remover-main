@@ -1,0 +1,22 @@
+HTTP/1.1 200 OK
+Accept-Ranges: bytes
+Access-Control-Allow-Origin: *
+Age: 11419
+Cache-Control: public, max-age=0, must-revalidate
+Content-Disposition: inline; filename="robots.txt"
+Content-Length: 2322
+Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' 'unsafe-eval' blob: https://www.googletagmanager.com https://datafa.st https://*.datafa.st https://client.crisp.chat https://checkout.razorpay.com https://cdn.onesignal.com; style-src 'self' 'unsafe-inline' https://client.crisp.chat; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; font-src 'self' data: https://client.crisp.chat; connect-src 'self' data: blob: http://127.0.0.1:5000 http://localhost:5000 https://staticimgly.com https://*.supabase.co wss://*.supabase.co https://www.googletagmanager.com https://www.google-analytics.com https://datafa.st https://*.datafa.st https://client.crisp.chat wss://client.relay.crisp.chat https://api.razorpay.com https://lumberjack.razorpay.com https://onesignal.com https://*.onesignal.com; worker-src 'self' blob:; frame-src 'self' https://www.googletagmanager.com https://api.razorpay.com https://checkout.razorpay.com; frame-ancestors 'self'; object-src 'none'; base-uri 'self'
+Content-Type: text/plain; charset=utf-8
+Cross-Origin-Opener-Policy: same-origin
+Date: Fri, 01 Jan 2027 11:56:21 GMT
+Etag: "c48d49c4fc451f5ecb0a97684f15581a"
+Last-Modified: Fri, 01 Jan 2027 08:46:02 GMT
+Referrer-Policy: strict-origin-when-cross-origin
+Server: Vercel
+Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
+X-Content-Type-Options: nosniff
+X-Frame-Options: SAMEORIGIN
+X-Matched-Path: /robots.txt
+X-Vercel-Cache: HIT
+X-Vercel-Id: bom1::gfnf2-1798804581871-4166de6cc6f4
+

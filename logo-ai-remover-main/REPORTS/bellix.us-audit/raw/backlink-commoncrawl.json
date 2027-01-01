@@ -1,0 +1,40 @@
+{
+  "scan": {
+    "url": "https://data.commoncrawl.org/projects/hyperlinkgraph/cc-main-2026-oct-nov-dec/domain/cc-main-2026-oct-nov-dec-domain-vertices.txt.gz",
+    "downloaded_bytes": 897581056,
+    "rows_scanned": 122174142,
+    "passed_target": true,
+    "last_name_seen": "us.chipolbrok",
+    "target_rows": [],
+    "bellix_label_domains": [
+      [
+        "11186842",
+        "co.bellix",
+        "1"
+      ],
+      [
+        "79257081",
+        "dev.bellix",
+        "1"
+      ]
+    ],
+    "seconds": 105
+  },
+  "cc_data": {
+    "status": "success",
+    "data": {
+      "domain": "bellix.us",
+      "in_crawl": false,
+      "in_rankings": false,
+      "pagerank": null,
+      "harmonic_centrality": null,
+      "note": "Not a node in the CC domain web graph."
+    },
+    "metadata": {
+      "source": "commoncrawl",
+      "release": "cc-main-2026-oct-nov-dec",
+      "lookup_complete": true,
+      "method": "streamed full domain-vertices list up to and past us.bellix; ranks and edges files not downloaded"
+    }
+  }
+}

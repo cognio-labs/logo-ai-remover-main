@@ -1,0 +1,801 @@
+{
+ "category": "Keyword clusters and content gaps",
+ "score": 55,
+ "score_basis": "Judgement for the live site; local build about 70. Not a measured metric.",
+ "findings": [
+  {
+   "severity": "High",
+   "title": "Local build and llms files claim no AI models are used, which is false",
+   "evidence": "/about text \"does not use AI models or AI APIs\"; /about meta description; public/llms.txt lines 7, 12, 26; public/llms-full.txt lines 9, 39, 52, 71. /image can load an FDnCNN ONNX denoiser (src/lib/geminiPrecisionEngine.ts). The live llms.txt does not contain the claim, so deploying would publish it.",
+   "fix": "Before deploy, replace with an accurate line: a small on-device denoising model may polish the result; no generative AI and no third-party AI API (confirm the video path first). Keep \"AI\" out of the brand.",
+   "local_status": "still open"
+  },
+  {
+   "severity": "High",
+   "title": "Brand is not visible for its own name in the searches run",
+   "evidence": "\"Bellix\" and \"Bellix watermark remover bellix.us\" returned no bellix.us link; the name also belongs to a bicycle bell and (from autocomplete) a Polish medicine. A bellix.us-only search returned just the home page, still titled \"AI Watermark Remover\". Search-tool index, not Google.",
+   "fix": "Deploy, submit sitemap in Search Console and Bing, request indexing of home; use \"Bellix\" plus \"Gemini watermark\" together in genuine directory, repo and profile listings; add verified operator details. Target \"bellix watermark remover\" and \"bellix.us\" first.",
+   "local_status": "still open"
+  },
+  {
+   "severity": "High",
+   "title": "Live site lacks the setting guide, size reference, guides hub and About page",
+   "evidence": "Live sitemap has 11 URLs; local sitemap has 16. Google help confirms the Media Watermark setting (AI Ultra needed only in India, South Korea, Vietnam).",
+   "fix": "Deploy the local build.",
+   "local_status": "fixed locally"
+  },
+  {
+   "severity": "Medium",
+   "title": "Video and Veo guides have no example evidence",
+   "evidence": "Prerendered HTML: image guide has before/after images; video and Veo guides carry only the shared chrome images, no <video>. Competitors show before/after.",
+   "fix": "Add real before/after stills from own test files for Gemini sparkle, Veo sparkle and Veo text label, with date and settings.",
+   "local_status": "still open"
+  },
+  {
+   "severity": "Medium",
+   "title": "Tool pages barely link to the new guides; video guide does not link to the Veo guide",
+   "evidence": "Local main content: /image links 2 guides (SynthID, image how-to); no link to turn-off, size or troubleshooting. /video has no turn-off link. Video guide has no Veo guide link.",
+   "fix": "/image: add turn-off, size-and-position, not-removed. /video: add turn-off. Video guide: add Veo guide and troubleshooting.",
+   "local_status": "still open"
+  },
+  {
+   "severity": "Medium",
+   "title": "/video carries a large unrelated prompt gallery",
+   "evidence": "Local /video: 546 of 1406 main-content words are the \"Discover Inspirations\" image-prompt library; one FAQ answers about image PNG/JPG downloads and another about the demonstration frames.",
+   "fix": "Owner decision (design must stay): consider moving the gallery off /video or keeping its text out of the server HTML; rewrite the two FAQ answers around video questions.",
+   "local_status": "still open"
+  },
+  {
+   "severity": "Medium",
+   "title": "How-to H1s avoid the words searchers use",
+   "evidence": "Local H1s: \"How to Clean the Visible Gemini Watermark from an Image\" and \"... from a Video\"; autocomplete and searches use \"remove\".",
+   "fix": "Use \"How to Remove the Visible Gemini Watermark ...\" once in each H1. Keep the visible-only wording.",
+   "local_status": "still open"
+  },
+  {
+   "severity": "Low",
+   "title": "Keyword cannibalisation is minor",
+   "evidence": "10 candidate pairs reviewed: 3 are n-gram artifacts, most are split by intent in the local titles. Only the video guide / Veo guide pair needs an action.",
+   "fix": "No merges or canonicals. See cannibalisation table.",
+   "local_status": "fixed locally"
+  },
+  {
+   "severity": "Low",
+   "title": "Question coverage is good locally, with two gaps",
+   "evidence": "13 of 15 mined questions answered in the local build; \"why does Gemini add a watermark\" partial, phone steps missing.",
+   "fix": "Add two short sections; no new pages.",
+   "local_status": "still open"
+  },
+  {
+   "severity": "Info",
+   "title": "Official setting reduces future removal demand for some users",
+   "evidence": "Google help: users outside India, South Korea and Vietnam are not plan-restricted; setting affects new media only and does not affect SynthID.",
+   "fix": "Position Bellix for files already saved and users without the setting; keep labelling-law caveat.",
+   "local_status": "fixed locally"
+  },
+  {
+   "severity": "Info",
+   "title": "Do not copy competitor rating markup or testimonials",
+   "evidence": "Wondershare and Vmake show AggregateRating and testimonials.",
+   "fix": "Add ratings only if real, collected and visible. Currently none.",
+   "local_status": "not checked"
+  }
+ ],
+ "keyword_opportunities": [
+  {
+   "keyword": "bellix",
+   "cluster": "brand",
+   "intent": "Navigational",
+   "est_difficulty": "Medium (shared name: bicycle bell, Polish medicine)",
+   "opportunity": "High",
+   "search_volume": null,
+   "difficulty_score": null,
+   "current_position": null,
+   "current_ranking": "not observed in search-tool result links (not a Google rank)",
+   "serp_features": "Product listings, encyclopedia near-matches; bellix.us not in returned links",
+   "recommended_action": "Brand string consistent on site and in genuine profiles; verified operator details on /about",
+   "target_url": "https://www.bellix.us/"
+  },
+  {
+   "keyword": "bellix watermark remover",
+   "cluster": "brand",
+   "intent": "Navigational",
+   "est_difficulty": "Low",
+   "opportunity": "High",
+   "search_volume": null,
+   "difficulty_score": null,
+   "current_position": null,
+   "current_ranking": "not observed in search-tool result links (not a Google rank)",
+   "serp_features": "Third-party watermark tools and review directories; bellix.us not in returned links",
+   "recommended_action": "Deploy new titles; request indexing; earn genuine listings",
+   "target_url": "https://www.bellix.us/"
+  },
+  {
+   "keyword": "gemini watermark remover",
+   "cluster": "core-remover",
+   "intent": "Transactional",
+   "est_difficulty": "High",
+   "opportunity": "Medium",
+   "search_volume": null,
+   "difficulty_score": null,
+   "current_position": null,
+   "current_ranking": "unknown (no Search Console)",
+   "serp_features": "Vendor tool pages, Chrome Web Store, GitHub, launch directories",
+   "recommended_action": "Home owns the head term; /image and /video keep the image/video modifiers",
+   "target_url": "https://www.bellix.us/"
+  },
+  {
+   "keyword": "gemini watermark remover free online",
+   "cluster": "core-remover",
+   "intent": "Transactional",
+   "est_difficulty": "High",
+   "opportunity": "Medium",
+   "search_volume": null,
+   "difficulty_score": null,
+   "current_position": null,
+   "current_ranking": "unknown (no Search Console)",
+   "serp_features": "Vendor tools, Chrome extensions, GitHub-hosted free tool",
+   "recommended_action": "State free, no sign-up (already local); keep one page",
+   "target_url": "https://www.bellix.us/"
+  },
+  {
+   "keyword": "remove gemini watermark",
+   "cluster": "core-remover",
+   "intent": "Transactional",
+   "est_difficulty": "High",
+   "opportunity": "Medium",
+   "search_volume": null,
+   "difficulty_score": null,
+   "current_position": null,
+   "current_ranking": "unknown (no Search Console)",
+   "serp_features": "News on official toggle, add-on/extension stores, vendor pages",
+   "recommended_action": "Home as target; link to turn-off guide for new files",
+   "target_url": "https://www.bellix.us/"
+  },
+  {
+   "keyword": "remove gemini watermark from image",
+   "cluster": "image",
+   "intent": "Transactional",
+   "est_difficulty": "High",
+   "opportunity": "Medium",
+   "search_volume": null,
+   "difficulty_score": null,
+   "current_position": null,
+   "current_ranking": "unknown (no Search Console)",
+   "serp_features": "Vendor tool pages, how-to articles",
+   "recommended_action": "/image is the tool target; image guide supports it",
+   "target_url": "https://www.bellix.us/image"
+  },
+  {
+   "keyword": "how to remove gemini watermark from image",
+   "cluster": "image",
+   "intent": "Informational",
+   "est_difficulty": "Medium",
+   "opportunity": "High",
+   "search_volume": null,
+   "difficulty_score": null,
+   "current_position": null,
+   "current_ranking": "unknown (no Search Console)",
+   "serp_features": "How-to articles, vendor guides (autocomplete seed)",
+   "recommended_action": "Use the searcher verb \"Remove\" once in the guide H1",
+   "target_url": "https://www.bellix.us/guides/remove-gemini-watermark-from-image"
+  },
+  {
+   "keyword": "remove gemini watermark from video",
+   "cluster": "video",
+   "intent": "Transactional",
+   "est_difficulty": "High",
+   "opportunity": "Medium",
+   "search_volume": null,
+   "difficulty_score": null,
+   "current_position": null,
+   "current_ranking": "unknown (no Search Console)",
+   "serp_features": "Vendor tools, long blog posts, news",
+   "recommended_action": "/video is the tool target",
+   "target_url": "https://www.bellix.us/video"
+  },
+  {
+   "keyword": "how to remove gemini watermark from video",
+   "cluster": "video",
+   "intent": "Informational",
+   "est_difficulty": "Medium",
+   "opportunity": "Medium",
+   "search_volume": null,
+   "difficulty_score": null,
+   "current_position": null,
+   "current_ranking": "unknown (no Search Console)",
+   "serp_features": "Vendor how-tos, settings news",
+   "recommended_action": "Add a real before/after to the video guide; link to Veo guide",
+   "target_url": "https://www.bellix.us/guides/remove-gemini-watermark-from-video"
+  },
+  {
+   "keyword": "veo watermark remover",
+   "cluster": "veo",
+   "intent": "Transactional",
+   "est_difficulty": "High",
+   "opportunity": "Medium",
+   "search_volume": null,
+   "difficulty_score": null,
+   "current_position": null,
+   "current_ranking": "unknown (no Search Console)",
+   "serp_features": "Large vendor pages, per-model removers, directories",
+   "recommended_action": "/video targets the term; Veo guide explains mark types",
+   "target_url": "https://www.bellix.us/video"
+  },
+  {
+   "keyword": "how to remove veo watermark from video",
+   "cluster": "veo",
+   "intent": "Informational",
+   "est_difficulty": "Medium",
+   "opportunity": "Medium",
+   "search_volume": null,
+   "difficulty_score": null,
+   "current_position": null,
+   "current_ranking": "unknown (no Search Console)",
+   "serp_features": "Vendor listicles and \"methods\" posts",
+   "recommended_action": "Add real before/after of label and sparkle to Veo guide",
+   "target_url": "https://www.bellix.us/guides/remove-veo-watermark-from-video"
+  },
+  {
+   "keyword": "how to turn off gemini watermark",
+   "cluster": "official-setting",
+   "intent": "Informational",
+   "est_difficulty": "High (Google help and tech press)",
+   "opportunity": "Medium",
+   "search_volume": null,
+   "difficulty_score": null,
+   "current_position": null,
+   "current_ranking": "unknown (no Search Console)",
+   "serp_features": "Google help page first, tech news",
+   "recommended_action": "Keep guide factual; win the \"I cannot see the setting / old files\" angle",
+   "target_url": "https://www.bellix.us/guides/turn-off-gemini-watermark"
+  },
+  {
+   "keyword": "gemini media watermark setting not showing",
+   "cluster": "official-setting",
+   "intent": "Informational",
+   "est_difficulty": "Low-Medium",
+   "opportunity": "High",
+   "search_volume": null,
+   "difficulty_score": null,
+   "current_position": null,
+   "current_ranking": "unknown (no Search Console)",
+   "serp_features": "Covered inside tech news only",
+   "recommended_action": "Keep the eligibility section; add a question heading that matches the wording",
+   "target_url": "https://www.bellix.us/guides/turn-off-gemini-watermark"
+  },
+  {
+   "keyword": "does removing gemini watermark remove synthid",
+   "cluster": "trust",
+   "intent": "Informational",
+   "est_difficulty": "Medium",
+   "opportunity": "Medium",
+   "search_volume": null,
+   "difficulty_score": null,
+   "current_position": null,
+   "current_ranking": "unknown (no Search Console)",
+   "serp_features": "Tech news, vendor blogs, PyPI",
+   "recommended_action": "Existing comparison guide; answer first in one sentence",
+   "target_url": "https://www.bellix.us/guides/gemini-watermark-vs-synthid"
+  },
+  {
+   "keyword": "gemini watermark vs synthid",
+   "cluster": "trust",
+   "intent": "Informational",
+   "est_difficulty": "Medium",
+   "opportunity": "Medium",
+   "search_volume": null,
+   "difficulty_score": null,
+   "current_position": null,
+   "current_ranking": "unknown (no Search Console)",
+   "serp_features": "Vendor blogs, news",
+   "recommended_action": "Existing guide",
+   "target_url": "https://www.bellix.us/guides/gemini-watermark-vs-synthid"
+  },
+  {
+   "keyword": "gemini watermark size and position",
+   "cluster": "reference",
+   "intent": "Informational",
+   "est_difficulty": "Low-Medium",
+   "opportunity": "High",
+   "search_volume": null,
+   "difficulty_score": null,
+   "current_position": null,
+   "current_ranking": "unknown (no Search Console)",
+   "serp_features": "No official Google spec in results; developer write-ups",
+   "recommended_action": "Deploy new table guide; verify rows against own files over time",
+   "target_url": "https://www.bellix.us/guides/gemini-watermark-size-and-position"
+  },
+  {
+   "keyword": "gemini watermark not removed",
+   "cluster": "troubleshooting",
+   "intent": "Informational",
+   "est_difficulty": "Low",
+   "opportunity": "Medium",
+   "search_volume": null,
+   "difficulty_score": null,
+   "current_position": null,
+   "current_ranking": "unknown (no Search Console)",
+   "serp_features": "No dedicated troubleshooting page seen in results",
+   "recommended_action": "Deploy expanded guide; add example images of faint outline",
+   "target_url": "https://www.bellix.us/guides/gemini-watermark-not-removed"
+  },
+  {
+   "keyword": "gemini watermark remover extension",
+   "cluster": "extension",
+   "intent": "Transactional",
+   "est_difficulty": "High (store listings)",
+   "opportunity": "Conditional",
+   "search_volume": null,
+   "difficulty_score": null,
+   "current_position": null,
+   "current_ranking": "unknown (no Search Console)",
+   "serp_features": "Chrome Web Store and Firefox add-on listings dominate",
+   "recommended_action": "Only if the Bellix extension is actually published: add store listing and an /extension page",
+   "target_url": null
+  },
+  {
+   "keyword": "best gemini watermark remover",
+   "cluster": "comparison",
+   "intent": "Commercial",
+   "est_difficulty": "High",
+   "opportunity": "Low",
+   "search_volume": null,
+   "difficulty_score": null,
+   "current_position": null,
+   "current_ranking": "unknown (no Search Console)",
+   "serp_features": "Autocomplete seed; directories and vendor listicles",
+   "recommended_action": "No self-ranking listicle; extend \"Which option fits your file\" honestly",
+   "target_url": "https://www.bellix.us/guides/turn-off-gemini-watermark"
+  },
+  {
+   "keyword": "why does gemini add a watermark",
+   "cluster": "explainer",
+   "intent": "Informational",
+   "est_difficulty": "Medium",
+   "opportunity": "Low",
+   "search_volume": null,
+   "difficulty_score": null,
+   "current_position": null,
+   "current_ranking": "unknown (no Search Console)",
+   "serp_features": "Autocomplete seed; not searched",
+   "recommended_action": "Short section in the SynthID guide, no new page",
+   "target_url": "https://www.bellix.us/guides/gemini-watermark-vs-synthid"
+  },
+  {
+   "keyword": "can gemini remove watermark from video",
+   "cluster": "official-setting",
+   "intent": "Informational",
+   "est_difficulty": "Medium",
+   "opportunity": "Low",
+   "search_volume": null,
+   "difficulty_score": null,
+   "current_position": null,
+   "current_ranking": "unknown (no Search Console)",
+   "serp_features": "Autocomplete seed; not searched",
+   "recommended_action": "One FAQ entry: setting affects new files only",
+   "target_url": "https://www.bellix.us/guides/remove-gemini-watermark-from-video"
+  },
+  {
+   "keyword": "remove gemini watermark on phone",
+   "cluster": "image",
+   "intent": "Informational",
+   "est_difficulty": "Unknown (not searched)",
+   "opportunity": "Medium",
+   "search_volume": null,
+   "difficulty_score": null,
+   "current_position": null,
+   "current_ranking": "unknown (no Search Console)",
+   "serp_features": "Not observed; inferred",
+   "recommended_action": "Short mobile steps in the image guide, only after testing on a real phone",
+   "target_url": "https://www.bellix.us/guides/remove-gemini-watermark-from-image"
+  }
+ ],
+ "paa_and_questions": [
+  {
+   "question": "How do I turn off the Gemini watermark?",
+   "source_type": "autocomplete_or_forum",
+   "intent": "Informational",
+   "funnel_stage": "TOFU",
+   "answered_on_site": true,
+   "answered_on_site_basis": "local build",
+   "target_url": "https://www.bellix.us/guides/turn-off-gemini-watermark",
+   "serp_format": "numbered steps"
+  },
+  {
+   "question": "Why do I not see the Media Watermark setting?",
+   "source_type": "inferred_question",
+   "intent": "Informational",
+   "funnel_stage": "TOFU",
+   "answered_on_site": true,
+   "answered_on_site_basis": "local build",
+   "target_url": "https://www.bellix.us/guides/turn-off-gemini-watermark",
+   "serp_format": "short answer paragraph"
+  },
+  {
+   "question": "How do I remove the Gemini watermark from an image?",
+   "source_type": "autocomplete_or_forum",
+   "intent": "Transactional",
+   "funnel_stage": "BOFU",
+   "answered_on_site": true,
+   "answered_on_site_basis": "local build",
+   "target_url": "https://www.bellix.us/guides/remove-gemini-watermark-from-image",
+   "serp_format": "numbered steps with before/after"
+  },
+  {
+   "question": "Can I remove a Gemini watermark without cropping?",
+   "source_type": "autocomplete_or_forum",
+   "intent": "Commercial",
+   "funnel_stage": "MOFU",
+   "answered_on_site": true,
+   "answered_on_site_basis": "local build",
+   "target_url": "https://www.bellix.us/image",
+   "serp_format": "one-sentence answer"
+  },
+  {
+   "question": "Does removing the watermark reduce image quality or resolution?",
+   "source_type": "autocomplete_or_forum",
+   "intent": "Commercial",
+   "funnel_stage": "MOFU",
+   "answered_on_site": true,
+   "answered_on_site_basis": "local build",
+   "target_url": "https://www.bellix.us/guides/remove-gemini-watermark-from-image",
+   "serp_format": "FAQ answer"
+  },
+  {
+   "question": "Is it free, and do I need an account?",
+   "source_type": "autocomplete_or_forum",
+   "intent": "Commercial",
+   "funnel_stage": "BOFU",
+   "answered_on_site": true,
+   "answered_on_site_basis": "local build",
+   "target_url": "https://www.bellix.us/",
+   "serp_format": "one-sentence answer"
+  },
+  {
+   "question": "Are my images uploaded to a server?",
+   "source_type": "autocomplete_or_forum",
+   "intent": "Commercial",
+   "funnel_stage": "MOFU",
+   "answered_on_site": true,
+   "answered_on_site_basis": "local build",
+   "target_url": "https://www.bellix.us/image",
+   "serp_format": "short answer plus how to verify"
+  },
+  {
+   "question": "Does it remove SynthID or C2PA metadata?",
+   "source_type": "autocomplete_or_forum",
+   "intent": "Informational",
+   "funnel_stage": "MOFU",
+   "answered_on_site": true,
+   "answered_on_site_basis": "local build",
+   "target_url": "https://www.bellix.us/guides/gemini-watermark-vs-synthid",
+   "serp_format": "direct \"No\" plus explanation"
+  },
+  {
+   "question": "Can I use the image after removing the visible mark?",
+   "source_type": "autocomplete_or_forum",
+   "intent": "Informational",
+   "funnel_stage": "MOFU",
+   "answered_on_site": true,
+   "answered_on_site_basis": "local build",
+   "target_url": "https://www.bellix.us/guides/gemini-watermark-vs-synthid",
+   "serp_format": "short cautious answer with labelling caveat"
+  },
+  {
+   "question": "Where is the Gemini watermark and how big is it?",
+   "source_type": "autocomplete_or_forum",
+   "intent": "Informational",
+   "funnel_stage": "TOFU",
+   "answered_on_site": true,
+   "answered_on_site_basis": "local build",
+   "target_url": "https://www.bellix.us/guides/gemini-watermark-size-and-position",
+   "serp_format": "table"
+  },
+  {
+   "question": "Can I batch remove Gemini watermarks?",
+   "source_type": "autocomplete_or_forum",
+   "intent": "Transactional",
+   "funnel_stage": "BOFU",
+   "answered_on_site": true,
+   "answered_on_site_basis": "local build",
+   "target_url": "https://www.bellix.us/image",
+   "serp_format": "one-sentence answer"
+  },
+  {
+   "question": "Why is a faint outline or smudge still visible?",
+   "source_type": "inferred_question",
+   "intent": "Informational",
+   "funnel_stage": "MOFU",
+   "answered_on_site": true,
+   "answered_on_site_basis": "local build",
+   "target_url": "https://www.bellix.us/guides/gemini-watermark-not-removed",
+   "serp_format": "checklist with example images"
+  },
+  {
+   "question": "Can you remove the Veo watermark?",
+   "source_type": "autocomplete_or_forum",
+   "intent": "Transactional",
+   "funnel_stage": "MOFU",
+   "answered_on_site": true,
+   "answered_on_site_basis": "local build",
+   "target_url": "https://www.bellix.us/guides/remove-veo-watermark-from-video",
+   "serp_format": "answer first, then steps"
+  },
+  {
+   "question": "Why does Gemini add a watermark to images?",
+   "source_type": "autocomplete_or_forum",
+   "intent": "Informational",
+   "funnel_stage": "TOFU",
+   "answered_on_site": "partial",
+   "answered_on_site_basis": "local build",
+   "target_url": "https://www.bellix.us/guides/gemini-watermark-vs-synthid",
+   "serp_format": "40-60 word definition"
+  },
+  {
+   "question": "How do I remove a Gemini watermark on a phone?",
+   "source_type": "inferred_question",
+   "intent": "Informational",
+   "funnel_stage": "MOFU",
+   "answered_on_site": false,
+   "answered_on_site_basis": "local build",
+   "target_url": "https://www.bellix.us/guides/remove-gemini-watermark-from-image",
+   "serp_format": "mobile steps"
+  }
+ ],
+ "paa_data_source": "question-mining fallback (search results, competitor FAQs, Stage 0 autocomplete); live Google PAA boxes were not visible",
+ "competitor_comparison": {
+  "selection_method": "Domains that recurred across the category searches (remover, video, Veo) in the search tool, plus one free in-browser tool for a like-for-like comparison. Not a Google ranking. Pages fetched 1 January 2027.",
+  "competitors": [
+   "videoconverter.wondershare.com",
+   "vmake.ai",
+   "gemini-nano-banana-watermark-remover.github.io"
+  ],
+  "dimensions": [
+   {
+    "dimension": "Landing pages",
+    "bellix": "Live: home, /image, /video, 5 guides. Local: adds /guides, /about, 2 guides",
+    "wondershare": "Separate Gemini remover, Gemini how-to and Veo remover pages inside a large tool site",
+    "vmake": "Gemini image page, Veo page, per-model video removers",
+    "github_tool": "Single page"
+   },
+   {
+    "dimension": "Depth and honesty",
+    "bellix": "Formats, limits, audio handling, SynthID stated; size table local",
+    "wondershare": "11 FAQs; states visible marks only",
+    "vmake": "6 FAQs; states SynthID not altered",
+    "github_tool": "6 FAQs; sizes 48/96 px"
+   },
+   {
+    "dimension": "Proof",
+    "bellix": "Image guide has one real before/after test; video and Veo guides have no images; no third-party mentions observed",
+    "wondershare": "Displays a Trustpilot rating and six testimonials (not verified)",
+    "vmake": "Before/after images, displayed ratings, six testimonials (not verified)",
+    "github_tool": "Before/after images, open-source repo, network-tab check"
+   },
+   {
+    "dimension": "Schema types seen in raw HTML",
+    "bellix": "Organization, WebSite, SoftwareApplication, HowTo, Article, FAQPage, BreadcrumbList (see SCHEMA-REPORT.md)",
+    "wondershare": "SoftwareApplication, Offer, AggregateRating, HowTo",
+    "vmake": "SoftwareApplication, Offer, AggregateRating, FAQPage",
+    "github_tool": "WebApplication, Offer"
+   },
+   {
+    "dimension": "Tools and assets",
+    "bellix": "Image batch plus video, both free",
+    "wondershare": "Web plus desktop app; Gemini page is image only",
+    "vmake": "Image page plus separate video tools",
+    "github_tool": "Image only, batch"
+   },
+   {
+    "dimension": "Pricing clarity",
+    "bellix": "Free, no sign-up; terms page still mentions limits and possible paid plans (owner to confirm)",
+    "wondershare": "\"Try it free\", limits not stated",
+    "vmake": "Called free, limits not stated",
+    "github_tool": "Free core, 9 USD Pro listed as coming soon"
+   }
+  ]
+ },
+ "content_gaps": [
+  {
+   "topic": "Official Media Watermark setting",
+   "gap_type": "missing_page",
+   "funnel_stage": "TOFU",
+   "why_it_matters": "Top official answer for removal intent; live site has no page",
+   "recommended_format": "guide",
+   "priority": "High",
+   "effort": "Done locally: deploy",
+   "live_status": "missing",
+   "local_status": "fixed locally"
+  },
+  {
+   "topic": "Gemini watermark size and position",
+   "gap_type": "missing_page",
+   "funnel_stage": "TOFU",
+   "why_it_matters": "No official spec in results; good citation candidate",
+   "recommended_format": "reference table",
+   "priority": "High",
+   "effort": "Done locally: deploy",
+   "live_status": "missing",
+   "local_status": "fixed locally"
+  },
+  {
+   "topic": "Guides hub and About page",
+   "gap_type": "site_structure",
+   "funnel_stage": "MOFU",
+   "why_it_matters": "Topic hub and brand entity page",
+   "recommended_format": "hub page",
+   "priority": "High",
+   "effort": "Done locally: deploy",
+   "live_status": "missing",
+   "local_status": "fixed locally"
+  },
+  {
+   "topic": "Real before/after evidence for video and Veo",
+   "gap_type": "missing_proof",
+   "funnel_stage": "MOFU",
+   "why_it_matters": "Video and Veo guides have no example images; competitors show them",
+   "recommended_format": "own test stills with settings and date",
+   "priority": "High",
+   "effort": "Medium",
+   "live_status": "missing",
+   "local_status": "still open"
+  },
+  {
+   "topic": "Brand presence off site",
+   "gap_type": "authority",
+   "funnel_stage": "TOFU",
+   "why_it_matters": "bellix.us not seen in results for brand queries",
+   "recommended_format": "genuine directory and repo listings, verified profiles",
+   "priority": "High",
+   "effort": "Medium",
+   "live_status": "missing",
+   "local_status": "still open"
+  },
+  {
+   "topic": "Contextual links from tool pages to new guides",
+   "gap_type": "internal_linking",
+   "funnel_stage": "MOFU",
+   "why_it_matters": "/image and /video do not link the setting guide; /image skips size and troubleshooting",
+   "recommended_format": "in-content links",
+   "priority": "Medium",
+   "effort": "Low",
+   "live_status": "missing",
+   "local_status": "still open"
+  },
+  {
+   "topic": "Question headings for setting eligibility and faint outline",
+   "gap_type": "on_page",
+   "funnel_stage": "TOFU",
+   "why_it_matters": "Long-tail with weak competition",
+   "recommended_format": "H2 plus short answer",
+   "priority": "Medium",
+   "effort": "Low",
+   "live_status": "missing",
+   "local_status": "still open"
+  },
+  {
+   "topic": "Mobile how-to",
+   "gap_type": "missing_section",
+   "funnel_stage": "MOFU",
+   "why_it_matters": "No local page mentions iPhone; demand unmeasured",
+   "recommended_format": "section in image guide",
+   "priority": "Low",
+   "effort": "Low",
+   "live_status": "missing",
+   "local_status": "still open"
+  },
+  {
+   "topic": "Chrome extension landing page (conditional)",
+   "gap_type": "missing_page",
+   "funnel_stage": "BOFU",
+   "why_it_matters": "Extension listings dominate that query; only a privacy page exists locally and no store link was found in site source",
+   "recommended_format": "/extension page plus store listing",
+   "priority": "Low",
+   "effort": "Medium",
+   "live_status": "missing",
+   "local_status": "still open"
+  },
+  {
+   "topic": "Why Gemini adds a watermark",
+   "gap_type": "missing_section",
+   "funnel_stage": "TOFU",
+   "why_it_matters": "Autocomplete seed; only partly answered",
+   "recommended_format": "section in SynthID guide",
+   "priority": "Low",
+   "effort": "Low",
+   "live_status": "missing",
+   "local_status": "still open"
+  }
+ ],
+ "cannibalization": [
+  {
+   "phrase": "gemini watermark",
+   "pages": "6 live / more locally",
+   "risk": "None harmful",
+   "assessment": "Different intents: tool, how-to, troubleshooting, comparison, setting, size",
+   "action": "Keep",
+   "local_status": "not applicable"
+  },
+  {
+   "phrase": "remove gemini",
+   "pages": "/image, /video, both guides",
+   "risk": "Low-Medium",
+   "assessment": "Live titles overlap (guide and tool both lead with remove). Local titles split \"Free ... Remover Online\" (tool) from \"How to ...\" (guide)",
+   "action": "Keep both; guides link to tool with descriptive anchors",
+   "local_status": "fixed locally"
+  },
+  {
+   "phrase": "watermark remover",
+   "pages": "/, /image, /video, Veo guide",
+   "risk": "Low",
+   "assessment": "Local split: home = both media, /image = image, /video = video; Veo guide title now How to Clean",
+   "action": "Keep split",
+   "local_status": "fixed locally"
+  },
+  {
+   "phrase": "remove the gemini",
+   "pages": "/, two guides",
+   "risk": "None",
+   "assessment": "H1 fragment; local H1s differ",
+   "action": "Ignore",
+   "local_status": "fixed locally"
+  },
+  {
+   "phrase": "gemini image",
+   "pages": "/, /image",
+   "risk": "None",
+   "assessment": "Home covers image and video",
+   "action": "Keep",
+   "local_status": "not applicable"
+  },
+  {
+   "phrase": "remover remove",
+   "pages": "/image, /video",
+   "risk": "None",
+   "assessment": "n-gram artifact of live \"Remover - Remove\" titles",
+   "action": "Ignore",
+   "local_status": "fixed locally"
+  },
+  {
+   "phrase": "remover remove gemini",
+   "pages": "/image, /video",
+   "risk": "None",
+   "assessment": "Same artifact",
+   "action": "Ignore",
+   "local_status": "fixed locally"
+  },
+  {
+   "phrase": "veo watermark",
+   "pages": "video guide, Veo guide",
+   "risk": "Low-Medium",
+   "assessment": "Video guide mentions Veo and has a Veo FAQ but does not link to the Veo guide",
+   "action": "Video guide stays Gemini; add link to Veo guide",
+   "local_status": "still open"
+  },
+  {
+   "phrase": "watermark from video",
+   "pages": "video guide, Veo guide",
+   "risk": "Low-Medium",
+   "assessment": "Same pair",
+   "action": "Same fix",
+   "local_status": "still open"
+  },
+  {
+   "phrase": "watermark remover remove",
+   "pages": "/image, /video",
+   "risk": "None",
+   "assessment": "Same artifact",
+   "action": "Ignore",
+   "local_status": "fixed locally"
+  }
+ ],
+ "websearches_used": 12,
+ "not_checked": [
+  "Google ranking, positions, search volume, difficulty (no GSC or paid data)",
+  "Live PAA boxes and SERP layout",
+  "Indexing status",
+  "Competitor backlinks or traffic",
+  "Displayed competitor ratings"
+ ]
+}

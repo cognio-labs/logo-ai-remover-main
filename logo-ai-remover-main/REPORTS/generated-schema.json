@@ -1,0 +1,69 @@
+{
+  "organization (replace in src/app/layout.tsx)": {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": "https://www.bellix.us/#organization",
+    "name": "Bellix",
+    "alternateName": "Bellix.us",
+    "url": "https://www.bellix.us/",
+    "logo": "https://www.bellix.us/android-chrome-512x512.png",
+    "description": "Bellix makes free browser-based tools that clean the visible Gemini sparkle from images and the visible Gemini or Veo mark from videos.",
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "contactType": "customer support",
+      "url": "https://www.bellix.us/contact"
+    }
+  },
+  "softwareApplication /image": {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "@id": "https://www.bellix.us/image#app",
+    "name": "Bellix Gemini Image Watermark Remover",
+    "description": "Browser-based cleanup of the visible Gemini sparkle watermark from PNG, JPEG and WebP images. It does not remove invisible watermarks such as SynthID.",
+    "url": "https://www.bellix.us/image",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "Any (Web Browser)",
+    "browserRequirements": "Requires modern HTML5 web browser",
+    "featureList": [
+      "Cleans the visible Gemini sparkle mark",
+      "PNG, JPEG and WebP input; PNG, JPEG, WebP and Compressed PNG export",
+      "Batch queue",
+      "Original pixel dimensions kept",
+      "Runs in the browser"
+    ],
+    "publisher": {
+      "@id": "https://www.bellix.us/#organization"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  },
+  "softwareApplication /video": {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "@id": "https://www.bellix.us/video#app",
+    "name": "Bellix Gemini & Veo Video Watermark Remover",
+    "description": "Cleanup of the visible Gemini and Veo sparkle watermark from MP4, MOV, WebM and MKV videos up to 500 MB, exported as Original or Compressed MP4. It does not remove invisible watermarks such as SynthID.",
+    "url": "https://www.bellix.us/video",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "Any (Web Browser)",
+    "browserRequirements": "Requires modern HTML5 web browser",
+    "featureList": [
+      "Cleans the visible Gemini and Veo sparkle mark",
+      "MP4, MOV, WebM and MKV input up to 500 MB",
+      "Restore or Crop modes",
+      "Side-by-side comparison",
+      "Exports Original or Compressed MP4 (High, Balanced, Compact)"
+    ],
+    "publisher": {
+      "@id": "https://www.bellix.us/#organization"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+}

@@ -1,0 +1,163 @@
+{
+ "category": "AI Search Readiness - agent readiness",
+ "score": 88,
+ "score_basis": "Auditor judgement: no Critical/High/Medium defect observed; deductions for stale discovery text, minor semantics and unmeasured CLS/WAF. Not a Lighthouse or tool score.",
+ "lighthouse_agentic": {
+  "version": "13.8.0",
+  "mode": "local",
+  "date": "2027-01-01",
+  "fraction": {
+   "/": "2/3",
+   "/image": "2/3",
+   "/video": "2/3"
+  },
+  "form_factors": [
+   "mobile",
+   "desktop"
+  ],
+  "note": "CLS audit errored in all runs"
+ },
+ "agent_ux_heuristic": {
+  "/": 100,
+  "/image": 96,
+  "/video": 96,
+  "status": "complete"
+ },
+ "findings": [
+  {
+   "severity": "Low",
+   "title": "Live llms.txt and llms-full.txt are behind the local versions",
+   "evidence": "Live llms.txt (2,359 bytes, Lighthouse llms-txt pass, 11 unique bellix.us links all 200) lacks /about, /guides, the turn-off and size/position guides and the extension privacy page; live llms-full.txt lists 3 guides and does not mention the denoising model.",
+   "fix": "Deploy the local public/llms.txt and llms-full.txt in the same release as the new pages (/about returns 308 to home and /guides 404 live today, so do not ship the text alone).",
+   "local_status": "fixed locally",
+   "description": "Live llms.txt (2,359 bytes, Lighthouse llms-txt pass, 11 unique bellix.us links all 200) lacks /about, /guides, the turn-off and size/position guides and the extension privacy page; live llms-full.txt lists 3 guides and does not mention the denoising model.",
+   "recommendation": "Deploy the local public/llms.txt and llms-full.txt in the same release as the new pages (/about returns 308 to home and /guides 404 live today, so do not ship the text alone)."
+  },
+  {
+   "severity": "Low",
+   "title": "llms.txt does not say video files can be handled by a server worker",
+   "evidence": "Local public/llms.txt calls both tools 'browser-accessible' and its video entry says nothing about upload; local llms-full.txt and the /video card say some modes use the video worker, which deletes the upload and keeps the result 15 minutes.",
+   "fix": "Add that one sentence to the video entry in public/llms.txt so an agent acting for a user knows a video may leave the device.",
+   "local_status": "still open",
+   "description": "Local public/llms.txt calls both tools 'browser-accessible' and its video entry says nothing about upload; local llms-full.txt and the /video card say some modes use the video worker, which deletes the upload and keeps the result 15 minutes.",
+   "recommendation": "Add that one sentence to the video entry in public/llms.txt so an agent acting for a user knows a video may leave the device."
+  },
+  {
+   "severity": "Low",
+   "title": "Image tool results are announced by toasts only (source reading, not exercised)",
+   "evidence": "src/routes/gemini-image-watermark-remover.tsx reports success and failure through sonner toasts (an aria-live polite region exists) and has no role=status or role=progressbar; /video has both. No file was uploaded, so on-screen state after processing was not tested.",
+   "fix": "Add a visually hidden role=status line that states the current file result. No visible design change.",
+   "local_status": "still open",
+   "description": "src/routes/gemini-image-watermark-remover.tsx reports success and failure through sonner toasts (an aria-live polite region exists) and has no role=status or role=progressbar; /video has both. No file was uploaded, so on-screen state after processing was not tested.",
+   "recommendation": "Add a visually hidden role=status line that states the current file result. No visible design change."
+  },
+  {
+   "severity": "Low",
+   "title": "/video skips a heading level",
+   "evidence": "Outline is H1 'Gemini & Veo Video Watermark Remover' then H3 'Drop a Gemini or Veo video' (live tree and .next/server/app/video.html). /image uses H2 for the same block.",
+   "fix": "Change that element to h2 and keep the same classes.",
+   "local_status": "still open",
+   "description": "Outline is H1 'Gemini & Veo Video Watermark Remover' then H3 'Drop a Gemini or Veo video' (live tree and .next/server/app/video.html). /image uses H2 for the same block.",
+   "recommendation": "Change that element to h2 and keep the same classes."
+  },
+  {
+   "severity": "Low",
+   "title": "Three named robots.txt groups block only /api/ on the live site",
+   "evidence": "anthropic-ai, Google-Extended and Applebot-Extended groups carry only Disallow: /api/, so they do not inherit the /admin, /account, /history rules from '*'. /admin answers 200 with meta robots noindex,nofollow; whether its data is protected by authentication was not tested.",
+   "fix": "Deploy the local public/robots.txt. Keep private data behind authentication, since user-triggered agents may ignore robots.txt.",
+   "local_status": "fixed locally",
+   "description": "anthropic-ai, Google-Extended and Applebot-Extended groups carry only Disallow: /api/, so they do not inherit the /admin, /account, /history rules from '*'. /admin answers 200 with meta robots noindex,nofollow; whether its data is protected by authentication was not tested.",
+   "recommendation": "Deploy the local public/robots.txt. Keep private data behind authentication, since user-triggered agents may ignore robots.txt."
+  },
+  {
+   "severity": "Low",
+   "title": "Local prerendered HTML is older than source and still says 'no AI models'",
+   "evidence": ".next/server/app/*.html (built 16:58) contains 'no AI models or AI APIs' in the Organization description and /about meta; a grep of src/ and public/*.txt at 17:43 found no such text (about/page.tsx saved 17:29). Live rendered HTML of /, /image, /video has none. The tools can run a neural denoiser, so the claim would be false.",
+   "fix": "Rebuild before deploying and grep the output for 'no AI'.",
+   "local_status": "fixed locally",
+   "description": ".next/server/app/*.html (built 16:58) contains 'no AI models or AI APIs' in the Organization description and /about meta; a grep of src/ and public/*.txt at 17:43 found no such text (about/page.tsx saved 17:29). Live rendered HTML of /, /image, /video has none. The tools can run a neural denoiser, so the claim would be false.",
+   "recommendation": "Rebuild before deploying and grep the output for 'no AI'."
+  },
+  {
+   "severity": "Info",
+   "title": "Accepted video types differ from the stated four",
+   "evidence": "The /video file input accepts .mp4,.mov,.webm,.mkv,.avi,.m4v and the error toast names AVI and M4V; page copy, schema and llms.txt list MP4, MOV, WebM and MKV.",
+   "fix": "Confirm whether AVI and M4V work, then align the copy or the accept list.",
+   "local_status": "still open",
+   "description": "The /video file input accepts .mp4,.mov,.webm,.mkv,.avi,.m4v and the error toast names AVI and M4V; page copy, schema and llms.txt list MP4, MOV, WebM and MKV.",
+   "recommendation": "Confirm whether AVI and M4V work, then align the copy or the accept list."
+  },
+  {
+   "severity": "Info",
+   "title": "MCP server is live but described nowhere agents read as text",
+   "evidence": "/api/mcp returns 401 with WWW-Authenticate resource_metadata; both protected-resource metadata URLs return 200; /api/mcp/health is ok. llms.txt and llms-full.txt do not mention it, and the metadata calls the product 'Bellix Studio', not 'Bellix'. A signed-in connection was not tested.",
+   "fix": "After a real ChatGPT or Claude connection is verified and the owner wants it public, add a short factual line to llms.txt and decide on one resource name. ARD manifest (/.well-known/ard.json, 404) is an optional later step; its absence is not a defect.",
+   "local_status": "still open",
+   "description": "/api/mcp returns 401 with WWW-Authenticate resource_metadata; both protected-resource metadata URLs return 200; /api/mcp/health is ok. llms.txt and llms-full.txt do not mention it, and the metadata calls the product 'Bellix Studio', not 'Bellix'. A signed-in connection was not tested.",
+   "recommendation": "After a real ChatGPT or Claude connection is verified and the owner wants it public, add a short factual line to llms.txt and decide on one resource name. ARD manifest (/.well-known/ard.json, 404) is an optional later step; its absence is not a defect."
+  },
+  {
+   "severity": "Info",
+   "title": "Hidden file input flagged by the heuristic is not a real labelling defect",
+   "evidence": "Agent-UX deducts 4 on /image and /video for input type=file with class=hidden. It is outside the accessibility tree; the visible controls are named buttons 'Choose image', 'Browse Video', 'Paste from Clipboard'. Agents that cannot drive a native file picker must set the file on the input; not tested.",
+   "fix": "No change needed.",
+   "local_status": "not checked",
+   "description": "Agent-UX deducts 4 on /image and /video for input type=file with class=hidden. It is outside the accessibility tree; the visible controls are named buttons 'Choose image', 'Browse Video', 'Paste from Clipboard'. Agents that cannot drive a native file picker must set the file on the input; not tested.",
+   "recommendation": "No change needed."
+  },
+  {
+   "severity": "Info",
+   "title": "Decorative sample-image buttons add noise to the accessibility tree",
+   "evidence": "Six footer buttons named like 'Astronaut in a tunnel of orange flowers, a Bellix sample image' on all three pages, plus six 'Drop more: ...' buttons on /. All are named, so no audit fails.",
+   "fix": "Optional. Leave as is unless the owner accepts a semantics-only change; the design need not change.",
+   "local_status": "not checked",
+   "description": "Six footer buttons named like 'Astronaut in a tunnel of orange flowers, a Bellix sample image' on all three pages, plus six 'Drop more: ...' buttons on /. All are named, so no audit fails.",
+   "recommendation": "Optional. Leave as is unless the owner accepts a semantics-only change; the design need not change."
+  },
+  {
+   "severity": "Info",
+   "title": "CLS could not be computed by local Lighthouse",
+   "evidence": "cumulative-layout-shift ended in scoreDisplayMode=error in every completed run (3 pages, mobile and desktop). The 2/3 fraction counts it as not passed. This is a measurement failure, not a measured layout shift; the 1 January implementation report recorded CLS 0 in a separate lab test. PSI returned HTTP 429.",
+   "fix": "Re-run PageSpeed Insights with an API key after deployment.",
+   "local_status": "not checked",
+   "description": "cumulative-layout-shift ended in scoreDisplayMode=error in every completed run (3 pages, mobile and desktop). The 2/3 fraction counts it as not passed. This is a measurement failure, not a measured layout shift; the 1 January implementation report recorded CLS 0 in a separate lab test. PSI returned HTTP 429.",
+   "recommendation": "Re-run PageSpeed Insights with an API key after deployment."
+  },
+  {
+   "severity": "Info",
+   "title": "No Content-Signal preference",
+   "evidence": "No Content-Signal line in robots.txt (draft/proposal; Google has made no statement it acts on it; checked 2026-09-23).",
+   "fix": "Optional, and only after the owner decides the training policy.",
+   "local_status": "still open",
+   "description": "No Content-Signal line in robots.txt (draft/proposal; Google has made no statement it acts on it; checked 2026-09-23).",
+   "recommendation": "Optional, and only after the owner decides the training policy."
+  },
+  {
+   "severity": "Info",
+   "title": "No Markdown delivery",
+   "evidence": "Accept: text/markdown returns HTML; /index.md is 404. Optional; no primary source shows a consumer agent requesting it (checked 2026-09-23).",
+   "fix": "No action needed now.",
+   "local_status": "still open",
+   "description": "Accept: text/markdown returns HTML; /index.md is 404. Optional; no primary source shows a consumer agent requesting it (checked 2026-09-23).",
+   "recommendation": "No action needed now."
+  },
+  {
+   "severity": "Info",
+   "title": "No WebMCP tools",
+   "evidence": "0 registerTool call sites and 0 forms; Lighthouse WebMCP audits not applicable. WebMCP is a draft (checked 2026-09-23).",
+   "fix": "Not recommended now; the tools are file-upload flows.",
+   "local_status": "still open",
+   "description": "0 registerTool call sites and 0 forms; Lighthouse WebMCP audits not applicable. WebMCP is a draft (checked 2026-09-23).",
+   "recommendation": "Not recommended now; the tools are file-upload flows."
+  },
+  {
+   "severity": "Info",
+   "title": "WAF and bot-protection treatment of agents not tested",
+   "evidence": "--ua-matrix was not authorized. Plain audit fetches and headless Chromium received 200 with content.",
+   "fix": "If the owner authorizes it, run agentic_check.py --ua-matrix and check Vercel firewall logs.",
+   "local_status": "not checked",
+   "description": "--ua-matrix was not authorized. Plain audit fetches and headless Chromium received 200 with content.",
+   "recommendation": "If the owner authorizes it, run agentic_check.py --ua-matrix and check Vercel firewall logs."
+  }
+ ]
+}

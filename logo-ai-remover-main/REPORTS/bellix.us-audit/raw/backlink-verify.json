@@ -1,0 +1,64 @@
+{
+  "status": "success",
+  "data": {
+    "target_url": "https://www.bellix.us/",
+    "summary": {
+      "total": 3,
+      "verified": 0,
+      "lost": 0,
+      "moved": 0,
+      "link_removed": 1,
+      "unverifiable_js": 2,
+      "exists": 0,
+      "server_error": 0,
+      "error": 0
+    },
+    "results": [
+      {
+        "source_url": "https://www.youtube.com/watch?v=_ZDNv25chf4",
+        "target_url": "https://www.bellix.us/",
+        "status": "unverifiable_js",
+        "http_status": 200,
+        "target_found": null,
+        "anchor_text": null,
+        "rel_attributes": [],
+        "link_context": null,
+        "page_nofollow": false,
+        "redirect_url": null,
+        "error": "Page appears JS-rendered; link may exist but cannot be confirmed via HTTP GET"
+      },
+      {
+        "source_url": "https://www.youtube.com/watch?v=vO4bTalv8eE",
+        "target_url": "https://www.bellix.us/",
+        "status": "unverifiable_js",
+        "http_status": 200,
+        "target_found": null,
+        "anchor_text": null,
+        "rel_attributes": [],
+        "link_context": null,
+        "page_nofollow": false,
+        "redirect_url": null,
+        "error": "Page appears JS-rendered; link may exist but cannot be confirmed via HTTP GET"
+      },
+      {
+        "source_url": "https://github.com/cognio-labs/logo-ai-remover-main",
+        "target_url": "https://www.bellix.us/",
+        "status": "link_removed",
+        "http_status": 200,
+        "target_found": false,
+        "anchor_text": null,
+        "rel_attributes": [],
+        "link_context": null,
+        "page_nofollow": false,
+        "redirect_url": null,
+        "error": null
+      }
+    ]
+  },
+  "error": null,
+  "metadata": {
+    "source": "verify_crawler",
+    "head_only": false,
+    "timestamp": "2027-01-01T12:07:25Z"
+  }
+}

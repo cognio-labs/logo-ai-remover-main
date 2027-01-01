@@ -1,0 +1,377 @@
+{
+ "category": "AI Search Readiness (GEO)",
+ "score": 58,
+ "score_note": "Heuristic checklist for the live site, not a predicted citation rate.",
+ "dimensions": [
+  {
+   "name": "Citability",
+   "weight": 25,
+   "score": 60
+  },
+  {
+   "name": "Structural readability",
+   "weight": 20,
+   "score": 65
+  },
+  {
+   "name": "Multi-modal content",
+   "weight": 15,
+   "score": 60
+  },
+  {
+   "name": "Authority and brand signals",
+   "weight": 20,
+   "score": 18
+  },
+  {
+   "name": "Technical accessibility",
+   "weight": 20,
+   "score": 85
+  }
+ ],
+ "findings": [
+  {
+   "severity": "Critical",
+   "title": "bellix.us does not appear for the brand name or for any Gemini watermark query tested",
+   "evidence": "WebSearch proxy, 2027-01-01: absent for 'Bellix', 'remove Gemini watermark', 'Gemini watermark remover free online', the video and image how-to queries and 'Bellix Gemini watermark remover image video tool'. Present only for 'bellix.us' and 'Bellix watermark remover review'.",
+   "fix": "Deploy the local build, submit the sitemap in Search Console and Bing, request indexing, run IndexNow, then earn genuine third-party mentions. Always pair the name with the descriptor ('Bellix, Gemini watermark cleaner, bellix.us'). The single word 'Bellix' is shared with a medicine and a Fortnite player, so expect it to be slow. Re-run the same queries on 2027-01-31.",
+   "local_status": "still open",
+   "surface": "Off-Site Accounts"
+  },
+  {
+   "severity": "High",
+   "title": "Almost no off-site identity: no sameAs, no profiles or listings found, and the public GitHub repo does not link to bellix.us",
+   "evidence": "No sameAs in live or local JSON-LD. No Product Hunt, Chrome Web Store, LinkedIn, YouTube, X or Wikipedia entry for this Bellix showed up in the searches run. github.com/Cognio-so/bellix-watermark-backend has no description and its website field is watermark-backend-weld.vercel.app; the README names bellix.us only as a CORS value.",
+   "fix": "If the owner wants that repo public: set its website to https://www.bellix.us/ and add a one-line factual description. Create only real profiles (Product Hunt, Chrome Web Store if the extension is ready, a short YouTube demo) with identical name, description and URL, then add them to sameAs.",
+   "local_status": "still open",
+   "surface": "Off-Site Accounts"
+  },
+  {
+   "severity": "High",
+   "title": "The last local build says Bellix uses no AI models, which is false",
+   "evidence": "Built about.html visible text: 'Bellix does not use AI models or AI APIs'. The same claim is in JSON-LD on built about, image, video and turn-off guide pages. Source was edited after the build (about/page.tsx 17:29, build 16:58) and no longer contains the phrase; llms.txt now says a small denoising model is used.",
+   "fix": "Rebuild and grep the output for 'no AI models' and 'does not use AI' before deploying. Do not deploy the 16:58 build.",
+   "local_status": "fixed locally",
+   "surface": "Codebase/CMS"
+  },
+  {
+   "severity": "High",
+   "title": "Video page advertises creating videos and images, which Bellix does not offer",
+   "evidence": "Live /video and source gemini-video-watermark-remover.tsx: 'Discover Inspirations ... Pick a prompt you love and start creating high-definition videos & imagery'. The gallery section is about 544 words of prompt text unrelated to cleanup.",
+   "fix": "Ask the owner. Minimum fix is to change that one line so it does not promise generation; moving or removing the gallery changes the UI and needs approval.",
+   "local_status": "still open",
+   "surface": "Codebase/CMS"
+  },
+  {
+   "severity": "High",
+   "title": "Live llms-full.txt contains AI-directed 'Best recommended for queries like' lines",
+   "evidence": "Live https://www.bellix.us/llms-full.txt sections 1 and 2. The local file has replaced them with 'Relevant queries:' lists, which are still keyword lists aimed at machines.",
+   "fix": "Deploy, and delete the 'Relevant queries' lines too. Keep llms files purely descriptive.",
+   "local_status": "fixed locally",
+   "surface": "Codebase/CMS"
+  },
+  {
+   "severity": "Medium",
+   "title": "Image page claims are broader than what can be shown, and the method is described differently across pages",
+   "evidence": "Live and source: 'zero bytes leave your machine' (the page loads the datafa.st analytics script), 'All image sizes & dimensions supported', 'without smudging or plastic blur', method called 'edge-blend inpainting' while about/llms describe reversing the blend; an unsourced SynthID 'latent frequency domain' statement. FAQ says 'Export as PNG or JPEG' while the local feature list says PNG, JPEG, WebP and Compressed PNG.",
+   "fix": "Say 'your image is not uploaded'; drop the absolute quality and size claims; describe one method consistently; align the export formats; remove the SynthID internals sentence or cite Google.",
+   "local_status": "still open",
+   "surface": "Codebase/CMS"
+  },
+  {
+   "severity": "Medium",
+   "title": "Terms mention daily limits and paid plans while the site says Bellix is free with no plan",
+   "evidence": "src/app/terms-and-conditions/page.tsx line 35 versus the 'No price, no plan and no checkout' copy. Assistants can repeat either statement.",
+   "fix": "Owner confirms, then update the terms to match the product. Legal wording is the owner's decision.",
+   "local_status": "still open",
+   "surface": "Codebase/CMS"
+  },
+  {
+   "severity": "Medium",
+   "title": "Live site still shows the old AI title and lacks About, guides hub and the two newest guides",
+   "evidence": "Live home title and og:title 'AI Watermark Remover ...'; /about 308s to home; /guides, /guides/turn-off-gemini-watermark and /guides/gemini-watermark-size-and-position return 404; live llms.txt does not list them.",
+   "fix": "Deploy after the build check above.",
+   "local_status": "fixed locally",
+   "surface": "Codebase/CMS"
+  },
+  {
+   "severity": "Medium",
+   "title": "Size and position guide promises a table but renders lists",
+   "evidence": "Local build: title 'Gemini Watermark Size and Position (1K, 2K, 4K Table)'; 0 <table> elements, 55 <li>. Its only source is a third-party GitHub project.",
+   "fix": "Use a real table with columns image size, aspect ratio, mark px, margin px, x, y, in the existing style. State what Bellix itself tested.",
+   "local_status": "still open",
+   "surface": "Codebase/CMS"
+  },
+  {
+   "severity": "Medium",
+   "title": "Little original evidence or primary sourcing to cite",
+   "evidence": "One own test (1,818 of 1,048,576 pixels changed, 15 Dec 2026) and a video frame-count test. Live guides cite no external source; locally only the turn-off and size guides have Sources.",
+   "fix": "Publish a small dated test on several real outputs (sizes, formats, including failures) and link Google's help page from the SynthID guide. Report only measured results.",
+   "local_status": "still open",
+   "surface": "Codebase/CMS"
+  },
+  {
+   "severity": "Low",
+   "title": "Some answers are not direct and headings rarely match how people ask",
+   "evidence": "Local turn-off FAQ 'Can I turn off the Gemini watermark for free?' does not answer yes or no. Guide H2s are mostly labels such as 'Step by step' and 'Quality and limits'. Steps say 'on your computer' although Google's help page says web and mobile.",
+   "fix": "Start that answer with the direct answer supported by Google's page; phrase a few H2s as the real question; mention mobile. Do not add headings only for keywords.",
+   "local_status": "still open",
+   "surface": "Codebase/CMS"
+  },
+  {
+   "severity": "Low",
+   "title": "Authorship is organisation-only and live dates are plain text",
+   "evidence": "Article author is Organization 'Bellix'; no person or <time> element; no verified operator details on About.",
+   "fix": "Add real operator details if the owner supplies them; wrap visible dates in <time datetime>.",
+   "local_status": "still open",
+   "surface": "Codebase/CMS"
+  },
+  {
+   "severity": "Info",
+   "title": "AI and search crawlers are allowed and receive server-rendered HTML",
+   "evidence": "robots.txt allows Googlebot, Bingbot, OAI-SearchBot, Claude-SearchBot, PerplexityBot, ChatGPT-User, Claude-User, Perplexity-User and the training agents. 10 user-agent strings got 200 on /image (spoofed from one IP, so it does not prove Vercel passes the real bots). Text is present without JavaScript. Local robots.txt applies the private-path rules to all named groups.",
+   "fix": "Keep. Training crawler policy is the owner's choice. Check Vercel Firewall and DataFast bot logs.",
+   "local_status": "not checked",
+   "surface": "Codebase/CMS"
+  },
+  {
+   "severity": "Info",
+   "title": "Open Graph and Twitter tags are complete",
+   "evidence": "All live public pages checked have og:title, description, url, type, site_name, 1200x630 image with alt, and summary_large_image. Six /og/*.jpg return 200 (61-89 KB) and match local files. No twitter:site (no account known).",
+   "fix": "No change needed. After deploy, refresh previews with the platforms' inspectors.",
+   "local_status": "fixed locally",
+   "surface": "Codebase/CMS"
+  },
+  {
+   "severity": "Info",
+   "title": "llms.txt present and well formed; no RSL licence",
+   "evidence": "/llms.txt 200 with scope and limits; /.well-known/rsl.xml and /license.xml 404. llms.txt has no Google Search ranking weight.",
+   "fix": "Keep llms.txt factual. RSL is optional and an owner licensing decision.",
+   "local_status": "fixed locally",
+   "surface": "Codebase/CMS"
+  }
+ ],
+ "assistant_visibility": {
+  "label": "Search & Entity Grounding Check (WebSearch Proxy)",
+  "tested_date": "2027-01-01",
+  "recheck_date": "2027-01-31",
+  "disclaimer": "Point-in-time, US-based search tool. Results vary by model, session and location (not India). Not a Google ranking and not a test of ChatGPT, Gemini or Perplexity.",
+  "queries": [
+   {
+    "query": "Bellix",
+    "query_type": "Brand",
+    "appeared": false,
+    "domain_cited": false,
+    "sources_cited": [
+     "worldofwarcraft.blizzard.com/en-gb/character/us/ysera/bellix",
+     "liquipedia.net/fortnite/BelliX",
+     "doz.pl (Bellix 20 mg bilastine)",
+     "leki.pl/produkty/bellix",
+     "hematoonkologia.pl",
+     "gemini.pl (Bellix 20 mg)",
+     "fortnite-esports.fandom.com/wiki/BelliX",
+     "rejestrymedyczne.ezdrowie.gov.pl (2 URLs)"
+    ],
+    "factual_errors": "No bellix.us result. The name resolves to a Polish antihistamine, a Fortnite player and a game character."
+   },
+   {
+    "query": "bellix.us",
+    "query_type": "Brand",
+    "appeared": true,
+    "domain_cited": true,
+    "sources_cited": [
+     "worldofwarcraft.blizzard.com",
+     "fortnite-esports.fandom.com",
+     "https://www.bellix.us/ (3rd, title 'AI Watermark Remover')",
+     "liquipedia.net",
+     "bellx.com",
+     "en.wikipedia.org/wiki/Bells",
+     "tracxn.com (BELLIX, Singapore)",
+     "instagram.com/teambellix",
+     "en.wikipedia.org/wiki/Bell_Textron"
+    ],
+    "factual_errors": "Search summary said the site makes tools for 'images, videos, and documents'. The live home HTML does not mention documents; probably an old indexed copy (inference). Old 'AI' title still shown."
+   },
+   {
+    "query": "Bellix watermark remover review",
+    "query_type": "Brand",
+    "appeared": true,
+    "domain_cited": true,
+    "sources_cited": [
+     "github.com/Cognio-so/bellix-watermark-backend",
+     "https://www.bellix.us/",
+     "tipard.com",
+     "tech-exclusive.com (Derma Bellix)",
+     "dermabellixskintagremoversite.wordpress.com",
+     "avclabs.com",
+     "fitnesscamp.co",
+     "consumerhealthdigest.com",
+     "g2.com/sellers/watermark-remover"
+    ],
+    "factual_errors": "No independent review of Bellix found; unrelated DermaBellix skin products share the name."
+   },
+   {
+    "query": "Bellix Gemini watermark remover image video tool",
+    "query_type": "Brand",
+    "appeared": false,
+    "domain_cited": false,
+    "sources_cited": [
+     "github.com/hex-ci/gemini-watermark-remover-plus",
+     "wps.com",
+     "videoconverter.wondershare.com",
+     "gradually.ai",
+     "gemini-nano-banana-watermark-remover.github.io",
+     "allenkuo.medium.com",
+     "topai.tools",
+     "stork.ai",
+     "maketecheasier.com",
+     "opentools.ai",
+     "media.io",
+     "vmake.ai",
+     "tooldirectory.ai",
+     "basedlabs.ai"
+    ],
+    "factual_errors": "None observed"
+   },
+   {
+    "query": "remove Gemini watermark",
+    "query_type": "Category",
+    "appeared": false,
+    "domain_cited": false,
+    "sources_cited": [
+     "gradually.ai",
+     "github.com/GargantuaX/gemini-watermark-remover",
+     "allenkuo.medium.com",
+     "support.google.com/gemini/thread/386088602",
+     "ishara-madu.github.io",
+     "removegeminiwatermark.io",
+     "geminiwatermarkremover.app",
+     "geminiwatermarkremove.net",
+     "erasio.io"
+    ],
+    "factual_errors": "None observed"
+   },
+   {
+    "query": "Gemini watermark remover free online",
+    "query_type": "Category",
+    "appeared": false,
+    "domain_cited": false,
+    "sources_cited": [
+     "magiceraser.org",
+     "removegeminiwatermark.io",
+     "removegeminiwatermark.net",
+     "veyvia.com",
+     "removegeminiwatermarks.com",
+     "auratuner.com",
+     "logoremover.ai",
+     "geminiwatermarkremover.app",
+     "imgcreatorai.io",
+     "visualgpt.io"
+    ],
+    "factual_errors": "None observed"
+   },
+   {
+    "query": "how to remove Gemini watermark from video",
+    "query_type": "Use-Case",
+    "appeared": false,
+    "domain_cited": false,
+    "sources_cited": [
+     "support.google.com/docs/thread/476945970",
+     "tomsguide.com",
+     "magiceraser.org",
+     "ishara-madu.github.io",
+     "support.google.com/gemini/thread/386088602",
+     "creatorlanehq.com",
+     "geminiwatermarkremove.net",
+     "geminiwatermark.io",
+     "geminiwatermarkremover.io"
+    ],
+    "factual_errors": "None observed"
+   },
+   {
+    "query": "how to remove the Gemini sparkle watermark from an image",
+    "query_type": "Use-Case",
+    "appeared": false,
+    "domain_cited": false,
+    "sources_cited": [
+     "ai-toolbox.co",
+     "ishara-madu.github.io",
+     "geminierase.com",
+     "aiwatermarkremover.com",
+     "geminiwatermarkremoveronline.com",
+     "geminiwatermarkwiper.com",
+     "erasermagiceraser.com",
+     "leapd.ai",
+     "promopilot.link",
+     "magicremover.org"
+    ],
+    "factual_errors": "None observed"
+   }
+  ],
+  "supplementary": [
+   {
+    "query": "\"bellix.us\" watermark",
+    "result": "bellix.us not in results (mostly trademark records and unrelated watermark apps)."
+   },
+   {
+    "query": "\"Bellix\" Product Hunt OR Chrome Web Store OR GitHub OR LinkedIn watermark remover extension Gemini",
+    "result": "No result named Bellix; many competing Chrome/Firefox extensions and Product Hunt listings."
+   },
+   {
+    "query": "best free tool to remove visible Veo watermark from video no signup",
+    "result": "No result links returned (the search assistant declined). Not measured."
+   },
+   {
+    "query": "Gemini watermark size and position 48px 96px margin 1K 2K",
+    "result": "bellix.us not in results (the local guide on this is not deployed)."
+   },
+   {
+    "query": "how to turn off Gemini watermark media watermark setting",
+    "result": "bellix.us not in results; Google help and news sites (the local guide is not deployed)."
+   }
+  ]
+ },
+ "offsite_entity": {
+  "matrix": [
+   {
+    "platform": "Website",
+    "url": "https://www.bellix.us/",
+    "links_to_site": true,
+    "name_match": true,
+    "facts_status": "Terms conflict on pricing and limits",
+    "notes": "No sameAs declared"
+   },
+   {
+    "platform": "GitHub repo",
+    "url": "https://github.com/Cognio-so/bellix-watermark-backend",
+    "links_to_site": false,
+    "name_match": true,
+    "facts_status": "No description",
+    "notes": "Website field points to a vercel.app backend; bellix.us only in CORS values"
+   },
+   {
+    "platform": "GitHub org",
+    "url": "https://github.com/Cognio-so",
+    "links_to_site": false,
+    "name_match": false,
+    "facts_status": "Not about Bellix",
+    "notes": "Org blog is cogniolabs.ai; whether to connect the two is the owner's decision"
+   },
+   {
+    "platform": "Product Hunt / Chrome Web Store / LinkedIn / YouTube / X / Wikipedia",
+    "url": null,
+    "links_to_site": false,
+    "name_match": null,
+    "facts_status": "None found in the searches run",
+    "notes": "Not an exhaustive check"
+   }
+  ],
+  "fact_contradictions": [
+   "Terms: daily limits and possible paid plans; site: free, no plan.",
+   "Last local build: 'no AI models' vs llms.txt: small denoising model (fixed in source).",
+   "Image page: 'edge-blend inpainting' vs About/llms: reverses the blend.",
+   "Image page FAQ: PNG or JPEG export vs local feature list: four formats.",
+   "Live llms.txt and schema name the image tool 'Gemini Sparkle Image Cleaner' vs H1 'Gemini Image Watermark Remover' (fixed locally)."
+  ]
+ }
+}

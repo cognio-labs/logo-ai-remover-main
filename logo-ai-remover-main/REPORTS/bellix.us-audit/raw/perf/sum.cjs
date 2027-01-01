@@ -1,0 +1,4 @@
+const fs=require('fs');const med=a=>{a=a.slice().sort((x,y)=>x-y);return a[Math.floor((a.length-1)/2)]};
+for(const m of process.argv.slice(2)){const d=JSON.parse(fs.readFileSync(m+'.json'));console.log('\n=== '+m);
+for(const p of [...new Set(d.map(x=>x.path))]){const r=d.filter(x=>x.path===p);const f=k=>med(r.map(k));
+console.log(p,'n='+r.length,'FCP',Math.round(f(x=>x.fcp)),'LCP',Math.round(f(x=>x.lcp)),'['+Math.round(Math.min(...r.map(x=>x.lcp)))+'-'+Math.round(Math.max(...r.map(x=>x.lcp)))+']','CLS',f(x=>x.cls).toFixed(3),'maxCLS',Math.max(...r.map(x=>x.cls)).toFixed(3),'TBT',Math.round(f(x=>x.tbt)),'['+Math.round(Math.min(...r.map(x=>x.tbt)))+'-'+Math.round(Math.max(...r.map(x=>x.tbt)))+']','load',Math.round(f(x=>x.nav.load)),'sub',['ttfb','delay','load','render'].map(k=>k+':'+Math.round(f(x=>x.sub?x.sub[k]:0))).join(' '),'KB',Math.round(f(x=>Object.values(x.bytes).reduce((a,b)=>a+b,0))/1024))}}

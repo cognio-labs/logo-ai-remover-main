@@ -1,0 +1,26 @@
+Google Search Console: bellix.us
+
+1) Sitemaps > Add a new sitemap:
+https://www.bellix.us/sitemap.xml
+
+2) URL inspection > paste one URL > Request indexing
+
+DAY 1 (most important)
+https://www.bellix.us/
+https://www.bellix.us/image
+https://www.bellix.us/video
+https://www.bellix.us/guides
+https://www.bellix.us/guides/remove-gemini-watermark-from-image
+https://www.bellix.us/guides/remove-gemini-watermark-from-video
+https://www.bellix.us/guides/remove-veo-watermark-from-video
+https://www.bellix.us/guides/turn-off-gemini-watermark
+https://www.bellix.us/guides/gemini-watermark-size-and-position
+https://www.bellix.us/guides/gemini-watermark-vs-synthid
+
+DAY 2
+https://www.bellix.us/guides/gemini-watermark-not-removed
+https://www.bellix.us/about
+https://www.bellix.us/contact
+https://www.bellix.us/privacy-policy
+https://www.bellix.us/terms-and-conditions
+https://www.bellix.us/chrome-extension-privacy

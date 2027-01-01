@@ -1,0 +1,211 @@
+{
+ "category": "Content Quality",
+ "score": 50,
+ "score_scope": "live site; local build about 60",
+ "eeat": {
+  "experience": 65,
+  "expertise": 55,
+  "authoritativeness": 20,
+  "trustworthiness": 35,
+  "weighted": 42
+ },
+ "ai_citation_readiness": {
+  "live": 55,
+  "local": 72
+ },
+ "metadata": {
+  "live": {
+   "pages": 11,
+   "templated_ratio": 0.0,
+   "site_risk": "low"
+  },
+  "local": {
+   "pages": 15,
+   "templated_ratio": 0.0,
+   "site_risk": "low"
+  }
+ },
+ "findings": [
+  {
+   "severity": "Critical",
+   "title": "Image privacy claims are broader than the code",
+   "evidence": "geminiPrecisionEngine.ts POSTs the image to /api/gemini-image/clean when the browser engine throws; live JS contains the same upload; /api/activity is also called on completion. /image says 'Nothing is uploaded' and 'zero bytes leave your machine'.",
+   "fix": "Disable the server fallback (preferBackend:false) or disclose it; reword the FAQ to cover analytics and the completion notice.",
+   "local_status": "still open"
+  },
+  {
+   "severity": "High",
+   "title": "Video processing disclosure does not match the code",
+   "evidence": "Server worker is tried first whenever configured and healthy; pages say 'Runs in your browser' / 'some modes and formats'. Live /api/video-worker returns 'The configured video worker URL is invalid.'. Privacy policy names no video worker or 15-minute retention.",
+   "fix": "Owner chooses the path; state it on /video, /about and the privacy policy; fix or remove the worker variable.",
+   "local_status": "still open"
+  },
+  {
+   "severity": "High",
+   "title": "Unrelated prompt gallery on /video invites users to create media",
+   "evidence": "21 prompt cards, 'start creating high-definition videos & imagery'; no generator exists; 546 of 1406 words.",
+   "fix": "Remove the block or the generation sentence, with owner approval.",
+   "local_status": "still open"
+  },
+  {
+   "severity": "High",
+   "title": "No identifiable operator or author",
+   "evidence": "No person, company, country or email on /about or /contact; guide author is the Organization 'Bellix'.",
+   "fix": "Add verified operator details only.",
+   "local_status": "still open"
+  },
+  {
+   "severity": "High",
+   "title": "Live site is behind the local build",
+   "evidence": "Live titles use 'AI Watermark Remover'; /about redirects home; /guides and the turn-off guide return 404.",
+   "fix": "Review and deploy.",
+   "local_status": "fixed locally"
+  },
+  {
+   "severity": "Medium",
+   "title": "Audio handling contradiction",
+   "evidence": "/video FAQ says incompatible audio is converted to AAC; video guide says the browser engine stops with an error (requireAudioPreserved:true).",
+   "fix": "State each path's behaviour accurately.",
+   "local_status": "still open"
+  },
+  {
+   "severity": "Medium",
+   "title": "Veo text label support contradicted",
+   "evidence": "Veo guide, llms.txt and veoTextWatermarkDetector.js cover the text label; /video and the schema say sparkle only.",
+   "fix": "Say 'Gemini sparkle and Veo text label' on /video, the video guide and schema.",
+   "local_status": "still open"
+  },
+  {
+   "severity": "Medium",
+   "title": "Free claim conflicts with terms and privacy policy",
+   "evidence": "'No paid plan and no checkout' versus terms 'daily limits... paid plans' and privacy 'Razorpay', 'payments'.",
+   "fix": "Owner approves revised legal text.",
+   "local_status": "still open"
+  },
+  {
+   "severity": "Medium",
+   "title": "Conflicting and absolute claims on /image",
+   "evidence": "AVIF listed in one place only; export formats differ; 'inpainting' versus 'reverses the blend'; 'seamlessly' and 'all sizes' versus guide limits.",
+   "fix": "Use one accurate format list and method description; drop absolute claims.",
+   "local_status": "still open"
+  },
+  {
+   "severity": "Medium",
+   "title": "Size guide misstates the cleaner's first match",
+   "evidence": "First search config is 48px/89 for 2752x1536 and 46px/32 for 1408x768, not the table values.",
+   "fix": "Correct the sentence or generate from the search order.",
+   "local_status": "still open"
+  },
+  {
+   "severity": "Medium",
+   "title": "Unsupported response time promise",
+   "evidence": "/contact: 'Quick Response Time (< 2h)', 'reply right away'.",
+   "fix": "Remove unless it is met.",
+   "local_status": "still open"
+  },
+  {
+   "severity": "Medium",
+   "title": "Local guide H1s use 'Clean' instead of 'remove'",
+   "evidence": "H1 differs from the title and the target query on image, video and Veo guides.",
+   "fix": "Use 'remove' in H1 and description.",
+   "local_status": "still open"
+  },
+  {
+   "severity": "Medium",
+   "title": "Shallow guides",
+   "evidence": "Veo 405, troubleshooting 312, vs-SynthID 476 words.",
+   "fix": "Add real test cases and screenshots.",
+   "local_status": "still open"
+  },
+  {
+   "severity": "Low",
+   "title": "Stale build of /about claims no AI models",
+   "evidence": "16:58 prerender says 'does not use AI models or AI APIs'; source corrected at 17:29.",
+   "fix": "Rebuild before deploying.",
+   "local_status": "fixed locally"
+  },
+  {
+   "severity": "Low",
+   "title": "How-to steps repeated on both tool pages",
+   "evidence": "Two step sections each on /image and /video.",
+   "fix": "Consolidate if the owner accepts the layout change.",
+   "local_status": "still open"
+  },
+  {
+   "severity": "Low",
+   "title": "Privacy policy mentions removed features",
+   "evidence": "Text detection/removal and background processing.",
+   "fix": "Trim with owner approval.",
+   "local_status": "still open"
+  },
+  {
+   "severity": "Info",
+   "title": "No templated or duplicated metadata",
+   "evidence": "metadata_template.py: templated_ratio 0.0, site_risk low on live and local; no duplicate titles/descriptions/H1s in live crawl.",
+   "fix": "None.",
+   "local_status": "not checked"
+  }
+ ],
+ "fact_contradictions": [
+  {
+   "fact": "Image files never leave the device",
+   "source_a": "/image: zero bytes leave your machine",
+   "source_b": "geminiPrecisionEngine.ts server fallback and /api/activity",
+   "note": "live"
+  },
+  {
+   "fact": "Where video is processed",
+   "source_a": "/video: Runs in your browser",
+   "source_b": "JobVideoCleaner.tsx: worker first",
+   "note": "live"
+  },
+  {
+   "fact": "Audio handling",
+   "source_a": "/video FAQ: converted to AAC",
+   "source_b": "video guide: stops with an error",
+   "note": "live"
+  },
+  {
+   "fact": "Supported Veo mark",
+   "source_a": "/video: sparkle only",
+   "source_b": "Veo guide: text label and sparkle",
+   "note": "live"
+  },
+  {
+   "fact": "Pricing",
+   "source_a": "home: no paid plan",
+   "source_b": "terms/privacy: paid plans, Razorpay, daily limits",
+   "note": "live"
+  },
+  {
+   "fact": "Image formats",
+   "source_a": "PNG, JPG, WebP",
+   "source_b": "PNG, JPG, WebP, AVIF",
+   "note": "live"
+  },
+  {
+   "fact": "Export formats",
+   "source_a": "/image FAQ: PNG or JPEG",
+   "source_b": "/image trust block: PNG, JPEG, WebP, Compressed PNG",
+   "note": "live"
+  },
+  {
+   "fact": "Cleanup method",
+   "source_a": "/image: patch filled from surrounding pixels",
+   "source_b": "/about source and llms.txt: reverses the blend",
+   "note": "local"
+  },
+  {
+   "fact": "Mark size for 2752x1536 and 1408x768",
+   "source_a": "size guide: 96/64 and 48/32",
+   "source_b": "catalog search order: 48/89 and 46/32",
+   "note": "local"
+  },
+  {
+   "fact": "AI models",
+   "source_a": "/about 16:58 build: none used",
+   "source_b": "FDnCNN denoiser; source now corrected",
+   "note": "stale build"
+  }
+ ]
+}
