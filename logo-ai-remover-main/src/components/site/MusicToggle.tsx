@@ -53,7 +53,7 @@ export function MusicToggle() {
       </button>
       {playing && (
         <a
-          className="px-music-credit"
+          className="px-music-credit hidden sm:inline-block"
           href="https://incompetech.com"
           target="_blank"
           rel="noopener noreferrer"
