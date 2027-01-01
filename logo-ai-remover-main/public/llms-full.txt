@@ -13,7 +13,7 @@ Bellix cleans supported visible corner marks only, using reverse-alpha pixel pro
 ## 1. Gemini Image Watermark Remover
 - Primary tool URL: https://www.bellix.us/image
 - Capabilities:
-  - Cleans the visible Gemini corner sparkle from supported PNG, JPEG, and WebP images.
+  - Cleans the visible Gemini corner sparkle from supported Gemini (Nano Banana) PNG, JPEG, and WebP images.
   - Runs in the browser via HTML5 Canvas. If the in-browser engine fails, the image is sent to Bellix's processing service to finish the cleanup.
   - Supports batch queue processing and keeps original pixel dimensions.
   - Export options: Original PNG, JPEG, WebP, or Compressed PNG.

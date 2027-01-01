@@ -7,7 +7,7 @@ import GeminiImageWatermarkRemoverPage from "@/routes/gemini-image-watermark-rem
 export const metadata = pageMetadata(
   "/image",
   "Free Gemini Image Watermark Remover Online | Bellix",
-  "Clean supported visible Gemini sparkle marks from your PNG, JPG or WebP images. Preview your edits in the browser and download at the original dimensions.",
+  "Remove the visible sparkle from Gemini (Nano Banana) PNG, JPG or WebP images. Preview in your browser and download at the original size.",
   true,
   {
     ogImage: "/og/image.jpg",
@@ -22,6 +22,7 @@ export const metadata = pageMetadata(
       "google gemini watermark remover",
       "remove gemini sparkle from image",
       "gemini watermark cleaner",
+      "nano banana watermark remover",
     ],
   },
 );
@@ -35,7 +36,7 @@ export default function Page() {
       <ToolGuideLinks
         path="/image"
         name="Bellix Gemini Image Watermark Remover"
-        description="Browser-based reverse-alpha pixel cleanup of the visible Gemini sparkle watermark from PNG, JPEG and WebP images. It does not remove invisible watermarks such as SynthID."
+        description="Browser-based reverse-alpha pixel cleanup of the visible Gemini sparkle watermark from Gemini (Nano Banana) PNG, JPEG and WebP images. It does not remove invisible watermarks such as SynthID."
         features={[
           "Cleans the visible Gemini sparkle mark",
           "PNG, JPEG and WebP input; PNG, JPEG, WebP and Compressed PNG export",

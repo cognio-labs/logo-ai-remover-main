@@ -290,8 +290,8 @@
     border-color: var(--gold) !important;
     color: var(--teal) !important;
   }
-  html:not([data-theme="dark"]) body div[class*="size-"]:is([class~="bg-[#d0f471]"], [class~="bg-[#ffe500]"]):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_),
-  html:not([data-theme="dark"]) body div[class*="size-"]:is([class~="bg-[#d0f471]"], [class~="bg-[#ffe500]"]) *:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) {
+  html:not([data-theme="dark"]) body div[class*="size-"]:is([class~="bg-[#d0f471]"], [class~="bg-[#ffe500]"], [class~="bg-[#a8e6cf]"], [class~="bg-[#bae6fd]"]):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_),
+  html:not([data-theme="dark"]) body div[class*="size-"]:is([class~="bg-[#d0f471]"], [class~="bg-[#ffe500]"], [class~="bg-[#a8e6cf]"], [class~="bg-[#bae6fd]"]) *:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) {
     background: var(--teal) !important;
     border-color: var(--teal) !important;
     color: var(--cream) !important;

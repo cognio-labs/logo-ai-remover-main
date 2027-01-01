@@ -38,7 +38,7 @@ const shared: Card[] = [
 
 const trust: Record<ToolKey, Card[]> = {
   "gemini-image-watermark-remover": [
-    [MonitorSmartphone, "Stays in your browser", "The image cleanup engine runs on your own device."],
+    [MonitorSmartphone, "Browser first", "Gemini (Nano Banana) images are cleaned on your device. A Bellix server is used only if that fails."],
     [Ruler, "Same size out", "Your image keeps its original pixel dimensions."],
     [Eye, "Check before you save", "Compare the result with your original, then download."],
     [FileCheck2, "Common formats", "PNG, JPEG and WebP in. PNG, JPEG, WebP or Compressed PNG out."],

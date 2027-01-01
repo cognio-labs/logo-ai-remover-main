@@ -89,6 +89,13 @@ export default function Page() {
           ],
         },
         {
+          id: "nano-banana",
+          heading: "Does it work with Nano Banana images?",
+          body: [
+            "Yes, when the image has the visible sparkle in its usual bottom-right corner. Nano Banana is the nickname of Google's Gemini image model. Bellix cleans that visible sparkle from your PNG, JPEG or WebP file. It does not remove SynthID.",
+          ],
+        },
+        {
           id: "before-you-start",
           heading: "Before you start",
           list: [

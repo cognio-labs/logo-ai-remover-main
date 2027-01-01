@@ -30,9 +30,9 @@ const sections = [
     ],
   },
   {
-    heading: "Plans and payments",
+    heading: "Price and limits",
     body: [
-      "Free use is subject to daily limits. Where paid plans are offered, the price, limits and renewal terms are shown before you pay.",
+      "Bellix is free to use. There are no paid plans and no checkout. Technical limits, such as file size, apply, and we may limit use to prevent abuse.",
     ],
   },
   {
@@ -51,5 +51,5 @@ const sections = [
 ];
 
 export default function Page() {
-  return <LegalPage title="Terms of Service" updated="12 December 2026" sections={sections} />;
+  return <LegalPage title="Terms of Service" updated="1 January 2027" sections={sections} />;
 }

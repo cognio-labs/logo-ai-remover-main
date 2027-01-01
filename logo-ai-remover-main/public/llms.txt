@@ -1,10 +1,10 @@
 # Bellix
 
-> [Bellix](https://www.bellix.us/) offers two free, browser-accessible tools: a cleaner for the visible Gemini sparkle watermark on images, and a cleaner for the visible Gemini and Veo watermark on videos. Bellix uses reverse-alpha pixel processing, with a small denoising model to smooth the cleaned area. It removes only visible marks — it does not remove or detect invisible provenance watermarks such as SynthID — and is meant for content you created or are allowed to edit.
+> [Bellix](https://www.bellix.us/) offers two free, browser-accessible tools: a cleaner for the visible Gemini sparkle watermark on Gemini (Nano Banana) images, and a cleaner for the visible Gemini and Veo watermark on videos. Bellix uses reverse-alpha pixel processing, with a small denoising model to smooth the cleaned area. It removes only visible marks — it does not remove or detect invisible provenance watermarks such as SynthID — and is meant for content you created or are allowed to edit.
 
 ## Tools
 
-- [Gemini Image Watermark Remover](https://www.bellix.us/image): Cleans the visible Gemini sparkle from PNG, JPEG, and WebP images directly in the browser using HTML5 Canvas. Supports a batch queue, keeps the original pixel dimensions, and exports PNG, JPEG, WebP, or Compressed PNG.
+- [Gemini Image Watermark Remover](https://www.bellix.us/image): Cleans the visible Gemini sparkle from Gemini (Nano Banana) PNG, JPEG, and WebP images directly in the browser using HTML5 Canvas. Supports a batch queue, keeps the original pixel dimensions, and exports PNG, JPEG, WebP, or Compressed PNG.
 - [Gemini & Veo Video Watermark Remover](https://www.bellix.us/video): Cleans the visible Gemini and Veo watermark from MP4, MOV, WebM, and MKV videos up to 500 MB. Offers Restore and Crop modes with a side-by-side comparison player, exporting Original or Compressed MP4 (High, Balanced, or Compact presets). Some modes and formats send the file to a Bellix video worker.
 
 ## Guides

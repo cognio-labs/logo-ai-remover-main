@@ -12,6 +12,7 @@ const sections = [
   {
     heading: "Files you edit",
     body: [
+      "The Gemini image cleaner runs in your browser; if that fails, the image is sent to Bellix's processing service. Some video modes and formats send the file to a Bellix video worker.",
       "Most editing runs in your browser, and those files stay on your device. Some features, such as text detection or removal, background processing and integrations you choose to connect, send the file to a processing service so the result can be produced.",
       "Do not upload files you are not allowed to share with such a service.",
     ],
@@ -62,5 +63,5 @@ const sections = [
 ];
 
 export default function Page() {
-  return <LegalPage title="Privacy Policy" updated="12 December 2026" sections={sections} />;
+  return <LegalPage title="Privacy Policy" updated="1 January 2027" sections={sections} />;
 }

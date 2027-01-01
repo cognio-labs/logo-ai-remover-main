@@ -5,7 +5,7 @@ import { Check } from "lucide-react";
 const POINTS = [
   { title: "Free to use", text: "No paid plan and no checkout.", image: 1 },
   { title: "No sign-up", text: "Open a tool, add your file and start.", image: 2 },
-  { title: "Stays in your browser", text: "Images are cleaned on your own device.", image: 3 },
+  { title: "Browser first", text: "A server is used only if your browser cannot.", image: 3 },
   { title: "Same size out", text: "Your image keeps its pixel dimensions.", image: 5 },
   { title: "Check before you save", text: "Compare before and after, then download.", image: 7 },
   { title: "Video too", text: "MP4, MOV, WebM and MKV in, MP4 out.", image: 6 },

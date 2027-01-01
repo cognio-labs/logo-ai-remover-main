@@ -8,8 +8,8 @@ const POINTS = [
   },
   {
     icon: Lock,
-    title: "Images stay with you",
-    text: "Image cleanup runs in your browser on your own device.",
+    title: "Browser first",
+    text: "Images are cleaned on your device. A server is used only if that fails.",
   },
   {
     icon: Ruler,
