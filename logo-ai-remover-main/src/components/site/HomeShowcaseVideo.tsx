@@ -1,13 +1,18 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { preload } from "react-dom";
+
+const POSTER = "/showcase/clean-corner-poster.webp";
 
 /**
  * Short illustrative film beside the home heading. It is an animation, not output from the tool.
- * The file is only fetched and played once it scrolls into view.
+ * The film is fetched only after the page has loaded, once it is in view. The poster is the
+ * largest thing on a phone screen, so it is preloaded.
  */
 export function HomeShowcaseVideo() {
   const ref = useRef<HTMLVideoElement>(null);
+  preload(POSTER, { as: "image", fetchPriority: "high" });
 
   useEffect(() => {
     const video = ref.current;
@@ -19,8 +24,13 @@ export function HomeShowcaseVideo() {
       },
       { threshold: 0.15 },
     );
-    observer.observe(video);
-    return () => observer.disconnect();
+    const start = () => observer.observe(video);
+    if (document.readyState === "complete") start();
+    else window.addEventListener("load", start, { once: true });
+    return () => {
+      window.removeEventListener("load", start);
+      observer.disconnect();
+    };
   }, []);
 
   return (
@@ -28,7 +38,7 @@ export function HomeShowcaseVideo() {
       <div className="px-showcase-frame">
         <video
           ref={ref}
-          poster="/showcase/clean-corner-poster.webp"
+          poster={POSTER}
           preload="none"
           muted
           loop

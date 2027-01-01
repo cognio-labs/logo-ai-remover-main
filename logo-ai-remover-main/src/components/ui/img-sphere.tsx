@@ -556,6 +556,8 @@ const SphereImageGrid: React.FC<SphereImageGridProps> = ({
             alt={image.alt}
             className={bare ? 'w-full h-full object-contain' : 'w-full h-full object-cover'}
             draggable={false}
+            width={448}
+            height={448}
             loading={index < 3 ? 'eager' : 'lazy'}
           />
         </div>
