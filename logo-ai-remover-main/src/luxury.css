@@ -616,27 +616,47 @@ html body form.space-y-5 :is(input, textarea, select):focus-visible {
       flex-shrink: 0 !important;
     }
     html body .px-home-hero .hero-assurances:not(#_):not(#_) {
-      display: flex !important;
-      flex-wrap: wrap !important;
-      justify-content: center !important;
-      gap: 6px !important;
-      max-width: 360px !important;
+      display: grid !important;
+      grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+      align-items: stretch !important;
+      gap: 0 !important;
+      width: 100% !important;
+      max-width: 390px !important;
       margin-top: 14px !important;
+      padding: 4px 2px !important;
+      border-radius: 14px !important;
+      background: #f7b538 !important;
+      border: 1.5px solid #f7b538 !important;
     }
     html body .px-home-hero .hero-assurances span:not(#_):not(#_),
     html body .px-home-hero .hero-assurances span:last-child:not(#_):not(#_) {
-      flex: 0 1 auto !important;
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: center !important;
+      justify-content: center !important;
+      flex: none !important;
       flex-basis: auto !important;
       width: auto !important;
-      padding: 5px 10px !important;
-      gap: 5px !important;
-      font-size: 10.5px !important;
+      padding: 5px 6px !important;
+      gap: 3px !important;
+      border: 0 !important;
+      border-radius: 0 !important;
+      background: transparent !important;
+      font-size: 9.5px !important;
+      font-weight: 600 !important;
       line-height: 1.2 !important;
-      white-space: nowrap !important;
+      text-align: center !important;
+      white-space: normal !important;
+    }
+    html body .px-home-hero .hero-assurances span + span:not(#_):not(#_) {
+      border-left: 1px solid rgb(15 76 74 / 0.24) !important;
+    }
+    html[data-theme="dark"] body .px-home-hero .hero-assurances span + span:not(#_):not(#_) {
+      border-left-color: rgb(11 15 13 / 0.22) !important;
     }
     html body .px-home-hero .hero-assurances span svg:not(#_):not(#_) {
-      width: 12px !important;
-      height: 12px !important;
+      width: 13px !important;
+      height: 13px !important;
       flex-shrink: 0 !important;
     }
     html body .px-home-hero .px-showcase:not(#_):not(#_) {

@@ -185,6 +185,11 @@
   html:not([data-theme="dark"]) body .hero-assurances span *:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) {
     color: var(--teal) !important;
   }
+  @media (max-width: 640px) {
+    html:not([data-theme="dark"]) body .hero-assurances span + span:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) {
+      border-left: 1px solid rgb(15 76 74 / 0.24) !important;
+    }
+  }
 
   /* ---- "How it works" illustrations, icons and FAQ buttons ---- */
   html:not([data-theme="dark"]) body .how-it-works-guide :is(.guide-step-number, .guide-download-button, .guide-dropping-badge, .guide-faux-button:not(.is-secondary), .guide-file-thumb-check, .guide-label-after, .guide-upload-icon, .guide-compare-handle > span, .guide-mini-progress > span):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) {
