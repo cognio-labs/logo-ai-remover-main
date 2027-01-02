@@ -111,6 +111,7 @@ export const metadata: Metadata = {
     google: "KSXj3dzW7av4X81_tDYQxtjOXmEmJM0XVLYXpqdAGAE",
     other: {
       "msvalidate.01": "A707408E2E77533BEA6A299CBA2D3EA2",
+      "business-profile-verification": "Iden_w3FffJOEihp5d4H50kc2wyB1uzfoMkVQBzXju0",
     },
   },
 };
