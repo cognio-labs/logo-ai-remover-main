@@ -1,0 +1,114 @@
+/* ---------- Video tool card and its three info boxes (/video), light mode ----------
+   Same look as the image result card: off-white with Bellix deep teal, no gold.
+   theme-teal.css paints cards gold with !important inside its "theme" layer, so
+   these rules live in the same layer and rank above it with a repeated :not(#_). */
+@layer theme {
+  html:not([data-theme="dark"])
+    body
+    :is(#gemini-video-upload-card, section[aria-label="Video processing details"]):not(#_):not(
+      #_
+    ):not(#_):not(#_):not(#_):not(#_) {
+    --vc-teal: #0d4748;
+    --vc-muted: #47696a;
+    --vc-line: rgb(13 71 72 / 0.18);
+
+    /* Text and icons are teal everywhere except on the dark video areas. */
+    & :where(h2, h3, p, span, div, label, a, strong, small, b, kbd, svg, button):not(
+        :where(.text-white, .text-white *)
+      ) {
+      color: var(--vc-teal) !important;
+    }
+
+    /* Surfaces: the card itself and the panels inside it. */
+    &:is([class~="bg-white"]),
+    & > div[class*="rounded-"]:is([class~="bg-white"]),
+    & div[class*="rounded-"]:not([class*="size-"]):is([class~="bg-white"], [class~="bg-[#f7f5ee]"]) {
+      border: 1px solid var(--vc-line) !important;
+      border-radius: 16px !important;
+      background: #ffffff !important;
+      box-shadow: 0 1px 3px rgb(13 71 72 / 0.08) !important;
+    }
+    &:is([class~="bg-white"]),
+    & > div[class*="rounded-"]:is([class~="bg-white"]) {
+      border-radius: 20px !important;
+      background: #fafbf7 !important;
+      box-shadow:
+        0 24px 48px -28px rgb(0 0 0 / 0.5),
+        0 2px 8px rgb(0 0 0 / 0.08) !important;
+    }
+    /* The drop area keeps a dashed edge so it still reads as a place to drop a file. */
+    & > div[class*="rounded-"][class*="cursor-pointer"] {
+      border: 2px dashed rgb(13 71 72 / 0.35) !important;
+    }
+    & > div[class*="rounded-"][class*="cursor-pointer"]:hover {
+      border-color: var(--vc-teal) !important;
+      background: #ffffff !important;
+    }
+    & .gemini-video-scan-stage {
+      border: 1px solid var(--vc-line) !important;
+      background: #eef1ea !important;
+      box-shadow: none !important;
+    }
+
+    /* Primary actions and selected choices: deep teal with white text. */
+    & :is(button, a, span):is([class~="bg-[#d0f471]"], [class~="bg-[#ffe500]"]) {
+      border: 1px solid var(--vc-teal) !important;
+      background: var(--vc-teal) !important;
+      color: #ffffff !important;
+      box-shadow: none !important;
+    }
+    & :is(button, a, span):is([class~="bg-[#d0f471]"], [class~="bg-[#ffe500]"]) :is(span, svg) {
+      color: #ffffff !important;
+    }
+
+    /* Secondary actions: white with a thin teal edge. */
+    & :is(button, a):is([class~="bg-white"], [class~="bg-[#f7f5ee]"]):not([class*="size-"]) {
+      border: 1px solid var(--vc-line) !important;
+      background: #ffffff !important;
+      color: var(--vc-teal) !important;
+      box-shadow: none !important;
+    }
+    & :is(button, a):is([class~="bg-white"], [class~="bg-[#f7f5ee]"]):hover:not(:disabled) {
+      border-color: var(--vc-teal) !important;
+      background: rgb(13 71 72 / 0.07) !important;
+    }
+    & button:focus-visible {
+      outline: 3px solid #1f8f8c !important;
+      outline-offset: 2px !important;
+    }
+
+    /* Small icon tiles */
+    & :is(div, span)[class*="size-"]:is([class~="bg-[#d0f471]"], [class~="bg-[#ffe500]"]) {
+      border: 0 !important;
+      background: var(--vc-teal) !important;
+      box-shadow: none !important;
+    }
+    & :is(div, span)[class*="size-"]:is([class~="bg-[#d0f471]"], [class~="bg-[#ffe500]"]) svg {
+      color: #ffffff !important;
+    }
+
+    /* The wrapper around the drop area had its own glass ring showing at the corners. */
+    &#gemini-video-upload-card:not([class~="bg-white"]) {
+      background-image: none !important;
+      box-shadow: none !important;
+    }
+
+    /* "Compress & Download" is the second choice after the plain download. */
+    & button[class*="hover:bg-[#ffec3d]"] {
+      background: #ffffff !important;
+      color: var(--vc-teal) !important;
+    }
+    & button[class*="hover:bg-[#ffec3d]"] :is(span, svg) {
+      color: var(--vc-teal) !important;
+    }
+
+    /* Progress bar */
+    & .liquid-fill-vessel {
+      border-color: var(--vc-line) !important;
+      background: #ffffff !important;
+    }
+    & .liquid-fill-stream {
+      background: linear-gradient(180deg, #8fd3cf 0%, #4aa7a5 100%) !important;
+    }
+  }
+}

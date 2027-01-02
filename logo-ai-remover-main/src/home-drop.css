@@ -1,0 +1,59 @@
+/* Upload box in the home hero. Same off-white and teal as the tool cards.
+   Written in the theme layer so the gold theme rules do not repaint it. */
+@layer theme {
+  html body .home-drop:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 6px !important;
+    width: 100% !important;
+    max-width: 560px !important;
+    margin: 14px 0 !important;
+    padding: 14px !important;
+    border: 2px dashed rgb(13 71 72 / 0.35) !important;
+    border-radius: 18px !important;
+    background: #fafbf7 !important;
+    box-shadow: 0 18px 36px -24px rgb(0 0 0 / 0.55) !important;
+
+    &[data-dragging="true"] {
+      border-color: #0d4748 !important;
+      background: #e8f1ee !important;
+    }
+    & button {
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      gap: 8px !important;
+      width: 100% !important;
+      min-height: 52px !important;
+      border: 0 !important;
+      border-radius: 14px !important;
+      background: #0d4748 !important;
+      color: #ffffff !important;
+      box-shadow: none !important;
+      font-size: 16px !important;
+      font-weight: 700 !important;
+      cursor: pointer !important;
+    }
+    & button:hover {
+      background: #115a5b !important;
+    }
+    & button:focus-visible {
+      outline: 3px solid #1f8f8c !important;
+      outline-offset: 2px !important;
+    }
+    & button :is(span, svg) {
+      color: #ffffff !important;
+    }
+    & button svg {
+      width: 18px !important;
+      height: 18px !important;
+      stroke: currentColor !important;
+    }
+    & p {
+      margin: 0 !important;
+      color: #47696a !important;
+      font-size: 13px !important;
+    }
+  }
+}

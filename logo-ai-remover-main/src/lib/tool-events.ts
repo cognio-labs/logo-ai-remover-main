@@ -6,7 +6,8 @@ export type ToolEvent =
   | "upload_started"
   | "processing_completed"
   | "processing_failed"
-  | "download_requested";
+  | "download_requested"
+  | "sample_tried";
 
 // Forward tool events to GTM dataLayer, custom DOM listeners, and DataFast goals.
 export function emitToolEvent(event: ToolEvent, tool: string) {

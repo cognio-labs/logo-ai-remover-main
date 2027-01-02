@@ -1,16 +1,26 @@
 # Bellix
 
-> [Bellix](https://www.bellix.us/) offers two free, browser-accessible tools: a cleaner for the visible Gemini sparkle watermark on Gemini (Nano Banana) images, and a cleaner for the visible Gemini and Veo watermark on videos. Bellix uses reverse-alpha pixel processing, with a small denoising model to smooth the cleaned area. It removes only visible marks — it does not remove or detect invisible provenance watermarks such as SynthID — and is meant for content you created or are allowed to edit.
+> [Bellix](https://www.bellix.us/) offers two free tools that run in the browser and need no sign-up: a cleaner for the visible Gemini sparkle watermark on Gemini (Nano Banana) images, and a cleaner for the visible Gemini and Veo watermark on videos. Bellix uses reverse-alpha pixel processing, with a small denoising model to smooth the cleaned area. It removes only visible marks — it does not remove or detect invisible provenance watermarks such as SynthID — and is meant for content you created or are allowed to edit.
 
 ## Tools
 
-- [Gemini Image Watermark Remover](https://www.bellix.us/image): Cleans the visible Gemini sparkle from Gemini (Nano Banana) PNG, JPEG, and WebP images directly in the browser using HTML5 Canvas. Supports a batch queue, keeps the original pixel dimensions, and exports PNG, JPEG, WebP, or Compressed PNG.
+- [Gemini Image Watermark Remover](https://www.bellix.us/image): Cleans the visible Gemini sparkle from Gemini (Nano Banana) PNG, JPEG, and WebP images in the browser using HTML5 Canvas; if that fails, the image is sent to Bellix's processing service. Has a built-in sample image, supports a batch queue, keeps the original pixel dimensions, and exports PNG, JPEG, WebP, or Compressed PNG.
 - [Gemini & Veo Video Watermark Remover](https://www.bellix.us/video): Cleans the visible Gemini and Veo watermark from MP4, MOV, WebM, and MKV videos up to 500 MB. Offers Restore and Crop modes with a side-by-side comparison player, exporting Original or Compressed MP4 (High, Balanced, or Compact presets). Some modes and formats send the file to a Bellix video worker.
+
+## Common questions
+
+- **How do I remove the Gemini watermark from an image?** Open https://www.bellix.us/image, add the PNG, JPEG or WebP file, check the corner of the result, and download it. It is free and needs no sign-up.
+- **Can I stop Gemini adding the watermark?** For new files, most users can switch it off in Gemini under Settings > Media Watermark. In India, South Korea and Vietnam the switch needs an AI Ultra subscription. Files already saved keep the mark.
+- **Does Bellix remove SynthID?** No. It removes only the visible mark.
+- **Where is my file processed?** Images in your browser, with Bellix's service as a fallback. Video can run on your device; some modes and formats use Bellix's video worker, which deletes the upload and keeps the result for 15 minutes.
 
 ## Guides
 
 - [About Bellix](https://www.bellix.us/about): What Bellix is, how files are processed, and its limits.
 - [All guides](https://www.bellix.us/guides): Index of every Bellix guide.
+- [Gemini watermark removal test](https://www.bellix.us/research/gemini-watermark-cleanup-test): Bellix's own measured test on 16 PNG images (2 January 2027): sparkle removed on all 16, pixel size kept, median 1.3 seconds on an Intel i5-6500T desktop. Not an independent review; JPEG and WebP were not tested; for video only file properties of two pairs were checked.
+- [Gemini watermark removers compared](https://www.bellix.us/guides/gemini-watermark-remover-comparison): Seven tools on cost, sign-up, processing, video and SynthID, from their own pages on 2 January 2027. Published by Bellix; other tools were not tested.
+- [Before and after gallery](https://www.bellix.us/gallery): 16 Gemini images and two video pairs, with the sparkle and after cleaning with Bellix.
 - [Turn off the Gemini watermark](https://www.bellix.us/guides/turn-off-gemini-watermark): Google's Media Watermark setting for new files, who gets it, and what to do with files already saved.
 - [Gemini watermark size and position](https://www.bellix.us/guides/gemini-watermark-size-and-position): Pixel size and margin of the visible sparkle for each 1K, 2K and 4K image size.
 - [Remove the Gemini watermark from an image](https://www.bellix.us/guides/remove-gemini-watermark-from-image): Steps, supported formats, a real before/after example, and limits.

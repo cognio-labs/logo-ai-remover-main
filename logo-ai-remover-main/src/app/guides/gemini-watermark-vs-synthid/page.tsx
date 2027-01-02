@@ -13,7 +13,6 @@ export const metadata = pageMetadata(
   true,
   {
     type: "article",
-    ogImage: "/og/guide-synthid.jpg",
     ogAlt:
       "Guide: the visible Gemini sparkle can be cleaned, the invisible SynthID mark is not removed by Bellix",
   },
@@ -25,7 +24,6 @@ export default function Page() {
       path={path}
       title={title}
       summary={summary}
-      image="/og/guide-synthid.jpg"
       published="2026-12-15"
       updated="2027-01-01"
       cta={{ href: "/image", label: "Open the Bellix image cleaner" }}

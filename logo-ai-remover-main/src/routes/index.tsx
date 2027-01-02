@@ -2,6 +2,7 @@
 
 import { FinalCta } from "@/components/site/FinalCta";
 import { HeroTrust } from "@/components/site/HeroTrust";
+import { HomeDrop } from "@/components/site/HomeDrop";
 import { HomeAbout } from "@/components/site/HomeAbout";
 import { HomeShowcaseVideo } from "@/components/site/HomeShowcaseVideo";
 import { HomeSphere } from "@/components/site/HomeSphere";
@@ -35,6 +36,7 @@ function HeroSection() {
             after, then download at the original size. Bellix is independent of Google and does not
             remove invisible SynthID.
           </p>
+          <HomeDrop />
           <div className="hero-actions">
             <Link className="button button-lime cursor-pointer font-bold" href="/image">
               <Sparkles size={16} /> Clean an image <ArrowRight size={15} />

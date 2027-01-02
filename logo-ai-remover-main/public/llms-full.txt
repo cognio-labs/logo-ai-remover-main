@@ -36,6 +36,7 @@ Bellix cleans supported visible corner marks only, using reverse-alpha pixel pro
 ## 3. Guides & Documentation
 - https://www.bellix.us/about : What Bellix is, how visible marks are cleaned, scope, and limits.
 - https://www.bellix.us/guides : Index of all Bellix guides.
+- https://www.bellix.us/guides/gemini-watermark-remover-comparison : Seven Gemini watermark removers compared from their own pages on 2 January 2027; published by Bellix, other tools not tested.
 - https://www.bellix.us/guides/turn-off-gemini-watermark : For new files, most Gemini users can turn the visible mark off in Settings > Media Watermark. In India, South Korea, and Vietnam the setting requires an AI Ultra subscription. SynthID and Content Credentials are not affected.
 - https://www.bellix.us/guides/gemini-watermark-size-and-position : the sparkle is usually 48 px with a 32 px margin at about 1K and 96 px with a 64 px margin at 2K and 4K, bottom right; full table per image size.
 - https://www.bellix.us/guides/remove-gemini-watermark-from-image : Step-by-step image guide with a real before/after test (1,818 of 1,048,576 pixels changed, all inside a 50x50 box, in one test on 2026-12-15).
@@ -58,22 +59,33 @@ Bellix cleans supported visible corner marks only, using reverse-alpha pixel pro
 - Privacy policy: https://www.bellix.us/privacy-policy
 - Terms of service: https://www.bellix.us/terms-and-conditions
 - Chrome extension privacy policy: https://www.bellix.us/chrome-extension-privacy
+- Before and after gallery: https://www.bellix.us/gallery
+- Measured image cleanup test (16 PNG images, Bellix's own test, 2 January 2027): https://www.bellix.us/research/gemini-watermark-cleanup-test
 
 ---
 
 ## Frequently Asked Questions (Factual Summary)
 
 **Is Bellix free and does it require sign-up?**
-Bellix is free to use in the browser with no checkout or subscription required for the current image and video workspaces.
+Yes, it is free. The image and video tools need no sign-up, checkout or subscription.
 
 **How does Bellix clean a visible mark?**
 It reverses the blend of the mark pixel by pixel, and a small denoising model can smooth the area the mark covered.
 
 **Does Bellix keep original photo resolution?**
-Yes. On `/image`, cleanup runs in the browser via HTML5 Canvas and preserves the original pixel dimensions. Outputs can be exported as PNG, JPEG, WebP, or Compressed PNG.
+Yes. `/image` preserves the original pixel dimensions. Cleanup runs in the browser via HTML5 Canvas, with Bellix's processing service as a fallback if that fails. Outputs can be exported as PNG, JPEG, WebP, or Compressed PNG.
 
 **What video formats and size limits apply to `/video`?**
 `/video` accepts MP4, MOV, WebM, and MKV videos up to 500 MB, offers Restore and Crop modes with a side-by-side comparison player, and exports Original or Compressed MP4 (High, Balanced, or Compact presets).
+
+**How do I remove the Gemini watermark from an image?**
+Open https://www.bellix.us/image, add the PNG, JPEG or WebP file, check the corner of the result, and download it. A built-in sample image shows how it works without your own file.
+
+**Can I stop Gemini from adding the visible watermark?**
+For new files, most users can switch it off in Gemini under Settings > Media Watermark. In India, South Korea and Vietnam the switch needs an AI Ultra subscription. Files already saved keep the mark.
+
+**Where are my files processed?**
+Images are processed in your browser, and sent to Bellix's processing service only if that fails. Video can run on your device; some modes and formats use Bellix's video worker, which deletes the upload and keeps the result for 15 minutes.
 
 **Does Bellix remove Google SynthID invisible watermarks?**
 No. Bellix only cleans supported visible marks. Imperceptible provenance signals such as SynthID remain untouched.

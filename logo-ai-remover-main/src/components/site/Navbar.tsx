@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Menu, X, Home, ScanLine, Mail, Sparkles, BookOpen } from "lucide-react";
+import { Menu, X, Home, ScanLine, Mail, Sparkles, BookOpen, Images } from "lucide-react";
 import { BrandLogo } from "./BrandLogo";
 import { MusicToggle } from "./MusicToggle";
 import { ThemeToggle } from "./ThemeToggle";
@@ -46,6 +46,13 @@ export const NAVBAR_NAV_ITEMS: NavItem[] = [
     path: "/guides",
     icon: BookOpen,
     desc: "Gemini and Veo watermark guides",
+  },
+  {
+    name: "Gallery",
+    shortName: "Gallery",
+    path: "/gallery",
+    icon: Images,
+    desc: "Example images and videos",
   },
   {
     name: "Contact",

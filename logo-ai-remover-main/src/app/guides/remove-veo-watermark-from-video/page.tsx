@@ -11,15 +11,30 @@ export const metadata = pageMetadata(
   "How to Remove Visible Veo Video Watermarks",
   "Learn which visible Veo marks are supported, what the browser video tool accepts and how to review edited MP4 output when you have permission to edit.",
   true,
-  { type: "article", ogImage: "/og/guide-video.jpg", ogAlt: "Guide: remove the visible Veo watermark from a video" },
+  { type: "article", ogAlt: "Guide: remove the visible Veo watermark from a video" },
 );
 
 const steps = [
-  { name: "Keep the original export", text: "Work from the file you downloaded, before any resizing, cropping or recompression." },
-  { name: "Open the video cleaner", text: "Go to bellix.us/video and add your MP4, MOV, WebM or MKV, up to 500 MB." },
-  { name: "Pick a mode", text: "Restore tries to rebuild the pixels under the mark. Crop removes the corner by changing the framing." },
-  { name: "Compare the corner", text: "Play the side-by-side view and watch the corner through cuts, pans and dark scenes." },
-  { name: "Export and watch it through", text: "Download the MP4 and play the whole clip with sound before you publish." },
+  {
+    name: "Keep the original export",
+    text: "Work from the file you downloaded, before any resizing, cropping or recompression.",
+  },
+  {
+    name: "Open the video cleaner",
+    text: "Go to bellix.us/video and add your MP4, MOV, WebM or MKV, up to 500 MB.",
+  },
+  {
+    name: "Pick a mode",
+    text: "Restore tries to rebuild the pixels under the mark. Crop removes the corner by changing the framing.",
+  },
+  {
+    name: "Compare the corner",
+    text: "Play the side-by-side view and watch the corner through cuts, pans and dark scenes.",
+  },
+  {
+    name: "Export and watch it through",
+    text: "Download the MP4 and play the whole clip with sound before you publish.",
+  },
 ];
 
 export default function Page() {
@@ -28,15 +43,20 @@ export default function Page() {
       path={path}
       title={title}
       summary={summary}
-      image="/og/guide-video.jpg"
       published="2026-12-16"
       updated="2027-01-01"
       steps={steps}
       cta={{ href: "/video", label: "Open the Bellix video watermark cleaner" }}
       related={[
-        { href: "/guides/gemini-watermark-not-removed", label: "Watermark still visible? Things to check" },
+        {
+          href: "/guides/gemini-watermark-not-removed",
+          label: "Watermark still visible? Things to check",
+        },
         { href: "/guides/gemini-watermark-vs-synthid", label: "Visible watermark vs SynthID" },
-        { href: "/guides/remove-gemini-watermark-from-video", label: "Remove the Gemini watermark from a video" },
+        {
+          href: "/guides/remove-gemini-watermark-from-video",
+          label: "Remove the Gemini watermark from a video",
+        },
       ]}
       sections={[
         {
@@ -60,9 +80,21 @@ export default function Page() {
         },
       ]}
       faqs={[
-        { question: "Does this work on every Veo video?", answer: "No. It targets the visible Veo label and sparkle on supported exports, and results depend on the file. Review the output before you use it." },
-        { question: "Does removing the label hide that the video is AI-generated?", answer: "No. Only the visible mark is cleaned. SynthID and other provenance signals are not removed, and platform disclosure rules still apply." },
-        { question: "Which formats are supported?", answer: "MP4, MOV, WebM and MKV up to 500 MB. Codec support depends on your browser or the video worker." },
+        {
+          question: "Does this work on every Veo video?",
+          answer:
+            "No. It targets the visible Veo label and sparkle on supported exports, and results depend on the file. Review the output before you use it.",
+        },
+        {
+          question: "Does removing the label hide that the video is AI-generated?",
+          answer:
+            "No. Only the visible mark is cleaned. SynthID and other provenance signals are not removed, and platform disclosure rules still apply.",
+        },
+        {
+          question: "Which formats are supported?",
+          answer:
+            "MP4, MOV, WebM and MKV up to 500 MB. Codec support depends on your browser or the video worker.",
+        },
       ]}
     />
   );

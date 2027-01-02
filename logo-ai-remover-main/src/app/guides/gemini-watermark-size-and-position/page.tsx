@@ -17,7 +17,6 @@ export const metadata = pageMetadata(
   true,
   {
     type: "article",
-    ogImage: "/og/guide-image.jpg",
     ogAlt: "Guide: size and position of the visible Gemini watermark",
   },
 );
@@ -41,7 +40,6 @@ export default function Page() {
       path={path}
       title={title}
       summary={summary}
-      image="/og/guide-image.jpg"
       published="2027-01-01"
       updated="2027-01-01"
       cta={{ href: "/image", label: "Clean an image you own" }}

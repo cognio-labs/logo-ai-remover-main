@@ -1,5 +1,6 @@
 "use client";
 import { emitToolEvent } from "@/lib/tool-events";
+import { takePendingFiles } from "@/lib/pending-files";
 
 import { accountFetch } from "@/components/account/AccountPanel";
 import { useUserStore } from "@/lib/userStore";
@@ -334,6 +335,15 @@ export function JobVideoCleaner() {
     },
     [clearFramePreview, clearCompressedVideos],
   );
+
+  // A video picked on the home page arrives here once.
+  useEffect(() => {
+    const [picked] = takePendingFiles();
+    if (!picked) return;
+    emitToolEvent("upload_started", "gemini-video-watermark-remover");
+    loadFile(picked);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   // Clipboard Paste Handler (Ctrl+V)
   useEffect(() => {

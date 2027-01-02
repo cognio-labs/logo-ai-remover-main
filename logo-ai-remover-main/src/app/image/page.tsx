@@ -10,7 +10,6 @@ export const metadata = pageMetadata(
   "Remove the visible sparkle from Gemini (Nano Banana) PNG, JPG or WebP images. Preview in your browser and download at the original size.",
   true,
   {
-    ogImage: "/og/image.jpg",
     ogAlt: "Before and after: a Gemini image with the visible sparkle watermark cleaned by Bellix",
     keywords: [
       "gemini watermark remover",
@@ -44,6 +43,7 @@ export default function Page() {
           "Original pixel dimensions kept",
           "Runs in the browser",
         ]}
+        image="/gemini-samples/sample_1_after.webp"
         guides={[
           {
             href: "/guides/remove-gemini-watermark-from-image",

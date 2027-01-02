@@ -10,12 +10,15 @@ export function ToolGuideLinks({
   name,
   description,
   features,
+  image,
   guides,
 }: {
   path: string;
   name: string;
   description: string;
   features: string[];
+  /** A picture shown on the page, offered to search engines as its thumbnail. */
+  image: string;
   guides: Array<{ href: string; label: string }>;
 }) {
   const schema = {
@@ -26,6 +29,7 @@ export function ToolGuideLinks({
       description,
       featureList: features,
     }),
+    image: absoluteUrl(image),
   };
   return (
     <section

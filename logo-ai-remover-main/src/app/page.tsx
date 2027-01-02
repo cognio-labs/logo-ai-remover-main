@@ -1,4 +1,10 @@
-import { buildItemListSchema, pageMetadata, serializeJsonLd } from "@/lib/seo";
+import {
+  absoluteUrl,
+  buildItemListSchema,
+  pageMetadata,
+  serializeJsonLd,
+  siteUrl,
+} from "@/lib/seo";
 import HomePage from "@/routes/index";
 
 export const metadata = pageMetadata(
@@ -7,13 +13,27 @@ export const metadata = pageMetadata(
   "Clean supported visible Gemini and Veo watermarks from images and videos online. Free browser-based editing with no sign-up required.",
   true,
   {
-    keywords: ["gemini watermark remover", "remove watermark from image", "video watermark remover"],
+    keywords: [
+      "gemini watermark remover",
+      "remove watermark from image",
+      "video watermark remover",
+    ],
   },
 );
 
 const homeSchema = {
   "@context": "https://schema.org",
   "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": `${siteUrl}/#webpage`,
+      url: `${siteUrl}/`,
+      isPartOf: { "@id": `${siteUrl}/#website` },
+      primaryImageOfPage: {
+        "@type": "ImageObject",
+        url: absoluteUrl("/gemini-samples/cta_showcase_after.webp"),
+      },
+    },
     buildItemListSchema({
       name: "Online Image & Video Watermark Tools",
       items: [

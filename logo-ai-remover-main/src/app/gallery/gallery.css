@@ -1,0 +1,149 @@
+/* Page background: soft colour glows over a dot grid, across the full width. */
+.bx-gallery {
+  position: relative;
+  isolation: isolate;
+}
+.bx-gallery::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 auto 0 50%;
+  width: 100vw;
+  translate: -50% 0;
+  pointer-events: none;
+  background:
+    radial-gradient(38rem 30rem at 8% 12%, rgb(247 181 56 / 0.16), transparent 70%),
+    radial-gradient(42rem 34rem at 94% 30%, rgb(56 189 248 / 0.14), transparent 70%),
+    radial-gradient(40rem 32rem at 12% 62%, rgb(192 132 252 / 0.14), transparent 70%),
+    radial-gradient(44rem 34rem at 88% 86%, rgb(208 244 113 / 0.13), transparent 70%),
+    radial-gradient(rgb(255 255 255 / 0.09) 1px, transparent 1.6px) 0 0 / 26px 26px;
+}
+
+/* Cards: a thin frame with a ring of coloured light travelling around it. */
+.bx-card {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  break-inside: avoid;
+  margin-bottom: 2rem;
+  padding: 2px;
+  border-radius: 26px;
+  background: linear-gradient(135deg, #ff4d6d, #f7b538, #d0f471, #38bdf8, #c084fc);
+  box-shadow: 0 30px 60px -34px rgb(0 0 0 / 0.75);
+}
+.bx-card[data-live="true"] {
+  background: #0d3f3e;
+}
+/* A large square of colour turns behind the card; only the 2px frame lets it show. */
+.bx-card[data-live="true"]::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  left: 50%;
+  height: 160%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  background: conic-gradient(
+    #ff4d6d,
+    #f7b538,
+    #d0f471,
+    #2dd4bf,
+    #38bdf8,
+    #818cf8,
+    #c084fc,
+    #ff4d6d
+  );
+  animation: bx-orbit 6s linear infinite;
+}
+@keyframes bx-orbit {
+  to {
+    rotate: 1turn;
+  }
+}
+.bx-card-body {
+  border-radius: 24px;
+  padding: 1rem;
+  background: linear-gradient(165deg, #0c3534, #07292a);
+  color: #fcfdf4;
+}
+
+.bx-card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+.bx-card-tag {
+  border: 1px solid rgb(247 181 56 / 0.55);
+  border-radius: 999px;
+  padding: 0.15rem 0.7rem;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.bx-card-count {
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.6;
+}
+.bx-gallery .bx-card-title {
+  margin-top: 0.6rem;
+  font-size: 1.45rem;
+  font-weight: 800;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+.bx-card-text {
+  margin-top: 0.35rem;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  opacity: 0.82;
+}
+
+@media (max-width: 640px) {
+  .bx-card {
+    margin-bottom: 1.25rem;
+    border-radius: 20px;
+  }
+  .bx-card-body {
+    border-radius: 18px;
+    padding: 0.6rem 0.6rem 0.9rem;
+  }
+  .bx-card-meta,
+  .bx-gallery .bx-card-title,
+  .bx-card-text {
+    padding-inline: 0.3rem;
+  }
+  .bx-gallery .bx-card-title {
+    font-size: 1.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bx-card[data-live="true"]::before {
+    animation: none;
+  }
+}
+
+/* The two buttons that switch between images and videos. */
+.bx-tab {
+  display: inline-flex;
+  cursor: pointer;
+  align-items: center;
+  gap: 0.5rem;
+  border: 2px solid currentcolor;
+  border-radius: 999px;
+  padding: 0.75rem 1.75rem;
+  font-weight: 800;
+}
+.bx-gallery .bx-tab[aria-pressed="true"] {
+  border-color: #f7b538 !important;
+  background: #f7b538 !important;
+  color: #08302f !important;
+}
+.bx-gallery .bx-divider {
+  background: #ffffff !important;
+}

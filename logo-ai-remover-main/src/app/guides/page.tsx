@@ -13,7 +13,6 @@ export const metadata = pageMetadata(
   "Plain guides to the visible Gemini and Veo watermark: how to turn it off in Gemini, how to clean it from your own files, and what SynthID means.",
   true,
   {
-    ogImage: "/og/guide-image.jpg",
     ogAlt: "Bellix guides to the visible Gemini and Veo watermark",
   },
 );
@@ -55,10 +54,22 @@ export default function GuidesPage() {
           How the visible mark works, how to avoid it, and how to clean it from files you made or
           are allowed to edit.
         </p>
+        <p className="text-sm">
+          <Link href="/research/gemini-watermark-cleanup-test" className="underline">
+            Test results: 16 Gemini images cleaned and measured
+          </Link>
+          {" · "}
+          <Link href="/guides/gemini-watermark-remover-comparison" className="underline">
+            Gemini watermark removers compared
+          </Link>
+        </p>
       </header>
       <ul className="flex flex-wrap justify-center gap-5">
         {GUIDES.map(({ href, title, description, image, imageAlt, category }) => (
-          <li key={href} className="flex w-full sm:w-[calc(50%-0.625rem)] lg:w-[calc(25%-0.9375rem)]">
+          <li
+            key={href}
+            className="flex w-full sm:w-[calc(50%-0.625rem)] lg:w-[calc(25%-0.9375rem)]"
+          >
             <Link
               href={href}
               className="group flex w-full flex-col overflow-hidden rounded-[20px] border border-[#0b0f0d]/10 bg-white shadow-[0_8px_26px_-18px_rgba(11,15,13,0.2)] transition-all duration-300 hover:-translate-y-1 hover:border-[#0b0f0d]/25"

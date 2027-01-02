@@ -1,38 +1,69 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://www.bellix.us/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <image:image><image:loc>https://www.bellix.us/gemini-samples/cta_showcase_after.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.bellix.us/image</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
+    <image:image><image:loc>https://www.bellix.us/gemini-samples/sample_1_after.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.bellix.us/video</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
+    <image:image><image:loc>https://www.bellix.us/seo/veo-watermark-removal-before-after.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.bellix.us/gallery</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image><image:loc>https://www.bellix.us/gallery/images/01-a-hillside-house-at-dusk.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.bellix.us/gallery/images/02-sunlight-in-a-tall-living-room.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.bellix.us/gallery/images/03-a-family-walk-down-a-country-lane.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.bellix.us/gallery/images/04-lambs-and-smiles-at-the-farm-gate.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.bellix.us/gallery/images/05-fox-cubs-at-play.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.bellix.us/gallery/images/06-looking-out-over-the-wild-coast.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.bellix.us/gallery/images/07-supper-by-a-warm-fireside.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.bellix.us/gallery/images/08-a-family-hike-in-the-green-hills.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.bellix.us/gallery/images/09-three-generations-on-a-stone-wall-lane.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.bellix.us/gallery/images/10-a-backyard-cricket-argument.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.bellix.us/gallery/images/11-tug-of-war-over-the-bat.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.bellix.us/gallery/images/12-a-diving-catch-in-street-cricket.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.bellix.us/gallery/images/13-howzat-in-the-garden.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.bellix.us/gallery/images/14-fast-bowler-against-the-batter.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.bellix.us/gallery/images/15-a-glass-network-sculpture.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.bellix.us/gallery/images/16-light-running-across-a-silicon-wafer.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.bellix.us/guides</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
+    <loc>https://www.bellix.us/guides/gemini-watermark-remover-comparison</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.bellix.us/guides/turn-off-gemini-watermark</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.bellix.us/guides/remove-gemini-watermark-from-image</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -95,5 +126,12 @@
     <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.bellix.us/research/gemini-watermark-cleanup-test</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://www.bellix.us/research/gemini-watermark-cleanup-test-corners.webp</image:loc></image:image>
   </url>
 </urlset>

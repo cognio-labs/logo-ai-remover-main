@@ -46,3 +46,7 @@ Stack narrow layouts; use side-by-side previews where space permits. Check 360, 
 ## Content improvements
 
 Unify Bellix.us branding, especially `/tools`. Give each hero a clear primary task. Validate model/hardware/quality claims and label illustrative samples. Replace footer legal spans with working destinations when policies are implemented. Align pricing and upload limits with server behavior. These are backlog items; documentation setup does not alter UI.
+
+## Tool cards
+
+The `/image` upload box and result card (`src/result-card.css`) and the `/video` card and info boxes (`src/video-card.css`) are off-white `#FAFBF7` with deep teal `#0D4748`, not the gold used for content cards. One filled teal button per card is the main action; other buttons are outlined, and Remove is red text. Touch targets are at least 44px.

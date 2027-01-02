@@ -2,9 +2,28 @@ import type { Metadata } from "next";
 
 export const siteUrl = "https://www.bellix.us";
 
+/** Raise together with OG_VERSION in scripts/generate_brand_assets.py when the share images change. */
+const ogVersion = "v2";
+
+const homeOgAlt =
+  "Bellix: remove the visible Gemini sparkle watermark from images and videos, shown with a before and after preview";
+
+/** Each indexable page has its own share image, named after the last part of its URL. */
+export function ogImagePath(path: string): string {
+  return `/og/${ogVersion}/${path.split("/").filter(Boolean).pop() ?? "home"}.jpg`;
+}
+
+/** Open Graph and Twitter image tags, used by every page. */
+export function socialImages(path: string, alt = path === "/" ? homeOgAlt : "Bellix preview") {
+  const url = `${siteUrl}${ogImagePath(path)}`;
+  return {
+    openGraph: [{ url, secureUrl: url, type: "image/jpeg", width: 1200, height: 630, alt }],
+    twitter: [{ url, alt }],
+  };
+}
+
 export interface PageMetadataOptions {
   keywords?: string[];
-  ogImage?: string;
   ogAlt?: string;
   type?: "website" | "article";
 }
@@ -19,12 +38,11 @@ export function pageMetadata(
   const normalizedPath = path ? (path.startsWith("/") ? path : `/${path}`) : "/";
   const url = `${siteUrl}${normalizedPath === "/" ? "/" : normalizedPath}`;
   const brandedTitle = /\bBellix\b/.test(title) ? title : `${title} | Bellix`;
-  const ogImage = options.ogImage ?? "/og/home.jpg";
-  const ogAlt =
-    options.ogAlt ??
-    (options.ogImage
-      ? `${brandedTitle} preview`
-      : "Bellix: remove the visible Gemini sparkle watermark from images and videos, shown with a before and after preview");
+  // Private pages have no image of their own and share the home one.
+  const images = socialImages(
+    index ? normalizedPath : "/",
+    options.ogAlt ?? (index && normalizedPath !== "/" ? `${brandedTitle} preview` : undefined),
+  );
 
   return {
     title: { absolute: brandedTitle },
@@ -57,20 +75,13 @@ export function pageMetadata(
       url,
       title: brandedTitle,
       description,
-      images: [
-        {
-          url: ogImage,
-          width: 1200,
-          height: 630,
-          alt: ogAlt,
-        },
-      ],
+      images: images.openGraph,
     },
     twitter: {
       card: "summary_large_image",
       title: brandedTitle,
       description,
-      images: [ogImage],
+      images: images.twitter,
     },
   };
 }

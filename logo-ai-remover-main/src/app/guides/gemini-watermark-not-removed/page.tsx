@@ -11,7 +11,7 @@ export const metadata = pageMetadata(
   "Gemini Watermark Still Visible? Troubleshooting",
   "Troubleshoot faint marks, smudges, unsupported sources and export issues with Bellix. Learn how to check the original file and when cleanup is not possible.",
   true,
-  { type: "article", ogImage: "/og/guide-image.jpg", ogAlt: "Guide: what to check when a Gemini watermark is not removed" },
+  { type: "article", ogAlt: "Guide: what to check when a Gemini watermark is not removed" },
 );
 
 export default function Page() {
@@ -20,7 +20,6 @@ export default function Page() {
       path={path}
       title={title}
       summary={summary}
-      image="/og/guide-image.jpg"
       published="2026-12-16"
       updated="2027-01-01"
       cta={{ href: "/image", label: "Try the image cleaner again with the original file" }}
@@ -29,8 +28,14 @@ export default function Page() {
           href: "/guides/gemini-watermark-size-and-position",
           label: "Gemini watermark size and position by image size",
         },
-        { href: "/guides/remove-gemini-watermark-from-image", label: "Remove the Gemini watermark from an image" },
-        { href: "/guides/remove-veo-watermark-from-video", label: "Remove the Veo watermark from a video" },
+        {
+          href: "/guides/remove-gemini-watermark-from-image",
+          label: "Remove the Gemini watermark from an image",
+        },
+        {
+          href: "/guides/remove-veo-watermark-from-video",
+          label: "Remove the Veo watermark from a video",
+        },
         { href: "/contact", label: "Contact support" },
       ]}
       sections={[
@@ -60,9 +65,21 @@ export default function Page() {
         },
       ]}
       faqs={[
-        { question: "Why is nothing detected?", answer: "The file may have been resized or recompressed, or the mark may be one Bellix does not support. Try the original download." },
-        { question: "Can SynthID be removed by trying again?", answer: "No. Bellix does not remove or detect SynthID or other invisible provenance marks." },
-        { question: "How do I report a file that fails?", answer: "Use the contact page and describe the browser, format and dimensions. Do not post private media in public." },
+        {
+          question: "Why is nothing detected?",
+          answer:
+            "The file may have been resized or recompressed, or the mark may be one Bellix does not support. Try the original download.",
+        },
+        {
+          question: "Can SynthID be removed by trying again?",
+          answer:
+            "No. Bellix does not remove or detect SynthID or other invisible provenance marks.",
+        },
+        {
+          question: "How do I report a file that fails?",
+          answer:
+            "Use the contact page and describe the browser, format and dimensions. Do not post private media in public.",
+        },
       ]}
     />
   );

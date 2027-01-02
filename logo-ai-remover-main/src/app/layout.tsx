@@ -5,6 +5,8 @@ import "@/styles.css";
 import "@/luxury.css";
 import "@/theme-teal.css";
 import { AppShell } from "@/components/layout/AppShell";
+import { SOCIAL_PROFILES } from "@/lib/social";
+import { socialImages } from "@/lib/seo";
 import { PremiumFX } from "@/components/site/PremiumFX";
 import { LuxuryFX } from "@/components/site/LuxuryFX";
 import { SpeedInsights } from "@vercel/speed-insights/next";
@@ -41,6 +43,8 @@ const sora = Sora({
   variable: "--font-display-premium",
 });
 
+const images = socialImages("/");
+
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
@@ -55,11 +59,7 @@ export const metadata: Metadata = {
   },
   description:
     "Clean supported visible Gemini and Veo watermarks from images and videos online. Free browser-based editing with no sign-up required.",
-  keywords: [
-    "remove watermark from image",
-    "gemini watermark remover",
-    "video watermark remover",
-  ],
+  keywords: ["remove watermark from image", "gemini watermark remover", "video watermark remover"],
   authors: [{ name: "Bellix" }],
   creator: "Bellix",
   publisher: "Bellix",
@@ -81,27 +81,23 @@ export const metadata: Metadata = {
     title: "Bellix.us – Free Gemini Image & Video Watermark Remover",
     description:
       "Clean supported visible Gemini and Veo watermarks from images and videos online. Free browser-based editing with no sign-up required.",
-    images: [
-      {
-        url: "/og/home.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Bellix: remove the visible Gemini sparkle watermark from images and videos, shown with a before and after preview",
-      },
-    ],
+    images: images.openGraph,
   },
   twitter: {
     card: "summary_large_image",
     title: "Bellix.us – Free Gemini Image & Video Watermark Remover",
     description:
       "Clean supported visible Gemini and Veo watermarks from images and videos online. Free browser-based editing with no sign-up required.",
-    images: ["/og/home.jpg"],
+    images: images.twitter,
   },
   icons: {
     icon: [
-      { url: "/favicon.ico", sizes: "any" },
-      { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+      { url: "/favicon.ico", sizes: "48x48" },
+      { url: "/favicon.svg", type: "image/svg+xml" },
       { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
+      { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+      { url: "/favicon-48x48.png", sizes: "48x48", type: "image/png" },
+      { url: "/favicon-96x96.png", sizes: "96x96", type: "image/png" },
       { url: "/android-chrome-192x192.png", sizes: "192x192", type: "image/png" },
     ],
     apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }],
@@ -136,7 +132,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               "window.dataLayer = window.dataLayer || []; window.dataLayer.push({ event: 'gtm.js', 'gtm.start': Date.now() });",
           }}
         />
-        <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5B49TTKK" />
         <script
           dangerouslySetInnerHTML={{
             __html:
@@ -179,7 +174,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                   name: "Bellix",
                   alternateName: "Bellix.us",
                   url: "https://www.bellix.us/",
-                  logo: "https://www.bellix.us/android-chrome-512x512.png",
+                  logo: {
+                    "@type": "ImageObject",
+                    url: "https://www.bellix.us/android-chrome-512x512.png",
+                    width: 512,
+                    height: 512,
+                  },
+                  ...(SOCIAL_PROFILES.length > 0
+                    ? { sameAs: SOCIAL_PROFILES.map((profile) => profile.href) }
+                    : {}),
                   description:
                     "Bellix makes free browser-based tools that clean the visible Gemini sparkle from images and the visible Gemini or Veo mark from videos.",
                   contactPoint: {
@@ -204,6 +207,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <LuxuryFX />
         <AppShell>{children}</AppShell>
         <SpeedInsights />
+        {/* Both containers load after the page: loaded early they block the main thread. */}
+        <Script
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-5B49TTKK"
+          strategy="lazyOnload"
+        />
         <Script
           src="https://www.googletagmanager.com/gtm.js?id=GTM-PRJFH83L"
           strategy="lazyOnload"

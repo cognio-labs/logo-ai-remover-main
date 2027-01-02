@@ -1,7 +1,6 @@
 import { ToolDetails } from "@/components/site/ToolDetails";
 import { ToolGuideLinks } from "@/components/site/ToolGuideLinks";
 import { ToolMeasurement } from "@/components/site/ToolMeasurement";
-import { VideoDemo } from "@/components/site/VideoDemo";
 import { pageMetadata } from "@/lib/seo";
 import GeminiVideoRemoverPage from "@/routes/gemini-video-watermark-remover";
 
@@ -11,7 +10,6 @@ export const metadata = pageMetadata(
   "Clean supported visible Gemini and Veo marks from your own videos. Compare the original and processed clips, then export MP4. Supports files up to 500 MB.",
   true,
   {
-    ogImage: "/og/video.jpg",
     ogAlt:
       "Before and after: a Gemini or Veo video frame with the visible sparkle watermark cleaned by Bellix",
     keywords: [
@@ -32,7 +30,6 @@ export default function Page() {
       <ToolMeasurement tool="gemini-video-watermark-remover" />
       <GeminiVideoRemoverPage />
       <ToolDetails tool="gemini-video-watermark-remover" />
-      <VideoDemo />
       <ToolGuideLinks
         path="/video"
         name="Bellix Gemini & Veo Video Watermark Remover"
@@ -44,6 +41,7 @@ export default function Page() {
           "Side-by-side comparison",
           "Exports Original or Compressed MP4 (High, Balanced, Compact)",
         ]}
+        image="/seo/veo-watermark-removal-before-after.webp"
         guides={[
           {
             href: "/guides/remove-gemini-watermark-from-video",

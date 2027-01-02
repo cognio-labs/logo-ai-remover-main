@@ -22,6 +22,8 @@ const nextConfig = {
   turbopack: {
     resolveAlias: {
       "@tanstack/react-router": "./src/lib/router-compat.tsx",
+      // Next ships polyfills that every browser it supports already has.
+      "../build/polyfills/polyfill-module": "./src/lib/polyfills.js",
     },
   },
   async rewrites() {
@@ -41,46 +43,24 @@ const nextConfig = {
     };
   },
   async redirects() {
+    // Only pages with a real replacement redirect. Retired background, PDF and payment pages
+    // are left to answer 404, so search engines drop them.
     return [
       { source: "/pricing", destination: "/", permanent: true },
-      { source: "/checkout", destination: "/", permanent: true },
-      { source: "/payment/:path*", destination: "/", permanent: true },
-      { source: "/affiliate", destination: "/", permanent: true },
-      { source: "/api-reference", destination: "/", permanent: true },
       { source: "/clear-corner", destination: "/image", permanent: true },
-      { source: "/refund-policy", destination: "/", permanent: true },
-      { source: "/delivery-policy", destination: "/", permanent: true },
       { source: "/gemini-image-watermark-remover", destination: "/image", permanent: true },
       { source: "/gemini-video-watermark-remover", destination: "/video", permanent: true },
       { source: "/ai-watermark-remover", destination: "/", permanent: true },
-      { source: "/pdf-watermark-remover", destination: "/", permanent: true },
-      { source: "/badge", destination: "/", permanent: true },
       { source: "/faq", destination: "/guides", permanent: true },
       { source: "/features", destination: "/", permanent: true },
       { source: "/how-it-works", destination: "/guides", permanent: true },
       { source: "/tools", destination: "/", permanent: true },
-      { source: "/tools/:slug", destination: "/", permanent: true },
-      { source: "/blog", destination: "/", permanent: true },
-      { source: "/blog/:slug", destination: "/", permanent: true },
-      { source: "/watch/:slug", destination: "/", permanent: true },
-      { source: "/background-remover", destination: "/", permanent: true },
-      { source: "/background-remover/sample-images", destination: "/", permanent: true },
-      { source: "/transparent-background-maker", destination: "/", permanent: true },
-      { source: "/remove-text-from-image", destination: "/", permanent: true },
-      { source: "/watch/product-photo-cutout", destination: "/", permanent: true },
       {
-        source: "/blog/how-to-remove-background-from-image-free",
-        destination: "/",
+        source: "/blog/how-to-remove-watermark-from-image-online",
+        destination: "/guides/remove-gemini-watermark-from-image",
         permanent: true,
       },
-      { source: "/blog/best-free-background-remover-tools", destination: "/", permanent: true },
-      { source: "/tools/bulk-background-remover", destination: "/", permanent: true },
-      { source: "/tools/remove-background-from-logo", destination: "/", permanent: true },
-      { source: "/tools/photo-background-changer", destination: "/", permanent: true },
-      { source: "/tools/blur-backgrounds", destination: "/", permanent: true },
-      { source: "/tools/remove-white-background", destination: "/", permanent: true },
-      { source: "/tools/change-background-color-of-image", destination: "/", permanent: true },
-      { source: "/tools/remove-black-background", destination: "/", permanent: true },
+      { source: "/blog", destination: "/guides", permanent: true },
       {
         source: "/:path*",
         has: [{ type: "host", value: "bellix.us" }],

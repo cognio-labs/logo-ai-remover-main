@@ -13,7 +13,6 @@ export const metadata = pageMetadata(
   true,
   {
     type: "article",
-    ogImage: "/og/guide-image.jpg",
     ogAlt: "Guide: how to turn off the visible Gemini watermark",
   },
 );
@@ -34,9 +33,8 @@ export default function Page() {
       path={path}
       title={title}
       summary={summary}
-      image="/og/guide-image.jpg"
       published="2027-01-01"
-      updated="2027-01-01"
+      updated="2027-01-02"
       steps={steps}
       cta={{ href: "/image", label: "Clean an image you already saved" }}
       related={[
@@ -70,6 +68,16 @@ export default function Page() {
           ],
         },
         { id: "steps", heading: "Turn it off in Gemini" },
+        {
+          id: "phone",
+          heading: "Turn it off on an Android phone or iPhone",
+          list: [
+            "Open the Gemini app, or go to gemini.google.com on your phone.",
+            "Tap the menu on the left, then Settings.",
+            "Next to Media Watermark, tap to turn the setting off.",
+            "Create the image or video again, then download the new copy.",
+          ],
+        },
         {
           id: "flow",
           heading: "Google Flow has its own switch",

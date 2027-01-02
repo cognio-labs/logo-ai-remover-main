@@ -13,7 +13,6 @@ export const metadata = pageMetadata(
   true,
   {
     type: "article",
-    ogImage: "/og/guide-video.jpg",
     ogAlt:
       "Guide: how to remove the Gemini or Veo watermark from a video, with a before and after example",
   },
@@ -48,12 +47,15 @@ export default function Page() {
       path={path}
       title={title}
       summary={summary}
-      image="/og/guide-video.jpg"
       published="2026-12-15"
       updated="2027-01-01"
       steps={steps}
       cta={{ href: "/video", label: "Open the Bellix video watermark cleaner" }}
       related={[
+        {
+          href: "/guides/gemini-watermark-remover-comparison",
+          label: "Gemini watermark removers compared",
+        },
         {
           href: "/guides/remove-gemini-watermark-from-image",
           label: "Remove the Gemini watermark from an image",

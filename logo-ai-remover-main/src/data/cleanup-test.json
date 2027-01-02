@@ -1,0 +1,153 @@
+{
+  "date": "2027-01-02",
+  "browser": "Chrome 156",
+  "os": "Windows 10",
+  "cpu": "Intel Core i5-6500T",
+  "ramGB": 8,
+  "rows": [
+    {
+      "n": 1,
+      "title": "Golden hour on the hillside",
+      "width": 1344,
+      "height": 756,
+      "seconds": 0.89,
+      "changedPercent": 0.154,
+      "box": "50 × 50"
+    },
+    {
+      "n": 2,
+      "title": "Morning light, spotless floor",
+      "width": 864,
+      "height": 1152,
+      "seconds": 1.06,
+      "changedPercent": 0.169,
+      "box": "50 × 50"
+    },
+    {
+      "n": 3,
+      "title": "A walk down the old lane",
+      "width": 1152,
+      "height": 864,
+      "seconds": 1.08,
+      "changedPercent": 0.175,
+      "box": "50 × 50"
+    },
+    {
+      "n": 4,
+      "title": "Smiles at the farm gate",
+      "width": 1152,
+      "height": 864,
+      "seconds": 1.27,
+      "changedPercent": 0.161,
+      "box": "52 × 52"
+    },
+    {
+      "n": 5,
+      "title": "Little foxes, big mischief",
+      "width": 1152,
+      "height": 864,
+      "seconds": 1.36,
+      "changedPercent": 0.159,
+      "box": "53 × 52"
+    },
+    {
+      "n": 6,
+      "title": "Where the land meets the sea",
+      "width": 1152,
+      "height": 864,
+      "seconds": 0.92,
+      "changedPercent": 0.153,
+      "box": "50 × 50"
+    },
+    {
+      "n": 7,
+      "title": "Supper by the fireside",
+      "width": 1152,
+      "height": 864,
+      "seconds": 1.62,
+      "changedPercent": 0.135,
+      "box": "50 × 50"
+    },
+    {
+      "n": 8,
+      "title": "Little legs, big hills",
+      "width": 1152,
+      "height": 864,
+      "seconds": 2.4,
+      "changedPercent": 0.147,
+      "box": "52 × 52"
+    },
+    {
+      "n": 9,
+      "title": "Three generations, one road",
+      "width": 1152,
+      "height": 864,
+      "seconds": 1.42,
+      "changedPercent": 0.138,
+      "box": "50 × 50"
+    },
+    {
+      "n": 10,
+      "title": "Out or not out?",
+      "width": 1344,
+      "height": 756,
+      "seconds": 3.26,
+      "changedPercent": 0.162,
+      "box": "50 × 50"
+    },
+    {
+      "n": 11,
+      "title": "My turn to bat!",
+      "width": 1344,
+      "height": 756,
+      "seconds": 1.37,
+      "changedPercent": 0.142,
+      "box": "50 × 50"
+    },
+    {
+      "n": 12,
+      "title": "What a catch!",
+      "width": 1344,
+      "height": 756,
+      "seconds": 0.81,
+      "changedPercent": 0.169,
+      "box": "50 × 50"
+    },
+    {
+      "n": 13,
+      "title": "Howzat in the garden",
+      "width": 1344,
+      "height": 756,
+      "seconds": 1.53,
+      "changedPercent": 0.18,
+      "box": "50 × 50"
+    },
+    {
+      "n": 14,
+      "title": "Full pace, steady nerves",
+      "width": 1344,
+      "height": 756,
+      "seconds": 1.61,
+      "changedPercent": 0.17,
+      "box": "50 × 50"
+    },
+    {
+      "n": 15,
+      "title": "A web of glass and light",
+      "width": 864,
+      "height": 1152,
+      "seconds": 0.86,
+      "changedPercent": 0.109,
+      "box": "50 × 50"
+    },
+    {
+      "n": 16,
+      "title": "Light across silicon",
+      "width": 1248,
+      "height": 832,
+      "seconds": 0.96,
+      "changedPercent": 0.177,
+      "box": "50 × 50"
+    }
+  ]
+}

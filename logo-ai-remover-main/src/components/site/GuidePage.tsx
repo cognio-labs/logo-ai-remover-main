@@ -6,6 +6,7 @@ import {
   buildBreadcrumbSchema,
   buildFaqSchema,
   buildHowToSchema,
+  ogImagePath,
   serializeJsonLd,
   siteUrl,
 } from "@/lib/seo";
@@ -15,6 +16,7 @@ export interface GuideSection {
   heading: string;
   body?: string[];
   list?: string[];
+  table?: { head: string[]; rows: string[][] };
   figure?: {
     before: { src: string; alt: string };
     after: { src: string; alt: string };
@@ -26,7 +28,6 @@ export interface GuideProps {
   path: string;
   title: string;
   summary: string;
-  image?: string;
   published: string;
   updated: string;
   sections: GuideSection[];
@@ -51,7 +52,7 @@ export function GuidePage(props: GuideProps) {
       "@id": `${url}#article`,
       headline: props.title,
       description: props.summary,
-      ...(props.image ? { image: absoluteUrl(props.image) } : {}),
+      image: absoluteUrl(ogImagePath(props.path)),
       mainEntityOfPage: url,
       datePublished: props.published,
       dateModified: props.updated,
@@ -108,6 +109,40 @@ export function GuidePage(props: GuideProps) {
                 <li key={item}>{item}</li>
               ))}
             </ul>
+          )}
+          {section.table && (
+            <div
+              className="overflow-x-auto"
+              tabIndex={0}
+              role="region"
+              aria-label={section.heading}
+            >
+              <table className="w-full min-w-[640px] border-collapse text-sm">
+                <thead>
+                  <tr>
+                    {section.table.head.map((cell) => (
+                      <th key={cell} scope="col" className="border p-2 text-left align-top">
+                        {cell}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {section.table.rows.map(([name, ...cells]) => (
+                    <tr key={name}>
+                      <th scope="row" className="border p-2 text-left align-top">
+                        {name}
+                      </th>
+                      {cells.map((cell, index) => (
+                        <td key={index} className="border p-2 align-top">
+                          {cell}
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           )}
           {section.figure && (
             <figure className="space-y-2">

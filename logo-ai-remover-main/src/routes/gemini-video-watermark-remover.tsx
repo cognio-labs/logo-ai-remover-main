@@ -19,6 +19,8 @@ import {
 } from "lucide-react";
 import { JobVideoCleaner } from "@/components/site/JobVideoCleaner";
 import { VideoTrustBadges } from "@/components/site/VideoTrustBadges";
+import "@/video-card.css";
+import { VideoDemo } from "@/components/site/VideoDemo";
 import { HowItWorksGuide } from "@/components/site/HowItWorksGuide";
 import { howItWorksGuides } from "@/data/howItWorksGuides";
 
@@ -281,7 +283,11 @@ const CATEGORIES = [
   "Video Storyboard",
   "Architecture Design",
   "Other",
-].filter((name) => name === "All" || INSPIRATION_ITEMS.some((item) => item.category === name));
+].filter(
+  (name) =>
+    name === "All" ||
+    INSPIRATION_ITEMS.some((item) => item.category === name),
+);
 
 export default function GeminiVideoRemoverPage() {
   const [selectedCategory, setSelectedCategory] = useState("All");
@@ -336,6 +342,21 @@ export default function GeminiVideoRemoverPage() {
         </div>
       </section>
 
+      {/* A short, self-contained answer for visitors and for search and answer engines. */}
+      <section className="px-3.5 sm:px-6 py-8 bg-white border-b-[3px] border-[#0b0f0d]">
+        <div className="mx-auto max-w-3xl space-y-2">
+          <h2 className="text-xl sm:text-2xl font-black text-[#0b0f0d]">What this tool does</h2>
+          <p className="text-sm sm:text-base font-medium text-[#26302b] leading-relaxed">
+            Bellix is a free, no-sign-up tool that removes the visible Gemini or Veo mark from videos you own (MP4, MOV, WebM or MKV up to 500 MB) and exports MP4. Standard cleanup can run on your device; some modes and formats use Bellix&apos;s video worker, which deletes the upload and keeps the result 15 minutes. SynthID is not removed.
+          </p>
+        </div>
+      </section>
+
+      {/* Real proof comes before the longer explanations. */}
+      <div className="pt-8">
+        <VideoDemo />
+      </div>
+
       <HowItWorksGuide guide={howItWorksGuides.en.geminiVideo} />
 
       {/* 2. BENTO GRID FEATURES SECTION */}
@@ -380,8 +401,8 @@ export default function GeminiVideoRemoverPage() {
               {
                 icon: Crop,
                 title: "Full-frame aware cleanup",
-                desc: "Cleans the watermark area directly instead of cutting away the edges, so the original frame stays intact at full resolution.",
-                badge: "Zero crop",
+                desc: "Restore mode cleans the watermark area and keeps the frame size. Crop mode trims the edges instead. Export re-encodes the picture.",
+                badge: "Restore or Crop",
                 accent: "bg-[#bae6fd]",
               },
             ].map((card) => (
@@ -517,6 +538,11 @@ export default function GeminiVideoRemoverPage() {
             <p className="text-sm sm:text-lg font-medium text-[#26302b]">
               Example prompts to try in your own video or image generator
             </p>
+            <p className="text-sm font-medium text-[#26302b]">
+              <a href="/gallery#videos" className="underline">
+                Watch real before and after videos in the gallery
+              </a>
+            </p>
           </div>
 
           {/* Category Filter Tabs (Pills) */}
@@ -526,18 +552,19 @@ export default function GeminiVideoRemoverPage() {
                 key={cat}
                 type="button"
                 onClick={() => setSelectedCategory(cat)}
-                className={`px-2.5 py-1.5 sm:px-4 sm:py-2 rounded-md text-[11px] sm:text-xs font-black border-2 border-[#0b0f0d] transition-all cursor-pointer ${
+                className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 sm:px-4 sm:py-2 rounded-md text-[11px] sm:text-xs font-black border-2 border-[#0b0f0d] transition-all cursor-pointer ${
                   selectedCategory === cat
                     ? "bg-[#d0f471] text-[#0b0f0d] shadow-[3px_3px_0px_#0b0f0d]"
                     : "bg-white text-[#0b0f0d] hover:bg-[#ffe500] shadow-[2px_2px_0px_#0b0f0d]"
                 }`}
               >
-                {cat}
+                <span>{cat}</span>
               </button>
             ))}
           </div>
 
           {/* Grid of 21 User Inspiration Cards with Visible Prompts */}
+          {filteredInspirations.length > 0 && (
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5">
             {filteredInspirations.map((item) => (
               <div
@@ -583,6 +610,7 @@ export default function GeminiVideoRemoverPage() {
               </div>
             ))}
           </div>
+          )}
         </div>
       </section>
 

@@ -51,6 +51,8 @@ Where to submit, most relevant first. The links were checked by script on 2027-0
 | Indie Hackers | https://www.indiehackers.com/products/new | Opens, needs sign-in |
 | Futurepedia | https://www.futurepedia.io/ | The old submit link returns 404. Find the current form on the site |
 
+Checked on 2027-01-02: AlternativeTo declines watermark removers, and Futurepedia and There's An AI For That accept AI tools only. Skip all three. Current list: `REPORTS/growth-2027-01/directory-tracker.csv`.
+
 Some directories charge for a listing or for faster review. Use the free option. Spread submissions over a few weeks. Many directories add `rel="nofollow"`, and those listings still bring visitors and brand mentions.
 
 ## 2. Draft community answers

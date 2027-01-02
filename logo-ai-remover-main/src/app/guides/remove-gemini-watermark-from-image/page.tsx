@@ -13,7 +13,6 @@ export const metadata = pageMetadata(
   true,
   {
     type: "article",
-    ogImage: "/og/guide-image.jpg",
     ogAlt:
       "Guide: how to remove the Gemini sparkle watermark from an image, with a before and after example",
   },
@@ -48,12 +47,20 @@ export default function Page() {
       path={path}
       title={title}
       summary={summary}
-      image="/og/guide-image.jpg"
       published="2026-12-15"
       updated="2027-01-01"
       steps={steps}
       cta={{ href: "/image", label: "Open the Bellix image watermark cleaner" }}
       related={[
+        {
+          href: "/guides/gemini-watermark-remover-comparison",
+          label: "Gemini watermark removers compared",
+        },
+        {
+          href: "/research/gemini-watermark-cleanup-test",
+          label: "Test results: 16 Gemini images cleaned and measured",
+        },
+        { href: "/gallery", label: "Before and after gallery" },
         {
           href: "/guides/gemini-watermark-size-and-position",
           label: "Gemini watermark size and position by image size",
@@ -165,6 +172,16 @@ export default function Page() {
           question: "Do I need an account?",
           answer:
             "The current image workspace can be used without signing in. Bellix is free to use.",
+        },
+        {
+          question: "Can I do this on an iPhone or Android phone?",
+          answer:
+            "Yes. The image tool is a web page, so there is nothing to install. Open bellix.us/image in your phone browser, choose the picture, then tap Download clean PNG.",
+        },
+        {
+          question: "Can I clean several images at once?",
+          answer:
+            "Yes. Add several PNG, JPEG or WebP images together. They are processed as a batch, and you can download the results together or one by one.",
         },
         {
           question: "Why does the result still show a mark?",

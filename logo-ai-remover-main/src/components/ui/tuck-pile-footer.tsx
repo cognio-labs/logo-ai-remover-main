@@ -2,6 +2,7 @@
 
 import { Gochi_Hand } from "next/font/google"
 import { usePathname } from "next/navigation"
+import { SOCIAL_PROFILES } from "@/lib/social"
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent as RPointerEvent } from "react"
 
 /**
@@ -67,6 +68,8 @@ const DEFAULT_COLUMNS: TuckColumn[] = [
       { label: "Image", href: "/image" },
       { label: "Video", href: "/video" },
       { label: "Guides", href: "/guides" },
+      { label: "Gallery", href: "/gallery" },
+      { label: "Cleanup test", href: "/research/gemini-watermark-cleanup-test" },
       { label: "About", href: "/about" },
       { label: "Contact", href: "/contact" },
     ],
@@ -78,6 +81,7 @@ const DEFAULT_COLUMNS: TuckColumn[] = [
       { label: "Terms of Service", href: "/terms-and-conditions" },
     ],
   },
+  ...(SOCIAL_PROFILES.length > 0 ? [{ title: "Follow", links: SOCIAL_PROFILES }] : []),
 ]
 
 // #region pile
