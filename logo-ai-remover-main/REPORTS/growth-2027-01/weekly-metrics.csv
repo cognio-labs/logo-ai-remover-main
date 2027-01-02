@@ -1,0 +1,6 @@
+week_start,metric,value,period,source,note
+2026-12-28,ai_crawler_answers,8,"part of one day, 2 January",DataFast screenshot from owner,ChatGPT
+2026-12-28,ai_crawler_indexing,6,"part of one day, 2 January",DataFast screenshot from owner,"Perplexity 2, Google 2, OpenAI 1, Bing 1"
+2026-12-28,ai_crawler_training,1,"part of one day, 2 January",DataFast screenshot from owner,Amazon
+2026-12-28,organic_clicks,55,3 months to early January,Search Console (GROWTH-STRATEGY doc),34 were brand clicks
+2026-12-28,organic_impressions,281,3 months to early January,Search Console (GROWTH-STRATEGY doc),average position 8

@@ -24,3 +24,8 @@ https://www.bellix.us/contact
 https://www.bellix.us/privacy-policy
 https://www.bellix.us/terms-and-conditions
 https://www.bellix.us/chrome-extension-privacy
+
+NEW PAGES (after the next deploy)
+https://www.bellix.us/gallery
+https://www.bellix.us/guides/gemini-watermark-remover-comparison
+https://www.bellix.us/research/gemini-watermark-cleanup-test
